@@ -370,16 +370,6 @@
         "@types/node": "24.11.0",
       },
     },
-    "packages/ee/embed-sdk": {
-      "name": "ee-embed-sdk",
-      "version": "0.8.1",
-      "dependencies": {
-        "tslib": "2.6.2",
-      },
-      "devDependencies": {
-        "@types/node": "24.11.0",
-      },
-    },
     "packages/pieces/common": {
       "name": "@activepieces/pieces-common",
       "version": "0.12.1",
@@ -1057,7 +1047,7 @@
     },
     "packages/pieces/community/bigcommerce": {
       "name": "@activepieces/piece-bigcommerce",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "dependencies": {
         "@activepieces/pieces-common": "workspace:*",
         "@activepieces/pieces-framework": "workspace:*",
@@ -2914,7 +2904,7 @@
     },
     "packages/pieces/community/gmail": {
       "name": "@activepieces/piece-gmail",
-      "version": "0.12.1",
+      "version": "0.12.2",
       "dependencies": {
         "@activepieces/pieces-common": "workspace:*",
         "@activepieces/pieces-framework": "workspace:*",
@@ -6191,7 +6181,7 @@
     },
     "packages/pieces/community/slack": {
       "name": "@activepieces/piece-slack",
-      "version": "0.16.3",
+      "version": "0.16.4",
       "dependencies": {
         "@activepieces/pieces-common": "workspace:*",
         "@activepieces/pieces-framework": "workspace:*",
@@ -8125,7 +8115,7 @@
     },
     "packages/shared": {
       "name": "@activepieces/shared",
-      "version": "0.60.0",
+      "version": "0.61.0",
       "dependencies": {
         "dayjs": "1.11.9",
         "deepmerge-ts": "7.1.0",
@@ -8207,7 +8197,6 @@
         "date-fns": "4.1.0",
         "dayjs": "1.11.9",
         "deep-equal": "2.2.2",
-        "ee-embed-sdk": "workspace:*",
         "embla-carousel-react": "8.6.0",
         "fast-average-color": "9.5.0",
         "fuse.js": "7.0.0",
@@ -12479,8 +12468,6 @@
     "ecdsa-sig-formatter": ["ecdsa-sig-formatter@1.0.11", "", { "dependencies": { "safe-buffer": "^5.0.1" } }, "sha512-nagl3RYrbNv6kQkeJIpt6NJZy8twLB/2vtz6yN9Z4vRKHN4/QZJIEbqohALSgwKdnksuY3k5Addp5lg8sVoVcQ=="],
 
     "ed2curve": ["ed2curve@0.3.0", "", { "dependencies": { "tweetnacl": "1.x.x" } }, "sha512-8w2fmmq3hv9rCrcI7g9hms2pMunQr1JINfcjwR9tAyZqhtyaMN991lF/ZfHfr5tzZQ8c7y7aBgZbjfbd0fjFwQ=="],
-
-    "ee-embed-sdk": ["ee-embed-sdk@workspace:packages/ee/embed-sdk"],
 
     "ee-first": ["ee-first@1.1.1", "", {}, "sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow=="],
 

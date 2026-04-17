@@ -1,10 +1,4 @@
-import {
-  OtpType,
-  ApEdition,
-  ApFlagId,
-  ErrorCode,
-  isNil,
-} from '@activepieces/shared';
+import { ApEdition, ApFlagId, ErrorCode, isNil } from '@activepieces/shared';
 import { t } from 'i18next';
 import { useMemo, useRef, useState } from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
@@ -26,7 +20,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
-import { CheckEmailNote } from '@/features/authentication/components/check-email-note';
 import { PasswordValidator } from '@/features/authentication/components/password-validator';
 import { flagsHooks } from '@/hooks/flags-hooks';
 import { api } from '@/lib/api';
@@ -46,13 +39,7 @@ type SignUpSchema = {
   newsLetter: boolean;
 };
 
-const SignUpForm = ({
-  showCheckYourEmailNote,
-  setShowCheckYourEmailNote,
-}: {
-  showCheckYourEmailNote: boolean;
-  setShowCheckYourEmailNote: (value: boolean) => void;
-}) => {
+const SignUpForm = () => {
   const [searchParams] = useSearchParams();
   const { data: termsOfServiceUrl } = flagsHooks.useFlag<string>(
     ApFlagId.TERMS_OF_SERVICE_URL,
@@ -98,12 +85,8 @@ const SignUpForm = ({
 
   const { mutate, isPending } = authMutations.useSignUp({
     onSuccess: (data) => {
-      if (data.verified) {
-        authenticationSession.saveResponse(data, false);
-        redirectAfterLogin();
-      } else {
-        setShowCheckYourEmailNote(true);
-      }
+      authenticationSession.saveResponse(data, false);
+      redirectAfterLogin();
     },
     onError: (error) => {
       if (api.isError(error)) {
@@ -117,10 +100,6 @@ const SignUpForm = ({
           return;
         }
         switch (errorCode) {
-          case ErrorCode.EMAIL_IS_NOT_VERIFIED: {
-            setShowCheckYourEmailNote(true);
-            break;
-          }
           case ErrorCode.INVITATION_ONLY_SIGN_UP: {
             form.setError('root.serverError', {
               message: t(
@@ -172,14 +151,7 @@ const SignUpForm = ({
   const [isPasswordFocused, setPasswordFocused] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  return showCheckYourEmailNote ? (
-    <div className="pt-6">
-      <CheckEmailNote
-        email={form.getValues().email.trim().toLowerCase()}
-        type={OtpType.EMAIL_VERIFICATION}
-      />
-    </div>
-  ) : (
+  return (
     <>
       <Form {...form}>
         <form className="grid space-y-4">

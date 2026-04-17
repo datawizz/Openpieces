@@ -24,7 +24,6 @@ import { FastifyBaseLogger } from 'fastify'
 import semVer from 'semver'
 import { EntityManager, IsNull } from 'typeorm'
 import { repoFactory } from '../../core/db/repo-factory'
-import { enterpriseFilteringUtils } from '../../ee/pieces/filters/piece-filtering-utils'
 import { pubsub } from '../../helper/pubsub'
 import { pieceTagService } from '../tags/pieces/piece-tag.service'
 import { PIECE_METADATA_REFRESH_CHANNEL, pieceCache, PieceMetadataRefreshMessage, PieceMetadataRefreshType } from './piece-cache'
@@ -44,7 +43,7 @@ export const pieceMetadataService = (log: FastifyBaseLogger) => {
                 locale: params.locale,
             })
             const piecesWithTags = await enrichTags(params.platformId, translatedPieces, params.includeTags)
-            const filteredPieces = await pieceListUtils(log).filterPieces({
+            const filteredPieces = pieceListUtils(log).filterPieces({
                 ...params,
                 pieces: piecesWithTags,
                 suggestionType: params.suggestionType,
@@ -78,7 +77,7 @@ export const pieceMetadataService = (log: FastifyBaseLogger) => {
                 previous: null,
             }
         },
-        async get({ projectId, platformId, version, name }: GetOrThrowParams): Promise<PieceMetadataModel | undefined> {
+        async get({ projectId: _projectId, platformId, version, name }: GetOrThrowParams): Promise<PieceMetadataModel | undefined> {
             const bestMatch = await findExactVersion(log, { name, version, platformId })
             if (isNil(bestMatch)) {
                 return undefined
@@ -93,14 +92,6 @@ export const pieceMetadataService = (log: FastifyBaseLogger) => {
                 return undefined
             }
 
-            const isFiltered = await enterpriseFilteringUtils(log).isFiltered({
-                piece,
-                projectId,
-                platformId,
-            })
-            if (isFiltered) {
-                return undefined
-            }
             return piece
         },
         async getOrThrow({ version, name, platformId, locale }: GetOrThrowParams): Promise<PieceMetadataModel> {

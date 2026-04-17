@@ -1,4 +1,4 @@
-import { ApEdition, ApFlagId, isNil } from '@activepieces/shared';
+import { isNil } from '@activepieces/shared';
 import React, { ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useLocation } from 'react-router-dom';
@@ -8,9 +8,7 @@ import { CompassIcon } from '@/components/icons/compass';
 import { TrophyIcon } from '@/components/icons/trophy';
 import { useEmbedding } from '@/components/providers/embed-provider';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar-shadcn';
-import { PurchaseExtraFlowsDialog } from '@/features/billing';
 import { projectHooks } from '@/features/projects';
-import { flagsHooks } from '@/hooks/flags-hooks';
 
 import { authenticationSession } from '../../../lib/authentication-session';
 import {
@@ -45,7 +43,6 @@ export function ProjectDashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { data: edition } = flagsHooks.useFlag<ApEdition>(ApFlagId.EDITION);
   const currentProjectId = authenticationSession.getProjectId();
   const { t } = useTranslation();
   const location = useLocation();
@@ -93,7 +90,6 @@ export function ProjectDashboardLayout({
         >
           {children}
         </ProjectDashboardLayoutInner>
-        {edition === ApEdition.CLOUD && <PurchaseExtraFlowsDialog />}
       </GlobalSearchProvider>
     </ProjectChangedRedirector>
   );

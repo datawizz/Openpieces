@@ -1,9 +1,5 @@
-import {
-  UpsertOAuth2AppRequest,
-  ApEdition,
-  ApFlagId,
-  AppConnectionType,
-} from '@activepieces/shared';
+// TODO: Custom OAuth2 app config (allows self-hosted OAuth credentials per piece)
+import { ApEdition, ApFlagId, AppConnectionType } from '@activepieces/shared';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { toast } from 'sonner';
@@ -12,7 +8,7 @@ import { PiecesOAuth2AppsMap } from '@/features/connections/utils/oauth2-utils';
 import { flagsHooks } from '@/hooks/flags-hooks';
 import { platformHooks } from '@/hooks/platform-hooks';
 
-import { oauthAppsApi } from '../api/oauth-apps';
+import { oauthAppsApi, UpsertOAuth2AppRequest } from '../api/oauth-apps';
 
 export const oauthAppsMutations = {
   useDeleteOAuthApp: (refetch: () => void, setOpen: (open: boolean) => void) =>

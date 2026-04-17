@@ -25,7 +25,6 @@ import {
 import { FastifyBaseLogger } from 'fastify'
 import { ArrayContains, ILike, In, IsNull } from 'typeorm'
 import { repoFactory } from '../../core/db/repo-factory'
-import { projectStateService } from '../../ee/projects/project-release/project-state/project-state.service'
 import { getFolderIdFromRequest } from '../../flows/flow/flow.service'
 import { buildPaginator } from '../../helper/pagination/build-paginator'
 import { paginationHelper } from '../../helper/pagination/pagination-utils'
@@ -140,7 +139,7 @@ export const tableService = {
         tableId,
         userMetadata,
         projectId,
-        log,
+        log: _log,
     }: GetTemplateParams): Promise<SharedTemplate> {
         const table = await this.getOneOrThrow({
             id: tableId,
@@ -154,7 +153,18 @@ export const tableService = {
             fields,
         }
 
-        const tableState = projectStateService(log).getTableState(populatedTable)
+        const tableState = {
+            name: populatedTable.name,
+            externalId: populatedTable.externalId,
+            fields: populatedTable.fields.map((f) => ({
+                name: f.name,
+                type: f.type,
+                data: 'data' in f ? f.data : null,
+                externalId: f.externalId,
+            })),
+            status: populatedTable.status,
+            trigger: populatedTable.trigger,
+        }
 
         const records = await recordRepo().find({
             where: { tableId: table.id, projectId },

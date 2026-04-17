@@ -1,18 +1,14 @@
-import { ActivepiecesError, ApEdition, apId, ErrorCode, FlowStatus, FlowTriggerType, FlowVersionState, isNil, MCP_TRIGGER_PIECE_NAME, McpProperty, McpPropertyType, McpServer as McpServerSchema, McpServerStatus, McpToolDefinition, mcpToolNameUtils, McpTrigger, Permission, PopulatedFlow, PopulatedMcpServer, spreadIfNotUndefined, TelemetryEventName } from '@activepieces/shared'
+import { apId, FlowStatus, FlowTriggerType, FlowVersionState, isNil, MCP_TRIGGER_PIECE_NAME, McpProperty, McpPropertyType, McpServer as McpServerSchema, McpServerStatus, McpToolDefinition, mcpToolNameUtils, McpTrigger, Permission, PopulatedFlow, PopulatedMcpServer, spreadIfNotUndefined, TelemetryEventName } from '@activepieces/shared'
 import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { FastifyBaseLogger } from 'fastify'
 import { z } from 'zod'
 import { repoFactory } from '../core/db/repo-factory'
-import { getPrincipalRoleOrThrow } from '../ee/authentication/project-role/rbac-middleware'
 import { flowService } from '../flows/flow/flow.service'
 import { rejectedPromiseHandler } from '../helper/promise-handler'
-import { system } from '../helper/system/system'
 import { telemetry } from '../helper/telemetry.utils'
 import { WebhookFlowVersionToRun, webhookService } from '../webhooks/webhook.service'
 import { McpServerEntity } from './mcp-entity'
 import { activepiecesTools, ALL_CONTROLLABLE_TOOL_NAMES, LOCKED_TOOL_NAMES } from './tools'
-
-const EDITION_REQUIRES_RBAC = [ApEdition.CLOUD, ApEdition.ENTERPRISE].includes(system.getEdition())
 
 const MCP_SERVER_INSTRUCTIONS = `## Activepieces MCP Server
 
@@ -77,7 +73,7 @@ export const mcpServerService = (log: FastifyBaseLogger) => {
             return mcpServerService(log).getPopulatedByProjectId(projectId)
         },
         buildServer: async ({ mcp, userId }: BuildServerRequest): Promise<McpServer> => {
-            const permissionChecker = await resolvePermissionChecker({ userId, projectId: mcp.projectId, log })
+            const permissionChecker = resolvePermissionChecker({ userId, projectId: mcp.projectId, log })
 
             const server = new McpServer({
                 name: 'Activepieces',
@@ -180,39 +176,11 @@ export const mcpServerService = (log: FastifyBaseLogger) => {
 }
 
 
-export async function resolvePermissionChecker({ userId, projectId, log }: { userId: string, projectId: string, log: FastifyBaseLogger }): Promise<PermissionChecker> {
-    const allowAll: PermissionChecker = {
+export function resolvePermissionChecker(_params: { userId: string, projectId: string, log: FastifyBaseLogger }): PermissionChecker {
+    return {
         check: () => null,
         wrapExecute: ({ execute }) => execute,
     }
-    if (!EDITION_REQUIRES_RBAC) {
-        return allowAll
-    }
-
-    let userPermissions: string[]
-    try {
-        const role = await getPrincipalRoleOrThrow(userId, projectId, log)
-        userPermissions = role.permissions ?? []
-    }
-    catch (err) {
-        if (err instanceof ActivepiecesError && err.error.code === ErrorCode.AUTHORIZATION) {
-            return buildChecker((permission, toolTitle) => {
-                if (isNil(permission)) {
-                    return null
-                }
-                return noRoleError(toolTitle)
-            })
-        }
-        throw err
-    }
-
-    const permissionSet = new Set(userPermissions)
-    return buildChecker((permission, toolTitle) => {
-        if (isNil(permission) || permissionSet.has(permission)) {
-            return null
-        }
-        return missingPermissionError(permission, toolTitle)
-    })
 }
 
 async function listFlows(mcp: McpServerSchema, logger: FastifyBaseLogger): Promise<PopulatedFlow[]> {
@@ -267,33 +235,6 @@ function registerEmptyResourcesAndPrompts(server: McpServer): void {
         async () => ({ contents: [] }),
     )
     server.registerPrompt('_', {}, () => ({ messages: [] }))
-}
-
-function buildChecker(check: PermissionChecker['check']): PermissionChecker {
-    return {
-        check,
-        wrapExecute: ({ execute, permission, toolTitle }) => {
-            const error = check(permission, toolTitle)
-            if (isNil(error)) {
-                return execute
-            }
-            return async () => error
-        },
-    }
-}
-
-function noRoleError(toolTitle: string): McpToolErrorResult {
-    return {
-        content: [{ type: 'text' as const, text: `❌ Permission denied: no role found for this user in the project. Cannot execute "${toolTitle}".` }],
-        isError: true,
-    }
-}
-
-function missingPermissionError(permission: Permission, toolTitle: string): McpToolErrorResult {
-    return {
-        content: [{ type: 'text' as const, text: `❌ Permission denied: your role does not have the "${permission}" permission required to use "${toolTitle}".` }],
-        isError: true,
-    }
 }
 
 type PermissionChecker = {

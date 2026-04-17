@@ -13,8 +13,6 @@ export const routesThatRequireProjectId = {
   tables: '/tables',
   singleTable: '/tables/:tableId',
   settings: '/settings',
-  releases: '/releases',
-  singleRelease: '/releases/:releaseId',
 };
 
 export const determineDefaultRoute = (

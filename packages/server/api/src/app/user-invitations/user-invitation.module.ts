@@ -9,7 +9,6 @@ import {
     Permission,
     Principal,
     PrincipalType,
-    ProjectRole,
     SeekPage,
     SendUserInvitationRequest,
     SERVICE_KEY_SECURITY_OPENAPI,
@@ -24,9 +23,6 @@ import { z } from 'zod'
 import { userIdentityService } from '../authentication/user-identity/user-identity-service'
 import { ProjectResourceType } from '../core/security/authorization/common'
 import { securityAccess } from '../core/security/authorization/fastify-security'
-import { platformMustBeOwnedByCurrentUser, platformMustHaveFeatureEnabled, projectMustBeTeamType } from '../ee/authentication/ee-authorization'
-import { assertRoleHasPermission } from '../ee/authentication/project-role/rbac-middleware'
-import { projectRoleService } from '../ee/projects/project-role/project-role.service'
 import { projectService } from '../project/project-service'
 import { userService } from '../user/user-service'
 import { userInvitationsService } from './user-invitation.service'
@@ -39,17 +35,10 @@ const invitationController: FastifyPluginAsyncZod = async (app) => {
 
     app.post('/', UpsertUserInvitationRequestParams, async (request, reply) => {
         const { email, type } = request.body
-        switch (type) {
-            case InvitationType.PROJECT:
-                await projectMustBeTeamType.call(app, request, reply)
-                await assertPrincipalHasPermissionToProject(app, request, reply, request.principal, request.body.projectId, Permission.WRITE_INVITATION)
-                break
-            case InvitationType.PLATFORM:
-                await platformMustBeOwnedByCurrentUser.call(app, request, reply)
-                break
+        if (type === InvitationType.PROJECT) {
+            await assertPrincipalHasPermissionToProject(app, request, reply, request.principal, request.body.projectId, Permission.WRITE_INVITATION)
         }
         const status = await shouldAutoAcceptInvitation(request.principal, request.body, request.log) ? InvitationStatus.ACCEPTED : InvitationStatus.PENDING
-        const projectRole = await getProjectRoleAndAssertIfFound(request.principal.platform.id, request.body)
         const platformId = request.principal.platform.id
 
         const invitation = await userInvitationsService(request.log).create({
@@ -58,7 +47,7 @@ const invitationController: FastifyPluginAsyncZod = async (app) => {
             platformId,
             platformRole: type === InvitationType.PROJECT ? null : request.body.platformRole,
             projectId: type === InvitationType.PLATFORM ? null : request.body.projectId,
-            projectRoleId: type === InvitationType.PLATFORM ? null : projectRole?.id ?? null,
+            projectRoleId: type === InvitationType.PLATFORM ? null : null,
             invitationExpirySeconds: dayjs.duration(7, 'days').asSeconds(),
             status,
         })
@@ -66,9 +55,6 @@ const invitationController: FastifyPluginAsyncZod = async (app) => {
     })
 
     app.get('/', ListUserInvitationsRequestParams, async (request, reply) => {
-        if (!isNil(request.query.projectId) && request.query.type === InvitationType.PROJECT) {
-            await projectMustBeTeamType.call(app, request, reply)
-        }
         const projectId = await getProjectIdAndAssertPermission(app, request, reply, request.principal, request.query)
         const invitations = await userInvitationsService(request.log).list({
             platformId: request.principal.platform.id,
@@ -102,7 +88,6 @@ const invitationController: FastifyPluginAsyncZod = async (app) => {
                 break
             }
             case InvitationType.PLATFORM:
-                await platformMustBeOwnedByCurrentUser.call(app, request, reply)
                 break
         }
         await userInvitationsService(request.log).delete({
@@ -114,19 +99,6 @@ const invitationController: FastifyPluginAsyncZod = async (app) => {
 }
 
 
-const getProjectRoleAndAssertIfFound = async (platformId: string, request: SendUserInvitationRequest): Promise<ProjectRole | null> => {
-    const { type } = request
-    if (type === InvitationType.PLATFORM) {
-        return null
-    }
-    const projectRoleName = request.projectRole
-
-    const projectRole = await projectRoleService.getOneOrThrow({
-        name: projectRoleName,
-        platformId,
-    })
-    return projectRole
-}
 async function getProjectIdAndAssertPermission<R extends Principal>(
     app: FastifyInstance,
     request: FastifyRequest,
@@ -148,24 +120,24 @@ async function shouldAutoAcceptInvitation(principal: Principal, request: SendUse
     if (principal.type === PrincipalType.SERVICE) {
         return true
     }
-    
+
     if (request.type === InvitationType.PLATFORM) {
         return false
     }
-    
+
     const identity = await userIdentityService(log).getIdentityByEmail(request.email)
     if (isNil(identity)) {
         return false
     }
-    
+
     const user = await userService(log).getOneByIdentityIdOnly({ identityId: identity.id })
     return !isNil(user)
 }
 
 async function assertPrincipalHasPermissionToProject<R extends Principal & { platform: { id: string } }>(
-    fastify: FastifyInstance,
-    request: FastifyRequest, reply: FastifyReply, principal: R,
-    projectId: string, permission: Permission): Promise<void> {
+    _fastify: FastifyInstance,
+    request: FastifyRequest, _reply: FastifyReply, principal: R,
+    projectId: string, _permission: Permission): Promise<void> {
     const project = await projectService(request.log).getOneOrThrow(projectId)
     if (isNil(project) || project.platformId !== principal.platform.id) {
         throw new ActivepiecesError({
@@ -175,8 +147,6 @@ async function assertPrincipalHasPermissionToProject<R extends Principal & { pla
             },
         })
     }
-    await platformMustHaveFeatureEnabled((platform) => platform.plan.projectRolesEnabled).call(fastify, request, reply)
-    await assertRoleHasPermission(request.principal, projectId, permission, request.log)
 }
 
 

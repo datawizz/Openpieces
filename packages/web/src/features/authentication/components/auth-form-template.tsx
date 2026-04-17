@@ -3,7 +3,7 @@ import {
   ThirdPartyAuthnProvidersToShowMap,
 } from '@activepieces/shared';
 import { t } from 'i18next';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
 import { FullLogo } from '@/components/custom/full-logo';
@@ -74,7 +74,6 @@ const AuthFormTemplate = React.memo(
     const isSignUp = form === 'signup';
     const token = authenticationSession.getToken();
     const redirectAfterLogin = useRedirectAfterLogin();
-    const [showCheckYourEmailNote, setShowCheckYourEmailNote] = useState(false);
     const { data: isEmailAuthEnabled } = flagsHooks.useFlag<boolean>(
       ApFlagId.EMAIL_AUTH_ENABLED,
     );
@@ -111,26 +110,19 @@ const AuthFormTemplate = React.memo(
         )}
         {!isCloud && <FullLogo />}
         <Card className="w-md rounded-sm drop-shadow-xl">
-          {!showCheckYourEmailNote && (
-            <CardHeader className="text-center">
-              <CardTitle className="text-2xl">{data.title}</CardTitle>
-              <CardDescription>{data.description}</CardDescription>
-            </CardHeader>
-          )}
+          <CardHeader className="text-center">
+            <CardTitle className="text-2xl">{data.title}</CardTitle>
+            <CardDescription>{data.description}</CardDescription>
+          </CardHeader>
 
           <CardContent>
-            {!showCheckYourEmailNote && <ThirdPartyLogin isSignUp={isSignUp} />}
+            <ThirdPartyLogin isSignUp={isSignUp} />
             <AuthSeparator
-              isEmailAuthEnabled={
-                (isEmailAuthEnabled ?? true) && !showCheckYourEmailNote
-              }
+              isEmailAuthEnabled={isEmailAuthEnabled ?? true}
             ></AuthSeparator>
             {isEmailAuthEnabled ? (
               isSignUp ? (
-                <SignUpForm
-                  setShowCheckYourEmailNote={setShowCheckYourEmailNote}
-                  showCheckYourEmailNote={showCheckYourEmailNote}
-                />
+                <SignUpForm />
               ) : (
                 <SignInForm />
               )

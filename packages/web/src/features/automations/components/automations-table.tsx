@@ -1,9 +1,4 @@
-import {
-  FolderDto,
-  PopulatedFlow,
-  ProjectMemberWithUser,
-  Table,
-} from '@activepieces/shared';
+import { FolderDto, PopulatedFlow, Table } from '@activepieces/shared';
 import * as AccordionPrimitive from '@radix-ui/react-accordion';
 import { t } from 'i18next';
 import { Activity, Clock, Info, Type, User } from 'lucide-react';
@@ -11,6 +6,7 @@ import { Activity, Clock, Info, Type, User } from 'lucide-react';
 import { useEmbedding } from '@/components/providers/embed-provider';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ProjectMemberWithUser } from '@/features/members/api/project-members-api';
 import { cn } from '@/lib/utils';
 
 import { SelectedItemsMap, TreeItem } from '../lib/types';

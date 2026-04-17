@@ -1,4 +1,4 @@
-import { ApEdition, ApFlagId, isNil, PlatformRole } from '@activepieces/shared';
+import { isNil, PlatformRole } from '@activepieces/shared';
 import { t } from 'i18next';
 import { ChevronRight, Info } from 'lucide-react';
 import React from 'react';
@@ -11,7 +11,6 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { projectCollectionUtils } from '@/features/projects';
-import { flagsHooks } from '@/hooks/flags-hooks';
 import { platformHooks } from '@/hooks/platform-hooks';
 import { userHooks } from '@/hooks/user-hooks';
 import { formatUtils } from '@/lib/format-utils';
@@ -21,11 +20,6 @@ const SidebarUsageLimits = React.memo(() => {
   const { platform } = platformHooks.useCurrentPlatform();
   const currentUser = userHooks.useCurrentUser();
   const isPlatformAdmin = currentUser.data?.platformRole === PlatformRole.ADMIN;
-  const { data: edition } = flagsHooks.useFlag<ApEdition>(ApFlagId.EDITION);
-
-  if (edition !== ApEdition.CLOUD) {
-    return null;
-  }
 
   if (isNil(project)) {
     return (

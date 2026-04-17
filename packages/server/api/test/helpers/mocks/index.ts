@@ -1,22 +1,17 @@
 import { LATEST_CONTEXT_VERSION, PieceMetadata } from '@activepieces/pieces-framework'
 import { apDayjs } from '@activepieces/server-utils'
 import {
-    AiCreditsAutoTopUpState,
     AIProvider,
     AIProviderName,
     apId,
-    ApiKey,
     AppConnection,
     AppConnectionScope,
     AppConnectionStatus,
     AppConnectionType,
     ApplicationEvent,
     ApplicationEventName,
-    assertNotNullOrUndefined,
     Cell,
     ColorName,
-    CustomDomain,
-    CustomDomainStatus,
     EventDestinationScope,
     Field,
     FieldType,
@@ -34,35 +29,20 @@ import {
     FlowVersion,
     FlowVersionState,
     Folder,
-    GitBranchType,
-    GitRepo,
     InvitationStatus,
     InvitationType,
-    KeyAlgorithm,
-    OAuthApp,
-    OtpModel,
-    OtpState,
-    OtpType,
     PackageType,
-    PiecesFilterType,
     PieceType,
     Platform,
-    PlatformPlan,
     PlatformRole,
     Project,
     ProjectIcon,
-    ProjectMember,
-    ProjectPlan,
-    ProjectRelease,
-    ProjectReleaseType,
     ProjectRole,
     ProjectType,
     Record,
     RoleType,
     RunEnvironment,
-    SigningKey,
     Table,
-    TeamProjectsLimit,
     Template,
     TemplateStatus,
     TemplateType,
@@ -77,9 +57,6 @@ import dayjs from 'dayjs'
 import { FastifyBaseLogger } from 'fastify'
 import { AIProviderSchema } from '../../../src/app/ai/ai-provider-entity'
 import { databaseConnection } from '../../../src/app/database/database-connection'
-import { generateApiKey } from '../../../src/app/ee/api-keys/api-key-service'
-import { OAuthAppWithEncryptedSecret } from '../../../src/app/ee/oauth-apps/oauth-app.entity'
-import { PlatformPlanEntity } from '../../../src/app/ee/platform/platform-plan/platform-plan.entity'
 import { encryptUtils } from '../../../src/app/helper/encryption'
 import { PieceMetadataSchema } from '../../../src/app/pieces/metadata/piece-metadata-entity'
 import { pieceMetadataService } from '../../../src/app/pieces/metadata/piece-metadata-service'
@@ -120,20 +97,6 @@ export const createMockUser = (user?: Partial<User>): User => {
     }
 }
 
-export const createMockOAuthApp = async (
-    oAuthApp?: Partial<OAuthApp>,
-): Promise<OAuthAppWithEncryptedSecret> => {
-    return {
-        id: oAuthApp?.id ?? apId(),
-        created: oAuthApp?.created ?? faker.date.recent().toISOString(),
-        updated: oAuthApp?.updated ?? faker.date.recent().toISOString(),
-        platformId: oAuthApp?.platformId ?? apId(),
-        pieceName: oAuthApp?.pieceName ?? faker.lorem.word(),
-        clientId: oAuthApp?.clientId ?? apId(),
-        clientSecret: await encryptUtils.encryptString(faker.lorem.word()),
-    }
-}
-
 export const createMockTemplate = (
     template?: Partial<Template>,
 ): Template => {
@@ -154,19 +117,6 @@ export const createMockTemplate = (
         author: template?.author ?? faker.person.fullName(),
         categories: template?.categories ?? [],
         status: template?.status ?? TemplateStatus.PUBLISHED,
-    }
-}
-
-export const createMockPlan = (plan?: Partial<ProjectPlan>): ProjectPlan => {
-    return {
-        id: plan?.id ?? apId(),
-        created: plan?.created ?? faker.date.recent().toISOString(),
-        updated: plan?.updated ?? faker.date.recent().toISOString(),
-        projectId: plan?.projectId ?? apId(),
-        name: plan?.name ?? faker.lorem.word(),
-        locked: plan?.locked ?? false,
-        pieces: plan?.pieces ?? [],
-        piecesFilterType: plan?.piecesFilterType ?? PiecesFilterType.NONE,
     }
 }
 
@@ -206,59 +156,6 @@ export const createMockProject = (project?: Partial<Project>): Project => {
     }
 }
 
-export const createMockGitRepo = (gitRepo?: Partial<GitRepo>): GitRepo => {
-    return {
-        id: gitRepo?.id ?? apId(),
-        branchType: faker.helpers.enumValue(GitBranchType),
-        created: gitRepo?.created ?? faker.date.recent().toISOString(),
-        updated: gitRepo?.updated ?? faker.date.recent().toISOString(),
-        projectId: gitRepo?.projectId ?? apId(),
-        remoteUrl: gitRepo?.remoteUrl ?? `git@${faker.internet.url()}`,
-        sshPrivateKey: gitRepo?.sshPrivateKey ?? faker.internet.password(),
-        branch: gitRepo?.branch ?? faker.lorem.word(),
-        slug: gitRepo?.slug ?? faker.lorem.word(),
-    }
-}
-
-export const createMockPlatformPlan = (platformPlan?: Partial<PlatformPlan>): PlatformPlan => {
-    return {
-        id: platformPlan?.id ?? apId(),
-        created: platformPlan?.created ?? faker.date.recent().toISOString(),
-        updated: platformPlan?.updated ?? faker.date.recent().toISOString(),
-        platformId: platformPlan?.platformId ?? apId(),
-        tablesEnabled: platformPlan?.tablesEnabled ?? false,
-        includedAiCredits: platformPlan?.includedAiCredits ?? 0,
-        licenseKey: platformPlan?.licenseKey ?? faker.lorem.word(),
-        stripeCustomerId: undefined,
-        stripeSubscriptionId: undefined,
-        ssoEnabled: platformPlan?.ssoEnabled ?? false,
-        eventStreamingEnabled: platformPlan?.eventStreamingEnabled ?? false,
-        aiCreditsAutoTopUpState: AiCreditsAutoTopUpState.DISABLED,
-        environmentsEnabled: platformPlan?.environmentsEnabled ?? false,
-        analyticsEnabled: platformPlan?.analyticsEnabled ?? false,
-        auditLogEnabled: platformPlan?.auditLogEnabled ?? false,
-        globalConnectionsEnabled: platformPlan?.globalConnectionsEnabled ?? false,
-        customRolesEnabled: platformPlan?.customRolesEnabled ?? false,
-        managePiecesEnabled: platformPlan?.managePiecesEnabled ?? false,
-        manageTemplatesEnabled: platformPlan?.manageTemplatesEnabled ?? false,
-        customAppearanceEnabled: platformPlan?.customAppearanceEnabled ?? false,
-        apiKeysEnabled: platformPlan?.apiKeysEnabled ?? false,
-        stripeSubscriptionStatus: undefined,
-        showPoweredBy: platformPlan?.showPoweredBy ?? false,
-        embeddingEnabled: platformPlan?.embeddingEnabled ?? false,
-        agentsEnabled: platformPlan?.agentsEnabled ?? false,
-        aiProvidersEnabled: platformPlan?.aiProvidersEnabled ?? false,
-        teamProjectsLimit: platformPlan?.teamProjectsLimit ?? TeamProjectsLimit.NONE,
-        projectRolesEnabled: platformPlan?.projectRolesEnabled ?? false,
-        customDomainsEnabled: platformPlan?.customDomainsEnabled ?? false,
-        stripeSubscriptionEndDate: apDayjs().endOf('month').unix(),
-        stripeSubscriptionStartDate: apDayjs().startOf('month').unix(),
-        plan: platformPlan?.plan,
-        secretManagersEnabled: platformPlan?.secretManagersEnabled ?? false,
-        scimEnabled: platformPlan?.scimEnabled ?? false,
-        canary: platformPlan?.canary ?? false
-    }
-}
 export const createMockPlatform = (platform?: Partial<Platform>): Platform => {
     return {
         id: platform?.id ?? apId(),
@@ -311,69 +208,6 @@ export const createMockPlatformWithOwner = (
         mockOwner,
     }
 }
-
-export const createMockProjectMember = (
-    projectMember?: Omit<Partial<ProjectMember>, 'projectRoleId'> & {
-        projectRoleId: string
-    },
-): ProjectMember => {
-    assertNotNullOrUndefined(projectMember?.userId, 'userId')
-    return {
-        id: projectMember?.id ?? apId(),
-        created: projectMember?.created ?? faker.date.recent().toISOString(),
-        updated: projectMember?.updated ?? faker.date.recent().toISOString(),
-        platformId: projectMember?.platformId ?? apId(),
-        projectRoleId: projectMember.projectRoleId,
-        userId: projectMember?.userId,
-        projectId: projectMember?.projectId ?? apId(),
-    }
-}
-
-const MOCK_SIGNING_KEY_PUBLIC_KEY = `-----BEGIN RSA PUBLIC KEY-----
-MIICCgKCAgEAlnd5vGP/1bzcndN/yRD+ZTd6tuemxaJd+12bOZ2QCXcTM03AKSp3
-NE5QMyIi13PXMg+z1uPowfivPJ4iVTMaW1U00O7JlUduGR0VrG0BCJlfEf852V71
-TfE+2+EpMme9Yw6Gs/YAuOwgVwu3n/XF0il3FTIm1oY1a/MA79rv0RSscnIgCaYJ
-e86LWm+H6753Si0MIId/ajIfYYIndN6qRIlPsgagdL+kljUSPEiIzmV0POxTltBo
-tXL1t7Mu+meJrY85MXG5W8BS05+q6dJql7Cl0UbPK152ziakB+biMI/4hYlaOIBT
-3KeOcz/Jg7Zv21Y0tbdrZ5osVrrNpFsCV7PGyQIUDVmmnCHrOEBS2XM5zOHzTxMl
-JQh3Db318rB5415zuBTzrO+20++03kH4SwZEEBg1SDAInYwLOWldbTuZuD0Hx7P2
-g4a3OqHHVOcAgtsHgmU7/zCgCIETg4KbRdpSsqOm/YJDWWoLDTwvKnH5QHSBacq1
-kxbNAUSuLQESkfZq1Dw5+tdBDJr29bxjmiSggyittTYn1B3iHACNoe4zj9sMQQIf
-j9mmntXsa/leIwBVspiEOHYZwJOe5+goSd8K1VIQJxC1DVBxB2eHxMvuo3eyJ0HE
-DlebIeZy4zrE1LPgRic1kfdemyxvuN3iwZnPGiY79nL1ZNDM3M4ApSMCAwEAAQ==
------END RSA PUBLIC KEY-----`
-
-export const createMockApiKey = (
-    apiKey?: Partial<Omit<ApiKey, 'hashedValue' | 'truncatedValue'>>,
-): ApiKey & { value: string } => {
-    const { secretHashed, secretTruncated, secret } = generateApiKey()
-    return {
-        id: apiKey?.id ?? apId(),
-        created: apiKey?.created ?? faker.date.recent().toISOString(),
-        updated: apiKey?.updated ?? faker.date.recent().toISOString(),
-        displayName: apiKey?.displayName ?? faker.lorem.word(),
-        platformId: apiKey?.platformId ?? apId(),
-        hashedValue: secretHashed,
-        value: secret,
-        truncatedValue: secretTruncated,
-    }
-}
-
-
-export const createMockSigningKey = (
-    signingKey?: Partial<SigningKey>,
-): SigningKey => {
-    return {
-        id: signingKey?.id ?? apId(),
-        created: signingKey?.created ?? faker.date.recent().toISOString(),
-        updated: signingKey?.updated ?? faker.date.recent().toISOString(),
-        displayName: signingKey?.displayName ?? faker.lorem.word(),
-        platformId: signingKey?.platformId ?? apId(),
-        publicKey: signingKey?.publicKey ?? MOCK_SIGNING_KEY_PUBLIC_KEY,
-        algorithm: signingKey?.algorithm ?? KeyAlgorithm.RSA,
-    }
-}
-
 
 export const createMockTag = (tag?: Partial<Omit<TagEntitySchema, 'platform'>>): Omit<TagEntitySchema, 'platform'> => {
     return {
@@ -438,39 +272,6 @@ export const createAuditEvent = (auditEvent: Partial<ApplicationEvent>) => {
         userEmail: auditEvent.userEmail ?? faker.internet.email(),
         action: auditEvent.action ?? faker.helpers.enumValue(ApplicationEventName),
         data: auditEvent.data ?? {},
-    }
-}
-
-export const createMockCustomDomain = (
-    customDomain?: Partial<CustomDomain>,
-): CustomDomain => {
-    return {
-        id: customDomain?.id ?? apId(),
-        created: customDomain?.created ?? faker.date.recent().toISOString(),
-        updated: customDomain?.updated ?? faker.date.recent().toISOString(),
-        domain: customDomain?.domain ?? faker.internet.domainName(),
-        platformId: customDomain?.platformId ?? apId(),
-        status: customDomain?.status ?? CustomDomainStatus.ACTIVE,
-    }
-}
-
-export const createMockOtp = (otp?: Partial<OtpModel>): OtpModel => {
-    const now = dayjs()
-    const twentyMinutesAgo = now.subtract(5, 'minutes')
-
-    return {
-        id: otp?.id ?? apId(),
-        created: otp?.created ?? faker.date.recent().toISOString(),
-        updated:
-            otp?.updated ??
-            faker.date
-                .between({ from: twentyMinutesAgo.toDate(), to: now.toDate() })
-                .toISOString(),
-        type: otp?.type ?? faker.helpers.enumValue(OtpType),
-        identityId: otp?.identityId ?? apId(),
-        value:
-            otp?.value ?? faker.number.int({ min: 100000, max: 999999 }).toString(),
-        state: otp?.state ?? faker.helpers.enumValue(OtpState),
     }
 }
 
@@ -687,20 +488,6 @@ export const mockAndSaveBasicSetup = async (params?: MockBasicSetupParams): Prom
     })
 
     await databaseConnection().getRepository('platform').save(mockPlatform)
-    const hasPlanTable = databaseConnection().hasMetadata(PlatformPlanEntity)
-    if (hasPlanTable) {
-        const mockPlatformPlan = createMockPlatformPlan({
-            platformId: mockPlatform.id,
-            auditLogEnabled: true,
-            apiKeysEnabled: true,
-            customRolesEnabled: true,
-            teamProjectsLimit: TeamProjectsLimit.UNLIMITED,
-            customDomainsEnabled: true,
-            includedAiCredits: 1000,
-            ...params?.plan,
-        })
-        await databaseConnection().getRepository('platform_plan').upsert(mockPlatformPlan, ['platformId'])
-    }
 
     mockOwner.platformId = mockPlatform.id
     await databaseConnection().getRepository('user').save(mockOwner)
@@ -717,21 +504,6 @@ export const mockAndSaveBasicSetup = async (params?: MockBasicSetupParams): Prom
         mockOwner,
         mockPlatform,
         mockProject,
-    }
-}
-
-type MockBasicSetupWithApiKey = MockBasicSetup & { mockApiKey: ApiKey & { value: string } }
-export const mockAndSaveBasicSetupWithApiKey = async (params?: MockBasicSetupParams): Promise<MockBasicSetupWithApiKey> => {
-    const basicSetup = await mockAndSaveBasicSetup(params)
-
-    const mockApiKey = createMockApiKey({
-        platformId: basicSetup.mockPlatform.id,
-    })
-    await databaseConnection().getRepository('api_key').save(mockApiKey)
-
-    return {
-        ...basicSetup,
-        mockApiKey,
     }
 }
 
@@ -758,20 +530,6 @@ export const createMockProjectRole = (projectRole?: Partial<ProjectRole>): Proje
         permissions: projectRole?.permissions ?? [],
         platformId: projectRole?.platformId ?? apId(),
         type: projectRole?.type ?? faker.helpers.enumValue(RoleType),
-    }
-}
-
-export const createMockProjectRelease = (projectRelease?: Partial<ProjectRelease>): ProjectRelease => {
-    return {
-        id: projectRelease?.id ?? apId(),
-        created: projectRelease?.created ?? faker.date.recent().toISOString(),
-        updated: projectRelease?.updated ?? faker.date.recent().toISOString(),
-        projectId: projectRelease?.projectId ?? apId(),
-        importedBy: projectRelease?.importedBy ?? apId(),
-        fileId: projectRelease?.fileId ?? apId(),
-        name: projectRelease?.name ?? faker.lorem.word(),
-        description: projectRelease?.description ?? faker.lorem.sentence(),
-        type: projectRelease?.type ?? faker.helpers.enumValue(ProjectReleaseType),
     }
 }
 
@@ -869,7 +627,6 @@ type MockBasicSetup = {
 type MockBasicSetupParams = {
     userIdentity?: Partial<UserIdentity>
     user?: Partial<User>
-    plan?: Partial<PlatformPlan>
     platform?: Partial<Platform>
     project?: Partial<Project>
 }

@@ -1,4 +1,9 @@
-export { projectMembersApi } from './api/project-members-api';
+export {
+  projectMembersApi,
+  type ProjectMemberWithUser,
+  type ListProjectMembersRequestQuery,
+  type UpdateProjectMemberRoleRequestBody,
+} from './api/project-members-api';
 export { userInvitationApi } from './api/user-invitation';
 export { AcceptInvitation } from './components/accept-invitation';
 export { InviteUserDialog } from './components/invite-user/invite-user-dialog';

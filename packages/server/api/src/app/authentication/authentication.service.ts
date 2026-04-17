@@ -1,7 +1,6 @@
 import { cryptoUtils } from '@activepieces/server-utils'
-import { ActivepiecesError, ApEdition, ApFlagId, assertNotNullOrUndefined, AuthenticationResponse, ErrorCode, isNil, OtpType, PlatformRole, PlatformWithoutSensitiveData, ProjectType, User, UserIdentity, UserIdentityProvider } from '@activepieces/shared'
+import { ActivepiecesError, ApEdition, ApFlagId, assertNotNullOrUndefined, AuthenticationResponse, ErrorCode, isNil, PlatformRole, PlatformWithoutSensitiveData, ProjectType, User, UserIdentity, UserIdentityProvider } from '@activepieces/shared'
 import { FastifyBaseLogger } from 'fastify'
-import { otpService } from '../ee/authentication/otp/otp-service'
 import { flagService } from '../flags/flag.service'
 import { system } from '../helper/system/system'
 import { platformService } from '../platform/platform.service'
@@ -225,23 +224,7 @@ async function createUserAndPlatform(userIdentity: UserIdentity, log: FastifyBas
         type: ProjectType.PERSONAL,
     })
 
-    const cloudEdition = system.getEdition()
-
-    switch (cloudEdition) {
-        case ApEdition.CLOUD:
-            if (!userIdentity.verified) {
-                await otpService(log).createAndSend({
-                    platformId: platform.id,
-                    email: userIdentity.email,
-                    type: OtpType.EMAIL_VERIFICATION,
-                })
-            }
-            break
-        case ApEdition.COMMUNITY:
-        case ApEdition.ENTERPRISE:
-            await userIdentityService(log).verify(userIdentity.id)
-            break
-    }
+    await userIdentityService(log).verify(userIdentity.id)
 
     await flagService(log).save({
         id: ApFlagId.USER_CREATED,

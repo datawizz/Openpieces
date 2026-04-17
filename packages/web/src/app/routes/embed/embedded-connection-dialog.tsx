@@ -3,14 +3,6 @@ import {
   AppConnectionWithoutSensitiveData,
   isNil,
 } from '@activepieces/shared';
-import {
-  ActivepiecesClientConnectionNameIsInvalid,
-  ActivepiecesClientConnectionPieceNotFound,
-  ActivepiecesClientEventName,
-  ActivepiecesClientShowConnectionIframe,
-  ActivepiecesNewConnectionDialogClosed,
-  NEW_CONNECTION_QUERY_PARAMS,
-} from 'ee-embed-sdk';
 import { useEffect, useRef, useState } from 'react';
 
 import { memoryRouter } from '@/app/guards';
@@ -19,6 +11,14 @@ import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { oauthAppsQueries } from '@/features/connections';
 import { piecesHooks } from '@/features/pieces';
 import { parentWindow } from '@/lib/dom-utils';
+import {
+  ActivepiecesClientConnectionNameIsInvalid,
+  ActivepiecesClientConnectionPieceNotFound,
+  ActivepiecesClientEventName,
+  ActivepiecesClientShowConnectionIframe,
+  ActivepiecesNewConnectionDialogClosed,
+  NEW_CONNECTION_QUERY_PARAMS,
+} from '@/lib/embed-sdk-types';
 import { cn } from '@/lib/utils';
 
 import { CreateOrEditConnectionDialogContent } from '../../connections/create-edit-connection-dialog';

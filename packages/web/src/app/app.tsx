@@ -1,4 +1,4 @@
-import { ErrorCode, isNil } from '@activepieces/shared';
+import { isNil } from '@activepieces/shared';
 import {
   MutationCache,
   QueryCache,
@@ -16,7 +16,6 @@ import TelemetryProvider from '@/components/providers/telemetry-provider';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 import { internalErrorToast, Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { useManagePlanDialogStore } from '@/features/billing';
 import { RefreshAnalyticsProvider } from '@/features/platform-admin';
 import { api } from '@/lib/api';
 
@@ -44,10 +43,7 @@ const queryClient = new QueryClient({
   }),
   mutationCache: new MutationCache({
     onError: (err: Error, _, __, mutation) => {
-      if (api.isApError(err, ErrorCode.QUOTA_EXCEEDED)) {
-        const { openDialog } = useManagePlanDialogStore.getState();
-        openDialog();
-      } else if (isNil(mutation.options.onError)) {
+      if (isNil(mutation.options.onError)) {
         internalErrorToast();
       }
     },

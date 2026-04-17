@@ -15,7 +15,6 @@ import { ActivepiecesError,
 import { isAxiosError } from 'axios'
 import { FastifyBaseLogger } from 'fastify'
 import { nanoid } from 'nanoid'
-import { secretManagersService } from '../../../ee/secret-managers/secret-managers.service'
 import { pieceMetadataService } from '../../../pieces/metadata/piece-metadata-service'
 
 export const oauth2Util = (log: FastifyBaseLogger) => ({
@@ -98,7 +97,7 @@ export const oauth2Util = (log: FastifyBaseLogger) => ({
         pieceVersion,
         clientId,
         redirectUrl,
-        projectId,
+        projectId: _projectId,
         props,
     }: BuildAuthorizationUrlParams): Promise<GetOAuth2AuthorizationUrlResponse> => {
         const pieceMetadata = await pieceMetadataService(log).getOrThrow({
@@ -117,12 +116,7 @@ export const oauth2Util = (log: FastifyBaseLogger) => ({
             })
         }
 
-        const resolvedClientId = await secretManagersService(log).resolveString({
-            key: clientId,
-            platformId,
-            throwOnFailure: true,
-            projectIds: projectId ? [projectId] : undefined,
-        })
+        const resolvedClientId = clientId
         const authUrl = resolveValueFromProps(props, pieceAuth.authUrl)
         const scope = resolveValueFromProps(props, pieceAuth.scope.join(' '))
 

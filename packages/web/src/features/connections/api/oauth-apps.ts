@@ -1,12 +1,24 @@
-import {
-  ListOAuth2AppRequest,
-  OAuthApp,
-  UpsertOAuth2AppRequest,
-  ApEdition,
-  SeekPage,
-} from '@activepieces/shared';
+// TODO: Custom OAuth2 app config (allows self-hosted OAuth credentials per piece)
+import { ApEdition, SeekPage } from '@activepieces/shared';
 
 import { api } from '@/lib/api';
+
+type OAuthApp = {
+  id: string;
+  pieceName: string;
+  clientId: string;
+};
+
+type UpsertOAuth2AppRequest = {
+  pieceName: string;
+  clientId: string;
+  clientSecret: string;
+};
+
+type ListOAuth2AppRequest = {
+  limit?: number;
+  cursor?: string;
+};
 
 export const oauthAppsApi = {
   listCloudOAuth2Apps(
@@ -29,3 +41,5 @@ export const oauthAppsApi = {
     return api.post<OAuthApp>('/v1/oauth-apps', request);
   },
 };
+
+export type { OAuthApp, UpsertOAuth2AppRequest, ListOAuth2AppRequest };

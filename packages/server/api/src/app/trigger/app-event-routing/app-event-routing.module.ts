@@ -18,9 +18,11 @@ import { FastifyRequest } from 'fastify'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { StatusCodes } from 'http-status-codes'
 import { securityAccess } from '../../core/security/authorization/fastify-security'
-import { domainHelper } from '../../ee/custom-domains/domain-helper'
 import { flowService } from '../../flows/flow/flow.service'
+import { networkUtils } from '../../helper/network-utils'
 import { rejectedPromiseHandler } from '../../helper/promise-handler'
+import { system } from '../../helper/system/system'
+import { AppSystemProp } from '../../helper/system/system-props'
 import { projectService } from '../../project/project-service'
 import { WebhookFlowVersionToRun, webhookService } from '../../webhooks/webhook.service'
 import { jobQueue, JobType } from '../../workers/job-queue/job-queue'
@@ -89,7 +91,7 @@ export const appEventRoutingController: FastifyPluginAsyncZod = async (
             const { reply, event, identifierValue } = piece.events.parseAndReply({
                 payload,
                 server: {
-                    publicUrl: await domainHelper.getPublicUrl({ path: '' }),
+                    publicUrl: networkUtils.combineUrl(system.getOrThrow(AppSystemProp.FRONTEND_URL), ''),
                 },
             })
             if (!isNil(reply)) {

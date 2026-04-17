@@ -1,14 +1,4 @@
 import { useMutation } from '@tanstack/react-query';
-import {
-  ActivepiecesClientAuthenticationFailed,
-  ActivepiecesClientAuthenticationSuccess,
-  ActivepiecesClientConfigurationFinished,
-  ActivepiecesClientEventName,
-  ActivepiecesClientInit,
-  ActivepiecesVendorEventName,
-  ActivepiecesVendorInit,
-  ActivepiecesVendorRouteChanged,
-} from 'ee-embed-sdk';
 import React from 'react';
 import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
@@ -22,6 +12,16 @@ import { managedAuthApi } from '@/features/authentication';
 import { useAuthorization } from '@/hooks/authorization-hooks';
 import { authenticationSession } from '@/lib/authentication-session';
 import { combinePaths, parentWindow } from '@/lib/dom-utils';
+import {
+  ActivepiecesClientAuthenticationFailed,
+  ActivepiecesClientAuthenticationSuccess,
+  ActivepiecesClientConfigurationFinished,
+  ActivepiecesClientEventName,
+  ActivepiecesClientInit,
+  ActivepiecesVendorEventName,
+  ActivepiecesVendorInit,
+  ActivepiecesVendorRouteChanged,
+} from '@/lib/embed-sdk-types';
 import {
   determineDefaultRoute,
   routesThatRequireProjectId,

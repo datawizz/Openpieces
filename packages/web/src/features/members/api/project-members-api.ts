@@ -1,9 +1,4 @@
-import {
-  ListProjectMembersRequestQuery,
-  ProjectMemberWithUser,
-  UpdateProjectMemberRoleRequestBody,
-  SeekPage,
-} from '@activepieces/shared';
+import { SeekPage, UserStatus } from '@activepieces/shared';
 
 import { api } from '@/lib/api';
 
@@ -20,4 +15,29 @@ export const projectMembersApi = {
   delete(id: string): Promise<void> {
     return api.delete<void>(`/v1/project-members/${id}`);
   },
+};
+
+export type ProjectMemberWithUser = {
+  id: string;
+  userId: string;
+  projectId: string;
+  projectRole: { name: string };
+  user: {
+    email: string;
+    firstName: string;
+    lastName: string;
+    imageUrl?: string;
+    status: UserStatus;
+  };
+};
+
+export type ListProjectMembersRequestQuery = {
+  projectId: string;
+  projectRoleId: string | undefined;
+  cursor: string | undefined;
+  limit: number;
+};
+
+export type UpdateProjectMemberRoleRequestBody = {
+  role: string;
 };

@@ -1,15 +1,14 @@
-import {
-  ProjectMemberWithUser,
-  ApFlagId,
-  assertNotNullOrUndefined,
-} from '@activepieces/shared';
+import { ApFlagId, assertNotNullOrUndefined } from '@activepieces/shared';
 import { useMutation, useQuery } from '@tanstack/react-query';
 
 import { flagsHooks } from '@/hooks/flags-hooks';
 import { platformHooks } from '@/hooks/platform-hooks';
 import { authenticationSession } from '@/lib/authentication-session';
 
-import { projectMembersApi } from '../api/project-members-api';
+import {
+  projectMembersApi,
+  ProjectMemberWithUser,
+} from '../api/project-members-api';
 
 export const projectMembersHooks = {
   useProjectMembers: () => {

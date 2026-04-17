@@ -12,8 +12,7 @@ import {
 import dayjs from 'dayjs'
 import utc from 'dayjs/plugin/utc'
 import { FastifyBaseLogger } from 'fastify'
-import { domainHelper } from '../../ee/custom-domains/domain-helper'
-import { workerGroupService } from '../../ee/platform/platform-plan/worker-group.service'
+import { networkUtils } from '../../helper/network-utils'
 import { system } from '../../helper/system/system'
 import { AppSystemProp } from '../../helper/system/system-props'
 import { workerMachineCache } from './machine-cache'
@@ -51,9 +50,7 @@ async function buildSettingsResponse(_log: FastifyBaseLogger): Promise<WorkerSet
         BETTERSTACK_HOST: system.get(AppSystemProp.BETTERSTACK_HOST),
         BETTERSTACK_TOKEN: system.get(AppSystemProp.BETTERSTACK_TOKEN),
         OTEL_ENABLED: system.get(AppSystemProp.OTEL_ENABLED) === 'true',
-        PUBLIC_URL: await domainHelper.getPublicUrl({
-            path: '',
-        }),
+        PUBLIC_URL: networkUtils.combineUrl(system.getOrThrow(AppSystemProp.FRONTEND_URL), ''),
         FILE_STORAGE_LOCATION: system.getOrThrow(AppSystemProp.FILE_STORAGE_LOCATION),
         S3_USE_SIGNED_URLS: system.getOrThrow(AppSystemProp.S3_USE_SIGNED_URLS),
         EVENT_DESTINATION_TIMEOUT_SECONDS: system.getNumberOrThrow(AppSystemProp.EVENT_DESTINATION_TIMEOUT_SECONDS),
@@ -87,7 +84,7 @@ export const machineService = (log: FastifyBaseLogger) => {
             }, existingWorker)
             return buildSettingsResponse(log)
         },
-        async list(platformId: string): Promise<WorkerMachineWithStatus[]> {
+        async list(_platformId: string): Promise<WorkerMachineWithStatus[]> {
             const allWorkers = await workerMachineCache().find()
 
             const offlineThreshold = dayjs().subtract(60, 'seconds').utc()
@@ -96,18 +93,12 @@ export const machineService = (log: FastifyBaseLogger) => {
 
             await workerMachineCache().delete(offLineWorkers.map(worker => worker.id))
 
-            const platformWorkerGroupId = await workerGroupService(log).getWorkerGroupId({ platformId })
             return onlineWorkers
-                .filter(worker => {
-                    if (worker.type === WorkerMachineType.DEDICATED) {
-                        return !isNil(platformWorkerGroupId) && worker.workerGroupId === platformWorkerGroupId
-                    }
-                    return isNil(platformWorkerGroupId)
-                })
+                .filter(worker => worker.type !== WorkerMachineType.DEDICATED)
                 .map(worker => ({
                     ...worker,
                     status: WorkerMachineStatus.ONLINE,
-                    type: worker.type === 'DEDICATED' ? WorkerMachineType.DEDICATED : WorkerMachineType.SHARED,
+                    type: WorkerMachineType.SHARED,
                     workerGroupId: worker.workerGroupId,
                 }))
         },

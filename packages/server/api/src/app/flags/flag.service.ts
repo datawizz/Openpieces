@@ -3,8 +3,7 @@ import dayjs from 'dayjs'
 import { FastifyBaseLogger } from 'fastify'
 import { In } from 'typeorm'
 import { repoFactory } from '../core/db/repo-factory'
-import { federatedAuthnService } from '../ee/authentication/federated-authn/federated-authn-service'
-import { domainHelper } from '../ee/custom-domains/domain-helper'
+import { networkUtils } from '../helper/network-utils'
 import { system } from '../helper/system/system'
 import { AppSystemProp, apVersionUtil } from '../helper/system/system-props'
 import { FlagEntity } from './flag.entity'
@@ -13,7 +12,7 @@ import { webhookSecretsUtils } from './webhook-secrets-util'
 
 const flagRepo = repoFactory(FlagEntity)
 
-export const flagService = (log: FastifyBaseLogger) => ({
+export const flagService = (_log: FastifyBaseLogger) => ({
     save: async (flag: FlagType): Promise<Flag> => {
         return flagRepo().save({
             id: flag.id,
@@ -162,7 +161,7 @@ export const flagService = (log: FastifyBaseLogger) => ({
             },
             {
                 id: ApFlagId.THIRD_PARTY_AUTH_PROVIDER_REDIRECT_URL,
-                value: await federatedAuthnService(log).getThirdPartyRedirectUrl(undefined),
+                value: getPublicUrl('redirect'),
                 created,
                 updated,
             },
@@ -210,9 +209,7 @@ export const flagService = (log: FastifyBaseLogger) => ({
             },
             {
                 id: ApFlagId.PUBLIC_URL,
-                value: await domainHelper.getPublicUrl({
-                    path: '',
-                }),
+                value: getPublicUrl(''),
                 created,
                 updated,
             },
@@ -306,9 +303,7 @@ export const flagService = (log: FastifyBaseLogger) => ({
             flags.push(
                 {
                     id: ApFlagId.WEBHOOK_URL_PREFIX,
-                    value: await domainHelper.getPublicApiUrl({
-                        path: 'v1/webhooks',
-                    }),
+                    value: getPublicApiUrl('v1/webhooks'),
                     created,
                     updated,
                 },
@@ -329,6 +324,15 @@ export const flagService = (log: FastifyBaseLogger) => ({
 })
 
 
+
+function getPublicUrl(path?: string): string {
+    return networkUtils.combineUrl(system.getOrThrow(AppSystemProp.FRONTEND_URL), path ?? '')
+}
+
+function getPublicApiUrl(path?: string): string {
+    const cleanPath = path?.replace(/^\//, '') ?? ''
+    return networkUtils.combineUrl(system.getOrThrow(AppSystemProp.FRONTEND_URL), `api/${cleanPath}`)
+}
 
 function getSupportedAppWebhooks(): string[] {
     const webhookSecrets = system.get(AppSystemProp.APP_WEBHOOK_SECRETS)
