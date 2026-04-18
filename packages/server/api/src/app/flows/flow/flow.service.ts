@@ -23,7 +23,6 @@ import {
     ProjectId,
     SeekPage,
     SharedTemplate,
-    TelemetryEventName,
     TemplateStatus,
     TemplateType,
     TriggerSource,
@@ -43,7 +42,6 @@ import { system } from '../../helper/system/system'
 import { AppSystemProp } from '../../helper/system/system-props'
 import { SystemJobName } from '../../helper/system-jobs/common'
 import { systemJobsSchedule } from '../../helper/system-jobs/system-job'
-import { telemetry } from '../../helper/telemetry.utils'
 import { projectService } from '../../project/project-service'
 import { triggerSourceService } from '../../trigger/trigger-source/trigger-source-service'
 import { flowVersionMigrationService } from '../flow-version/flow-version-migration.service'
@@ -80,16 +78,6 @@ export const flowService = (log: FastifyBaseLogger) => ({
                 notes: [],
             },
         )
-
-        telemetry(log).trackProject(savedFlow.projectId, {
-            name: TelemetryEventName.CREATED_FLOW,
-            payload: {
-                flowId: savedFlow.id,
-            },
-        })
-            .catch((e) =>
-                log.error({ err: e }, 'Failed to track project telemetry'),
-            )
 
         log.info({ flowId: savedFlow.id, projectId, displayName: request.displayName }, 'Flow created')
         return {

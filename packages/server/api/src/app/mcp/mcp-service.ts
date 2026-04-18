@@ -1,11 +1,9 @@
-import { apId, FlowStatus, FlowTriggerType, FlowVersionState, isNil, MCP_TRIGGER_PIECE_NAME, McpProperty, McpPropertyType, McpServer as McpServerSchema, McpServerStatus, McpToolDefinition, mcpToolNameUtils, McpTrigger, Permission, PopulatedFlow, PopulatedMcpServer, spreadIfNotUndefined, TelemetryEventName } from '@activepieces/shared'
+import { apId, FlowStatus, FlowTriggerType, FlowVersionState, isNil, MCP_TRIGGER_PIECE_NAME, McpProperty, McpPropertyType, McpServer as McpServerSchema, McpServerStatus, McpToolDefinition, mcpToolNameUtils, McpTrigger, Permission, PopulatedFlow, PopulatedMcpServer, spreadIfNotUndefined } from '@activepieces/shared'
 import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { FastifyBaseLogger } from 'fastify'
 import { z } from 'zod'
 import { repoFactory } from '../core/db/repo-factory'
 import { flowService } from '../flows/flow/flow.service'
-import { rejectedPromiseHandler } from '../helper/promise-handler'
-import { telemetry } from '../helper/telemetry.utils'
 import { WebhookFlowVersionToRun, webhookService } from '../webhooks/webhook.service'
 import { McpServerEntity } from './mcp-entity'
 import { activepiecesTools, ALL_CONTROLLABLE_TOOL_NAMES, LOCKED_TOOL_NAMES } from './tools'
@@ -132,14 +130,6 @@ export const mcpServerService = (log: FastifyBaseLogger) => {
                     })
                     const isOkay = Math.floor(response.status / 100) === 2
 
-                    rejectedPromiseHandler(telemetry(log).trackProject(mcp.projectId, {
-                        name: TelemetryEventName.MCP_TOOL_CALLED,
-                        payload: {
-                            mcpId: mcp.projectId,
-                            toolName,
-                        },
-                    }), log)
-                    
                     if (isOkay) {
                         return {
                             content: [{

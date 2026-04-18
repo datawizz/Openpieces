@@ -1,9 +1,8 @@
-import { ActivepiecesError, apId, ErrorCode, FlowId, FlowVersion, isNil, PopulatedTriggerSource, TemplateTelemetryEventType, TriggerSource } from '@activepieces/shared'
+import { ActivepiecesError, apId, ErrorCode, FlowId, FlowVersion, isNil, PopulatedTriggerSource, TriggerSource } from '@activepieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { In } from 'typeorm'
 import { repoFactory } from '../../core/db/repo-factory'
 import { flowVersionService } from '../../flows/flow-version/flow-version.service'
-import { templateTelemetryService } from '../../template/template-telemetry/template-telemetry.service'
 import { jobQueue } from '../../workers/job-queue/job-queue'
 import { flowTriggerSideEffect } from './flow-trigger-side-effect'
 import { TriggerSourceEntity } from './trigger-source-entity'
@@ -59,14 +58,6 @@ export const triggerSourceService = (log: FastifyBaseLogger) => {
                 pieceTrigger,
                 simulate,
             })
-
-            if (templateId) {
-                templateTelemetryService(log).sendEvent({
-                    eventType: TemplateTelemetryEventType.ACTIVATE,
-                    templateId,
-                    flowId: flowVersion.flowId,
-                })
-            }
 
             log.info('[triggerSourceService#enable] Enabled flow trigger side effect')
             return triggerSourceRepo().save({
@@ -181,13 +172,6 @@ export const triggerSourceService = (log: FastifyBaseLogger) => {
                 projectId,
             })
             log.info('[triggerSourceService#disable] Soft deleted trigger source')
-            if (templateId) {
-                templateTelemetryService(log).sendEvent({
-                    eventType: TemplateTelemetryEventType.DEACTIVATE,
-                    templateId,
-                    flowId,
-                })
-            }
         },
     }
 }

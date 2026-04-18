@@ -230,11 +230,6 @@ async function createUserAndPlatform(userIdentity: UserIdentity, log: FastifyBas
         id: ApFlagId.USER_CREATED,
         value: true,
     })
-    await authenticationUtils(log).sendTelemetry({
-        identity: userIdentity,
-        user,
-        project: defaultProject,
-    })
     await authenticationUtils(log).saveNewsLetterSubscriber(user, platform.id, userIdentity)
 
     return authenticationUtils(log).getProjectAndToken({

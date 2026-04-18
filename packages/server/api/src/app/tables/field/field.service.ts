@@ -1,4 +1,11 @@
-import { ActivepiecesError, apId, assertNotNullOrUndefined, CreateFieldRequest, ErrorCode, Field, FieldState, FieldType, isNil, UpdateFieldRequest } from '@activepieces/shared'
+import { ActivepiecesError, apId, assertNotNullOrUndefined, CreateFieldRequest, ErrorCode, Field, FieldType, isNil, UpdateFieldRequest } from '@activepieces/shared'
+
+type FieldState = {
+    name: string
+    type: string
+    data?: { options: { value: string }[] } | null
+    externalId: string
+}
 import { In } from 'typeorm'
 import { repoFactory } from '../../core/db/repo-factory'
 import { system } from '../../helper/system/system'

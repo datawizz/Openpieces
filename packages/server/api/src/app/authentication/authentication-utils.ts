@@ -1,8 +1,7 @@
-import { ActivepiecesError, ApEdition, ApEnvironment, assertNotNullOrUndefined, AuthenticationResponse, EndpointScope, ErrorCode, isNil, PrincipalType, Project, ProjectType, TelemetryEventName, User, UserIdentity, UserIdentityProvider, UserStatus } from '@activepieces/shared'
+import { ActivepiecesError, ApEdition, ApEnvironment, assertNotNullOrUndefined, AuthenticationResponse, EndpointScope, ErrorCode, isNil, PrincipalType, Project, ProjectType, User, UserIdentity, UserIdentityProvider, UserStatus } from '@activepieces/shared'
 import { FastifyBaseLogger, FastifyRequest } from 'fastify'
 import { system } from '../helper/system/system'
 import { AppSystemProp } from '../helper/system/system-props'
-import { telemetry } from '../helper/telemetry.utils'
 import { platformService } from '../platform/platform.service'
 import { projectService } from '../project/project-service'
 import { userService } from '../user/user-service'
@@ -90,27 +89,8 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
         email,
         platformId,
     }: AssertDomainIsAllowedParams): Promise<void> {
-        const edition = system.getEdition()
-        if (edition === ApEdition.COMMUNITY) {
-            return
-        }
-        const platform = await platformService(log).getOneWithPlanOrThrow(platformId)
-        if (!platform.plan.ssoEnabled) {
-            return
-        }
-        const emailDomain = email.split('@')[1]
-        const isAllowedDomaiin =
-            !platform.enforceAllowedAuthDomains ||
-            platform.allowedAuthDomains.includes(emailDomain)
-
-        if (!isAllowedDomaiin) {
-            throw new ActivepiecesError({
-                code: ErrorCode.DOMAIN_NOT_ALLOWED,
-                params: {
-                    domain: emailDomain,
-                },
-            })
-        }
+        // Domain enforcement removed — enterprise feature
+        return
     },
 
     async assertEmailAuthIsEnabled({
@@ -136,37 +116,10 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
         }
     },
 
-    async sendTelemetry({
-        user,
-        identity,
-        project,
-    }: SendTelemetryParams): Promise<void> {
-        try {
-            await telemetry(log).identify(user, identity, project.id)
-
-            await telemetry(log).trackProject(project.id, {
-                name: TelemetryEventName.SIGNED_UP,
-                payload: {
-                    userId: identity.id,
-                    email: identity.email,
-                    firstName: identity.firstName,
-                    lastName: identity.lastName,
-                    projectId: project.id,
-                },
-            })
-        }
-        catch (e) {
-            log.warn({ err: e }, '[authenticationUtils#sendTelemetry] Failed to send telemetry')
-        }
-    },
-
     async saveNewsLetterSubscriber(user: User, platformId: string, identity: UserIdentity): Promise<void> {
         const platform = await platformService(log).getOneWithPlanOrThrow(platformId)
         const environment = system.get(AppSystemProp.ENVIRONMENT)
         if (environment !== ApEnvironment.PRODUCTION) {
-            return
-        }
-        if (platform.plan.embeddingEnabled) {
             return
         }
         try {
@@ -200,12 +153,6 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
 
 function findPersonalProject(projects: Project[], userId: string): Project | undefined {
     return projects.find((project) => project.ownerId === userId && project.type === ProjectType.PERSONAL)
-}
-
-type SendTelemetryParams = {
-    identity: UserIdentity
-    user: User
-    project: Project
 }
 
 type AssertDomainIsAllowedParams = {

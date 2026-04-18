@@ -10,7 +10,6 @@ import {
     AppConnectionType,
     AppConnectionValue,
     AppConnectionWithoutSensitiveData,
-    ConnectionState,
     Cursor,
     EngineResponse,
     EngineResponseStatus,
@@ -32,6 +31,12 @@ import {
     WorkerJobType,
 } from '@activepieces/shared'
 import { FastifyBaseLogger } from 'fastify'
+
+type ConnectionState = {
+    externalId: string
+    pieceName: string
+    displayName: string
+}
 import semver from 'semver'
 import { ArrayContains, Equal, FindOperator, FindOptionsWhere, ILike, In } from 'typeorm'
 import { repoFactory } from '../../core/db/repo-factory'

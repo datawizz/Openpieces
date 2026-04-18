@@ -36,8 +36,5 @@ function migrateExecutionMode(currentExecutionMode: string | undefined): string 
 }
 
 function migrateDbType(currentDbType: string | undefined): string | undefined {
-    if (currentDbType === 'SQLITE3') {
-        return DatabaseType.PGLITE
-    }
     return currentDbType
 }

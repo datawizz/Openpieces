@@ -1,8 +1,16 @@
 import { z } from 'zod'
 import { Nullable } from '../../../core/common'
 import { OptionalArrayFromQuery } from '../../../core/common/base-model'
-import { FieldState } from '../../project-release/project-state'
 import { TableAutomationStatus, TableAutomationTrigger } from '../table'
+
+const FieldState = z.object({
+    name: z.string(),
+    type: z.string(),
+    data: z.object({
+        options: z.array(z.object({ value: z.string() })),
+    }).nullable().optional(),
+    externalId: z.string(),
+})
 import { TableWebhookEventType } from '../table-webhook'
 
 export const CreateTableRequest = z.object({
