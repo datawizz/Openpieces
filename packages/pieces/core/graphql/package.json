@@ -7,9 +7,9 @@
     "@activepieces/pieces-common": "workspace:*",
     "@activepieces/pieces-framework": "workspace:*",
     "@activepieces/shared": "workspace:*",
-    "axios": "1.15.0",
-    "https-proxy-agent": "7.0.4",
-    "tslib": "2.6.2"
+    "axios": "catalog:",
+    "https-proxy-agent": "catalog:",
+    "tslib": "catalog:"
   },
   "scripts": {
     "build": "tsc -p tsconfig.lib.json && cp package.json dist/",

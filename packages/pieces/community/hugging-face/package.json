@@ -7,9 +7,9 @@
     "@activepieces/pieces-common": "workspace:*",
     "@activepieces/pieces-framework": "workspace:*",
     "@activepieces/shared": "workspace:*",
-    "@huggingface/inference": "4.7.1",
-    "@huggingface/tasks": "0.19.85",
-    "tslib": "2.6.2"
+    "@huggingface/inference": "catalog:",
+    "@huggingface/tasks": "catalog:",
+    "tslib": "catalog:"
   },
   "scripts": {
     "build": "tsc -p tsconfig.lib.json && cp package.json dist/",

@@ -7,20 +7,20 @@
     "@activepieces/pieces-common": "workspace:*",
     "@activepieces/pieces-framework": "workspace:*",
     "@activepieces/shared": "workspace:*",
-    "@google/genai": "1.29.0",
-    "@google/generative-ai": "0.21.0",
-    "mime-types": "2.1.35",
-    "nanoid": "3.3.8",
-    "wav": "^1.0.2",
-    "zod": "4.3.6",
-    "tslib": "2.6.2"
-  },
-  "devDependencies": {
-    "@types/wav": "^1.0.4",
-    "@types/mime-types": "2.1.1"
+    "@google/genai": "catalog:",
+    "@google/generative-ai": "catalog:",
+    "mime-types": "catalog:",
+    "nanoid": "catalog:",
+    "tslib": "catalog:",
+    "wav": "catalog:",
+    "zod": "catalog:"
   },
   "scripts": {
     "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
     "lint": "eslint 'src/**/*.ts'"
+  },
+  "devDependencies": {
+    "@types/mime-types": "catalog:",
+    "@types/wav": "catalog:"
   }
 }
