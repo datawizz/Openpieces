@@ -7,7 +7,7 @@ import { extractPieceFromModule } from '@activepieces/shared'
 import * as semver from 'semver'
 import { readPackageJson } from './files'
 import { StatusCodes } from 'http-status-codes'
-import { pieceTranslation,PieceMetadata } from '@activepieces/pieces-framework'
+import { PieceMetadata } from '@activepieces/pieces-framework'
 type SubPiece = {
     name: string;
     displayName: string;
@@ -192,12 +192,11 @@ async function loadPieceFromFolder(folderPath: string): Promise<PieceMetadata | 
             pieceVersion
         });
         const originalMetadata = piece.metadata()
-        const i18n = await pieceTranslation.initializeI18n(folderPath)
         const metadata = {
             ...originalMetadata,
             name: packageJson.name,
             version: packageJson.version,
-            i18n
+            i18n: undefined,
         };
         metadata.directoryPath = folderPath;
         metadata.name = packageJson.name;

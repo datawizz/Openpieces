@@ -12,7 +12,7 @@
  * 3. Deletes project.json (Nx configuration)
  *
  * Usage:
- *   npx ts-node tools/scripts/migrate-custom-piece-to-turbo.ts [piece-path]
+ *   npx tsx --tsconfig bin/tools/tsconfig.tools.json tools/scripts/migrate-custom-piece-to-turbo.ts [piece-path]
  *
  * If no path is provided, it scans packages/pieces/custom/ for all pieces.
  */

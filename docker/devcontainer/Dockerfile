@@ -1,5 +1,5 @@
-# [Choice] Node.js version: 24, 22, 20
-ARG VARIANT=24-bullseye
+# [Choice] Node.js version: 22, 20, 18
+ARG VARIANT=22-bullseye
 FROM mcr.microsoft.com/devcontainers/javascript-node:${VARIANT}
 
 # [Optional] Uncomment this section to install additional OS packages.
@@ -29,10 +29,10 @@ ENV LANG en_US.UTF-8
 ENV LANGUAGE en_US:en
 ENV LC_ALL en_US.UTF-8
 
-COPY default.cf /usr/local/etc/isolate
+COPY docker/devcontainer/default.cf /usr/local/etc/isolate
 
-RUN npm i -g bun@1.3.1 cross-env@7.0.3 esbuild@0.25.0 @anthropic-ai/claude-code
+RUN npm i -g pnpm@10.11.0 cross-env@7.0.3 esbuild@0.25.0 @anthropic-ai/claude-code
 
 
 # install isolated-vm in a parent directory to avoid linking the package in every sandbox
-RUN cd /usr/src && bun i isolated-vm@6.0.2
+RUN cd /usr/src && pnpm install isolated-vm@6.0.2

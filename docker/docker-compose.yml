@@ -1,6 +1,10 @@
+name: activepieces
+
 services:
   app:
-    image: ghcr.io/activepieces/activepieces:0.80.1
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
     container_name: activepieces-app
     restart: unless-stopped
     ports:
@@ -8,40 +12,49 @@ services:
     depends_on:
       - postgres
       - redis
-    env_file: .env
+    env_file: ../.env
     environment:
       - AP_CONTAINER_TYPE=APP
     volumes:
-      - ./cache:/usr/src/app/cache
+      - ../cache:/usr/src/app/cache
     networks:
       - activepieces
+
   worker:
-    image: ghcr.io/activepieces/activepieces:0.79.0
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
     restart: unless-stopped
     depends_on:
       - app
-    env_file: .env
+    env_file: ../.env
     environment:
       - AP_CONTAINER_TYPE=WORKER
     deploy:
       replicas: 5
     volumes:
-      - ./cache:/usr/src/app/cache
+      - ../cache:/usr/src/app/cache
     networks:
       - activepieces
+
   postgres:
-    image: 'postgres:14.4'
+    image: 'pgvector/pgvector:pg14'
     container_name: postgres
     restart: unless-stopped
-    env_file: .env
-    environment:
-      - 'POSTGRES_DB=${AP_POSTGRES_DATABASE}'
-      - 'POSTGRES_PASSWORD=${AP_POSTGRES_PASSWORD}'
-      - 'POSTGRES_USER=${AP_POSTGRES_USERNAME}'
+    env_file: ../.env
+    entrypoint:
+      - sh
+      - -c
+      - |
+        export POSTGRES_DB="$$AP_POSTGRES_DATABASE"
+        export POSTGRES_USER="$$AP_POSTGRES_USERNAME"
+        export POSTGRES_PASSWORD="$$AP_POSTGRES_PASSWORD"
+        exec docker-entrypoint.sh postgres
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
       - activepieces
+
   redis:
     image: 'redis:7.0.7'
     container_name: redis
@@ -50,8 +63,10 @@ services:
       - 'redis_data:/data'
     networks:
       - activepieces
+
 volumes:
   postgres_data:
   redis_data:
+
 networks:
   activepieces:

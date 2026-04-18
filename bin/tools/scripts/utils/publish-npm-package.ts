@@ -72,7 +72,7 @@ export const publishNpmPackage = async (path: string): Promise<void> => {
   }
   const { version } = await readPackageJson(path)
 
-  // Pins all dependency versions (including transitive) from bun.lock.
+  // Pins all dependency versions (including transitive) from pnpm-lock.yaml.
   // For pieces built via CLI or prepare-pieces-for-publish, this already ran during build — calling it
   // again is idempotent. For shared/common/framework, this is the only place it runs before publish.
   preparePieceDistForPublish(path)
