@@ -5,6 +5,9 @@
 
 pieces-cache-db-*.sqlite
 
+# downloaded CDN assets
+assets/cdn/
+
 # compiled output
 dist
 tmp
@@ -58,6 +61,9 @@ activepieces-engine.js
 
 # produced by unsandboxed engine execution
 .pnpm-store
+
+# nix/direnv
+.direnv/
 
 # produced by backend tests
 .npm-cache

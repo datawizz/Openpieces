@@ -32,7 +32,7 @@ The Activepieces monorepo replaced [Nx](https://nx.dev) with [Turbo](https://tur
 Run the migration script to update all custom pieces at once:
 
 ```bash
-npx ts-node tools/scripts/migrate-custom-piece-to-turbo.ts
+npx tsx --tsconfig bin/tools/tsconfig.tools.json bin/tools/scripts/migrate-custom-piece-to-turbo.ts
 ```
 
 This scans `packages/pieces/custom/` and applies all necessary changes.
@@ -42,7 +42,7 @@ This scans `packages/pieces/custom/` and applies all necessary changes.
 You can also pass a path to migrate a single piece:
 
 ```bash
-npx ts-node tools/scripts/migrate-custom-piece-to-turbo.ts packages/pieces/custom/my-piece
+npx tsx --tsconfig bin/tools/tsconfig.tools.json bin/tools/scripts/migrate-custom-piece-to-turbo.ts packages/pieces/custom/my-piece
 ```
 
 ### What the script does

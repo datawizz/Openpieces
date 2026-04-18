@@ -69,7 +69,6 @@
                {
                   "group": "About",
                   "pages": [
-                     "about/i18n",
                      "about/changelog",
                      "about/license"
                   ]
@@ -206,30 +205,6 @@
             ]
          },
          {
-            "tab": "Embedding",
-            "groups": [
-               {
-                  "group": "Essentials",
-                  "pages": [
-                     "embedding/overview",
-                     "embedding/provision-users",
-                     "embedding/embed-builder"
-                  ]
-               },
-               {
-                  "group": "Misc",
-                  "pages": [
-                     "embedding/customize-pieces",
-                     "embedding/embed-connections",
-                     "embedding/navigation",
-                     "embedding/predefined-connection",
-                     "embedding/sdk-changelog",
-                     "embedding/sdk-server-requests"
-                  ]
-               }
-            ]
-         },
-         {
             "tab": "Build Pieces",
             "description": "Learn how to build, test, and publish your own custom pieces in Activepieces.",
             "groups": [
@@ -277,8 +252,7 @@
                      "build-pieces/piece-reference/external-libraries",
                      "build-pieces/piece-reference/piece-versioning",
                      "build-pieces/piece-reference/examples",
-                     "build-pieces/piece-reference/custom-api-calls",
-                     "build-pieces/piece-reference/i18n"
+                     "build-pieces/piece-reference/custom-api-calls"
                   ]
                },
                {
