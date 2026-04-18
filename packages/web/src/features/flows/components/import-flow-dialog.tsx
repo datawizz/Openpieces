@@ -1,7 +1,6 @@
 import {
   isNil,
   PopulatedFlow,
-  TelemetryEventName,
   UncategorizedFolderId,
   Template,
 } from '@activepieces/shared';
@@ -15,7 +14,6 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
 import { LoadingSpinner } from '@/components/custom/spinner';
-import { useTelemetry } from '@/components/providers/telemetry-provider';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import {
@@ -74,7 +72,6 @@ const readTemplateJson = async (
 const ImportFlowDialog = (
   props: ImportFlowDialogProps & { children: React.ReactNode },
 ) => {
-  const { capture } = useTelemetry();
   const [templates, setTemplates] = useState<Template[]>([]);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -119,20 +116,10 @@ const ImportFlowDialog = (
     },
 
     onSuccess: (flows: PopulatedFlow[]) => {
-      capture({
-        name: TelemetryEventName.FLOW_IMPORTED_USING_FILE,
-        payload: {
-          location: props.insideBuilder
-            ? 'inside the builder'
-            : 'inside dashboard',
-          multiple: flows.length > 1,
-        },
-      });
-
       toast.success(
-        t(`flowsImported`, {
-          flowsCount: flows.length,
-        }),
+        flows.length === 1
+          ? '1 flow imported'
+          : `${flows.length} flows imported`,
       );
 
       if (flows.length === 1) {

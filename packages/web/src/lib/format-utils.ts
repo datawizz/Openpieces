@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
 dayjs.extend(duration);
-import i18next, { t } from 'i18next';
+import { t } from 'i18next';
 
 const emailRegex =
   /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
@@ -24,7 +24,7 @@ export const formatUtils = {
     );
   },
   formatNumber(number: number) {
-    return new Intl.NumberFormat(i18next.language).format(number);
+    return new Intl.NumberFormat('en').format(number);
   },
   formatDateOnlyOrFail(date: Date, fallback: string) {
     try {
@@ -34,7 +34,7 @@ export const formatUtils = {
     }
   },
   formatDateOnly(date: Date) {
-    return Intl.DateTimeFormat(i18next.language, {
+    return Intl.DateTimeFormat('en', {
       month: 'numeric',
       day: 'numeric',
       year: 'numeric',
@@ -47,7 +47,7 @@ export const formatUtils = {
     const isYesterday = inputDate.isSame(now.subtract(1, 'day'), 'day');
     const isSameYear = inputDate.isSame(now, 'year');
 
-    const timeFormat = new Intl.DateTimeFormat(i18next.language, {
+    const timeFormat = new Intl.DateTimeFormat('en', {
       hour: 'numeric',
       minute: 'numeric',
       hour12: true,
@@ -60,7 +60,7 @@ export const formatUtils = {
     }
 
     if (isSameYear && !hideCurrentYear) {
-      return Intl.DateTimeFormat(i18next.language, {
+      return Intl.DateTimeFormat('en', {
         month: 'short',
         day: 'numeric',
         hour: 'numeric',
@@ -69,7 +69,7 @@ export const formatUtils = {
       }).format(date);
     }
 
-    return Intl.DateTimeFormat(i18next.language, {
+    return Intl.DateTimeFormat('en', {
       month: 'short',
       day: 'numeric',
       year: 'numeric',
@@ -107,13 +107,13 @@ export const formatUtils = {
     }
 
     if (isSameYear) {
-      return Intl.DateTimeFormat(i18next.language, {
+      return Intl.DateTimeFormat('en', {
         month: 'short',
         day: 'numeric',
       }).format(date);
     }
 
-    return Intl.DateTimeFormat(i18next.language, {
+    return Intl.DateTimeFormat('en', {
       month: 'short',
       day: 'numeric',
       year: 'numeric',

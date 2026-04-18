@@ -42,19 +42,14 @@ export const stepsHooks = {
     return useQueries({
       queries: props.map((step) => {
         return {
-          queryKey: getQueryKeyForStepMetadata(
-            step,
-            i18n.language as LocalesEnum,
-          ),
-          queryFn: () =>
-            stepUtils.getMetadata(step, i18n.language as LocalesEnum),
+          queryKey: getQueryKeyForStepMetadata(step, i18n.language as LocalesEnum),
+          queryFn: () => stepUtils.getMetadata(step, i18n.language as LocalesEnum),
           staleTime: Infinity,
         };
       }),
     });
   },
   useAllStepsMetadata: ({ searchQuery, type, enabled }: UseMetadataProps) => {
-    const { i18n } = useTranslation();
     const query = useQuery<StepMetadataWithSuggestions[], Error>({
       queryKey: ['pieces-metadata', searchQuery, type],
       queryFn: async () => {
@@ -63,7 +58,6 @@ export const stepsHooks = {
           searchQuery,
           suggestionType:
             type === 'action' ? SuggestionType.ACTION : SuggestionType.TRIGGER,
-          locale: i18n.language as LocalesEnum,
         });
 
         const filteredPiecesBySuggestionType = pieces.filter(
@@ -129,7 +123,7 @@ type UseMetadataProps = {
 
 const getQueryKeyForStepMetadata = (
   step: FlowAction | FlowTrigger,
-  locale: LocalesEnum,
+  locale?: LocalesEnum,
 ): (string | undefined)[] => {
   const isPieceStep =
     step.type === FlowActionType.PIECE || step.type === FlowTriggerType.PIECE;
@@ -147,7 +141,7 @@ const getQueryKeyForStepMetadata = (
     pieceName,
     pieceVersion,
     customLogoUrl,
-    locale,
     step.type,
+    locale,
   ];
 };

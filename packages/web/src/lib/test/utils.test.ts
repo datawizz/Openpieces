@@ -2,16 +2,6 @@
 import { AxiosError, AxiosHeaders } from 'axios';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-vi.mock('i18next', () => ({
-  default: { language: 'en' },
-  t: (key: string, opts?: Record<string, unknown>) => {
-    if (!opts) return key;
-    return key.replace(/\{(\w+)\}/g, (_, k: string) =>
-      String(opts[k] ?? `{${k}}`),
-    );
-  },
-}));
-
 import { formatUtils } from '../format-utils';
 import { validationUtils } from '../validation-utils';
 

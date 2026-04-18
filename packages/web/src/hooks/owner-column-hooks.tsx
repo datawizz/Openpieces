@@ -13,7 +13,6 @@ import {
   RowDataWithActions,
 } from '@/components/custom/data-table';
 import { DataTableColumnHeader } from '@/components/custom/data-table/data-table-column-header';
-import { useEmbedding } from '@/components/providers/embed-provider';
 
 import { ApAvatar } from '../components/custom/ap-avatar';
 
@@ -21,13 +20,6 @@ function useOwnerColumn<T extends HasOwner | HasOwnerId>(
   columns: ColumnDef<RowDataWithActions<T>, unknown>[],
   index: number,
 ): ColumnDef<RowDataWithActions<T>, unknown>[] {
-  const {
-    embedState: { isEmbedded },
-  } = useEmbedding();
-  if (isEmbedded) {
-    return columns;
-  }
-
   const ownerColumn: ColumnDef<RowDataWithActions<T>, unknown> = {
     accessorKey: 'owner',
     size: 180,
@@ -58,13 +50,6 @@ function useOwnerColumnFilter<
   index: number,
   owners: AppConnectionOwners[] | undefined,
 ): DataTableFilters<keyof T & string>[] {
-  const {
-    embedState: { isEmbedded },
-  } = useEmbedding();
-  if (isEmbedded) {
-    return filters;
-  }
-
   const ownersOptions = owners?.map((owner) => ({
     label: `${owner.firstName} ${owner.lastName} (${owner.email})`,
     value: owner.email,

@@ -15,7 +15,6 @@ import { useLocation, usePrevious } from 'react-use';
 import { useDebouncedCallback } from 'use-debounce';
 
 import { RightSideBarType } from '@/app/builder/types';
-import { useEmbedding } from '@/components/providers/embed-provider';
 import { useSocket } from '@/components/providers/socket-provider';
 import { flowRunsApi, flowRunUtils } from '@/features/flow-runs';
 import { flowsApi } from '@/features/flows';
@@ -83,14 +82,8 @@ const useListenToExistingRun = () => {
 };
 
 const useShowBuilderIsSavingWarningBeforeLeaving = () => {
-  const {
-    embedState: { isEmbedded },
-  } = useEmbedding();
   const isSaving = useBuilderStateContext((state) => state.saving);
   useEffect(() => {
-    if (isEmbedded) {
-      return;
-    }
     const message = t(
       'Leaving this page while saving will discard your changes, are you sure you want to leave?',
     );
@@ -109,7 +102,7 @@ const useShowBuilderIsSavingWarningBeforeLeaving = () => {
     return () => {
       window.removeEventListener('beforeunload', handleBeforeUnload);
     };
-  }, [isSaving, isEmbedded]);
+  }, [isSaving]);
 };
 
 export const useSwitchToDraft = () => {

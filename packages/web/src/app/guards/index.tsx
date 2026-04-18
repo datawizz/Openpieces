@@ -1,15 +1,10 @@
-import {
-  RouterProvider,
-  createBrowserRouter,
-  createMemoryRouter,
-} from 'react-router-dom';
+import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 
 import { PageTitle } from '@/app/components/page-title';
 import { authRoutes } from '@/app/routes/auth-routes';
 import { platformRoutes } from '@/app/routes/platform-routes';
 import { projectRoutes } from '@/app/routes/project-routes';
 import { publicRoutes } from '@/app/routes/public-routes';
-import { useEmbedding } from '@/components/providers/embed-provider';
 
 import { DefaultRoute } from './default-route';
 import { TokenCheckerWrapper } from './project-route-wrapper';
@@ -37,13 +32,10 @@ const routes = [
   },
 ];
 
-export const memoryRouter = createMemoryRouter(routes);
 const browserRouter = createBrowserRouter(routes);
 
 const ApRouter = () => {
-  const { embedState } = useEmbedding();
-  const router = embedState.isEmbedded ? memoryRouter : browserRouter;
-  return <RouterProvider router={router}></RouterProvider>;
+  return <RouterProvider router={browserRouter}></RouterProvider>;
 };
 
 export { ApRouter };

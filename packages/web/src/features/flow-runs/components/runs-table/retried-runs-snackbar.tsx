@@ -25,9 +25,9 @@ export const RetriedRunsSnackbar = ({
       <div className="flex items-center justify-between animate-fade">
         <div className="flex items-center gap-2">
           <Info className="size-5" />
-          {t('runsRetriedNote', {
-            runsCount: retriedRunsIds.length,
-          })}
+          {retriedRunsIds.length === 1
+            ? 'A run was retried'
+            : `${retriedRunsIds.length} runs were retried`}
         </div>
 
         <Button

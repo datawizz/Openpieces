@@ -1,6 +1,4 @@
-import { useEmbedding } from '@/components/providers/embed-provider';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar-shadcn';
-import { cn } from '@/lib/utils';
 
 import {
   GlobalSearchProvider,
@@ -17,27 +15,14 @@ export function BuilderLayout({ children }: { children: React.ReactNode }) {
 }
 
 function BuilderLayoutInner({ children }: { children: React.ReactNode }) {
-  const { embedState } = useEmbedding();
   const { open: searchOpen } = useGlobalSearch();
 
   return (
     <SidebarProvider hoverMode={!searchOpen} defaultOpen={false}>
-      {!embedState.isEmbedded && <ProjectDashboardSidebar />}
+      <ProjectDashboardSidebar />
       <SidebarInset className="flex flex-col h-full overflow-hidden bg-sidebar">
-        <div
-          className={cn(
-            'flex-1 flex flex-col overflow-hidden',
-            !embedState.isEmbedded && 'p-1.5',
-          )}
-        >
-          <div
-            className={cn(
-              'flex flex-col h-full bg-background overflow-hidden',
-              embedState.isEmbedded
-                ? 'border-l'
-                : 'rounded-xl shadow-[2px_0px_4px_-2px_rgba(0,0,0,0.05),0px_2px_4px_-2px_rgba(0,0,0,0.05)] border',
-            )}
-          >
+        <div className="flex-1 flex flex-col overflow-hidden p-1.5">
+          <div className="flex flex-col h-full bg-background overflow-hidden rounded-xl shadow-[2px_0px_4px_-2px_rgba(0,0,0,0.05),0px_2px_4px_-2px_rgba(0,0,0,0.05)] border">
             {children}
           </div>
         </div>

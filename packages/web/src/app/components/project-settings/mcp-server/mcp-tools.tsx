@@ -99,9 +99,7 @@ export function McpTools({ mcpServer }: McpToolsProps) {
                       toggleCategory(toolNames, v === true)
                     }
                     onClick={(e) => e.stopPropagation()}
-                    aria-label={t('Select all in {{category}}', {
-                      category: category.label,
-                    })}
+                    aria-label={`Select all in ${category.label}`}
                   />
                 )}
                 <span className="text-sm font-semibold">

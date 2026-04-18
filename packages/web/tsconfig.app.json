@@ -20,12 +20,6 @@
       ],
       "@activepieces/pieces-common": [
         "../../packages/pieces/common/src"
-      ],
-      "ee-embed-sdk": [
-        "../../packages/ee/embed-sdk/src"
-      ],
-      "@activepieces/piece-ai": [
-        "../../packages/pieces/community/ai/src"
       ]
     }
   },
@@ -39,5 +33,5 @@
     "src/**/*.spec.jsx",
     "src/**/*.test.jsx"
   ],
-  "include": ["src/**/*.js", "src/**/*.jsx", "src/**/*.ts", "src/**/*.tsx", "i18next-parser.config.js", "src/app/builder/builder-flow-status-section/index.tsx"]
+  "include": ["src/**/*.js", "src/**/*.jsx", "src/**/*.ts", "src/**/*.tsx", "src/app/builder/builder-flow-status-section/index.tsx"]
 }

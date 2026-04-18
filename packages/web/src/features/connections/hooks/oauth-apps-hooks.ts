@@ -81,9 +81,7 @@ export const oauthAppsQueries = {
                 limit: 1000000,
                 cursor: undefined,
               });
-        const cloudApps = !platform.cloudAuthEnabled
-          ? {}
-          : await oauthAppsApi.listCloudOAuth2Apps(edition!);
+        const cloudApps = await oauthAppsApi.listCloudOAuth2Apps(edition!);
         const appsMap: PiecesOAuth2AppsMap = {};
 
         Object.entries(cloudApps).forEach(([pieceName, app]) => {

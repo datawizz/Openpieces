@@ -1,6 +1,5 @@
 import {
   Template,
-  TemplateTelemetryEventType,
   TemplateType,
   UncategorizedFolderId,
 } from '@activepieces/shared';
@@ -13,7 +12,7 @@ import { PageHeader } from '@/components/custom/page-header';
 import { SearchInput } from '@/components/custom/search-input';
 import { Button } from '@/components/ui/button';
 import { flowHooks } from '@/features/flows';
-import { templatesTelemetryApi, templatesHooks } from '@/features/templates';
+import { templatesHooks } from '@/features/templates';
 import { platformHooks } from '@/hooks/platform-hooks';
 import { DASHBOARD_CONTENT_PADDING_X } from '@/lib/utils';
 
@@ -44,12 +43,6 @@ const TemplatesPage = () => {
   const handleTemplateSelect = useCallback(
     (template: Template) => {
       navigate(`/templates/${template.id}`);
-      if (template.type === TemplateType.OFFICIAL) {
-        templatesTelemetryApi.sendEvent({
-          eventType: TemplateTelemetryEventType.VIEW,
-          templateId: template.id,
-        });
-      }
     },
     [navigate],
   );

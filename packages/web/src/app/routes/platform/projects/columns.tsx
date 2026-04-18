@@ -1,5 +1,4 @@
 import {
-  isNil,
   PlatformWithoutSensitiveData,
   ProjectWithLimits,
   ProjectType,
@@ -13,7 +12,6 @@ import {
   Users,
   Workflow,
   Clock,
-  Hash,
   Link2,
 } from 'lucide-react';
 
@@ -106,27 +104,6 @@ export const projectsTableColumns = ({
     },
   ];
 
-  if (platform.plan.embeddingEnabled) {
-    columns.push({
-      accessorKey: 'externalId',
-      size: 150,
-      header: ({ column }) => (
-        <DataTableColumnHeader
-          column={column}
-          title={t('External ID')}
-          icon={Hash}
-        />
-      ),
-      cell: ({ row }) => {
-        const displayValue =
-          isNil(row.original.externalId) ||
-          row.original.externalId?.length === 0
-            ? '-'
-            : row.original.externalId;
-        return <div className="text-left truncate">{displayValue}</div>;
-      },
-    });
-  }
   if (platform.plan.globalConnectionsEnabled) {
     columns.push({
       accessorKey: 'globalConnectionsCount',

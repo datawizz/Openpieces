@@ -31,20 +31,16 @@ const ApTableFooter = ({
           {!areAllRecordsSelected && (
             <>
               {!hasSelectedRows &&
-                `${t('recordsCount', {
-                  recordsCount,
-                })} (${recordsPercentage.toFixed(2)}%)`}{' '}
+                `${recordsCount === 1 ? '1 Record' : `${recordsCount} Records`} (${recordsPercentage.toFixed(2)}%)`}{' '}
               {hasSelectedRows &&
-                `${t('selected')} ${t('recordsCount', {
-                  recordsCount: selectedRecords.size,
-                })}`}
+                `${t('selected')} ${selectedRecords.size === 1 ? '1 Record' : `${selectedRecords.size} Records`}`}
             </>
           )}
           {areAllRecordsSelected && t('All records selected')}
         </div>
         |
         <div className="text-sm font-sm mt-1">
-          {t('fieldsCount', { fieldsCount })} ({fieldsPercentage.toFixed(2)}%)
+          {fieldsCount === 1 ? '1 Field' : `${fieldsCount} Fields`} ({fieldsPercentage.toFixed(2)}%)
         </div>
       </div>
     </div>

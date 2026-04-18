@@ -16,7 +16,6 @@ import { toast } from 'sonner';
 import { z } from 'zod';
 
 import { TagInput } from '@/components/custom/tag-input';
-import { useEmbedding } from '@/components/providers/embed-provider';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -72,7 +71,6 @@ export const InviteUserDialog = ({
   setOpen: (_open: boolean) => void;
   onInviteSuccess?: () => void;
 }) => {
-  const { embedState } = useEmbedding();
   const [invitationLink, setInvitationLink] = useState('');
   const [inputValue, setInputValue] = useState('');
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -202,7 +200,7 @@ export const InviteUserDialog = ({
     setShowSuggestions(value.trim().length > 0 && !isPlatformPage);
   };
 
-  if (embedState.isEmbedded || !userHasPermissionToInviteUser) {
+  if (!userHasPermissionToInviteUser) {
     return null;
   }
 

@@ -1,19 +1,16 @@
 import {
   ApFlagId,
   FlowActionType,
-  TelemetryEventName,
 } from '@activepieces/shared';
 import { t } from 'i18next';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
-import { useTelemetry } from '@/components/providers/telemetry-provider';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import {
   PieceSelectorOperation,
   StepMetadataWithSuggestions,
-  usePieceSearchContext,
 } from '@/features/pieces';
 import { flagsHooks } from '@/hooks/flags-hooks';
 
@@ -43,8 +40,6 @@ export const AIPieceActionsList: React.FC<AIPieceActionsListProps> = ({
   hidePieceIconAndDescription,
   operation,
 }) => {
-  const { capture } = useTelemetry();
-  const { searchQuery } = usePieceSearchContext();
   const [handleAddingOrUpdatingStep] = useBuilderStateContext((state) => [
     state.handleAddingOrUpdatingStep,
   ]);
@@ -90,16 +85,6 @@ export const AIPieceActionsList: React.FC<AIPieceActionsListProps> = ({
                   return;
                 }
 
-                if (item.type === FlowActionType.PIECE) {
-                  capture({
-                    name: TelemetryEventName.PIECE_SELECTOR_SEARCH,
-                    payload: {
-                      search: searchQuery,
-                      isTrigger: false,
-                      selectedActionOrTriggerName: item.actionOrTrigger.name,
-                    },
-                  });
-                }
                 handleAddingOrUpdatingStep({
                   pieceSelectorItem: item,
                   operation,

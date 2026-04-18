@@ -53,7 +53,11 @@ const IncompleteSettingsButton: React.FC<IncompleteSettingsButtonProps> = ({
           e.preventDefault();
         }}
       >
-        {t('incompleteSteps', { invalidSteps: invalidSteps })}
+        {invalidSteps === 0
+          ? 'no incomplete steps'
+          : invalidSteps === 1
+            ? 'Complete 1 step'
+            : `Complete ${invalidSteps} steps`}
       </Button>
     )
   );

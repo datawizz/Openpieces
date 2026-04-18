@@ -68,12 +68,7 @@ export const FailedRetryRunsDialog = ({
                     <p className="text-xs text-muted-foreground">
                       {run.error?.errorCode ===
                       ErrorCode.FLOW_RUN_RETRY_OUTSIDE_RETENTION
-                        ? t(
-                            'Retry is only available for {failedJobRetentionDays} after a run fails.',
-                            {
-                              failedJobRetentionDays: retentionDays,
-                            },
-                          )
+                        ? `Retry is only available for ${retentionDays === 1 ? '1 day' : `${retentionDays} days`} after a run fails.`
                         : run.error.errorMessage ?? t('Internal server error')}
                     </p>
                   </div>

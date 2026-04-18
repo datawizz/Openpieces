@@ -11,7 +11,6 @@ import { useBuilderStateContext } from '@/app/builder/builder-hooks';
 import { CardListItem } from '@/components/custom/card-list';
 import { FormattedDate } from '@/components/custom/formatted-date';
 import { UserAvatar } from '@/components/custom/user-avatar';
-import { useEmbedding } from '@/components/providers/embed-provider';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -53,11 +52,9 @@ const FlowVersionDetailsCard = React.memo(
       },
     });
 
-    const showAvatar = !useEmbedding().embedState.isEmbedded;
-
     return (
       <CardListItem interactive={false} className="px-4">
-        {showAvatar && flowVersion.updatedByUser && (
+        {flowVersion.updatedByUser && (
           <UserAvatar
             size={45}
             withoutBorder={true}

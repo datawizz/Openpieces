@@ -7,11 +7,11 @@ import {
   FlowAction,
   FlowActionType,
   flowStructureUtil,
-  LocalesEnum,
   spreadIfDefined,
   Step,
   FlowTriggerType,
   FlowTrigger,
+  LocalesEnum,
   StepOutput,
   StepRunResponse,
 } from '@activepieces/shared';
@@ -79,7 +79,7 @@ export const stepUtils = {
   },
   async getMetadata(
     step: FlowAction | FlowTrigger,
-    locale: LocalesEnum,
+    locale?: LocalesEnum,
   ): Promise<StepMetadataWithActionOrTriggerOrAgentDisplayName> {
     const customLogoUrl =
       'customLogoUrl' in step ? step.customLogoUrl : undefined;

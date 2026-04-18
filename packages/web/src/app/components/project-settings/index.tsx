@@ -1,7 +1,6 @@
 import {
   isNil,
   Permission,
-  PlatformRole,
   ProjectType,
 } from '@activepieces/shared';
 import { t } from 'i18next';
@@ -18,8 +17,6 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { projectCollectionUtils } from '@/features/projects';
 import { ApProjectDisplay } from '@/features/projects/components/ap-project-display';
 import { useAuthorization } from '@/hooks/authorization-hooks';
-import { platformHooks } from '@/hooks/platform-hooks';
-import { userHooks } from '@/hooks/user-hooks';
 import { cn } from '@/lib/utils';
 
 import { ProjectAvatar } from '../project-avatar';
@@ -29,7 +26,7 @@ import { McpServerSettings } from './mcp-server';
 import { MembersSettings } from './members';
 import { PiecesSettings } from './pieces';
 
-type TabId = 'general' | 'members' | 'pieces' | 'mcp';
+export type TabId = 'general' | 'members' | 'pieces' | 'mcp';
 
 interface ProjectSettingsDialogProps {
   open: boolean;
@@ -37,7 +34,6 @@ interface ProjectSettingsDialogProps {
   initialTab?: TabId;
   initialValues?: {
     projectName?: string;
-    externalId?: string;
   };
 }
 
@@ -52,14 +48,10 @@ export function ProjectSettingsDialog({
   const { project } = projectCollectionUtils.useCurrentProject();
   const previousOpenRef = useRef(open);
 
-  const { platform } = platformHooks.useCurrentPlatform();
-  const platformRole = userHooks.getCurrentUserPlatformRole();
-
   const form = useForm<FormValues>({
     defaultValues: {
       projectName: initialValues?.projectName,
       icon: project.icon,
-      externalId: initialValues?.externalId,
       maxConcurrentJobs: project.maxConcurrentJobs,
     },
     disabled: checkAccess(Permission.WRITE_PROJECT) === false,
@@ -68,7 +60,6 @@ export function ProjectSettingsDialog({
   const handleSave = (values: FormValues) => {
     projectCollectionUtils.update(project.id, {
       displayName: values.projectName,
-      externalId: values.externalId,
       icon: values.icon,
       maxConcurrentJobs: values.maxConcurrentJobs,
     });
@@ -91,9 +82,7 @@ export function ProjectSettingsDialog({
     previousOpenRef.current = open;
   }, [open, project]);
 
-  const hasGeneralSettings =
-    project.type === ProjectType.TEAM ||
-    (platform.plan.embeddingEnabled && platformRole === PlatformRole.ADMIN);
+  const hasGeneralSettings = project.type === ProjectType.TEAM;
 
   const tabs = [
     {

@@ -2,7 +2,6 @@ import {
   ApFlagId,
   isNil,
   Permission,
-  PlatformRole,
   ProjectType,
   UserStatus,
 } from '@activepieces/shared';
@@ -28,9 +27,8 @@ import { ApProjectDisplay } from '@/features/projects/components/ap-project-disp
 import { useAuthorization } from '@/hooks/authorization-hooks';
 import { flagsHooks } from '@/hooks/flags-hooks';
 import { platformHooks } from '@/hooks/platform-hooks';
-import { userHooks } from '@/hooks/user-hooks';
 
-import { ProjectSettingsDialog } from '../project-settings';
+import { ProjectSettingsDialog, TabId } from '../project-settings';
 
 export const ProjectDashboardPageHeader = ({
   children,
@@ -43,16 +41,13 @@ export const ProjectDashboardPageHeader = ({
   const { platform } = platformHooks.useCurrentPlatform();
   const [inviteOpen, setInviteOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [settingsInitialTab, setSettingsInitialTab] = useState<
-    'general' | 'members' | 'alerts' | 'pieces' | 'environment'
-  >('general');
+  const [settingsInitialTab, setSettingsInitialTab] = useState<TabId>('general');
   const location = useLocation();
   const { projectMembers } = projectMembersHooks.useProjectMembers();
   const activeProjectMembers = projectMembers?.filter(
     (member) => member.user.status === UserStatus.ACTIVE,
   );
   const { checkAccess } = useAuthorization();
-  const { data: user } = userHooks.useCurrentUser();
   const userHasPermissionToReadProjectMembers = checkAccess(
     Permission.READ_PROJECT_MEMBER,
   );
@@ -76,17 +71,9 @@ export const ProjectDashboardPageHeader = ({
 
   const isProjectPage = location.pathname.includes('/projects/');
 
-  const hasGeneralSettings =
-    project.type === ProjectType.TEAM ||
-    (platform.plan.embeddingEnabled &&
-      user?.platformRole === PlatformRole.ADMIN);
+  const hasGeneralSettings = project.type === ProjectType.TEAM;
 
-  const getFirstAvailableTab = ():
-    | 'general'
-    | 'members'
-    | 'alerts'
-    | 'pieces'
-    | 'environment' => {
+  const getFirstAvailableTab = (): TabId => {
     if (hasGeneralSettings) return 'general';
     if (
       project.type === ProjectType.TEAM &&

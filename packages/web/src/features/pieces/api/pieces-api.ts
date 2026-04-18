@@ -6,12 +6,10 @@ import {
   InputPropertyMap,
 } from '@activepieces/pieces-framework';
 import {
-  AddPieceRequestBody,
   GetPieceRequestParams,
   GetPieceRequestQuery,
   ListPiecesRequestQuery,
   ListPieceVersionsResponse,
-  PackageType,
   PieceOptionRequest,
 } from '@activepieces/shared';
 import { t } from 'i18next';
@@ -70,26 +68,6 @@ export const piecesApi = {
         ) as ExecutePropsResult<T>;
       });
   },
-  syncFromCloud() {
-    return api.post<void>(`/v1/pieces/sync`, {});
-  },
-  async install(params: AddPieceRequestBody) {
-    const formData = new FormData();
-    formData.set('packageType', params.packageType);
-    formData.set('pieceName', params.pieceName);
-    formData.set('pieceVersion', params.pieceVersion);
-    formData.set('scope', params.scope);
-    if (params.packageType === PackageType.ARCHIVE) {
-      const buffer = await (
-        params.pieceArchive as unknown as File
-      ).arrayBuffer();
-      formData.append('pieceArchive', new Blob([buffer]));
-    }
-
-    return api.post<PieceMetadataModel>('/v1/pieces', formData, undefined, {
-      'Content-Type': 'multipart/form-data',
-    });
-  },
   listVersions(name: string): Promise<ListPieceVersionsResponse> {
     const projectId = authenticationSession.getProjectId()!;
     return api.get<ListPieceVersionsResponse>(
@@ -98,8 +76,5 @@ export const piecesApi = {
         projectId,
       },
     );
-  },
-  delete(id: string) {
-    return api.delete(`/v1/pieces/${id}`);
   },
 };

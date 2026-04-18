@@ -5,7 +5,6 @@ import {
   ExecutePropsResult,
 } from '@activepieces/pieces-framework';
 import {
-  AddPieceRequestBody,
   FlowActionType,
   flowPieceUtil,
   LocalesEnum,
@@ -14,14 +13,11 @@ import {
   FlowTriggerType,
   ApFlagId,
   ApEnvironment,
-  TelemetryEventName,
 } from '@activepieces/shared';
 import { useMutation, useQueries, useQuery } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
-import { useTelemetry } from '@/components/providers/telemetry-provider';
-import { appConnectionsApi } from '@/features/connections/api/app-connections';
 import {
   StepMetadataWithSuggestions,
   CategorizedStepMetadataWithSuggestions,
@@ -75,7 +71,6 @@ type UsePiecesSearchProps = {
   searchQuery: string;
   enabled?: boolean;
   type: 'action' | 'trigger';
-  shouldCaptureEvent: boolean;
 };
 
 export const piecesHooks = {
@@ -136,7 +131,6 @@ export const piecesHooks = {
     includeTags = false,
     isTableQuery = false,
   }: UsePiecesProps) => {
-    const { i18n } = useTranslation();
     const query = useQuery<PieceMetadataModelSummary[], Error>({
       queryKey: [
         isTableQuery ? 'pieces-table' : 'pieces',
@@ -149,7 +143,6 @@ export const piecesHooks = {
           searchQuery,
           includeHidden,
           includeTags,
-          locale: i18n.language as LocalesEnum,
         }),
       staleTime: searchQuery ? 0 : Infinity,
       meta: isTableQuery
@@ -169,7 +162,6 @@ export const piecesHooks = {
     data: CategorizedStepMetadataWithSuggestions[];
   } => {
     const { selectedTab } = usePieceSelectorTabs();
-    const { capture } = useTelemetry();
     const { data: environment } = flagsHooks.useFlag<ApEnvironment>(
       ApFlagId.ENVIRONMENT,
     );
@@ -187,12 +179,12 @@ export const piecesHooks = {
 
     const pinnedPieces = getPinnedPieces(
       piecesMetadataWithoutEmptySuggestions,
-      platform.pinnedPieces ?? [],
+      [],
     );
 
     const popularPieces = getPopularPieces(
       piecesMetadataWithoutEmptySuggestions,
-      platform.pinnedPieces ?? [],
+      [],
     );
 
     const flowControllerPieces =
@@ -275,16 +267,6 @@ export const piecesHooks = {
       }
 
       case PieceSelectorTabType.NONE: {
-        if (props.shouldCaptureEvent && props.searchQuery.length > 3) {
-          capture({
-            name: TelemetryEventName.PIECE_SELECTOR_SEARCH,
-            payload: {
-              search: props.searchQuery,
-              isTrigger: props.type === 'trigger',
-              selectedActionOrTriggerName: null,
-            },
-          });
-        }
         return {
           isLoading: false,
           data: allCategory.metadata.length > 0 ? [allCategory] : [],
@@ -333,53 +315,9 @@ export const piecesHooks = {
       isLoading: query.isLoading,
     };
   },
-  usePieceForEmbeddingConnection: ({
-    pieceName,
-    connectionExternalId,
-  }: {
-    pieceName: string;
-    connectionExternalId: string;
-  }) => {
-    return useQuery<PieceMetadataModel, Error>({
-      queryKey: ['piece', pieceName, connectionExternalId],
-      queryFn: async () => {
-        const appConnection = (
-          await appConnectionsApi.list({
-            pieceName,
-            limit: 1,
-            projectId: authenticationSession.getProjectId()!,
-          })
-        ).data.find(
-          (connection) => connection.externalId === connectionExternalId,
-        );
-        if (!appConnection) {
-          return piecesApi.get({ name: pieceName });
-        }
-        return piecesApi.get({
-          name: appConnection.pieceName,
-          version: appConnection.pieceVersion,
-        });
-      },
-      staleTime: Infinity,
-    });
-  },
 };
 
-export const piecesMutations = {
-  useInstallPiece: ({
-    onSuccess,
-    onError,
-  }: {
-    onSuccess: () => void;
-    onError: (error: unknown) => void;
-  }) => {
-    return useMutation({
-      mutationFn: (data: AddPieceRequestBody) => piecesApi.install(data),
-      onSuccess,
-      onError,
-    });
-  },
-};
+export const piecesMutations = {};
 
 const filterOutPiecesWithNoSuggestions = (
   stepsMetadata: StepMetadataWithSuggestions[],
@@ -419,11 +357,11 @@ const getExploreTabContent = (
   }
   const pinnedPieces = getPinnedPieces(
     queryResult,
-    platform.pinnedPieces ?? [],
+    [],
   );
   const popularPieces = getPopularPieces(
     queryResult,
-    platform.pinnedPieces ?? [],
+    [],
   );
 
   if (popularPieces.length > 0) {

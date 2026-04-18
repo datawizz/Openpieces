@@ -33,9 +33,9 @@ export type ProjectMemberWithUser = {
 
 export type ListProjectMembersRequestQuery = {
   projectId: string;
-  projectRoleId: string | undefined;
-  cursor: string | undefined;
-  limit: number;
+  projectRoleId?: string;
+  cursor?: string;
+  limit?: number;
 };
 
 export type UpdateProjectMemberRoleRequestBody = {

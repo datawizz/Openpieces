@@ -2,7 +2,7 @@ import {
   PieceMetadataModelSummary,
   PropertyType,
 } from '@activepieces/pieces-framework';
-import { isNil, OAuth2GrantType, PieceScope } from '@activepieces/shared';
+import { isNil, OAuth2GrantType } from '@activepieces/shared';
 import { ColumnDef } from '@tanstack/react-table';
 import { t } from 'i18next';
 import { CheckIcon, Package, Hash, GitBranch, Puzzle } from 'lucide-react';
@@ -13,14 +13,13 @@ import { DashboardPageHeader } from '@/app/components/dashboard-page-header';
 import { RequestTrial } from '@/app/components/request-trial';
 import { ApplyTags } from '@/app/routes/platform/setup/pieces/apply-tags';
 import { PieceActions } from '@/app/routes/platform/setup/pieces/piece-actions';
-import { SyncPiecesButton } from '@/app/routes/platform/setup/pieces/sync-pieces';
 import { ConfigurePieceOAuth2Dialog } from '@/app/routes/platform/setup/pieces/update-oauth2-dialog';
 import { DataTable, RowDataWithActions } from '@/components/custom/data-table';
 import { DataTableColumnHeader } from '@/components/custom/data-table/data-table-column-header';
 import { LockedAlert } from '@/components/custom/locked-alert';
 import { Badge } from '@/components/ui/badge';
 import { oauthAppsQueries } from '@/features/connections';
-import { InstallPieceDialog, PieceIcon, piecesHooks } from '@/features/pieces';
+import { PieceIcon, piecesHooks } from '@/features/pieces';
 import { platformHooks } from '@/hooks/platform-hooks';
 
 const PlatformPiecesPage = () => {
@@ -193,14 +192,7 @@ const PlatformPiecesPage = () => {
               ),
             },
           ]}
-          toolbarButtons={[
-            <SyncPiecesButton key="sync" />,
-            <InstallPieceDialog
-              key="install"
-              onInstallPiece={() => refetchPieces()}
-              scope={PieceScope.PLATFORM}
-            />,
-          ]}
+          toolbarButtons={[]}
           selectColumn={true}
           virtualizeRows={true}
           hidePagination={true}

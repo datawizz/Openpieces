@@ -4,7 +4,6 @@ import {
   PlatformRole,
   ProjectType,
   TeamProjectsLimit,
-  TemplateTelemetryEventType,
 } from '@activepieces/shared';
 import { t } from 'i18next';
 import { Search, Plus } from 'lucide-react';
@@ -14,11 +13,8 @@ import { useDebounce } from 'use-debounce';
 
 import { NewProjectDialog } from '@/app/routes/platform/projects/new-project-dialog';
 import { SearchInput } from '@/components/custom/search-input';
-import { ChartLineIcon } from '@/components/icons/chart-line';
 import { CompassIcon } from '@/components/icons/compass';
 import { ShieldIcon } from '@/components/icons/shield';
-import { TrophyIcon } from '@/components/icons/trophy';
-import { useEmbedding } from '@/components/providers/embed-provider';
 import { Button } from '@/components/ui/button';
 import {
   Popover,
@@ -43,7 +39,6 @@ import {
 } from '@/components/ui/tooltip';
 import { VirtualizedScrollArea } from '@/components/ui/virtualized-scroll-area';
 import { projectCollectionUtils, getProjectName } from '@/features/projects';
-import { templatesTelemetryApi } from '@/features/templates';
 import { useIsPlatformAdmin } from '@/hooks/authorization-hooks';
 import { platformHooks } from '@/hooks/platform-hooks';
 import { userHooks } from '@/hooks/user-hooks';
@@ -63,7 +58,6 @@ export function ProjectDashboardSidebar({
   className,
 }: { className?: string } = {}) {
   const { data: projects } = projectCollectionUtils.useAll();
-  const { embedState } = useEmbedding();
   const { state } = useSidebar();
   const location = useLocation();
   const [searchQuery, setSearchQuery] = useState('');
@@ -146,13 +140,6 @@ export function ProjectDashboardSidebar({
     }
     return true;
   };
-  const handleExploreClick = useCallback(() => {
-    templatesTelemetryApi.sendEvent({
-      eventType: TemplateTelemetryEventType.EXPLORE_VIEW,
-      userId: currentUser?.id,
-    });
-  }, []);
-
   const exploreLink: SidebarItemType = {
     type: 'link',
     to: '/templates',
@@ -162,7 +149,6 @@ export function ProjectDashboardSidebar({
     hasPermission: true,
     isSubItem: false,
     onClick: () => {
-      handleExploreClick();
       const page = STATIC_PAGES.find((p) => p.href === '/templates');
       if (page)
         recordAccess({
@@ -174,57 +160,16 @@ export function ProjectDashboardSidebar({
     },
   };
 
-  const impactLink: SidebarItemType = {
-    type: 'link',
-    to: '/impact',
-    label: t('Impact'),
-    icon: ChartLineIcon,
-    show: true,
-    hasPermission: true,
-    isSubItem: false,
-    onClick: () => {
-      const page = STATIC_PAGES.find((p) => p.href === '/impact');
-      if (page)
-        recordAccess({
-          id: page.id,
-          type: 'page',
-          label: page.label,
-          href: page.href,
-        });
-    },
-  };
-
-  const leaderboardLink: SidebarItemType = {
-    type: 'link',
-    to: '/leaderboard',
-    label: t('Leaderboard'),
-    icon: TrophyIcon,
-    show: true,
-    hasPermission: true,
-    isSubItem: false,
-    onClick: () => {
-      const page = STATIC_PAGES.find((p) => p.href === '/leaderboard');
-      if (page)
-        recordAccess({
-          id: page.id,
-          type: 'page',
-          label: page.label,
-          href: page.href,
-        });
-    },
-  };
-
-  const items = [exploreLink, impactLink, leaderboardLink].filter(
+  const items = [exploreLink].filter(
     permissionFilter,
   );
 
   return (
-    !embedState.hideSideNav && (
-      <Sidebar
-        collapsible="icon"
-        id={SIDEBAR_ID}
-        className={cn('max-h-[100vh]', className)}
-      >
+    <Sidebar
+      collapsible="icon"
+      id={SIDEBAR_ID}
+      className={cn('max-h-[100vh]', className)}
+    >
         <AppSidebarHeader />
 
         <SidebarContent className="overflow-x-hidden">
@@ -375,7 +320,6 @@ export function ProjectDashboardSidebar({
           <SidebarUser />
         </SidebarFooter>
       </Sidebar>
-    )
   );
 }
 
@@ -396,9 +340,8 @@ function DelayedSidebarUsageLimits() {
 
 function SidebarPlatformAdminLink() {
   const showPlatformAdmin = useIsPlatformAdmin();
-  const { embedState } = useEmbedding();
 
-  if (embedState.isEmbedded || !showPlatformAdmin) {
+  if (!showPlatformAdmin) {
     return null;
   }
 

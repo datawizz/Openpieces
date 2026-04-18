@@ -2,7 +2,6 @@ import { ApFlagId, feedbackUrl } from '@activepieces/shared';
 import { t } from 'i18next';
 import { SearchX } from 'lucide-react';
 
-import { useEmbedding } from '@/components/providers/embed-provider';
 import { Button } from '@/components/ui/button';
 import { flagsHooks } from '@/hooks/flags-hooks';
 
@@ -10,8 +9,7 @@ const NoResultsFound = () => {
   const { data: showCommunityLinks } = flagsHooks.useFlag<boolean>(
     ApFlagId.SHOW_COMMUNITY,
   );
-  const isEmbedding = useEmbedding().embedState.isEmbedded;
-  const showRequestPieceButton = showCommunityLinks && !isEmbedding;
+  const showRequestPieceButton = showCommunityLinks;
 
   return (
     <div className="flex flex-col gap-2 items-center justify-center h-full ">

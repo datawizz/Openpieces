@@ -24,7 +24,6 @@ import { toast } from 'sonner';
 import { ConfirmationDeleteDialog } from '@/components/custom/delete-dialog';
 import { PermissionNeededTooltip } from '@/components/custom/permission-needed-tooltip';
 import { LoadingSpinner } from '@/components/custom/spinner';
-import { useEmbedding } from '@/components/providers/embed-provider';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -78,7 +77,6 @@ const FlowActionMenu: React.FC<FlowActionMenuProps> = ({
   const userHasPermissionToWriteFolder = checkAccess(Permission.WRITE_FOLDER);
   const userHasPermissionToUpdateFlow = checkAccess(Permission.WRITE_FLOW);
 
-  const { embedState } = useEmbedding();
   const { projectMembers } = projectMembersHooks.useProjectMembers();
   const hasProjectMembers = projectMembers && projectMembers.length > 0;
 
@@ -197,32 +195,30 @@ const FlowActionMenu: React.FC<FlowActionMenuProps> = ({
             </>
           )}
 
-          {!embedState.hideFolders && (
-            <PermissionNeededTooltip
-              hasPermission={
-                userHasPermissionToUpdateFlow || userHasPermissionToWriteFolder
+          <PermissionNeededTooltip
+            hasPermission={
+              userHasPermissionToUpdateFlow || userHasPermissionToWriteFolder
+            }
+          >
+            <DropdownMenuItem
+              disabled={
+                !userHasPermissionToUpdateFlow ||
+                !userHasPermissionToWriteFolder
               }
+              onSelect={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setOpen(false);
+                setIsMoveOpen(true);
+              }}
             >
-              <DropdownMenuItem
-                disabled={
-                  !userHasPermissionToUpdateFlow ||
-                  !userHasPermissionToWriteFolder
-                }
-                onSelect={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setOpen(false);
-                  setIsMoveOpen(true);
-                }}
-              >
-                <div className="flex cursor-pointer  flex-row gap-2 items-center">
-                  <CornerUpLeft className="h-4 w-4" />
-                  <span>{t('Move To')}</span>
-                </div>
-              </DropdownMenuItem>
-            </PermissionNeededTooltip>
-          )}
-          {!readonly && hasProjectMembers && !embedState.isEmbedded && (
+              <div className="flex cursor-pointer  flex-row gap-2 items-center">
+                <CornerUpLeft className="h-4 w-4" />
+                <span>{t('Move To')}</span>
+              </div>
+            </DropdownMenuItem>
+          </PermissionNeededTooltip>
+          {!readonly && hasProjectMembers && (
             <PermissionNeededTooltip
               hasPermission={userHasPermissionToUpdateFlow}
             >
@@ -243,27 +239,25 @@ const FlowActionMenu: React.FC<FlowActionMenuProps> = ({
               </ChangeOwnerDialog>
             </PermissionNeededTooltip>
           )}
-          {!embedState.hideDuplicateFlow && (
-            <PermissionNeededTooltip
-              hasPermission={userHasPermissionToUpdateFlow}
+          <PermissionNeededTooltip
+            hasPermission={userHasPermissionToUpdateFlow}
+          >
+            <DropdownMenuItem
+              disabled={!userHasPermissionToUpdateFlow}
+              onClick={() => duplicateFlow()}
             >
-              <DropdownMenuItem
-                disabled={!userHasPermissionToUpdateFlow}
-                onClick={() => duplicateFlow()}
-              >
-                <div className="flex cursor-pointer  flex-row gap-2 items-center">
-                  {isDuplicatePending ? (
-                    <LoadingSpinner />
-                  ) : (
-                    <Copy className="h-4 w-4" />
-                  )}
-                  <span>
-                    {isDuplicatePending ? t('Duplicating') : t('Duplicate')}
-                  </span>
-                </div>
-              </DropdownMenuItem>
-            </PermissionNeededTooltip>
-          )}
+              <div className="flex cursor-pointer  flex-row gap-2 items-center">
+                {isDuplicatePending ? (
+                  <LoadingSpinner />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
+                <span>
+                  {isDuplicatePending ? t('Duplicating') : t('Duplicate')}
+                </span>
+              </div>
+            </DropdownMenuItem>
+          </PermissionNeededTooltip>
 
           {insideBuilder && !isRunsPage && (
             <DropdownMenuItem onClick={onVersionsListClick}>
@@ -273,55 +267,46 @@ const FlowActionMenu: React.FC<FlowActionMenuProps> = ({
               </div>
             </DropdownMenuItem>
           )}
-          {!readonly &&
-            insideBuilder &&
-            !embedState.hideExportAndImportFlow && (
-              <PermissionNeededTooltip
-                hasPermission={userHasPermissionToUpdateFlow}
-              >
-                <ImportFlowDialog insideBuilder={true} flowId={flow.id}>
-                  <DropdownMenuItem
-                    disabled={!userHasPermissionToUpdateFlow}
-                    onSelect={(e) => e.preventDefault()}
-                  >
-                    <div className="flex cursor-pointer flex-row gap-2 items-center">
-                      <Import className="w-4 h-4" />
-                      {t('Import')}
-                    </div>
-                  </DropdownMenuItem>
-                </ImportFlowDialog>
-              </PermissionNeededTooltip>
-            )}
+          {!readonly && insideBuilder && (
+            <PermissionNeededTooltip
+              hasPermission={userHasPermissionToUpdateFlow}
+            >
+              <ImportFlowDialog insideBuilder={true} flowId={flow.id}>
+                <DropdownMenuItem
+                  disabled={!userHasPermissionToUpdateFlow}
+                  onSelect={(e) => e.preventDefault()}
+                >
+                  <div className="flex cursor-pointer flex-row gap-2 items-center">
+                    <Import className="w-4 h-4" />
+                    {t('Import')}
+                  </div>
+                </DropdownMenuItem>
+              </ImportFlowDialog>
+            </PermissionNeededTooltip>
+          )}
 
-          {!embedState.hideExportAndImportFlow && (
-            <DropdownMenuItem onClick={() => exportFlow([flow])}>
+          <DropdownMenuItem onClick={() => exportFlow([flow])}>
+            <div className="flex cursor-pointer  flex-row gap-2 items-center">
+              {isExportPending ? (
+                <LoadingSpinner />
+              ) : (
+                <Download className="h-4 w-4" />
+              )}
+              <span>{isExportPending ? t('Exporting') : t('Export')}</span>
+            </div>
+          </DropdownMenuItem>
+          <ShareTemplateDialog
+            flowId={flow.id}
+            flowVersionId={flowVersion.id}
+          >
+            <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
               <div className="flex cursor-pointer  flex-row gap-2 items-center">
-                {isExportPending ? (
-                  <LoadingSpinner />
-                ) : (
-                  <Download className="h-4 w-4" />
-                )}
-                <span>{isExportPending ? t('Exporting') : t('Export')}</span>
+                <Share2 className="h-4 w-4" />
+                <span>{t('Share')}</span>
               </div>
             </DropdownMenuItem>
-          )}
-          {!embedState.isEmbedded && (
-            <ShareTemplateDialog
-              flowId={flow.id}
-              flowVersionId={flowVersion.id}
-            >
-              <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                <div className="flex cursor-pointer  flex-row gap-2 items-center">
-                  <Share2 className="h-4 w-4" />
-                  <span>{t('Share')}</span>
-                </div>
-              </DropdownMenuItem>
-            </ShareTemplateDialog>
-          )}
-          {!readonly &&
-            (!embedState.isEmbedded ||
-              !embedState.disableNavigationInBuilder ||
-              !insideBuilder) && (
+          </ShareTemplateDialog>
+          {!readonly && (
               <PermissionNeededTooltip
                 hasPermission={userHasPermissionToUpdateFlow}
               >

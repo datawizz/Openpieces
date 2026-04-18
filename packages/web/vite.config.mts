@@ -82,11 +82,7 @@ export default defineConfig(({ command, mode }) => {
           __dirname,
           '../../packages/shared/src',
         ),
-        'ee-embed-sdk': path.resolve(
-          __dirname,
-          '../../packages/ee/embed-sdk/src',
-        ),
-        '@activepieces/pieces-framework': path.resolve(
+'@activepieces/pieces-framework': path.resolve(
           __dirname,
           '../../packages/pieces/framework/src',
         ),

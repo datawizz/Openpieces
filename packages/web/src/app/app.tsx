@@ -11,15 +11,11 @@ import { useTranslation } from 'react-i18next';
 
 import { ApErrorDialog } from '@/components/custom/ap-error-dialog/ap-error-dialog';
 import { useApErrorDialogStore } from '@/components/custom/ap-error-dialog/ap-error-dialog-store';
-import { EmbeddingProvider } from '@/components/providers/embed-provider';
-import TelemetryProvider from '@/components/providers/telemetry-provider';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 import { internalErrorToast, Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { RefreshAnalyticsProvider } from '@/features/platform-admin';
 import { api } from '@/lib/api';
 
-import { EmbeddingFontLoader } from './components/embedding-font-loader';
 import { InitialDataGuard } from './components/initial-data-guard';
 import { ApRouter } from './guards';
 
@@ -54,25 +50,17 @@ export function App() {
   const { i18n } = useTranslation();
   return (
     <QueryClientProvider client={queryClient}>
-      <RefreshAnalyticsProvider>
-        <EmbeddingProvider>
-          <InitialDataGuard>
-            <EmbeddingFontLoader>
-              <TelemetryProvider>
-                <TooltipProvider>
-                  <React.Fragment key={i18n.language}>
-                    <ThemeProvider storageKey="vite-ui-theme">
-                      <ApRouter />
-                      <Toaster position="bottom-right" />
-                      <ApErrorDialog />
-                    </ThemeProvider>
-                  </React.Fragment>
-                </TooltipProvider>
-              </TelemetryProvider>
-            </EmbeddingFontLoader>
-          </InitialDataGuard>
-        </EmbeddingProvider>
-      </RefreshAnalyticsProvider>
+      <InitialDataGuard>
+        <TooltipProvider>
+          <React.Fragment key={i18n.language}>
+            <ThemeProvider storageKey="vite-ui-theme">
+              <ApRouter />
+              <Toaster position="bottom-right" />
+              <ApErrorDialog />
+            </ThemeProvider>
+          </React.Fragment>
+        </TooltipProvider>
+      </InitialDataGuard>
     </QueryClientProvider>
   );
 }

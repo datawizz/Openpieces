@@ -64,12 +64,7 @@ export const flowRunMutations = {
           const apError = error.response?.data as ApErrorParams;
           if (apError.code === ErrorCode.FLOW_RUN_RETRY_OUTSIDE_RETENTION) {
             toast.error(t('Retry failed'), {
-              description: t(
-                'Retry is only available for {failedJobRetentionDays} after a run fails.',
-                {
-                  failedJobRetentionDays: apError.params.failedJobRetentionDays,
-                },
-              ),
+              description: `Retry is only available for ${apError.params.failedJobRetentionDays === 1 ? '1 day' : `${apError.params.failedJobRetentionDays} days`} after a run fails.`,
               duration: 5000,
               closeButton: true,
               dismissible: true,
