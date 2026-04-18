@@ -4,10 +4,8 @@ import {
     EntitySchema,
 } from 'typeorm'
 import { AIProviderEntity } from '../ai/ai-provider-entity'
-import { PlatformAnalyticsReportEntity } from '../analytics/platform-analytics-report.entity'
 import { AppConnectionEntity } from '../app-connection/app-connection.entity'
 import { UserIdentityEntity } from '../authentication/user-identity/user-identity-entity'
-import { EventDestinationEntity } from '../event-destinations/event-destinations.entity'
 import { FileEntity } from '../file/file.entity'
 import { FlagEntity } from '../flags/flag.entity'
 import { FlowEntity } from '../flows/flow/flow.entity'
@@ -27,6 +25,7 @@ import { PieceMetadataEntity } from '../pieces/metadata/piece-metadata-entity'
 import { PieceTagEntity } from '../pieces/tags/pieces/piece-tag.entity'
 import { TagEntity } from '../pieces/tags/tag-entity'
 import { PlatformEntity } from '../platform/platform.entity'
+import { ConcurrencyPoolEntity } from '../project/concurrency-pool-entity'
 import { ProjectEntity } from '../project/project-entity'
 import { StoreEntryEntity } from '../store-entry/store-entry-entity'
 import { FieldEntity } from '../tables/field/field.entity'
@@ -38,7 +37,6 @@ import { TemplateEntity } from '../template/template.entity'
 import { AppEventRoutingEntity } from '../trigger/app-event-routing/app-event-routing.entity'
 import { TriggerEventEntity } from '../trigger/trigger-events/trigger-event.entity'
 import { TriggerSourceEntity } from '../trigger/trigger-source/trigger-source-entity'
-import { UserBadgeEntity } from '../user/badges/badge-entity'
 import { UserEntity } from '../user/user-entity'
 import { UserInvitationEntity } from '../user-invitations/user-invitation.entity'
 import { DatabaseType } from './database-type'
@@ -58,6 +56,7 @@ function getEntities(): EntitySchema<unknown>[] {
         FlowVersionEntity,
         FlowRunEntity,
         ProjectEntity,
+        ConcurrencyPoolEntity,
         StoreEntryEntity,
         UserEntity,
         AppConnectionEntity,
@@ -82,11 +81,8 @@ function getEntities(): EntitySchema<unknown>[] {
         KnowledgeBaseFileEntity,
         KnowledgeBaseChunkEntity,
         TriggerSourceEntity,
-        UserBadgeEntity,
         WaitpointEntity,
         TemplateEntity,
-        PlatformAnalyticsReportEntity,
-        EventDestinationEntity,
     ]
 }
 
