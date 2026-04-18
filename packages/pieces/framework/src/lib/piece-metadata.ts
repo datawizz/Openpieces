@@ -8,6 +8,7 @@ import { ContextVersion } from "./context/versioning";
 
 const I18nForPiece = z.record(z.string(), z.record(z.string(), z.string())).optional();
 export type I18nForPiece = Partial<Record<LocalesEnum, Record<string, string>>> | undefined
+
 export const PieceBase = z.object({
   id: z.string().optional(),
   name: z.string(),

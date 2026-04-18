@@ -77,14 +77,6 @@ export class Piece<PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | u
 export const createPiece = <PieceAuth extends PieceAuthProperty | PieceAuthProperty[] | undefined>(
   params: CreatePieceParams<PieceAuth>
 ) => {
-  if(params.auth && Array.isArray(params.auth)) { 
-    const isUnique = params.auth.every((auth, index, self) =>
-      index === self.findIndex((t) => t.type === auth.type)
-    );
-    if(!isUnique) {
-     throw new Error('Auth properties must be unique by type');
-    }
-  }
   return new Piece<PieceAuth>(
     params.displayName,
     params.logoUrl,
@@ -125,8 +117,7 @@ type PieceEventProcessors = {
   }) => boolean;
 };
 
-type BackwardCompatiblePieceMetadata = Omit<PieceMetadata, 'name' | 'version' | 'authors' | 'i18n' | 'getContextInfo'> & {
+type BackwardCompatiblePieceMetadata = Omit<PieceMetadata, 'name' | 'version' | 'authors' | 'getContextInfo'> & {
   authors?: PieceMetadata['authors']
-  i18n?: PieceMetadata['i18n']
 }
 
