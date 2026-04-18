@@ -6,7 +6,7 @@
  *
  * Prerequisites:
  *   - Engine must be built (cache/v8/common/main.js)
- *   - bun must be available for piece installation
+ *   - pnpm must be available for piece installation
  *   - Redis (in-memory via AP_REDIS_TYPE=MEMORY) is started automatically
  */
 import {

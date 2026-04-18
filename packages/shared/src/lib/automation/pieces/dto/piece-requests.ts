@@ -1,9 +1,8 @@
 import { z } from 'zod'
-import { ApMultipartFile } from '../../../core/common'
 import { OptionalArrayFromQuery, OptionalBooleanFromQuery } from '../../../core/common/base-model'
 import { SeekPage } from '../../../core/common/seek-page'
 import { ApEdition } from '../../../core/flag/flag'
-import { PackageType, PieceCategory } from '../piece'
+import { PieceCategory } from '../piece'
 
 export const EXACT_VERSION_PATTERN = '^[0-9]+\\.[0-9]+\\.[0-9]+$'
 export const EXACT_VERSION_REGEX = new RegExp(EXACT_VERSION_PATTERN)
@@ -90,27 +89,6 @@ export const PieceOptionRequest = z.object({
 
 export type PieceOptionRequest = z.infer<typeof PieceOptionRequest>
 
-export enum PieceScope {
-    PLATFORM = 'PLATFORM',
-}
-
-export const AddPieceRequestBody = z.union([
-    z.object({
-        packageType: z.literal(PackageType.ARCHIVE),
-        scope: z.literal(PieceScope.PLATFORM),
-        pieceName: z.string().min(1),
-        pieceVersion: ExactVersionType,
-        pieceArchive: ApMultipartFile,
-    }).describe('Private Piece'),
-    z.object({
-        packageType: z.literal(PackageType.REGISTRY),
-        scope: z.literal(PieceScope.PLATFORM),
-        pieceName: z.string().min(1),
-        pieceVersion: ExactVersionType,
-    }).describe('NPM Piece'),
-])
-
-export type AddPieceRequestBody = z.infer<typeof AddPieceRequestBody>
 
 export const ListPieceVersionsRequestParams = z.object({
     name: z.string(),

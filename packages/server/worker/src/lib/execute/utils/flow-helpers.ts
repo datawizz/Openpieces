@@ -16,7 +16,7 @@ export async function provisionFlowPieces(params: {
     const { error } = await tryCatch(async () => {
         const pieces = await extractPiecePackages(flowVersion, platformId, log, apiClient)
         const codeSteps = extractCodeArtifacts(flowVersion)
-        await provisioner(log, apiClient).provision({ pieces, codeSteps })
+        await provisioner(log).provision({ pieces, codeSteps })
     })
     if (error) {
         if (!(error instanceof PieceNotFoundError)) {

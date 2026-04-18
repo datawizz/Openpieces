@@ -53,11 +53,9 @@ const scaffoldPiece = async (
   const baseDir = path.resolve('packages', 'pieces', pieceType, pieceName);
   const srcDir = path.join(baseDir, 'src');
   const libDir = path.join(srcDir, 'lib');
-  const i18nDir = path.join(srcDir, 'i18n');
 
   // Create directory structure
   await mkdir(libDir, { recursive: true });
-  await mkdir(i18nDir, { recursive: true });
 
   // Create package.json
   const packageJson = {

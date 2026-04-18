@@ -12,7 +12,7 @@ export const extractPieceInfoJob: JobHandler<ExecuteExtractPieceMetadataJobData,
     async execute(ctx: JobContext, data: ExecuteExtractPieceMetadataJobData): Promise<SynchronousJobResult> {
         const timeoutInSeconds = workerSettings.getSettings().TRIGGER_TIMEOUT_SECONDS
 
-        await provisioner(ctx.log, ctx.apiClient).provision({
+        await provisioner(ctx.log).provision({
             pieces: [data.piece],
             codeSteps: [],
         })

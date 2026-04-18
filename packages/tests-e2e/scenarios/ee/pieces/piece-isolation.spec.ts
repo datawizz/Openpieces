@@ -18,7 +18,7 @@ test.describe('Piece isolation — EE', () => {
 
     // Upload a bad custom piece that has workspace:* in its dependencies.
     // The archive is a minimal tarball with a package.json that contains a
-    // workspace protocol dependency which bun cannot resolve on install.
+    // workspace protocol dependency which pnpm cannot resolve on install.
     const badPackageJson = JSON.stringify({
       name: '@test/broken-piece',
       version: '0.0.1',
@@ -56,7 +56,7 @@ test.describe('Piece isolation — EE', () => {
     // Upload may fail with 4xx if EE endpoint is not available — skip gracefully
     test.skip(uploadResponse.status() === 404, 'Piece upload endpoint not available in this build');
 
-    // Even if the upload succeeds and bun fails to install the broken piece,
+    // Even if the upload succeeds and pnpm fails to install the broken piece,
     // a regular Webhook flow must still execute successfully
     await automationsPage.waitFor();
     await automationsPage.newFlowFromScratch();

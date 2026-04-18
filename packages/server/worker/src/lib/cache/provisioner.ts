@@ -1,17 +1,15 @@
 import { fileSystemUtils } from '@activepieces/server-utils'
-import { PiecePackage, tryCatch, unique, WorkerToApiContract } from '@activepieces/shared'
+import { PiecePackage } from '@activepieces/shared'
 import { trace } from '@opentelemetry/api'
 import { Logger } from 'pino'
 import { getGlobalCacheCommonPath, getGlobalCachePathLatestVersion, getGlobalCodeCachePath } from './cache-paths'
 import { CodeArtifact, codeBuilder } from './code/code-builder'
 import { engineInstaller } from './engine/engine-installer'
-import { pieceInstaller } from './pieces/piece-installer'
 
 const tracer = trace.getTracer('provisioner')
 
-export const provisioner = (log: Logger, apiClient: WorkerToApiContract) => ({
+export const provisioner = (log: Logger) => ({
     async provision({
-        pieces,
         codeSteps,
     }: ProvisionParams): Promise<void> {
         await tracer.startActiveSpan('provisioner.provision', async (span) => {
@@ -53,26 +51,6 @@ export const provisioner = (log: Logger, apiClient: WorkerToApiContract) => ({
                     }
                 })
 
-                const uniquePieces = unique(pieces)
-                if (uniquePieces.length > 0) {
-                    await tracer.startActiveSpan('provisioner.installPieces', async (piecesSpan) => {
-                        try {
-                            piecesSpan.setAttribute('pieces.count', uniquePieces.length)
-                            await pieceInstaller(log, apiClient).install({
-                                pieces: uniquePieces,
-                                includeFilters: true,
-                            })
-                            void tryCatch(() => apiClient.markPieceAsUsed({ pieces: uniquePieces }))
-                            log.info({
-                                pieces: uniquePieces.map(p => `${p.pieceName}@${p.pieceVersion}`),
-                                path: commonPath,
-                            }, 'Installed pieces in sandbox')
-                        }
-                        finally {
-                            piecesSpan.end()
-                        }
-                    })
-                }
                 log.info('Sandbox installation complete')
             }
             finally {

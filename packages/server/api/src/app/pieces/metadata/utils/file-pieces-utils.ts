@@ -2,11 +2,10 @@ import { readdir, readFile, stat } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { cwd } from 'node:process'
 import { sep } from 'path'
-import { Piece, PieceMetadata, pieceTranslation } from '@activepieces/pieces-framework'
+import { Piece, PieceMetadata } from '@activepieces/pieces-framework'
 import { extractPieceFromModule } from '@activepieces/shared'
 import clearModule from 'clear-module'
 import { FastifyBaseLogger } from 'fastify'
-import { AppSystemProp, environmentVariables } from '../../../helper/system/system-props'
 
 const SOURCE_PIECES_PATH = resolve(cwd(), 'packages', 'pieces')
 
@@ -69,6 +68,25 @@ export const filePiecesUtils = (log: FastifyBaseLogger) => ({
         }
     },
 
+    loadAllDistPiecesMetadata: async (): Promise<PieceMetadata[]> => {
+        try {
+            const distFolders = await findAllDistPiecesFolders(SOURCE_PIECES_PATH)
+            const batchSize = 50
+            const allPieces: PieceMetadata[] = []
+            for (let i = 0; i < distFolders.length; i += batchSize) {
+                const batch = distFolders.slice(i, i + batchSize)
+                const pieces = await Promise.all(batch.map((p) => loadPieceFromFolder(p)))
+                allPieces.push(...pieces.filter((p): p is PieceMetadata => p !== null))
+            }
+            return allPieces
+        }
+        catch (e) {
+            const err = e as Error
+            log.warn({ err }, '[filePieceMetadataService#loadAllDistPiecesMetadata] Failed to load pieces from folder')
+            return []
+        }
+    },
+
 
     clearPieceModuleCache: (distFolderPath: string): void => {
         const indexPath = join(distFolderPath, 'src', 'index')
@@ -120,29 +138,29 @@ const findAllDistPiecesFolders = async (sourcePiecesPath: string): Promise<strin
 const loadPieceFromFolder = async (
     folderPath: string,
 ): Promise<PieceMetadata | null> => {
-    const indexPath = join(folderPath, 'src', 'index')
-    const packageJsonPath = join(folderPath, 'package.json')
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const packageJson = require(packageJsonPath)
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const module = require(indexPath)
-    const { name: pieceName, version: pieceVersion } = packageJson
-    const piece = extractPieceFromModule<Piece>({
-        module,
-        pieceName,
-        pieceVersion,
-    })
-    const originalMetadata = piece.metadata()
-    const loadTranslations = environmentVariables.getBooleanEnvironment(AppSystemProp.LOAD_TRANSLATIONS_FOR_DEV_PIECES)
-    const i18n = loadTranslations ? await pieceTranslation.initializeI18n(folderPath) : undefined
-    const metadata: PieceMetadata = {
-        ...originalMetadata,
-        name: pieceName,
-        version: pieceVersion,
-        authors: piece.authors,
-        directoryPath: folderPath,
-        i18n,
+    try {
+        const indexPath = join(folderPath, 'src', 'index')
+        const packageJsonPath = join(folderPath, 'package.json')
+        // eslint-disable-next-line @typescript-eslint/no-var-requires
+        const packageJson = require(packageJsonPath)
+        // eslint-disable-next-line @typescript-eslint/no-var-requires
+        const module = require(indexPath)
+        const { name: pieceName, version: pieceVersion } = packageJson
+        const piece = extractPieceFromModule<Piece>({
+            module,
+            pieceName,
+            pieceVersion,
+        })
+        const originalMetadata = piece.metadata()
+        return {
+            ...originalMetadata,
+            name: pieceName,
+            version: pieceVersion,
+            authors: piece.authors,
+            directoryPath: folderPath,
+        }
     }
-
-    return metadata
+    catch {
+        return null
+    }
 }

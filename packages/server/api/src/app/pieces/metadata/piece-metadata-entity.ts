@@ -5,7 +5,6 @@ import {
 } from '@activepieces/shared'
 import { EntitySchema } from 'typeorm'
 import {
-    ApIdSchema,
     BaseColumnSchemaPart,
     COLLATION,
 } from '../../database/database-common'
@@ -40,10 +39,6 @@ export const PieceMetadataEntity =
               default: 0,
           },
           description: {
-              type: String,
-              nullable: true,
-          },
-          platformId: {
               type: String,
               nullable: true,
           },
@@ -87,10 +82,6 @@ export const PieceMetadataEntity =
               type: String,
               nullable: false,
           },
-          archiveId: {
-              ...ApIdSchema,
-              nullable: true,
-          },
           i18n: {
               type: 'json',
               nullable: true,
@@ -98,22 +89,9 @@ export const PieceMetadataEntity =
       },
       indices: [
           {
-              name: 'idx_piece_metadata_name_platform_id_version',
-              columns: ['name', 'version', 'platformId'],
+              name: 'idx_piece_metadata_name_version',
+              columns: ['name', 'version'],
               unique: true,
           },
       ],
-      relations: {
-          archiveId: {
-              type: 'one-to-one',
-              target: 'file', 
-              onDelete: 'RESTRICT',
-              onUpdate: 'RESTRICT',
-              joinColumn: {
-                  name: 'archiveId',
-                  referencedColumnName: 'id',
-                  foreignKeyConstraintName: 'fk_piece_metadata_file',
-              },
-          },
-      },
   })

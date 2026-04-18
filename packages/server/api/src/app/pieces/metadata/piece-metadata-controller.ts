@@ -27,7 +27,6 @@ import { securityAccess } from '../../core/security/authorization/fastify-securi
 import { flowService } from '../../flows/flow/flow.service'
 import { sampleDataService } from '../../flows/step-run/sample-data.service'
 import { userInteractionWatcher } from '../../workers/user-interaction-watcher'
-import { pieceSyncService } from '../piece-sync-service'
 import { getPiecePackageWithoutArchive, pieceMetadataService } from './piece-metadata-service'
 
 export const pieceModule: FastifyPluginAsyncZod = async (app) => {
@@ -72,12 +71,7 @@ const basePiecesController: FastifyPluginAsyncZod = async (app) => {
             suggestionType: query.suggestionType,
             locale: query.locale as LocalesEnum | undefined,
         })
-        return pieceMetadataSummary.map((piece) => {
-            return {
-                ...piece,
-                i18n: undefined,
-            }
-        })
+        return pieceMetadataSummary
     })
 
     app.get(
@@ -151,8 +145,6 @@ const basePiecesController: FastifyPluginAsyncZod = async (app) => {
         })
         return pieces
     })
-
-    app.post('/sync', SyncPiecesRequest, async (req) => pieceSyncService(req.log).sync({ publishCacheRefresh: true }))
 
     app.post(
         '/options',
@@ -269,8 +261,3 @@ const ListPieceVersionsWithScopeRequest = {
     },
 }
 
-const SyncPiecesRequest = {
-    config: {
-        security: securityAccess.publicPlatform([PrincipalType.USER]),
-    },
-}

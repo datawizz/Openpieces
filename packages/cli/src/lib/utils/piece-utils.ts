@@ -7,8 +7,6 @@ import axios from 'axios'
 import chalk from 'chalk'
 import FormData from 'form-data';
 import fs from 'fs';
-import { preparePieceDistForPublish } from './prepare-piece-utils';
-
 export const piecesPath = () => path.join(cwd(), 'packages', 'pieces')
 export const customPiecePath = () => path.join(piecesPath(), 'custom')
 
@@ -54,8 +52,6 @@ export async function buildPiece(pieceFolder: string): Promise<{ outputFolder: s
     await buildPackage(packageJson.name);
 
     const compiledPath = `packages/${removeStartingSlashes(pieceFolder).split(path.sep + 'packages')[1]}/dist`;
-
-    preparePieceDistForPublish(pieceFolder);
 
     const { stdout } = await exec('npm pack --json', { cwd: compiledPath });
     const tarFileName = JSON.parse(stdout)[0].filename;

@@ -16,7 +16,7 @@ export const executeValidationJob: JobHandler<ExecuteValidateAuthJobData, Synchr
     async execute(ctx: JobContext, data: ExecuteValidateAuthJobData): Promise<SynchronousJobResult> {
         const timeoutInSeconds = workerSettings.getSettings().TRIGGER_TIMEOUT_SECONDS
 
-        await provisioner(ctx.log, ctx.apiClient).provision({
+        await provisioner(ctx.log).provision({
             pieces: [data.piece],
             codeSteps: [],
         })

@@ -18,7 +18,6 @@ import {
 import { trace } from '@opentelemetry/api'
 import { nanoid } from 'nanoid'
 import { io, Socket } from 'socket.io-client'
-import { pieceInstaller } from './cache/pieces/piece-installer'
 import { getApiUrl, system, WorkerSystemProp } from './config/configs'
 import { logger } from './config/logger'
 import { workerSettings } from './config/worker-settings'
@@ -56,7 +55,6 @@ export const worker = {
         socket.on('connect', async () => {
             logger.info('Connected to API server via Socket.IO')
             await fetchAndStoreSettings(socket!)
-            void warmupPiecesOnStartup(apiClient)
             void startPollingWorkers(apiClient).catch((err) => {
                 logger.error({ error: err }, 'Polling workers crashed unexpectedly')
             })
@@ -286,28 +284,6 @@ async function buildMachineInfo(): Promise<WorkerMachineHealthcheckRequest> {
     }
 }
 
-async function warmupPiecesOnStartup(apiClient: WorkerToApiContract): Promise<void> {
-    const { data: pieces, error } = await tryCatch(() => apiClient.getUsedPieces({}))
-    if (error) {
-        logger.error({ error }, 'Failed to fetch used pieces for warmup')
-        return
-    }
-    if (!pieces || pieces.length === 0) {
-        logger.info('No pieces to warm up')
-        return
-    }
-    logger.info({ count: pieces.length }, 'Starting piece cache warmup')
-    const { error: installError } = await tryCatch(() =>
-        pieceInstaller(logger, apiClient).install({ pieces, includeFilters: false }),
-    )
-    if (installError) {
-        logger.error({ error: installError }, 'Failed to install pieces during startup warmup')
-    }
-    else {
-        void tryCatch(() => apiClient.markPieceAsUsed({ pieces }))
-    }
-    logger.info({ count: pieces.length }, 'Piece cache warmup complete')
-}
 
 function buildErrorMessage(execError: Error | undefined, result: JobResult | undefined): string | undefined {
     if (execError) {
