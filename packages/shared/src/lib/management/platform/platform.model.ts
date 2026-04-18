@@ -1,7 +1,6 @@
 import { z } from 'zod'
 import { BaseModelSchema, DateOrString, Nullable } from '../../core/common/base-model'
 import { ApId } from '../../core/common/id-generator'
-import { FederatedAuthnProviderConfig, FederatedAuthnProviderConfigWithoutSensitiveData } from '../../core/federated-authn'
 
 export type PlatformId = ApId
 
@@ -63,10 +62,8 @@ export const PlatformPlan = z.object({
     maxAutoTopUpCreditsMonthly: Nullable(z.number()),
 
     environmentsEnabled: z.boolean(),
-    analyticsEnabled: z.boolean(),
     showPoweredBy: z.boolean(),
     auditLogEnabled: z.boolean(),
-    embeddingEnabled: z.boolean(),
     agentsEnabled: z.boolean(),
     aiProvidersEnabled: z.boolean(),
     managePiecesEnabled: z.boolean(),
@@ -115,25 +112,11 @@ export const Platform = z.object({
     logoIconUrl: z.string(),
     fullLogoUrl: z.string(),
     favIconUrl: z.string(),
-    /**
-    * @deprecated Use projects filter instead.
-    */
-    filteredPieceNames: z.array(z.string()),
-    /**
-    * @deprecated Use projects filter instead.
-    */
-    filteredPieceBehavior: z.nativeEnum(FilteredPieceBehavior),
-    cloudAuthEnabled: z.boolean(),
-    enforceAllowedAuthDomains: z.boolean(),
-    allowedAuthDomains: z.array(z.string()),
-    federatedAuthProviders: FederatedAuthnProviderConfig,
     emailAuthEnabled: z.boolean(),
-    pinnedPieces: z.array(z.string()),
 })
 export type Platform = z.infer<typeof Platform>
 
 export const PlatformWithoutSensitiveData = z.object({
-    federatedAuthProviders: Nullable(FederatedAuthnProviderConfigWithoutSensitiveData),
     plan: PlatformPlanLimits,
     usage: PlatformUsage.optional(),
     id: z.string(),
@@ -145,13 +128,7 @@ export const PlatformWithoutSensitiveData = z.object({
     logoIconUrl: z.string(),
     fullLogoUrl: z.string(),
     favIconUrl: z.string(),
-    filteredPieceNames: z.array(z.string()),
-    filteredPieceBehavior: z.nativeEnum(FilteredPieceBehavior),
-    cloudAuthEnabled: z.boolean(),
-    enforceAllowedAuthDomains: z.boolean(),
-    allowedAuthDomains: z.array(z.string()),
     emailAuthEnabled: z.boolean(),
-    pinnedPieces: z.array(z.string()),
 })
 export type PlatformWithoutSensitiveData = z.infer<typeof PlatformWithoutSensitiveData>
 

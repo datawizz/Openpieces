@@ -1,10 +1,8 @@
 import { z } from 'zod'
 import { SAFE_STRING_PATTERN } from '../../core/common'
-import { OptionalArrayFromQuery, OptionalBooleanFromQuery } from '../../core/common/base-model'
+import { OptionalBooleanFromQuery } from '../../core/common/base-model'
 import { ApId } from '../../core/common/id-generator'
 import { ApMultipartFile } from '../../core/common/multipart-file'
-import { FederatedAuthnProviderConfig } from '../../core/federated-authn'
-import { FilteredPieceBehavior } from './platform.model'
 
 export const Base64EncodedFile = z.object({
     base64: z.string(),
@@ -19,14 +17,7 @@ export const UpdatePlatformRequestBody = z.object({
     logoIcon: ApMultipartFile.optional(),
     fullLogo: ApMultipartFile.optional(),
     favIcon: ApMultipartFile.optional(),
-    filteredPieceNames: OptionalArrayFromQuery(z.string()),
-    filteredPieceBehavior: z.nativeEnum(FilteredPieceBehavior).optional(),
-    federatedAuthProviders: FederatedAuthnProviderConfig.optional(),
-    cloudAuthEnabled: OptionalBooleanFromQuery,
     emailAuthEnabled: OptionalBooleanFromQuery,
-    allowedAuthDomains: OptionalArrayFromQuery(z.string()),
-    enforceAllowedAuthDomains: OptionalBooleanFromQuery,
-    pinnedPieces: OptionalArrayFromQuery(z.string()),
 })
 
 export type UpdatePlatformRequestBody = z.infer<typeof UpdatePlatformRequestBody>

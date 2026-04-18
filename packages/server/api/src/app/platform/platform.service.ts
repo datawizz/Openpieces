@@ -2,9 +2,6 @@ import { ActivepiecesError,
     AiCreditsAutoTopUpState,
     apId,
     ErrorCode,
-    FederatedAuthnProviderConfig,
-    FederatedAuthnProviderConfigWithoutSensitiveData,
-    FilteredPieceBehavior,
     isNil,
     Platform,
     PlatformId,
@@ -64,13 +61,6 @@ export const platformService = (log: FastifyBaseLogger) => ({
             fullLogoUrl: fullLogoUrl ?? defaultTheme.logos.fullLogoUrl,
             favIconUrl: favIconUrl ?? defaultTheme.logos.favIconUrl,
             emailAuthEnabled: true,
-            filteredPieceNames: [],
-            enforceAllowedAuthDomains: false,
-            allowedAuthDomains: [],
-            filteredPieceBehavior: FilteredPieceBehavior.BLOCKED,
-            federatedAuthProviders: {},
-            cloudAuthEnabled: true,
-            pinnedPieces: [],
         }
 
         const savedPlatform = await platformRepo().save(newPlatform)
@@ -95,28 +85,14 @@ export const platformService = (log: FastifyBaseLogger) => ({
     },
     async update(params: UpdateParams): Promise<Platform> {
         const platform = await this.getOneOrThrow(params.id)
-        const federatedAuthProviders = {
-            ...platform.federatedAuthProviders,
-            ...(params.federatedAuthProviders ?? {}),
-        }
         const updatedPlatform: Platform = {
             ...platform,
-            federatedAuthProviders,
             ...spreadIfDefined('name', params.name),
             ...spreadIfDefined('primaryColor', params.primaryColor),
             ...spreadIfDefined('logoIconUrl', params.logoIconUrl),
             ...spreadIfDefined('fullLogoUrl', params.fullLogoUrl),
             ...spreadIfDefined('favIconUrl', params.favIconUrl),
-            ...spreadIfDefined('filteredPieceNames', params.filteredPieceNames),
-            ...spreadIfDefined('filteredPieceBehavior', params.filteredPieceBehavior),
-            ...spreadIfDefined('cloudAuthEnabled', params.cloudAuthEnabled),
             ...spreadIfDefined('emailAuthEnabled', params.emailAuthEnabled),
-            ...spreadIfDefined(
-                'enforceAllowedAuthDomains',
-                params.enforceAllowedAuthDomains,
-            ),
-            ...spreadIfDefined('allowedAuthDomains', params.allowedAuthDomains),
-            ...spreadIfDefined('pinnedPieces', params.pinnedPieces),
         }
         log.info({ platformId: params.id }, 'Platform updated')
         return platformRepo().save(updatedPlatform)
@@ -146,7 +122,6 @@ export const platformService = (log: FastifyBaseLogger) => ({
         }
         return {
             ...platform,
-            federatedAuthProviders: stripSensitiveData(platform.federatedAuthProviders),
             usage: getUsage(log, platform),
             plan: getPlan(log, platform),
         }
@@ -155,7 +130,6 @@ export const platformService = (log: FastifyBaseLogger) => ({
         const platform = await this.getOneOrThrow(id)
         return {
             ...platform,
-            federatedAuthProviders: stripSensitiveData(platform.federatedAuthProviders),
             plan: getPlan(log, platform),
         }
     },
@@ -167,7 +141,6 @@ export const platformService = (log: FastifyBaseLogger) => ({
         ])
         return {
             ...platform,
-            federatedAuthProviders: stripSensitiveData(platform.federatedAuthProviders),
             usage,
             plan,
         }
@@ -190,10 +163,8 @@ const COMMUNITY_PLAN: PlatformPlanLimits = {
     aiCreditsAutoTopUpCreditsToAdd: null,
     maxAutoTopUpCreditsMonthly: null,
     environmentsEnabled: false,
-    analyticsEnabled: false,
     showPoweredBy: false,
     auditLogEnabled: false,
-    embeddingEnabled: false,
     agentsEnabled: true,
     aiProvidersEnabled: true,
     managePiecesEnabled: true,
@@ -229,14 +200,6 @@ function getUsage(_log: FastifyBaseLogger, _platform: Platform): PlatformUsage |
 
 function getPlan(_log: FastifyBaseLogger, _platform: Platform): PlatformPlanLimits {
     return COMMUNITY_PLAN
-}
-
-function stripSensitiveData(providers: FederatedAuthnProviderConfig): FederatedAuthnProviderConfigWithoutSensitiveData {
-    return {
-        google: providers.google ? { clientId: providers.google.clientId } : null,
-        github: providers.github ? { clientId: providers.github.clientId } : null,
-        saml: providers.saml ? {} : null,
-    }
 }
 
 type AddParams = {
