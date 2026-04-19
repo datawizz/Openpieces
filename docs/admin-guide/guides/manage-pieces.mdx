@@ -4,8 +4,6 @@ description: "Control which integrations are available to your users"
 icon: "puzzle-piece"
 ---
 
-<Snippet file="enterprise-feature.mdx" />
-
 ## Overview
 
 **Pieces** are the building blocks of OpenPieces — they are integrations and connectors (like Google Sheets, Slack, OpenAI, etc.) that users can use in their automation flows.
@@ -57,32 +55,3 @@ Project-level settings can only **hide** pieces that are installed at the platfo
 </Note>
 
 
-### Install Private Pieces
-
-<Tip>
-For detailed instructions on building custom pieces, check the [Building Pieces](/build-pieces/building-pieces/overview) documentation.
-</Tip>
-
-
-If you've built a custom piece for your organization, you can upload it directly as a tarball (`.tgz`) file.
-
-<Steps>
-  <Step title="Build Your Piece">
-    Build your piece using the OpenPieces CLI:
-    ```bash
-    npm run pieces -- build --name=your-piece-name
-    ```
-    This generates a tarball in `dist/packages/pieces/your-piece-name`.
-  </Step>
-  <Step title="Navigate to Pieces Settings">
-    Go to **Platform Admin → Setup → Pieces** and click **Install Piece**.
-  </Step>
-  <Step title="Select File Upload">
-    Choose **Upload File** as the installation source.
-  </Step>
-  <Step title="Upload the Tarball">
-    Select the `.tgz` file from your build output and upload it.
-  </Step>
-</Steps>
-
-![Install Piece](/resources/screenshots/install-piece.png)

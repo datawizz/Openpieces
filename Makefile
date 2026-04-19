@@ -142,6 +142,16 @@ smoke-delay: ## Run delay/waitpoint smoke test ([URL=localhost:8080])
 smoke-memory: ## Run memory stability test (FLOW_ID=<id> [URL=localhost:8080])
 	bin/smoke-test/verify-memory.sh $(FLOW_ID) $(URL)
 
+# ── Documentation ─────────────────────────────────────
+
+.PHONY: docs
+docs: ## Start local docs preview (Mintlify)
+	cd docs && npx mintlify@latest dev
+
+.PHONY: docs-check
+docs-check: ## Check docs for broken links
+	cd docs && npx mintlify@latest broken-links
+
 # ── Cleanup ────────────────────────────────────────────
 
 .PHONY: reset

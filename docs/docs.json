@@ -224,9 +224,7 @@
                         "icon": "circle-7",
                         "pages": [
                            "build-pieces/sharing-pieces/overview",
-                           "build-pieces/sharing-pieces/contribute",
-                           "build-pieces/sharing-pieces/community",
-                           "build-pieces/sharing-pieces/private"
+                           "build-pieces/sharing-pieces/contribute"
                         ]
                      }
                   ]
@@ -259,8 +257,6 @@
                   "group": "Misc",
                   "pages": [
                      "build-pieces/misc/build-piece",
-                     "build-pieces/misc/publish-piece",
-                     "build-pieces/misc/pieces-ci-cd",
                      "build-pieces/misc/migrate-nx-to-turbo",
                      "build-pieces/misc/private-fork",
                      "build-pieces/misc/testing-pieces",
