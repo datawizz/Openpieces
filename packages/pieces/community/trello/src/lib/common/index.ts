@@ -1,5 +1,5 @@
-import { BasicAuthPropertyValue, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpRequest, HttpMethod } from '@activepieces/pieces-common';
+import { BasicAuthPropertyValue, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpRequest, HttpMethod } from '@openpieces/pieces-common';
 import { trelloAuth } from '../..';
 
 export interface WebhookInformation {

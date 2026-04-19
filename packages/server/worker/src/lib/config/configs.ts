@@ -1,4 +1,4 @@
-import { environmentMigrations } from '@activepieces/server-utils'
+import { environmentMigrations } from '@openpieces/server-utils'
 import { from } from 'env-var'
 
 const env = from(environmentMigrations.migrate())
@@ -24,17 +24,17 @@ function getSocketUrl(): { url: string, path: string } {
 }
 
 export enum WorkerSystemProp {
-    FRONTEND_URL = 'AP_FRONTEND_URL',
-    CONTAINER_TYPE = 'AP_CONTAINER_TYPE',
-    WORKER_TOKEN = 'AP_WORKER_TOKEN',
-    PORT = 'AP_PORT',
-    LOG_LEVEL = 'AP_LOG_LEVEL',
-    LOG_PRETTY = 'AP_LOG_PRETTY',
-    OTEL_ENABLED = 'AP_OTEL_ENABLED',
-    WORKER_GROUP_ID = 'AP_WORKER_GROUP_ID',
-    WORKER_CONCURRENCY = 'AP_WORKER_CONCURRENCY',
-    EXECUTION_MODE = 'AP_EXECUTION_MODE',
-    REUSE_SANDBOX = 'AP_REUSE_SANDBOX',
+    FRONTEND_URL = 'OP_FRONTEND_URL',
+    CONTAINER_TYPE = 'OP_CONTAINER_TYPE',
+    WORKER_TOKEN = 'OP_WORKER_TOKEN',
+    PORT = 'OP_PORT',
+    LOG_LEVEL = 'OP_LOG_LEVEL',
+    LOG_PRETTY = 'OP_LOG_PRETTY',
+    OTEL_ENABLED = 'OP_OTEL_ENABLED',
+    WORKER_GROUP_ID = 'OP_WORKER_GROUP_ID',
+    WORKER_CONCURRENCY = 'OP_WORKER_CONCURRENCY',
+    EXECUTION_MODE = 'OP_EXECUTION_MODE',
+    REUSE_SANDBOX = 'OP_REUSE_SANDBOX',
 }
 
 const defaultValues: Partial<Record<WorkerSystemProp, string>> = {

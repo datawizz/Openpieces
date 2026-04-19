@@ -1,4 +1,4 @@
-import { createAction, Property } from "@activepieces/pieces-framework";
+import { createAction, Property } from "@openpieces/pieces-framework";
 import { lushaAuth } from "../../..";
 
 export const searchCompanies = createAction({
@@ -67,7 +67,7 @@ export const searchCompanies = createAction({
       const response = await fetch('https://api.lusha.com/prospecting/company/search', {
         method: 'POST',
         headers: {
-          'x-app': 'activepieces',
+          'x-app': 'openpieces',
           'x-api-key': context.auth.secret_text,
           'Content-Type': 'application/json',
           'Accept': 'application/json'

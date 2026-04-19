@@ -2,7 +2,7 @@ import {
   TriggerStrategy,
   createTrigger,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { MoxieCRMEventType } from '.';
 import { moxieCRMAuth } from '../auth';
 export const moxieCRMRegisterTrigger = ({

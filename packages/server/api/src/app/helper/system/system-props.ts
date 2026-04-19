@@ -1,6 +1,6 @@
 import path from 'path'
-import { environmentMigrations } from '@activepieces/server-utils'
-import { assertNotNullOrUndefined } from '@activepieces/shared'
+import { environmentMigrations } from '@openpieces/server-utils'
+import { assertNotNullOrUndefined } from '@openpieces/shared'
 
 export type SystemProp = AppSystemProp
 
@@ -145,7 +145,7 @@ export const environmentVariables = {
     },
     getEnvironment: (prop: AppSystemProp): string | undefined => {
         const environmnetVariables = environmentMigrations.migrate()
-        return environmnetVariables['AP_' + prop]
+        return environmnetVariables['OP_' + prop]
     },
     getEnvironmentOrThrow: (prop: AppSystemProp): string => {
         const value = environmentVariables.getEnvironment(prop)
@@ -166,7 +166,7 @@ export const apVersionUtil = {
                 return cachedVersion
             }
             const response = await fetch(
-                'https://raw.githubusercontent.com/activepieces/activepieces/main/package.json',
+                'https://raw.githubusercontent.com/datawizz/openpieces/main/package.json',
                 {
                     signal: AbortSignal.timeout(5000),
                 },

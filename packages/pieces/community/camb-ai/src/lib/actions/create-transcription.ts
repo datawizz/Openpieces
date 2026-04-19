@@ -1,5 +1,5 @@
-import { createAction, Property, ApFile, DynamicPropsValue } from '@activepieces/pieces-framework';
-import { HttpMethod, httpClient, HttpMessageBody, HttpHeaders } from '@activepieces/pieces-common';
+import { createAction, Property, OpFile, DynamicPropsValue } from '@openpieces/pieces-framework';
+import { HttpMethod, httpClient, HttpMessageBody, HttpHeaders } from '@openpieces/pieces-common';
 import { cambaiAuth } from '../auth';
 import { API_BASE_URL, listSourceLanguagesDropdown, POLLING_INTERVAL_MS, LONG_MAX_POLLING_ATTEMPTS } from '../common';
 import FormData from 'form-data';
@@ -76,7 +76,7 @@ export const createTranscription = createAction({
             formData.append('media_url', media['media_url'] as string);
         } else {
             if (!media['media_file']) throw new Error("Media File is required when source is 'Upload File'.");
-            const fileData = media['media_file'] as ApFile;
+            const fileData = media['media_file'] as OpFile;
             formData.append('media_file', fileData.data, fileData.filename);
         }
         

@@ -1,6 +1,6 @@
 
-    import { createPiece, PieceAuth } from "@activepieces/pieces-framework";
-import { PieceCategory } from "@activepieces/shared";
+    import { createPiece, PieceAuth } from "@openpieces/pieces-framework";
+import { PieceCategory } from "@openpieces/shared";
 import { vidnozClient } from "./lib/common/auth";
 import { generateVideoWithAvatar } from "./lib/actions/generate-video-with-avatar";
 import { generateVideoWithTemplate } from "./lib/actions/generate-video-with-template";
@@ -43,7 +43,7 @@ export const vidnoz = createPiece({
   description: "AI video generation platform",
   auth: vidnozAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/vidnoz.png",
+  logoUrl: "/cdn/pieces/vidnoz.png",
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['onyedikaci-david'],
   actions: [generateVideoWithAvatar, generateVideoWithTemplate],

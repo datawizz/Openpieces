@@ -1,8 +1,8 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { bookedinAuth } from '../auth';
 import { BASE_URL, getBookedinHeaders, leadIdDropdown, extractApiKey } from '../common/props';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 
 export const updateLead = createAction({
   name: 'updateLead',

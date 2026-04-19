@@ -1,6 +1,6 @@
-import { Property, createAction } from '@activepieces/pieces-framework';
+import { Property, createAction } from '@openpieces/pieces-framework';
 import { closeAuth } from '../auth';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { closeApiCall } from '../common/client';
 import { customFields, statusId } from '../common/props';
 

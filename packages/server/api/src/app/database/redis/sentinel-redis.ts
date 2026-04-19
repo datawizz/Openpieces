@@ -1,5 +1,5 @@
 import fs from 'fs'
-import { assertNotNullOrUndefined, isNil } from '@activepieces/shared'
+import { assertNotNullOrUndefined, isNil } from '@openpieces/shared'
 import Redis, { RedisOptions } from 'ioredis'
 import { RedisConnectionSettings } from './types'
 

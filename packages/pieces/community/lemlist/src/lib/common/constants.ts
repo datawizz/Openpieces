@@ -1,6 +1,6 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
+import { PieceAuth } from '@openpieces/pieces-framework';
 import { lemlistApiService } from './requests';
-import { AppConnectionType } from '@activepieces/shared';
+import { AppConnectionType } from '@openpieces/shared';
 
 export const BASE_URL = 'https://api.lemlist.com/api';
 

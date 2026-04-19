@@ -8,27 +8,27 @@ import {
     PackageType,
     PieceType,
     StepLocationRelativeToParent,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { setupTestEnvironment, teardownTestEnvironment } from '../../../helpers/test-setup'
 import { createTestContext } from '../../../helpers/test-context'
 import { db } from '../../../helpers/db'
 import { createMockPieceMetadata } from '../../../helpers/mocks'
-import { apListFlowsTool } from '../../../../src/app/mcp/tools/ap-list-flows'
-import { apBuildFlowTool } from '../../../../src/app/mcp/tools/ap-build-flow'
-import { apCreateFlowTool } from '../../../../src/app/mcp/tools/ap-create-flow'
-import { apFlowStructureTool } from '../../../../src/app/mcp/tools/ap-flow-structure'
-import { apListPiecesTool } from '../../../../src/app/mcp/tools/ap-list-pieces'
-import { apAddStepTool } from '../../../../src/app/mcp/tools/ap-add-step'
-import { apUpdateStepTool } from '../../../../src/app/mcp/tools/ap-update-step'
-import { apRenameFlowTool } from '../../../../src/app/mcp/tools/ap-rename-flow'
-import { apDeleteStepTool } from '../../../../src/app/mcp/tools/ap-delete-step'
-import { apLockAndPublishTool } from '../../../../src/app/mcp/tools/ap-lock-and-publish'
-import { apAddBranchTool } from '../../../../src/app/mcp/tools/ap-add-branch'
-import { apDeleteBranchTool } from '../../../../src/app/mcp/tools/ap-delete-branch'
-import { apGetPiecePropsTool } from '../../../../src/app/mcp/tools/ap-get-piece-props'
-import { apValidateStepConfigTool } from '../../../../src/app/mcp/tools/ap-validate-step-config'
-import { apValidateFlowTool } from '../../../../src/app/mcp/tools/ap-validate-flow'
-import { apUpdateTriggerTool } from '../../../../src/app/mcp/tools/ap-update-trigger'
+import { apListFlowsTool } from '../../../../src/app/mcp/tools/op-list-flows'
+import { apBuildFlowTool } from '../../../../src/app/mcp/tools/op-build-flow'
+import { apCreateFlowTool } from '../../../../src/app/mcp/tools/op-create-flow'
+import { apFlowStructureTool } from '../../../../src/app/mcp/tools/op-flow-structure'
+import { apListPiecesTool } from '../../../../src/app/mcp/tools/op-list-pieces'
+import { apAddStepTool } from '../../../../src/app/mcp/tools/op-add-step'
+import { apUpdateStepTool } from '../../../../src/app/mcp/tools/op-update-step'
+import { apRenameFlowTool } from '../../../../src/app/mcp/tools/op-rename-flow'
+import { apDeleteStepTool } from '../../../../src/app/mcp/tools/op-delete-step'
+import { apLockAndPublishTool } from '../../../../src/app/mcp/tools/op-lock-and-publish'
+import { apAddBranchTool } from '../../../../src/app/mcp/tools/op-add-branch'
+import { apDeleteBranchTool } from '../../../../src/app/mcp/tools/op-delete-branch'
+import { apGetPiecePropsTool } from '../../../../src/app/mcp/tools/op-get-piece-props'
+import { apValidateStepConfigTool } from '../../../../src/app/mcp/tools/op-validate-step-config'
+import { apValidateFlowTool } from '../../../../src/app/mcp/tools/op-validate-flow'
+import { apUpdateTriggerTool } from '../../../../src/app/mcp/tools/op-update-trigger'
 
 let app: FastifyInstance
 let mockLog: FastifyBaseLogger
@@ -40,7 +40,7 @@ beforeAll(async () => {
     // Save a shared piece needed by PIECE-step tests. No platformId = OFFICIAL (visible to all platforms).
     // In test environment the piece cache is bypassed, so DB records are read directly.
     const gmailPiece = createMockPieceMetadata({
-        name: '@activepieces/piece-test-email',
+        name: '@openpieces/piece-test-email',
         displayName: 'Test Email',
         version: '0.1.0',
         pieceType: PieceType.OFFICIAL,
@@ -79,7 +79,7 @@ beforeAll(async () => {
     await db.save('piece_metadata', gmailPiece)
 
     const dynamicPiece = createMockPieceMetadata({
-        name: '@activepieces/piece-test-dynamic',
+        name: '@openpieces/piece-test-dynamic',
         displayName: 'Test Dynamic',
         version: '0.1.0',
         pieceType: PieceType.OFFICIAL,
@@ -130,7 +130,7 @@ async function createFlowAndGetId(mcp: McpServer, flowName: string): Promise<str
 }
 
 describe('MCP Tools integration', () => {
-    it('1. ap_list_flows — lists flows in the project', async () => {
+    it('1. op_list_flows — lists flows in the project', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
@@ -144,7 +144,7 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('Flow Beta')
     })
 
-    it('2. ap_create_flow — creates a flow and returns its ID', async () => {
+    it('2. op_create_flow — creates a flow and returns its ID', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
@@ -158,7 +158,7 @@ describe('MCP Tools integration', () => {
         expect(text(listResult)).toContain('My Test Flow')
     })
 
-    it('3. ap_flow_structure — new flow has empty unconfigured trigger', async () => {
+    it('3. op_flow_structure — new flow has empty unconfigured trigger', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
@@ -171,7 +171,7 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('unconfigured')
     })
 
-    it('4. ap_list_pieces — lists pieces matching search query', async () => {
+    it('4. op_list_pieces — lists pieces matching search query', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
@@ -181,7 +181,7 @@ describe('MCP Tools integration', () => {
         expect(text(result).toLowerCase()).toContain('test-email')
     })
 
-    it('5. ap_add_step — adds a PIECE skeleton step after trigger', async () => {
+    it('5. op_add_step — adds a PIECE skeleton step after trigger', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const flowId = await createFlowAndGetId(mcp, 'Add Step Flow')
@@ -192,7 +192,7 @@ describe('MCP Tools integration', () => {
             stepLocationRelativeToParent: StepLocationRelativeToParent.AFTER,
             stepType: FlowActionType.PIECE,
             displayName: 'Send Email',
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
         })
 
@@ -204,7 +204,7 @@ describe('MCP Tools integration', () => {
         expect(text(structure)).toContain('PIECE')
     })
 
-    it('6. ap_update_step — sets skip flag on a step', async () => {
+    it('6. op_update_step — sets skip flag on a step', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const flowId = await createFlowAndGetId(mcp, 'Update Step Flow')
@@ -215,7 +215,7 @@ describe('MCP Tools integration', () => {
             stepLocationRelativeToParent: StepLocationRelativeToParent.AFTER,
             stepType: FlowActionType.PIECE,
             displayName: 'Send Email',
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
         })
 
@@ -235,7 +235,7 @@ describe('MCP Tools integration', () => {
         expect(text(structure)).toContain('skipped')
     })
 
-    it('7. ap_rename_flow — renames a flow', async () => {
+    it('7. op_rename_flow — renames a flow', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const flowId = await createFlowAndGetId(mcp, 'Original Name')
@@ -250,7 +250,7 @@ describe('MCP Tools integration', () => {
         expect(text(structure)).toContain('Renamed Flow')
     })
 
-    it('8. ap_delete_step — removes a step from a flow', async () => {
+    it('8. op_delete_step — removes a step from a flow', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const flowId = await createFlowAndGetId(mcp, 'Delete Step Flow')
@@ -272,7 +272,7 @@ describe('MCP Tools integration', () => {
         expect(text(structure)).not.toContain('step_1')
     })
 
-    it('9. ap_lock_and_publish — fails gracefully when flow has invalid steps', async () => {
+    it('9. op_lock_and_publish — fails gracefully when flow has invalid steps', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const flowId = await createFlowAndGetId(mcp, 'Unpublishable Flow')
@@ -284,7 +284,7 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('invalid')
     })
 
-    it('10. ap_add_step + ap_add_branch + ap_delete_branch — router workflow', async () => {
+    it('10. op_add_step + op_add_branch + op_delete_branch — router workflow', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const flowId = await createFlowAndGetId(mcp, 'Router Flow')
@@ -299,7 +299,7 @@ describe('MCP Tools integration', () => {
         })
         expect(text(routerResult)).toContain('✅')
 
-        // ap_add_branch inserts before the fallback (last) branch.
+        // op_add_branch inserts before the fallback (last) branch.
         // Router has 2 branches → insert at index max(0, 2-1) = 1
         // Result: Branch 1[0], VIP Customer[1], Otherwise[2]
         const addBranchResult = await apAddBranchTool(mcp, mockLog).execute({
@@ -329,12 +329,12 @@ describe('MCP Tools integration', () => {
         expect(text(errorResult)).toContain('❌')
     })
 
-    it('11. ap_get_piece_props — returns field schemas for a piece action', async () => {
+    it('11. op_get_piece_props — returns field schemas for a piece action', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apGetPiecePropsTool(mcp, mockLog).execute({
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             actionOrTriggerName: 'send_email',
             type: 'action',
         })
@@ -345,12 +345,12 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('subject')
     })
 
-    it('12. ap_get_piece_props — returns error for non-existent piece', async () => {
+    it('12. op_get_piece_props — returns error for non-existent piece', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apGetPiecePropsTool(mcp, mockLog).execute({
-            pieceName: '@activepieces/piece-nonexistent',
+            pieceName: '@openpieces/piece-nonexistent',
             actionOrTriggerName: 'fake_action',
             type: 'action',
         })
@@ -359,7 +359,7 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('not found')
     })
 
-    it('13. ap_validate_step_config — CODE with valid source returns valid', async () => {
+    it('13. op_validate_step_config — CODE with valid source returns valid', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
@@ -372,7 +372,7 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('Valid CODE')
     })
 
-    it('14. ap_validate_step_config — CODE with empty source returns invalid', async () => {
+    it('14. op_validate_step_config — CODE with empty source returns invalid', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
@@ -384,7 +384,7 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('Invalid CODE')
     })
 
-    it('15. ap_validate_step_config — LOOP with items returns valid', async () => {
+    it('15. op_validate_step_config — LOOP with items returns valid', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
@@ -397,7 +397,7 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('Valid LOOP')
     })
 
-    it('16. ap_validate_step_config — LOOP without items returns invalid', async () => {
+    it('16. op_validate_step_config — LOOP without items returns invalid', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
@@ -409,7 +409,7 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('Invalid LOOP')
     })
 
-    it('17. ap_validate_step_config — PIECE_ACTION missing pieceName returns error', async () => {
+    it('17. op_validate_step_config — PIECE_ACTION missing pieceName returns error', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
@@ -422,7 +422,7 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('pieceName')
     })
 
-    it('18. ap_validate_flow — new flow with empty trigger has issues', async () => {
+    it('18. op_validate_flow — new flow with empty trigger has issues', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const flowId = await createFlowAndGetId(mcp, 'Validate Flow Test')
@@ -433,14 +433,14 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('not configured')
     })
 
-    it('19. ap_validate_flow — flow with configured trigger and valid CODE step is ready', async () => {
+    it('19. op_validate_flow — flow with configured trigger and valid CODE step is ready', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const flowId = await createFlowAndGetId(mcp, 'Valid Flow Test')
 
         await apUpdateTriggerTool(mcp, mockLog).execute({
             flowId,
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
             triggerName: 'new_email',
         })
@@ -468,14 +468,14 @@ describe('MCP Tools integration', () => {
         expect(text(result)).not.toContain('issue')
     })
 
-    it('20. ap_validate_flow — flow with invalid step lists it', async () => {
+    it('20. op_validate_flow — flow with invalid step lists it', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const flowId = await createFlowAndGetId(mcp, 'Invalid Step Flow')
 
         await apUpdateTriggerTool(mcp, mockLog).execute({
             flowId,
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
             triggerName: 'new_email',
         })
@@ -486,7 +486,7 @@ describe('MCP Tools integration', () => {
             stepLocationRelativeToParent: StepLocationRelativeToParent.AFTER,
             stepType: FlowActionType.PIECE,
             displayName: 'Unconfigured Piece',
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
         })
 
@@ -499,14 +499,14 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('1 invalid')
     })
 
-    it('21. ap_validate_flow — detects empty router branches', async () => {
+    it('21. op_validate_flow — detects empty router branches', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const flowId = await createFlowAndGetId(mcp, 'Router Validate Flow')
 
         await apUpdateTriggerTool(mcp, mockLog).execute({
             flowId,
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
             triggerName: 'new_email',
         })
@@ -527,12 +527,12 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('empty branch')
     })
 
-    it('22. ap_get_piece_props — without auth returns note for dropdown fields', async () => {
+    it('22. op_get_piece_props — without auth returns note for dropdown fields', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apGetPiecePropsTool(mcp, mockLog).execute({
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             actionOrTriggerName: 'send_email',
             type: 'action',
         })
@@ -543,12 +543,12 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('Dynamic dropdown')
     })
 
-    it('23. ap_get_piece_props — schema includes all fields regardless of auth', async () => {
+    it('23. op_get_piece_props — schema includes all fields regardless of auth', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apGetPiecePropsTool(mcp, mockLog).execute({
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             actionOrTriggerName: 'send_email',
             type: 'action',
         })
@@ -560,12 +560,12 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('subject')
     })
 
-    it('24. ap_get_piece_props — with auth on piece with no dropdowns returns clean schema', async () => {
+    it('24. op_get_piece_props — with auth on piece with no dropdowns returns clean schema', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apGetPiecePropsTool(mcp, mockLog).execute({
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             actionOrTriggerName: 'new_email',
             type: 'trigger',
             auth: 'fake-connection-id',
@@ -576,12 +576,12 @@ describe('MCP Tools integration', () => {
         expect(text(result)).not.toContain('Dynamic dropdown')
     })
 
-    it('25. ap_get_piece_props — with auth and invalid piece returns error before resolution', async () => {
+    it('25. op_get_piece_props — with auth and invalid piece returns error before resolution', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apGetPiecePropsTool(mcp, mockLog).execute({
-            pieceName: '@activepieces/piece-nonexistent',
+            pieceName: '@openpieces/piece-nonexistent',
             actionOrTriggerName: 'fake_action',
             type: 'action',
             auth: 'some-connection',
@@ -591,12 +591,12 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('not found')
     })
 
-    it('26. ap_get_piece_props — with auth and invalid action returns error with available list', async () => {
+    it('26. op_get_piece_props — with auth and invalid action returns error with available list', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apGetPiecePropsTool(mcp, mockLog).execute({
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             actionOrTriggerName: 'nonexistent_action',
             type: 'action',
             auth: 'some-connection',
@@ -607,12 +607,12 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('send_email')
     })
 
-    it('27. ap_get_piece_props — static fields always present regardless of auth parameter', async () => {
+    it('27. op_get_piece_props — static fields always present regardless of auth parameter', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apGetPiecePropsTool(mcp, mockLog).execute({
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             actionOrTriggerName: 'send_email',
             type: 'action',
         })
@@ -624,7 +624,7 @@ describe('MCP Tools integration', () => {
 
     // ── Fix 1: Step output reference format ───────────────────────────
 
-    it('28. ap_flow_structure — reference hint uses {{stepName.field}} without .output.', async () => {
+    it('28. op_flow_structure — reference hint uses {{stepName.field}} without .output.', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const flowId = await createFlowAndGetId(mcp, 'Reference Format Test')
@@ -637,7 +637,7 @@ describe('MCP Tools integration', () => {
         expect(output).not.toContain('{{trigger.output.')
     })
 
-    it('29. ap_update_step — input description uses {{stepName.field}} not {{stepName.output.field}}', async () => {
+    it('29. op_update_step — input description uses {{stepName.field}} not {{stepName.output.field}}', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const tool = apUpdateStepTool(mcp, mockLog)
@@ -647,7 +647,7 @@ describe('MCP Tools integration', () => {
         expect(inputDesc).not.toContain('{{stepName.output.field}}')
     })
 
-    it('30. ap_update_trigger — input description uses {{stepName.field}} not {{stepName.output.field}}', async () => {
+    it('30. op_update_trigger — input description uses {{stepName.field}} not {{stepName.output.field}}', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const tool = apUpdateTriggerTool(mcp, mockLog)
@@ -664,7 +664,7 @@ describe('MCP Tools integration', () => {
 
         await apUpdateTriggerTool(mcp, mockLog).execute({
             flowId,
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
             triggerName: 'new_email',
         })
@@ -693,14 +693,14 @@ describe('MCP Tools integration', () => {
 
     // ── Fix 2: Sample data preservation on trigger updates ────────────
 
-    it('31. ap_update_trigger — partial update preserves existing input when same trigger', async () => {
+    it('31. op_update_trigger — partial update preserves existing input when same trigger', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const flowId = await createFlowAndGetId(mcp, 'Trigger Merge Test')
 
         await apUpdateTriggerTool(mcp, mockLog).execute({
             flowId,
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
             triggerName: 'new_email',
         })
@@ -710,7 +710,7 @@ describe('MCP Tools integration', () => {
 
         const renameResult = await apUpdateTriggerTool(mcp, mockLog).execute({
             flowId,
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
             triggerName: 'new_email',
             displayName: 'Renamed Trigger',
@@ -722,14 +722,14 @@ describe('MCP Tools integration', () => {
         expect(text(validAfterRename)).toContain('✅')
     })
 
-    it('32. ap_update_trigger — switching to different triggerName discards old input', async () => {
+    it('32. op_update_trigger — switching to different triggerName discards old input', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const flowId = await createFlowAndGetId(mcp, 'Trigger Switch Test')
 
         await apUpdateTriggerTool(mcp, mockLog).execute({
             flowId,
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
             triggerName: 'new_email',
             input: { customField: 'should-be-discarded' },
@@ -737,7 +737,7 @@ describe('MCP Tools integration', () => {
 
         const switchResult = await apUpdateTriggerTool(mcp, mockLog).execute({
             flowId,
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
             triggerName: 'new_attachment',
         })
@@ -748,21 +748,21 @@ describe('MCP Tools integration', () => {
         expect(text(structure)).not.toContain('new_email')
     })
 
-    it('33. ap_update_trigger — additive input merge: new fields added without overwriting existing', async () => {
+    it('33. op_update_trigger — additive input merge: new fields added without overwriting existing', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const flowId = await createFlowAndGetId(mcp, 'Additive Merge Test')
 
         await apUpdateTriggerTool(mcp, mockLog).execute({
             flowId,
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
             triggerName: 'new_email',
         })
 
         const addFieldResult = await apUpdateTriggerTool(mcp, mockLog).execute({
             flowId,
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
             triggerName: 'new_email',
             input: { extraField: 'value' },
@@ -775,12 +775,12 @@ describe('MCP Tools integration', () => {
 
     // ── Fix 3: Dynamic property resolution ────────────────────────────
 
-    it('34. ap_get_piece_props — DYNAMIC properties show note when refreshers not provided', async () => {
+    it('34. op_get_piece_props — DYNAMIC properties show note when refreshers not provided', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apGetPiecePropsTool(mcp, mockLog).execute({
-            pieceName: '@activepieces/piece-test-dynamic',
+            pieceName: '@openpieces/piece-test-dynamic',
             actionOrTriggerName: 'test_action',
             type: 'action',
         })
@@ -788,16 +788,16 @@ describe('MCP Tools integration', () => {
         const output = text(result)
         expect(output).toContain('✅')
         expect(output).toContain('DYNAMIC')
-        expect(output).toContain('ap_get_piece_props')
+        expect(output).toContain('op_get_piece_props')
         expect(output).not.toContain('dynamicFields')
     })
 
-    it('35. ap_get_piece_props — input parameter is accepted without error', async () => {
+    it('35. op_get_piece_props — input parameter is accepted without error', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apGetPiecePropsTool(mcp, mockLog).execute({
-            pieceName: '@activepieces/piece-test-dynamic',
+            pieceName: '@openpieces/piece-test-dynamic',
             actionOrTriggerName: 'test_action',
             type: 'action',
             input: { unrelated_key: 'value' },
@@ -807,13 +807,13 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('test_action')
     })
 
-    it('36. ap_delete_step — description warns about sample data loss', async () => {
+    it('36. op_delete_step — description warns about sample data loss', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
         const tool = apDeleteStepTool(mcp, mockLog)
 
         expect(tool.description).toContain('sample data')
-        expect(tool.description).toContain('ap_update_step')
+        expect(tool.description).toContain('op_update_step')
     })
 
     // ── Real-world agent scenarios (from MCP comparison report) ───────
@@ -825,7 +825,7 @@ describe('MCP Tools integration', () => {
 
         await apUpdateTriggerTool(mcp, mockLog).execute({
             flowId,
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
             triggerName: 'new_email',
         })
@@ -857,7 +857,7 @@ describe('MCP Tools integration', () => {
 
         await apUpdateTriggerTool(mcp, mockLog).execute({
             flowId,
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
             triggerName: 'new_email',
         })
@@ -918,7 +918,7 @@ describe('MCP Tools integration', () => {
 
         await apUpdateTriggerTool(mcp, mockLog).execute({
             flowId,
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
             triggerName: 'new_email',
         })
@@ -1002,7 +1002,7 @@ describe('MCP Tools integration', () => {
 
         await apUpdateTriggerTool(mcp, mockLog).execute({
             flowId,
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
             triggerName: 'new_email',
         })
@@ -1033,12 +1033,12 @@ describe('MCP Tools integration', () => {
         expect(text(structure)).not.toContain('unconfigured')
     })
 
-    it('41. ap_get_piece_props — schema introspection returns field keys, types, and required status', async () => {
+    it('41. op_get_piece_props — schema introspection returns field keys, types, and required status', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apGetPiecePropsTool(mcp, mockLog).execute({
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             actionOrTriggerName: 'send_email',
             type: 'action',
         })
@@ -1053,13 +1053,13 @@ describe('MCP Tools integration', () => {
         expect(output).toContain('"required": false')
     })
 
-    it('42. ap_validate_step_config — PIECE action with missing required fields returns specific field names', async () => {
+    it('42. op_validate_step_config — PIECE action with missing required fields returns specific field names', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apValidateStepConfigTool(mcp, mockLog).execute({
             stepType: 'PIECE_ACTION',
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             actionName: 'send_email',
             input: {},
         })
@@ -1069,7 +1069,7 @@ describe('MCP Tools integration', () => {
         expect(output).toContain('subject')
     })
 
-    it('43. ap_list_flows — returns success response', async () => {
+    it('43. op_list_flows — returns success response', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
@@ -1084,7 +1084,7 @@ describe('MCP Tools integration', () => {
 
         await apUpdateTriggerTool(mcp, mockLog).execute({
             flowId,
-            pieceName: '@activepieces/piece-test-email',
+            pieceName: '@openpieces/piece-test-email',
             pieceVersion: '~0.1.0',
             triggerName: 'new_email',
         })
@@ -1092,7 +1092,7 @@ describe('MCP Tools integration', () => {
         for (let i = 0; i < 5; i++) {
             await apUpdateTriggerTool(mcp, mockLog).execute({
                 flowId,
-                pieceName: '@activepieces/piece-test-email',
+                pieceName: '@openpieces/piece-test-email',
                 pieceVersion: '~0.1.0',
                 triggerName: 'new_email',
                 displayName: `Attempt ${i + 1}`,
@@ -1107,16 +1107,16 @@ describe('MCP Tools integration', () => {
         expect(text(structure)).toContain('configured')
     })
 
-    // ── ap_build_flow — batch flow creation ──────────────────────────
+    // ── op_build_flow — batch flow creation ──────────────────────────
 
-    it('45. ap_build_flow — creates trigger + CODE step, all valid', async () => {
+    it('45. op_build_flow — creates trigger + CODE step, all valid', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apBuildFlowTool(mcp, mockLog).execute({
             flowName: 'Build Test 1',
             trigger: {
-                pieceName: '@activepieces/piece-test-email',
+                pieceName: '@openpieces/piece-test-email',
                 pieceVersion: '~0.1.0',
                 triggerName: 'new_email',
             },
@@ -1135,14 +1135,14 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('all valid')
     })
 
-    it('46. ap_build_flow — creates trigger + multiple steps in correct order', async () => {
+    it('46. op_build_flow — creates trigger + multiple steps in correct order', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apBuildFlowTool(mcp, mockLog).execute({
             flowName: 'Build Test 2',
             trigger: {
-                pieceName: '@activepieces/piece-test-email',
+                pieceName: '@openpieces/piece-test-email',
                 pieceVersion: '~0.1.0',
                 triggerName: 'new_email',
             },
@@ -1183,14 +1183,14 @@ describe('MCP Tools integration', () => {
         expect(output).toContain('step_3')
     })
 
-    it('47. ap_build_flow — partial success: invalid steps reported', async () => {
+    it('47. op_build_flow — partial success: invalid steps reported', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apBuildFlowTool(mcp, mockLog).execute({
             flowName: 'Build Test Partial',
             trigger: {
-                pieceName: '@activepieces/piece-test-email',
+                pieceName: '@openpieces/piece-test-email',
                 pieceVersion: '~0.1.0',
                 triggerName: 'new_email',
             },
@@ -1204,7 +1204,7 @@ describe('MCP Tools integration', () => {
                 {
                     type: FlowActionType.PIECE,
                     displayName: 'Invalid Piece',
-                    pieceName: '@activepieces/piece-test-email',
+                    pieceName: '@openpieces/piece-test-email',
                     pieceVersion: '~0.1.0',
                 },
             ],
@@ -1215,14 +1215,14 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('invalid')
     })
 
-    it('48. ap_build_flow — empty steps array creates trigger-only flow', async () => {
+    it('48. op_build_flow — empty steps array creates trigger-only flow', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apBuildFlowTool(mcp, mockLog).execute({
             flowName: 'Build Test Empty',
             trigger: {
-                pieceName: '@activepieces/piece-test-email',
+                pieceName: '@openpieces/piece-test-email',
                 pieceVersion: '~0.1.0',
                 triggerName: 'new_email',
             },
@@ -1233,14 +1233,14 @@ describe('MCP Tools integration', () => {
         expect(text(result)).toContain('1 step')
     })
 
-    it('49. ap_build_flow — flow can be validated and published after creation', async () => {
+    it('49. op_build_flow — flow can be validated and published after creation', async () => {
         const ctx = await createTestContext(app)
         const mcp = makeMcp(ctx.project.id)
 
         const result = await apBuildFlowTool(mcp, mockLog).execute({
             flowName: 'Build Test Lifecycle',
             trigger: {
-                pieceName: '@activepieces/piece-test-email',
+                pieceName: '@openpieces/piece-test-email',
                 pieceVersion: '~0.1.0',
                 triggerName: 'new_email',
             },

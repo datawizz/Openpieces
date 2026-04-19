@@ -2,17 +2,17 @@ import {
   DedupeStrategy,
   Polling,
   pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
   createTrigger,
   TriggerStrategy,
   AppConnectionValueForAuthProperty,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import dayjs from 'dayjs';
 import { getNotionToken, NotionAuthValue, notionCommon } from '../common';
 import { Client } from '@notionhq/client';
 import { notionAuth } from '../auth';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 
 export const newDatabaseItem = createTrigger({
   auth: notionAuth,

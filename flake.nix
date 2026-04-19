@@ -1,5 +1,5 @@
 {
-  description = "Activepieces development environment";
+  description = "Openpieces development environment";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -44,7 +44,7 @@
           ];
 
           shellHook = ''
-            echo "Activepieces dev environment"
+            echo "Openpieces dev environment"
             echo "Node: $(node --version)"
             echo "pnpm: $(pnpm --version)"
             export LANG=en_US.UTF-8

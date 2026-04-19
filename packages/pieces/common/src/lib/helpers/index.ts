@@ -9,8 +9,8 @@ import {
   FilesService,
   AppConnectionValueForAuthProperty,
   ExtractPieceAuthPropertyTypeForMethods,
-  ApFile,
-} from '@activepieces/pieces-framework';
+  OpFile,
+} from '@openpieces/pieces-framework';
 import {
   HttpError,
   HttpHeaders,
@@ -19,7 +19,7 @@ import {
   QueryParams,
   httpClient,
 } from '../http';
-import { assertNotNullOrUndefined, isEmpty, isNil } from '@activepieces/shared';
+import { assertNotNullOrUndefined, isEmpty, isNil } from '@openpieces/shared';
 import fs from 'fs';
 import mime from 'mime-types';
 import FormData from 'form-data';
@@ -338,7 +338,7 @@ i.e ${getBaseUrlForDescription(baseUrl, auth)}/resource or /resource`,
               fieldName: string;
               fieldType: 'text' | 'file';
               textFieldValue?: string;
-              fileFieldValue?: ApFile;
+              fileFieldValue?: OpFile;
             }>;
 
             const formData = new FormData();

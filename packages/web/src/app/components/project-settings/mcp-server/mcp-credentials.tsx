@@ -1,4 +1,4 @@
-import { ApFlagId } from '@activepieces/shared';
+import { OpFlagId } from '@openpieces/shared';
 import { t } from 'i18next';
 
 import { CopyButton } from '@/components/custom/clipboard/copy-button';
@@ -6,12 +6,12 @@ import { CollapsibleJson } from '@/components/custom/collapsible-json';
 import { flagsHooks } from '@/hooks/flags-hooks';
 
 export function McpCredentials() {
-  const { data: publicUrl } = flagsHooks.useFlag<string>(ApFlagId.PUBLIC_URL);
+  const { data: publicUrl } = flagsHooks.useFlag<string>(OpFlagId.PUBLIC_URL);
   const serverUrl = `${(publicUrl ?? '').replace(/\/$/, '')}/mcp`;
 
   const jsonConfiguration = {
     mcpServers: {
-      activepieces: {
+      openpieces: {
         url: serverUrl,
       },
     },

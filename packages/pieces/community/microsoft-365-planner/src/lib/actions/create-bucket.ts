@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { microsoft365PlannerAuth, microsoft365PlannerCommon } from '../common';
 import { OrderHintProperty, PlanDropdown } from '../common/properties';
 

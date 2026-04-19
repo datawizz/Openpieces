@@ -1,4 +1,4 @@
-import { isNil, UserWithBadges } from '@activepieces/shared';
+import { isNil, UserWithBadges } from '@openpieces/shared';
 import {
   QueryClient,
   useMutation,

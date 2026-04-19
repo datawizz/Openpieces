@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { addTargetAccountAction } from './lib/actions/add-target-account';
 import { removeTargetAccountAction } from './lib/actions/remove-target-account';
 import { newHighIntentVisitTrigger } from './lib/triggers/new-high-intent-visit';
@@ -9,7 +9,7 @@ export const digitalPilot = createPiece({
   displayName: 'DigitalPilot',
   auth: digitalPilotAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/digital-pilot.png',
+  logoUrl: '/cdn/pieces/digital-pilot.png',
   authors: ["onyedikachi-david"],
   actions: [addTargetAccountAction, removeTargetAccountAction],
   triggers: [newHighIntentVisitTrigger, newTargetAccountVisitTrigger],

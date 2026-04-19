@@ -7,11 +7,11 @@ source "$SCRIPT_DIR/setup.sh"
 npx turbo run build \
   --filter=web \
   --filter=api \
-  --filter=@activepieces/engine \
-  --filter=@activepieces/piece-http \
-  --filter=@activepieces/piece-data-mapper \
-  --filter=@activepieces/piece-approval \
-  --filter=@activepieces/piece-webhook
+  --filter=@openpieces/engine \
+  --filter=@openpieces/piece-http \
+  --filter=@openpieces/piece-data-mapper \
+  --filter=@openpieces/piece-approval \
+  --filter=@openpieces/piece-webhook
 
 # Build additional piece filters if provided via env
 if [ -n "${PIECE_FILTERS:-}" ]; then

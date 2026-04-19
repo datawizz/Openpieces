@@ -1,5 +1,5 @@
-import { createTrigger, Property, TriggerStrategy, OAuth2PropertyValue } from "@activepieces/pieces-framework";
-import { httpClient, HttpMethod } from "@activepieces/pieces-common";
+import { createTrigger, Property, TriggerStrategy, OAuth2PropertyValue } from "@openpieces/pieces-framework";
+import { httpClient, HttpMethod } from "@openpieces/pieces-common";
 import { netlifyAuth } from "../common/auth";
 
 export const newDeployStarted = createTrigger({

@@ -1,4 +1,4 @@
-import { isNil, PrincipalType } from '@activepieces/shared'
+import { isNil, PrincipalType } from '@openpieces/shared'
 import { FastifyRequest } from 'fastify'
 import { AuthorizationRouteSecurity } from '../../authorization/authorization'
 import { AuthorizationType, ProjectResourceType, RouteKind } from '../../authorization/common'

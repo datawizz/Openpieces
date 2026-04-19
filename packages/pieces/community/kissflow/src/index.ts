@@ -1,7 +1,7 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 import { kissflowAuth, KissflowAuth } from './auth';
 import { downloadAttachmentFromFormField } from './lib/actions/download-attachment-from-form-field';
 
@@ -11,7 +11,7 @@ export const kissflow = createPiece({
   categories: [PieceCategory.PRODUCTIVITY],
   auth: kissflowAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/kissflow.png',
+  logoUrl: '/cdn/pieces/kissflow.png',
   authors: ['danielpoonwj'],
   actions: [
     downloadAttachmentFromFormField,

@@ -1,9 +1,9 @@
-import { createAction } from '@activepieces/pieces-framework';
+import { createAction } from '@openpieces/pieces-framework';
 import { helpScoutApiRequest } from '../common/api';
 import { helpScoutAuth } from '../common/auth';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { customerIdDropdown, customerProperties } from '../common/props';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import { HttpStatusCode } from 'axios';
 
 export const updateCustomerProperties = createAction({

@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { linearAuth } from '../..';
 import { makeClient } from '../common/client';
 import { props } from '../common/props';
@@ -65,7 +65,7 @@ export const linearNewIssue = createTrigger({
   async onEnable(context) {
     const client = makeClient(context.auth);
     const webhook = await client.createWebhook({
-      label: 'ActivePieces New Issue',
+      label: 'OpenPieces New Issue',
       url: context.webhookUrl,
       teamId: context.propsValue['team_id'],
       resourceTypes: ['Issue'],

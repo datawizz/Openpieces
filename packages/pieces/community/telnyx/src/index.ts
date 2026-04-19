@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { telnyxAuth } from './lib/auth';
 import { sendSmsAction } from './lib/actions/send-sms';
 import { makeCallAction } from './lib/actions/make-call';
@@ -11,7 +11,7 @@ export const telnyx = createPiece({
   description:
     'Telecom API platform for SMS messaging, voice calls, and messaging webhooks.',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/telnyx.png',
+  logoUrl: '/cdn/pieces/telnyx.png',
   categories: [PieceCategory.COMMUNICATION, PieceCategory.DEVELOPER_TOOLS],
   auth: telnyxAuth,
   authors: ['Harmatta', 'sanket-a11y'],

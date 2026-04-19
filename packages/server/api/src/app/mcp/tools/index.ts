@@ -1,84 +1,84 @@
-import { McpServer, McpToolDefinition } from '@activepieces/shared'
+import { McpServer, McpToolDefinition } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
-import { apAddBranchTool } from './ap-add-branch'
-import { apAddStepTool } from './ap-add-step'
-import { apBuildFlowTool } from './ap-build-flow'
-import { apChangeFlowStatusTool } from './ap-change-flow-status'
-import { apCreateFlowTool } from './ap-create-flow'
-import { apCreateTableTool } from './ap-create-table'
-import { apDeleteBranchTool } from './ap-delete-branch'
-import { apDeleteRecordsTool } from './ap-delete-records'
-import { apDeleteStepTool } from './ap-delete-step'
-import { apDeleteTableTool } from './ap-delete-table'
-import { apFindRecordsTool } from './ap-find-records'
-import { apFlowStructureTool } from './ap-flow-structure'
-import { apGetPiecePropsTool } from './ap-get-piece-props'
-import { apGetRunTool } from './ap-get-run'
-import { apInsertRecordsTool } from './ap-insert-records'
-import { apListAiModelsTool } from './ap-list-ai-models'
-import { apListConnectionsTool } from './ap-list-connections'
-import { apListFlowsTool } from './ap-list-flows'
-import { apListPiecesTool } from './ap-list-pieces'
-import { apListRunsTool } from './ap-list-runs'
-import { apListTablesTool } from './ap-list-tables'
-import { apLockAndPublishTool } from './ap-lock-and-publish'
-import { apManageFieldsTool } from './ap-manage-fields'
-import { apManageNotesTool } from './ap-manage-notes'
-import { apRenameFlowTool } from './ap-rename-flow'
-import { apRetryRunTool } from './ap-retry-run'
-import { apSetupGuideTool } from './ap-setup-guide'
-import { apTestFlowTool } from './ap-test-flow'
-import { apTestStepTool } from './ap-test-step'
-import { apUpdateRecordTool } from './ap-update-record'
-import { apUpdateStepTool } from './ap-update-step'
-import { apUpdateTriggerTool } from './ap-update-trigger'
-import { apValidateFlowTool } from './ap-validate-flow'
-import { apValidateStepConfigTool } from './ap-validate-step-config'
+import { apAddBranchTool } from './op-add-branch'
+import { apAddStepTool } from './op-add-step'
+import { apBuildFlowTool } from './op-build-flow'
+import { apChangeFlowStatusTool } from './op-change-flow-status'
+import { apCreateFlowTool } from './op-create-flow'
+import { apCreateTableTool } from './op-create-table'
+import { apDeleteBranchTool } from './op-delete-branch'
+import { apDeleteRecordsTool } from './op-delete-records'
+import { apDeleteStepTool } from './op-delete-step'
+import { apDeleteTableTool } from './op-delete-table'
+import { apFindRecordsTool } from './op-find-records'
+import { apFlowStructureTool } from './op-flow-structure'
+import { apGetPiecePropsTool } from './op-get-piece-props'
+import { apGetRunTool } from './op-get-run'
+import { apInsertRecordsTool } from './op-insert-records'
+import { apListAiModelsTool } from './op-list-ai-models'
+import { apListConnectionsTool } from './op-list-connections'
+import { apListFlowsTool } from './op-list-flows'
+import { apListPiecesTool } from './op-list-pieces'
+import { apListRunsTool } from './op-list-runs'
+import { apListTablesTool } from './op-list-tables'
+import { apLockAndPublishTool } from './op-lock-and-publish'
+import { apManageFieldsTool } from './op-manage-fields'
+import { apManageNotesTool } from './op-manage-notes'
+import { apRenameFlowTool } from './op-rename-flow'
+import { apRetryRunTool } from './op-retry-run'
+import { apSetupGuideTool } from './op-setup-guide'
+import { apTestFlowTool } from './op-test-flow'
+import { apTestStepTool } from './op-test-step'
+import { apUpdateRecordTool } from './op-update-record'
+import { apUpdateStepTool } from './op-update-step'
+import { apUpdateTriggerTool } from './op-update-trigger'
+import { apValidateFlowTool } from './op-validate-flow'
+import { apValidateStepConfigTool } from './op-validate-step-config'
 
 export const LOCKED_TOOL_NAMES: string[] = [
-    'ap_list_flows',
-    'ap_flow_structure',
-    'ap_validate_flow',
-    'ap_list_pieces',
-    'ap_get_piece_props',
-    'ap_validate_step_config',
-    'ap_list_connections',
-    'ap_list_ai_models',
-    'ap_list_tables',
-    'ap_find_records',
-    'ap_list_runs',
-    'ap_get_run',
-    'ap_setup_guide',
+    'op_list_flows',
+    'op_flow_structure',
+    'op_validate_flow',
+    'op_list_pieces',
+    'op_get_piece_props',
+    'op_validate_step_config',
+    'op_list_connections',
+    'op_list_ai_models',
+    'op_list_tables',
+    'op_find_records',
+    'op_list_runs',
+    'op_get_run',
+    'op_setup_guide',
 ]
 
 // NOTE: Keep this list in sync with TOOL_CATEGORIES in
 // packages/web/src/app/components/project-settings/mcp-server/utils/mcp-tools-metadata.ts
 // Any tool added here must also be added there so it appears in the UI settings panel.
 export const ALL_CONTROLLABLE_TOOL_NAMES: string[] = [
-    'ap_build_flow',
-    'ap_create_flow',
-    'ap_rename_flow',
-    'ap_update_trigger',
-    'ap_add_step',
-    'ap_update_step',
-    'ap_delete_step',
-    'ap_add_branch',
-    'ap_delete_branch',
-    'ap_lock_and_publish',
-    'ap_change_flow_status',
-    'ap_manage_notes',
-    'ap_create_table',
-    'ap_delete_table',
-    'ap_manage_fields',
-    'ap_insert_records',
-    'ap_update_record',
-    'ap_delete_records',
-    'ap_test_flow',
-    'ap_test_step',
-    'ap_retry_run',
+    'op_build_flow',
+    'op_create_flow',
+    'op_rename_flow',
+    'op_update_trigger',
+    'op_add_step',
+    'op_update_step',
+    'op_delete_step',
+    'op_add_branch',
+    'op_delete_branch',
+    'op_lock_and_publish',
+    'op_change_flow_status',
+    'op_manage_notes',
+    'op_create_table',
+    'op_delete_table',
+    'op_manage_fields',
+    'op_insert_records',
+    'op_update_record',
+    'op_delete_records',
+    'op_test_flow',
+    'op_test_step',
+    'op_retry_run',
 ]
 
-export const activepiecesTools = (mcp: McpServer, log: FastifyBaseLogger): McpToolDefinition[] => [
+export const openpiecesTools = (mcp: McpServer, log: FastifyBaseLogger): McpToolDefinition[] => [
     apBuildFlowTool(mcp, log),
     apCreateFlowTool(mcp, log),
     apRenameFlowTool(mcp, log),

@@ -2,13 +2,13 @@ import {
   Property,
   DynamicPropsValue,
   createAction,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   AuthenticationType,
   httpClient,
   HttpMethod,
   HttpRequest,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { bannerbearAuth } from '../auth';
 
 export const bannerbearCreateImageAction = createAction({

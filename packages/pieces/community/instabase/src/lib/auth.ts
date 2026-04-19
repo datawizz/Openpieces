@@ -1,5 +1,5 @@
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
-import { AuthenticationType, httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
+import { AuthenticationType, httpClient, HttpMethod } from '@openpieces/pieces-common';
 
 const markdown = `
 ## Instabase AI Hub Connection Setup

@@ -1,6 +1,6 @@
-import { PauseType, Project } from '@activepieces/shared'
+import { PauseType, Project } from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
-import { ApIdSchema, BaseColumnSchemaPart } from '../../../database/database-common'
+import { OpIdSchema, BaseColumnSchemaPart } from '../../../database/database-common'
 import { Waitpoint, WaitpointStatus, WaitpointVersionEnum } from './waitpoint-types'
 
 type WaitpointSchema = Waitpoint & {
@@ -12,11 +12,11 @@ export const WaitpointEntity = new EntitySchema<WaitpointSchema>({
     columns: {
         ...BaseColumnSchemaPart,
         flowRunId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: false,
         },
         projectId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: false,
         },
         type: {

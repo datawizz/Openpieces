@@ -1,7 +1,7 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { kudosityAuth } from '../common/auth';
 import { makeRequest } from '../common/client';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 
 export const getSmsInfo = createAction({
   auth: kudosityAuth,

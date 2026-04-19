@@ -1,9 +1,9 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import {
   HttpRequest,
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { discordAuth } from '../auth';
 import { discordCommon } from '../common';
 import { Channel } from '../common/models';

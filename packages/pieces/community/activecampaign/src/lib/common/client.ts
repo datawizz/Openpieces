@@ -4,7 +4,7 @@ import {
 	QueryParams,
 	httpClient,
 	HttpRequest,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
 	AccountCustomFieldsResponse,
 	ContactCustomFieldsResponse,

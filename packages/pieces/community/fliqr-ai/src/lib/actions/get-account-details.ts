@@ -1,11 +1,11 @@
-import { createAction } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createAction } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { fliqrAuth } from '../auth';
 import { fliqrConfig } from '../common/models';
 
 
 export const getFliqrAccountDetails = createAction({
-  // auth: check https://www.activepieces.com/docs/developers/piece-reference/authentication,
+  // auth: check https://www.openpieces.com/docs/developers/piece-reference/authentication,
   name: 'get_fliqr_account_details',
   auth: fliqrAuth,
   displayName: 'Get Business Account details',

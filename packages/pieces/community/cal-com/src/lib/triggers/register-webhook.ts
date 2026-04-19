@@ -3,12 +3,12 @@ import {
   Trigger,
   TriggerStrategy,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   httpClient,
   HttpRequest,
   HttpMethod,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { calcomAuth } from '../..';
 
 export const registerWebhooks = ({

@@ -1,4 +1,4 @@
-import { ApFile } from '@activepieces/pieces-framework';
+import { OpFile } from '@openpieces/pieces-framework';
 
 // Common Types
 export interface AuthenticationParams {
@@ -293,7 +293,7 @@ export interface CreateDocumentResponse {
 
 export interface CreateDocumentFromFileParams extends AuthenticationParams {
   parserId: number;
-  file: ApFile;
+  file: OpFile;
 }
 
 export interface CreateDocumentFromFileResponse {

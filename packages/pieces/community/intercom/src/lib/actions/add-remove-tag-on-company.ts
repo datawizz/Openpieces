@@ -1,5 +1,5 @@
 import { intercomAuth } from '../auth';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { companyIdProp } from '../common/props';
 import { intercomClient } from '../common';
 

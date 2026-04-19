@@ -4,13 +4,13 @@ import {
 	Polling,
 	QueryParams,
 	pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
 	AppConnectionValueForAuthProperty,
 	PiecePropValueSchema,
 	TriggerStrategy,
 	createTrigger,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { zohoMailApiCall } from '../common';
 import { zohoMailAuth } from '../common/auth';
 import { accountId, folderId } from '../common/props';

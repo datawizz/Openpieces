@@ -1,14 +1,14 @@
 import {
   createAction,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   HttpRequest,
   HttpMethod,
   AuthenticationType,
   httpClient,
   QueryParams,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { googleContactsCommon } from '../common';
 import { googleContactsAuth } from '../auth';
 

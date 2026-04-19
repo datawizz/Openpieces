@@ -1,7 +1,7 @@
-import { createAction } from '@activepieces/pieces-framework';
-import { propsValidation, httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createAction } from '@openpieces/pieces-framework';
+import { propsValidation, httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { cloudconvertAuth, CloudConvertClient, downloadFileSchema } from '../common';
-import { Property } from '@activepieces/pieces-framework';
+import { Property } from '@openpieces/pieces-framework';
 
 const downloadFileProps = () => ({
   task_id: Property.ShortText({
@@ -26,7 +26,7 @@ const downloadFileProps = () => ({
   }),
   store_file: Property.Checkbox({
     displayName: 'Store File',
-    description: 'Download and store the output files in Activepieces',
+    description: 'Download and store the output files in OpenPieces',
     required: false,
     defaultValue: true,
   }),

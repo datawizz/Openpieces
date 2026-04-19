@@ -1,5 +1,5 @@
 // TODO: Custom OAuth2 app config (allows self-hosted OAuth credentials per piece)
-import { ApEdition, SeekPage } from '@activepieces/shared';
+import { OpEdition, SeekPage } from '@openpieces/shared';
 
 import { api } from '@/lib/api';
 
@@ -22,10 +22,10 @@ type ListOAuth2AppRequest = {
 
 export const oauthAppsApi = {
   listCloudOAuth2Apps(
-    edition: ApEdition,
+    edition: OpEdition,
   ): Promise<Record<string, { clientId: string }>> {
     return api.get<Record<string, { clientId: string }>>(
-      'https://secrets.activepieces.com/apps',
+      'https://secrets.openpieces.com/apps',
       {
         edition,
       },

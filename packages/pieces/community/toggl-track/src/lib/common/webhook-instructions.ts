@@ -9,9 +9,9 @@ export function generateTogglWebhookInstructions(
 
 **IMPORTANT: Publish Your Flow First**
 
-Before you can set up the webhook in Toggl Track, you must **publish this flow in ActivePieces first**. The webhook URL will only be available after publishing.
+Before you can set up the webhook in Toggl Track, you must **publish this flow in OpenPieces first**. The webhook URL will only be available after publishing.
 
-### Step 1: Publish Your Flow in ActivePieces
+### Step 1: Publish Your Flow in OpenPieces
 1. Click the **"Publish"**
 2.  Once published, the webhook URL will be available in this trigger's setup
 ---
@@ -22,7 +22,7 @@ Before you can set up the webhook in Toggl Track, you must **publish this flow i
 - Click **"Create Webhook"** or **"Create your first webhook"**
 
 ### Step 3: Configure the Webhook
-1. **Name**: Enter a descriptive name (e.g., "Activepieces ${triggerName}")
+1. **Name**: Enter a descriptive name (e.g., "OpenPieces ${triggerName}")
 2. **Events**: Select **"${eventName}"** from the events dropdown
 3. **URL Endpoint**: Paste this webhook URL:
 \`\`\`text
@@ -54,7 +54,7 @@ ${eventDetails}
 - If status shows **"Disabled"**, re-enable it from the 3-dot menu
 - If events aren't received, verify you selected "${eventName}" event
 
-**Note:** This trigger uses manual webhook setup as recommended by Toggl Track. **Validation happens automatically** when you click "Test" or when Toggl sends the first ping. The webhook will be managed through your Toggl Track dashboard, not programmatically through ActivePieces.
+**Note:** This trigger uses manual webhook setup as recommended by Toggl Track. **Validation happens automatically** when you click "Test" or when Toggl sends the first ping. The webhook will be managed through your Toggl Track dashboard, not programmatically through OpenPieces.
   `;
 }
 

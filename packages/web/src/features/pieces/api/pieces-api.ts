@@ -4,14 +4,14 @@ import {
   PropertyType,
   ExecutePropsResult,
   InputPropertyMap,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   GetPieceRequestParams,
   GetPieceRequestQuery,
   ListPiecesRequestQuery,
   ListPieceVersionsResponse,
   PieceOptionRequest,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 
 import { internalErrorToast } from '@/components/ui/sonner';

@@ -2,9 +2,9 @@ import {
   AuthenticationType,
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
-import { PieceAuth, createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { PieceAuth, createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { plausibleCommon } from './lib/common';
 import { listTeams } from './lib/actions/list-teams';
 import { listSites } from './lib/actions/list-sites';
@@ -58,7 +58,7 @@ export const plausible = createPiece({
   description: 'Privacy-friendly web analytics',
   auth: plausibleAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/plausible.png',
+  logoUrl: '/cdn/pieces/plausible.png',
   authors: ['onyedikachi-david'],
   actions: [
     listTeams,

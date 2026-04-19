@@ -1,5 +1,5 @@
 import { googleDriveAuth } from '../auth';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { downloadFileFromDrive } from '../common/get-file-content';
 
 export const readFile = createAction({

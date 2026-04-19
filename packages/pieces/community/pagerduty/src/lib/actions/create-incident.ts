@@ -1,5 +1,5 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { pagerDutyAuth } from '../auth';
 import { pagerDutyApiCall } from '../common/client';
 import { fromEmailProp, serviceIdProp, urgencyProp } from '../common/props';

@@ -1,4 +1,4 @@
-import { DefaultProjectRole, rolePermissions, RoleType } from '@activepieces/shared'
+import { DefaultProjectRole, rolePermissions, RoleType } from '@openpieces/shared'
 import { repoFactory } from '../../core/db/repo-factory'
 import { system } from '../../helper/system/system'
 import { ProjectRoleEntity } from '../entity/project-role.entity'

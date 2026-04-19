@@ -1,5 +1,5 @@
-import { ContextVersion } from '@activepieces/pieces-framework'
-import { applyFunctionToValues, isNil, isString } from '@activepieces/shared'
+import { ContextVersion } from '@openpieces/pieces-framework'
+import { applyFunctionToValues, isNil, isString } from '@openpieces/shared'
 import { initCodeSandbox } from '../core/code/code-sandbox'
 import { FlowExecutorContext } from '../handler/context/flow-execution-context'
 import { createConnectionResolver } from '../piece-context/connection-resolver'

@@ -1,5 +1,5 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { makeRequest } from '../common/client';
 import { webexAuth } from '../common/auth';
 export const newMeeting = createTrigger({

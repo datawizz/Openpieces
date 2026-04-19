@@ -1,7 +1,7 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { stripeAuth } from '../..';
 import { stripeCommon } from '../common';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 
 export const stripeSearchCustomer = createAction({
   name: 'search_customer',

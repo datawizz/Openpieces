@@ -1,6 +1,6 @@
-import { createAction, Property } from "@activepieces/pieces-framework";
+import { createAction, Property } from "@openpieces/pieces-framework";
 import { housecallProAuth, makeHousecallProRequest } from "../common";
-import { HttpMethod } from "@activepieces/pieces-common";
+import { HttpMethod } from "@openpieces/pieces-common";
 
 export const lockJobs = createAction({
   auth: housecallProAuth,

@@ -1,5 +1,5 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { instasentAuth } from '../auth';
 import { getBaseUrl } from '../..';
 import { ApiResponse, EventParameter, EventSpec, InstasentAuthType } from '../common/types';
@@ -94,7 +94,7 @@ export const createEvent = createAction({
                             required: param.required
                         });
                     } else {
-                        // Convert API parameter specs to ActivePieces properties
+                        // Convert API parameter specs to OpenPieces properties
                         switch (param.dataType) {
                             case 'bool':
                                 props[param.parameter] = Property.StaticDropdown({

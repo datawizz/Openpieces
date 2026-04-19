@@ -1,12 +1,12 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import {
   constructDatadogBaseHeaders,
   constructDatadogBaseUrl,
 } from './lib/common/helpers';
 import { sendMultipleLogs } from './lib/actions/send-multiple-logs';
 import { sendOneLog } from './lib/actions/send-one-log';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 import { datadogAuth } from './lib/common/auth';
 
 export const datadog = createPiece({
@@ -14,7 +14,7 @@ export const datadog = createPiece({
   description: 'Cloud monitoring and analytics platform',
   auth: datadogAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/datadog.png',
+  logoUrl: '/cdn/pieces/datadog.png',
   categories: [PieceCategory.DEVELOPER_TOOLS],
   authors: ['chaimaa-kadaoui'],
   actions: [

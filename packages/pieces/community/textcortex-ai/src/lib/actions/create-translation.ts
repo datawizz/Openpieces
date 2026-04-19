@@ -1,5 +1,5 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { textcortexAuth } from '../common/auth';
 import { textcortexCommon } from '../common/client';
 import { API_ENDPOINTS, FORMALITY_LEVELS, LANGUAGES } from '../common/common';

@@ -1,11 +1,11 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { matchPerson } from './lib/actions/match-person';
 import { enrichCompany } from './lib/actions/enrich-company';
 import { newsArticlesSearch } from './lib/actions/news-articles-search';
 import { organizationJobPostings } from './lib/actions/organization-job-postings';
 import { organizationSearch } from './lib/actions/organization-search';
 import { peopleSearch } from './lib/actions/people-search';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { apolloAuth } from './lib/auth';
 
 export const apollo = createPiece({
@@ -14,7 +14,7 @@ export const apollo = createPiece({
   description:
     'AI sales platform for prospecting, lead gen, and deal automation. Close more deals, faster, with smart data.',
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/apollo.png',
+  logoUrl: '/cdn/pieces/apollo.png',
   authors: ['abuaboud', 'sanket-a11y'],
   actions: [
     matchPerson,

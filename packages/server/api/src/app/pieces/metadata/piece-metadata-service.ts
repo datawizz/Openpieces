@@ -1,6 +1,6 @@
-import { PieceMetadataModel, PieceMetadataModelSummary, PiecePackageInformation } from '@activepieces/pieces-framework'
+import { PieceMetadataModel, PieceMetadataModelSummary, PiecePackageInformation } from '@openpieces/pieces-framework'
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     assertNotNullOrUndefined,
     ErrorCode,
     EXACT_VERSION_REGEX,
@@ -15,7 +15,7 @@ import {
     PieceType,
     PlatformId,
     SuggestionType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import semVer from 'semver'
 import { repoFactory } from '../../core/db/repo-factory'
@@ -90,7 +90,7 @@ export const pieceMetadataService = (log: FastifyBaseLogger) => {
         async getOrThrow({ version, name, platformId }: GetOrThrowParams): Promise<PieceMetadataModel> {
             const piece = await this.get({ version, name, platformId })
             if (isNil(piece)) {
-                throw new ActivepiecesError({
+                throw new OpenPiecesError({
                     code: ErrorCode.ENTITY_NOT_FOUND,
                     params: {
                         message: `piece_metadata_not_found pieceName=${name}`,

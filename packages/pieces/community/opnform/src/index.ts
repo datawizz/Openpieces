@@ -1,8 +1,8 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { opnformNewSubmission } from './lib/triggers/new-submission';
 import { API_URL_DEFAULT } from './lib/common';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { opnformAuth } from './lib/auth';
 
 export const opnform = createPiece({
@@ -10,7 +10,7 @@ export const opnform = createPiece({
     description: 'Create beautiful online forms and surveys with unlimited fields and submissions',
     auth: opnformAuth,
     minimumSupportedRelease: '0.36.1',
-    logoUrl: 'https://cdn.activepieces.com/pieces/opnform.png',
+    logoUrl: '/cdn/pieces/opnform.png',
     categories: [PieceCategory.FORMS_AND_SURVEYS],
     authors: ['JhumanJ', 'chiragchhatrala'],
     actions: [

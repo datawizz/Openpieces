@@ -2,13 +2,13 @@ import {
   AppConnectionValueForAuthProperty,
   createTrigger,
   TriggerStrategy
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   DedupeStrategy,
   Polling,
   pollingHelper
-} from '@activepieces/pieces-common';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { simplybookAuth, getAccessToken } from '../common';
 
 const polling: Polling<AppConnectionValueForAuthProperty<typeof simplybookAuth>, Record<string, never>> = {

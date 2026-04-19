@@ -2,7 +2,7 @@ import {
   FlowActionType,
   isNil,
   FlowTriggerType,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { MoveLeft } from 'lucide-react';
 import React from 'react';

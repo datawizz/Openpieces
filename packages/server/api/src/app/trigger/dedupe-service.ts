@@ -1,6 +1,6 @@
 
-import { DEDUPE_KEY_PROPERTY } from '@activepieces/pieces-framework'
-import { isNil } from '@activepieces/shared'
+import { DEDUPE_KEY_PROPERTY } from '@openpieces/pieces-framework'
+import { isNil } from '@openpieces/shared'
 import { redisConnections } from '../database/redis-connections'
 
 const DUPLICATE_RECORD_EXPIRATION_SECONDS = 30

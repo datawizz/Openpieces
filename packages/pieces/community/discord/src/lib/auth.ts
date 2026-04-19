@@ -1,4 +1,4 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
+import { PieceAuth } from '@openpieces/pieces-framework';
 
 const markdown = `
 To obtain a token, follow these steps:

@@ -4,7 +4,7 @@ import {
   PlatformRole,
   ProjectType,
   TeamProjectsLimit,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { Search, Plus } from 'lucide-react';
 import { useState, useMemo, useEffect, useCallback } from 'react';
@@ -47,8 +47,8 @@ import { cn } from '@/lib/utils';
 import { recordAccess } from '../../global-search/access-history';
 import { GlobalSearchCommand } from '../../global-search/global-search-command';
 import { STATIC_PAGES } from '../../global-search/static-pages';
-import { SidebarGeneralItemType } from '../ap-sidebar-group';
-import { ApSidebarItem, SidebarItemType } from '../ap-sidebar-item';
+import { SidebarGeneralItemType } from '../op-sidebar-group';
+import { OpSidebarItem, SidebarItemType } from '../op-sidebar-item';
 import ProjectSideBarItem from '../project';
 import { AppSidebarHeader } from '../sidebar-header';
 import SidebarUsageLimits from '../sidebar-usage-limits';
@@ -179,7 +179,7 @@ export function ProjectDashboardSidebar({
             </div>
             <SidebarMenu>
               {items.map((item) => (
-                <ApSidebarItem key={item.label} {...item} />
+                <OpSidebarItem key={item.label} {...item} />
               ))}
             </SidebarMenu>
           </SidebarGroup>
@@ -229,7 +229,7 @@ export function ProjectDashboardSidebar({
                               className="text-xs text-primary underline hover:no-underline"
                               onClick={() =>
                                 window.open(
-                                  'https://www.activepieces.com/pricing',
+                                  'https://www.openpieces.com/pricing',
                                   '_blank',
                                 )
                               }
@@ -347,7 +347,7 @@ function SidebarPlatformAdminLink() {
 
   return (
     <SidebarMenu>
-      <ApSidebarItem
+      <OpSidebarItem
         type="link"
         to="/platform/projects"
         label={t('Platform Admin')}

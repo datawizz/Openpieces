@@ -3,7 +3,7 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   AuthenticationType,
   DedupeStrategy,
@@ -11,7 +11,7 @@ import {
   HttpMethod,
   Polling,
   pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { freeAgentAuth } from '../auth';
 
 const props = {

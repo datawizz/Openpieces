@@ -3,7 +3,7 @@ import {
   PopulatedFlow,
   UncategorizedFolderId,
   Template,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useMutation } from '@tanstack/react-query';
 import { HttpStatusCode } from 'axios';
 import { t } from 'i18next';

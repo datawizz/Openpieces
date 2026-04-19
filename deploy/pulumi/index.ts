@@ -84,7 +84,7 @@ if (config.getBoolean("deployLocalBuild")) {
 
     pulumi.log.info(`Finished pushing image to ECR`, image);
 } else {
-    imageName = process.env.IMAGE_NAME || config.get("imageName") || "activepieces/activepieces:latest";
+    imageName = process.env.IMAGE_NAME || config.get("imageName") || "openpieces/openpieces:latest";
 }
 
 const containerEnvironmentVars: awsx.types.input.ecs.TaskDefinitionKeyValuePairArgs[] = [];
@@ -215,34 +215,34 @@ if (usePostgres) {
 
     containerEnvironmentVars.push(
         {
-            name: "AP_POSTGRES_DATABASE",
+            name: "OP_POSTGRES_DATABASE",
             value: db.dbName
         },
         {
-            name: "AP_POSTGRES_HOST",
+            name: "OP_POSTGRES_HOST",
             value: db.address
         },
         {
-            name: "AP_POSTGRES_PORT",
+            name: "OP_POSTGRES_PORT",
             value: pulumi.interpolate`${db.port}`
         },
         {
-            name: "AP_POSTGRES_USERNAME",
+            name: "OP_POSTGRES_USERNAME",
             value: db.username
         },
         {
-            name: "AP_POSTGRES_PASSWORD",
+            name: "OP_POSTGRES_PASSWORD",
             value: config.requireSecret("dbPassword")
         },
         {
-            name: "AP_POSTGRES_USE_SSL",
+            name: "OP_POSTGRES_USE_SSL",
             value: "false"
         });
 
 } else {
     containerEnvironmentVars.push(
         {
-            name: "AP_DB_TYPE",
+            name: "OP_DB_TYPE",
             value: "SQLITE3"
         });
 }
@@ -284,14 +284,14 @@ if (useRedis) {
     const redisUrl = pulumi.interpolate`${redisCluster.cacheNodes[0].address}:${redisCluster.cacheNodes[0].port}`;
     containerEnvironmentVars.push(
         {
-            name: "AP_REDIS_URL",
+            name: "OP_REDIS_URL",
             value: redisUrl
         });
 
 } else {
     containerEnvironmentVars.push(
         {
-            name: "AP_QUEUE_MODE",
+            name: "OP_QUEUE_MODE",
             value: "MEMORY"
         });
 }
@@ -387,48 +387,48 @@ if (subDomain && domain) {
 const environmentVariables = [
     ...containerEnvironmentVars,
     {
-        name: "AP_ENGINE_EXECUTABLE_PATH",
+        name: "OP_ENGINE_EXECUTABLE_PATH",
         value: "dist/packages/engine/main.js"
     },
     {
-        name: "AP_ENCRYPTION_KEY",
+        name: "OP_ENCRYPTION_KEY",
         value: apEncryptionKey
     },
     {
-        name: "AP_JWT_SECRET",
+        name: "OP_JWT_SECRET",
         value: apJwtSecret
     },
     {
-        name: "AP_ENVIRONMENT",
+        name: "OP_ENVIRONMENT",
         value: "prod"
     },
     {
-        name: "AP_FRONTEND_URL",
+        name: "OP_FRONTEND_URL",
         value: frontendUrl
     },
     {
-        name: "AP_TRIGGER_DEFAULT_POLL_INTERVAL",
+        name: "OP_TRIGGER_DEFAULT_POLL_INTERVAL",
         value: "5"
     },
     {
-        name: "AP_EXECUTION_MODE",
+        name: "OP_EXECUTION_MODE",
         value: "UNSANDBOXED"
     },
     {
-        name: "AP_REDIS_USE_SSL",
+        name: "OP_REDIS_USE_SSL",
         value: "false"
     },
     {
-        name: "AP_SANDBOX_RUN_TIME_SECONDS",
+        name: "OP_SANDBOX_RUN_TIME_SECONDS",
         value: "600"
     },
     {
-        name: "AP_TELEMETRY_ENABLED",
+        name: "OP_TELEMETRY_ENABLED",
         value: "true"
     },
     {
-        name: "AP_TEMPLATES_SOURCE_URL",
-        value: "https://cloud.activepieces.com/api/v1/templates"
+        name: "OP_TEMPLATES_SOURCE_URL",
+        value: "https://cloud.openpieces.com/api/v1/templates"
     }
 ];
 
@@ -446,7 +446,7 @@ const fargateService = new awsx.ecs.FargateService(`${stack}-fg`, {
     taskDefinitionArgs: {
         family: `${stack}-fg-task-definition`,
         container: {
-            name: "activepieces",
+            name: "openpieces",
             image: imageName,
             cpu: containerCpu,
             memory: containerMemory,
@@ -461,6 +461,6 @@ const fargateService = new awsx.ecs.FargateService(`${stack}-fg`, {
 pulumi.log.info("Finished running Pulumi");
 
 export const _ = {
-    activePiecesUrl: frontendUrl,
-    activepiecesEnv: environmentVariables
+    openPiecesUrl: frontendUrl,
+    openpiecesEnv: environmentVariables
 };

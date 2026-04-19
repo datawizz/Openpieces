@@ -2,11 +2,11 @@ import {
   createTrigger,
   TriggerStrategy,
   WebhookResponse,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { sendpulseAuth } from '../common/auth';
 import { sendpulseApiCall } from '../common/client';
 import { mailingListDropdown } from '../common/props';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 
 export const newUnsubscriberTrigger = createTrigger({
   auth: sendpulseAuth,

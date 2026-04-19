@@ -1,5 +1,5 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { AuthenticationType, httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { AuthenticationType, httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { twilioAuth } from '../..';
 
 export const twilioPhoneNumberLookup = createAction({

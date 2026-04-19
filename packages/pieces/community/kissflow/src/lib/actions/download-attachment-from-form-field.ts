@@ -2,8 +2,8 @@ import {
   HttpMethod,
   httpClient,
   HttpHeaders,
-} from '@activepieces/pieces-common';
-import { createAction, Property } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
 
 import contentDisposition from 'content-disposition';
 

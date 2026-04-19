@@ -1,10 +1,10 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { getMicrosoftCloudFromAuth, getPowerBiBaseUrl } from './lib/common/microsoft-cloud';
 import {
   createPiece,
   OAuth2PropertyValue,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { createDatasetAction } from './lib/actions/create-dataset';
 import { pushRowsToDatasetTableAction } from './lib/actions/push-rows-to-table';
 import { microsoftPowerBiAuth } from './lib/auth';
@@ -13,7 +13,7 @@ export const microsoftPowerBi = createPiece({
   displayName: 'Microsoft Power BI',
   description: 'Create and manage Power BI datasets and push data to them',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-power-bi.png',
+  logoUrl: '/cdn/pieces/microsoft-power-bi.png',
   categories: [PieceCategory.BUSINESS_INTELLIGENCE],
   auth: microsoftPowerBiAuth,
   authors: ['calladodan'],

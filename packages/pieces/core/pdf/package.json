@@ -1,17 +1,17 @@
 {
-  "name": "@activepieces/piece-pdf",
+  "name": "@openpieces/piece-pdf",
   "version": "0.5.0",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
   "dependencies": {
-    "@activepieces/pieces-common": "workspace:*",
-    "@activepieces/pieces-framework": "workspace:*",
-    "@activepieces/shared": "workspace:*",
     "jimp": "catalog:",
     "nanoid": "catalog:",
     "pdf-lib": "catalog:",
     "tslib": "catalog:",
-    "unpdf": "catalog:"
+    "unpdf": "catalog:",
+    "@openpieces/pieces-common": "workspace:*",
+    "@openpieces/pieces-framework": "workspace:*",
+    "@openpieces/shared": "workspace:*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.lib.json && cp package.json dist/",

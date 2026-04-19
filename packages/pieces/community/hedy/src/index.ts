@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { hedyAuth } from './lib/auth';
 import {
   getSession,
@@ -35,7 +35,7 @@ export const hedy = createPiece({
   description: 'AI-powered meeting intelligence – be the brightest person in the room.',
   auth: hedyAuth,
   minimumSupportedRelease: '0.69.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/hedy.png',
+  logoUrl: '/cdn/pieces/hedy.png',
   categories: [PieceCategory.PRODUCTIVITY, PieceCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['HedyAI'],
   actions: [

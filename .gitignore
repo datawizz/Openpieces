@@ -56,7 +56,7 @@ Thumbs.db
 
 
 .angular
-activepieces-engine.js
+openpieces-engine.js
 .history/
 
 # produced by unsandboxed engine execution

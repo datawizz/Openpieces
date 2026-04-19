@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { clickfunnelsAuth } from '../common/constants';
 import { teamsDropdown, workspacesDropdown } from '../common/props';
 import { clickfunnelsApiService } from '../common/requests';
@@ -29,7 +29,7 @@ export const courseEnrollmentCreatedForContact = createTrigger({
         {
           webhooks_outgoing_endpoint: {
             url: webhookUrl,
-            name: `ActivePieces ${MODULE_NAME} Webhook - ${Date.now()}`,
+            name: `OpenPieces ${MODULE_NAME} Webhook - ${Date.now()}`,
             event_type_ids: ['courses/enrollment.created'],
           },
         }

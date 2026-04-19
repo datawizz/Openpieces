@@ -2,13 +2,13 @@ import {
   PieceAuth,
   createPiece,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   createCustomApiCallAction,
   httpClient,
   HttpMethod,
-} from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 import { getEmployeeSystemId } from './lib/actions/get-employee-system-id';
 import { getEmployeeInfo } from './lib/actions/get-employee-info';
 import { getEmployeeOrganizationalChart } from './lib/actions/get-employee-organizational-chart';
@@ -57,7 +57,7 @@ export const omnihr = createPiece({
     'Smart, all-in-one HR platform for managing employees, time tracking, and HR workflows',
   auth: omnihrAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/omnihr.png',
+  logoUrl: '/cdn/pieces/omnihr.png',
   authors: ['arinmak'],
   categories: [PieceCategory.HUMAN_RESOURCES],
   actions: [

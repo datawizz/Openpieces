@@ -2,8 +2,8 @@ import {
   DropdownOption,
   DropdownState,
   OAuth2PropertyValue,
-} from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { weekdoneApiCall } from './client';
 
 type WeekdoneListResponse<T> = {

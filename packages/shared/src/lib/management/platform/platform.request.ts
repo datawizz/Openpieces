@@ -1,8 +1,8 @@
 import { z } from 'zod'
 import { SAFE_STRING_PATTERN } from '../../core/common'
 import { OptionalBooleanFromQuery } from '../../core/common/base-model'
-import { ApId } from '../../core/common/id-generator'
-import { ApMultipartFile } from '../../core/common/multipart-file'
+import { OpId } from '../../core/common/id-generator'
+import { OpMultipartFile } from '../../core/common/multipart-file'
 
 export const Base64EncodedFile = z.object({
     base64: z.string(),
@@ -14,16 +14,16 @@ export type Base64EncodedFile = z.infer<typeof Base64EncodedFile>
 export const UpdatePlatformRequestBody = z.object({
     name: z.string().regex(new RegExp(SAFE_STRING_PATTERN)).optional(),
     primaryColor: z.string().optional(),
-    logoIcon: ApMultipartFile.optional(),
-    fullLogo: ApMultipartFile.optional(),
-    favIcon: ApMultipartFile.optional(),
+    logoIcon: OpMultipartFile.optional(),
+    fullLogo: OpMultipartFile.optional(),
+    favIcon: OpMultipartFile.optional(),
     emailAuthEnabled: OptionalBooleanFromQuery,
 })
 
 export type UpdatePlatformRequestBody = z.infer<typeof UpdatePlatformRequestBody>
 
 export const AdminRetryRunsRequestBody = z.object({
-    runIds: z.array(ApId).optional(),
+    runIds: z.array(OpId).optional(),
     createdAfter: z.string(),
     createdBefore: z.string(),
 })

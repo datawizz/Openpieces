@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common'
-import { createPiece } from '@activepieces/pieces-framework'
-import { PieceCategory } from '@activepieces/shared'
+import { createCustomApiCallAction } from '@openpieces/pieces-common'
+import { createPiece } from '@openpieces/pieces-framework'
+import { PieceCategory } from '@openpieces/shared'
 import { triggers } from './lib/triggers'
 import { SURVEYTALE_BASE_URL, surveyTaleAuth } from './lib/auth'
 
@@ -9,7 +9,7 @@ export const surveytale = createPiece({
     description: 'Experience management platform for surveys and feedback',
     auth: surveyTaleAuth,
     minimumSupportedRelease: '0.30.0',
-    logoUrl: 'https://cdn.activepieces.com/pieces/surveytale.png',
+    logoUrl: '/cdn/pieces/surveytale.png',
     categories: [PieceCategory.BUSINESS_INTELLIGENCE,PieceCategory.FORMS_AND_SURVEYS],
     authors: ['nag381'],
     actions: [

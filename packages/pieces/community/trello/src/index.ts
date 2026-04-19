@@ -3,9 +3,9 @@ import {
   HttpRequest,
   createCustomApiCallAction,
   httpClient,
-} from '@activepieces/pieces-common';
-import { PieceAuth, createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { PieceAuth, createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { createCard } from './lib/actions/card/create-card';
 import { getCard } from './lib/actions/card/get-card';
 import { updateCard } from './lib/actions/card/update-card';
@@ -76,7 +76,7 @@ export const trello = createPiece({
   displayName: 'Trello',
   description: 'Project management tool for teams',
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/trello.png',
+  logoUrl: '/cdn/pieces/trello.png',
   authors: ["Salem-Alaa", "kishanprmr", "MoShizzle", "khaledmashaly", "abuaboud", "AshotZaqoyan"],
   categories: [PieceCategory.PRODUCTIVITY],
   auth: trelloAuth,

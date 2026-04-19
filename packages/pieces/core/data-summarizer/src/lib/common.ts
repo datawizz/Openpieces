@@ -1,5 +1,5 @@
-import { Property } from "@activepieces/pieces-framework"
-import { isNil } from "@activepieces/shared"
+import { Property } from "@openpieces/pieces-framework"
+import { isNil } from "@openpieces/shared"
 
 type ErrorInfo = {
     value: unknown | null,

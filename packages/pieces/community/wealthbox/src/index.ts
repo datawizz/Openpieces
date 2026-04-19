@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import {
   createContact,
   createNote,
@@ -28,7 +28,7 @@ export const wealthboxAuth = PieceAuth.SecretText({
       displayName: "Wealthbox",
       auth: wealthboxAuth,
       minimumSupportedRelease: '0.36.1',
-      logoUrl: "https://cdn.activepieces.com/pieces/wealthbox.png",
+      logoUrl: "/cdn/pieces/wealthbox.png",
       authors: ["fortunamide", "onyedikachi-david"],
       actions: [
         createContact,

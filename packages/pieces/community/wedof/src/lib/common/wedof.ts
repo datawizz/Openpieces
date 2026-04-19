@@ -1,5 +1,5 @@
-import { Property } from '@activepieces/pieces-framework';
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
+import { Property } from '@openpieces/pieces-framework';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
 
 export const wedofCommon = {
   baseUrl: 'https://www.wedof.fr/api',
@@ -17,7 +17,7 @@ export const wedofCommon = {
       headers: {
         'Content-Type': 'application/json',
         'X-Api-Key': apiKey,
-        'User-Agent': 'activepieces',
+        'User-Agent': 'openpieces',
       },
       body: {
         url: webhookUrl,
@@ -84,7 +84,7 @@ export const wedofCommon = {
       headers: {
         'Content-Type': 'application/json',
         'X-Api-Key': apiKey,
-        'User-Agent': 'activepieces',
+        'User-Agent': 'openpieces',
       },
     };
     return await httpClient.sendRequest(request);

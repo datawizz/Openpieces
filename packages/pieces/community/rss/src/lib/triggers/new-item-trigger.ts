@@ -2,7 +2,7 @@ import {
   DedupeStrategy,
   Polling,
   pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
   AppConnectionValueForAuthProperty,
   PieceAuth,
@@ -12,11 +12,11 @@ import {
   StoreScope,
   TriggerStrategy,
   createTrigger,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { rssFeedUrl } from '../common/props';
 import FeedParser from 'feedparser';
 import axios from 'axios';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import dayjs from 'dayjs';
 import { getId } from '../common/getId';
 import { sampleData } from '../common/sampleData';

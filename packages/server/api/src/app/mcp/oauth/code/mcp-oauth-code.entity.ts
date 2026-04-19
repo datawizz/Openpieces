@@ -1,6 +1,6 @@
-import { McpOAuthAuthorizationCode } from '@activepieces/shared'
+import { McpOAuthAuthorizationCode } from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
-import { ApIdSchema, BaseColumnSchemaPart } from '../../../database/database-common'
+import { OpIdSchema, BaseColumnSchemaPart } from '../../../database/database-common'
 
 export const McpOAuthAuthorizationCodeEntity = new EntitySchema<McpOAuthAuthorizationCode>({
     name: 'mcp_oauth_authorization_code',
@@ -16,9 +16,9 @@ export const McpOAuthAuthorizationCodeEntity = new EntitySchema<McpOAuthAuthoriz
             length: 64,
             nullable: false,
         },
-        userId: ApIdSchema,
-        projectId: ApIdSchema,
-        platformId: ApIdSchema,
+        userId: OpIdSchema,
+        projectId: OpIdSchema,
+        platformId: OpIdSchema,
         redirectUri: {
             type: String,
             length: 2048,

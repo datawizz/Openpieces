@@ -2,7 +2,7 @@ import {
   DynamicPropsValue,
   DropdownState,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   baserowAuth,
   BaserowAuthValue,

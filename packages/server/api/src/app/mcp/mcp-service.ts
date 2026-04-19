@@ -1,4 +1,4 @@
-import { apId, FlowStatus, FlowTriggerType, FlowVersionState, isNil, MCP_TRIGGER_PIECE_NAME, McpProperty, McpPropertyType, McpServer as McpServerSchema, McpServerStatus, McpToolDefinition, mcpToolNameUtils, McpTrigger, Permission, PopulatedFlow, PopulatedMcpServer, spreadIfNotUndefined } from '@activepieces/shared'
+import { apId, FlowStatus, FlowTriggerType, FlowVersionState, isNil, MCP_TRIGGER_PIECE_NAME, McpProperty, McpPropertyType, McpServer as McpServerSchema, McpServerStatus, McpToolDefinition, mcpToolNameUtils, McpTrigger, Permission, PopulatedFlow, PopulatedMcpServer, spreadIfNotUndefined } from '@openpieces/shared'
 import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { FastifyBaseLogger } from 'fastify'
 import { z } from 'zod'
@@ -6,23 +6,23 @@ import { repoFactory } from '../core/db/repo-factory'
 import { flowService } from '../flows/flow/flow.service'
 import { WebhookFlowVersionToRun, webhookService } from '../webhooks/webhook.service'
 import { McpServerEntity } from './mcp-entity'
-import { activepiecesTools, ALL_CONTROLLABLE_TOOL_NAMES, LOCKED_TOOL_NAMES } from './tools'
+import { openpiecesTools, ALL_CONTROLLABLE_TOOL_NAMES, LOCKED_TOOL_NAMES } from './tools'
 
-const MCP_SERVER_INSTRUCTIONS = `## Activepieces MCP Server
+const MCP_SERVER_INSTRUCTIONS = `## OpenPieces MCP Server
 
 ### Workflow
-1. Discover: ap_list_pieces, ap_list_connections, ap_list_ai_models
-2. Schema: ap_get_piece_props (get field names/types before configuring)
-3. Build: ap_build_flow (one call for new flows) OR ap_create_flow → ap_update_trigger → ap_add_step (granular)
-4. Validate: ap_validate_flow
-5. Publish: ap_lock_and_publish → ap_change_flow_status
+1. Discover: op_list_pieces, op_list_connections, op_list_ai_models
+2. Schema: op_get_piece_props (get field names/types before configuring)
+3. Build: op_build_flow (one call for new flows) OR op_create_flow → op_update_trigger → op_add_step (granular)
+4. Validate: op_validate_flow
+5. Publish: op_lock_and_publish → op_change_flow_status
 
 ### Key patterns
-- **Auth**: ap_list_connections → get \`externalId\` → pass as \`auth\` param on ap_update_step/ap_update_trigger.
+- **Auth**: op_list_connections → get \`externalId\` → pass as \`auth\` param on op_update_step/op_update_trigger.
 - **Step refs**: \`{{stepName.field}}\` — no \`.output.\` in the path (e.g. \`{{trigger.body.email}}\`, \`{{step_1.id}}\`).
-- **Step names**: \`trigger\`, \`step_1\`, \`step_2\`, etc. Use ap_flow_structure to see all names.
-- **Piece names**: full format (e.g. "@activepieces/piece-slack") for ap_add_step/ap_update_trigger. Short names work for lookup tools.
-- **Modifying steps**: use ap_update_step/ap_update_trigger. Never delete+recreate — loses sample data.
+- **Step names**: \`trigger\`, \`step_1\`, \`step_2\`, etc. Use op_flow_structure to see all names.
+- **Piece names**: full format (e.g. "@openpieces/piece-slack") for op_add_step/op_update_trigger. Short names work for lookup tools.
+- **Modifying steps**: use op_update_step/op_update_trigger. Never delete+recreate — loses sample data.
 - **CODE steps**: export a \`code\` fn; access inputs via \`inputs.key\`.
 - **Tables**: use field names, not IDs.`
 
@@ -74,18 +74,18 @@ export const mcpServerService = (log: FastifyBaseLogger) => {
             const permissionChecker = resolvePermissionChecker({ userId, projectId: mcp.projectId, log })
 
             const server = new McpServer({
-                name: 'Activepieces',
-                title: 'Activepieces',
+                name: 'OpenPieces',
+                title: 'OpenPieces',
                 version: '1.0.0',
-                websiteUrl: 'https://activepieces.com',
-                description: 'Automation and workflow MCP server by Activepieces',
+                websiteUrl: 'https://openpieces.com',
+                description: 'Automation and workflow MCP server by OpenPieces',
                 icons: [
                     {
-                        src: 'https://cdn.activepieces.com/brand/logo.svg',
+                        src: '/cdn/brand/logo.svg',
                         mimeType: 'image/svg+xml',
                     },
                     {
-                        src: 'https://cdn.activepieces.com/brand/logo-192.png',
+                        src: '/cdn/brand/logo-192.png',
                         mimeType: 'image/png',
                         sizes: ['192x192'],
                     },
@@ -151,7 +151,7 @@ export const mcpServerService = (log: FastifyBaseLogger) => {
                 })
             }
             
-            const allTools = activepiecesTools(mcp, log)
+            const allTools = openpiecesTools(mcp, log)
             const enabledControllable = new Set(mcp.enabledTools ?? ALL_CONTROLLABLE_TOOL_NAMES)
             const tools = allTools.filter(t => LOCKED_TOOL_NAMES.includes(t.title) || enabledControllable.has(t.title))
             tools.forEach((tool) => {
@@ -218,7 +218,7 @@ function mcpPropertyToZod(property: McpProperty): z.ZodTypeAny {
 function registerEmptyResourcesAndPrompts(server: McpServer): void {
     server.registerResource(
         '_',
-        new ResourceTemplate('activepieces://empty', {
+        new ResourceTemplate('openpieces://empty', {
             list: async () => ({ resources: [] }),
         }),
         {},

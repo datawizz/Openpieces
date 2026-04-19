@@ -5,7 +5,7 @@ import {
 	PiecePropValueSchema,
 	Property,
 	TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
 	pipedriveApiCall,
 	pipedriveCommon,
@@ -13,9 +13,9 @@ import {
 	pipedriveTransformCustomFields,
 } from '../common';
 import { pipedriveAuth } from '../auth';
-import { AuthenticationType, httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { AuthenticationType, httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { FieldsResponse, GetField, RequestParams } from '../common/types';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import { DEAL_OPTIONAL_FIELDS } from '../common/constants';
 
 interface PipedriveDealV2 {

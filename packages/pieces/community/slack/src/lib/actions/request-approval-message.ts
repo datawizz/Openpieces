@@ -1,10 +1,10 @@
-import { createAction } from '@activepieces/pieces-framework';
+import { createAction } from '@openpieces/pieces-framework';
 import { buildFlowOriginContextBlock, slackSendMessage, textToSectionBlocks } from '../common/utils';
 import { slackAuth } from '../auth';
 import {
   assertNotNullOrUndefined,
   ExecutionType,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import {
   profilePicture,
   singleSelectChannelInfo,

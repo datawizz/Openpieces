@@ -1,4 +1,4 @@
-import { createPiece } from "@activepieces/pieces-framework";
+import { createPiece } from "@openpieces/pieces-framework";
 import { askHandleAuth } from "./lib/common/auth";
 import { createMessage } from "./lib/actions/create-message";
 import { createLead } from "./lib/actions/create-lead";
@@ -12,7 +12,7 @@ export const askHandle = createPiece({
   displayName: "AskHandle",
   auth: askHandleAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/ask-handle.png",
+  logoUrl: "/cdn/pieces/ask-handle.png",
   authors: ["onyedikachi-david"],
   actions: [
     createMessage,

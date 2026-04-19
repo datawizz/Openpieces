@@ -1,5 +1,5 @@
-import { Property } from '@activepieces/pieces-framework';
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
+import { Property } from '@openpieces/pieces-framework';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
 import { carboneAuth } from '../auth';
 import { CARBONE_API_URL, CARBONE_VERSION } from './constants';
 

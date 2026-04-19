@@ -1,5 +1,5 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { savvyCalApiCall, savvyCalPaginatedCall, flattenEvent, SavvyCalEvent, SavvyCalSchedulingLink } from '../common';
 import { savvyCalAuth } from '../../';
 

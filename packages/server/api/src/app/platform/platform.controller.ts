@@ -1,13 +1,13 @@
 import {
-    ActivepiecesError,
-    ApId,
+    OpenPiecesError,
+    OpId,
     ErrorCode,
     FileType,
     PlatformWithoutSensitiveData,
     PrincipalType,
     SERVICE_KEY_SECURITY_OPENAPI,
     UpdatePlatformRequestBody,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { StatusCodes } from 'http-status-codes'
 import { z } from 'zod'
@@ -51,7 +51,7 @@ export const platformController: FastifyPluginAsyncZod = async (app) => {
 
     app.get('/:id', GetPlatformRequest, async (req) => {
         if (req.principal.platform.id !== req.params.id) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.AUTHORIZATION,
                 params: {
                     message: 'You are not authorized to access this platform',
@@ -86,7 +86,7 @@ const UpdatePlatformRequest = {
     schema: {
         body: UpdatePlatformRequestBody,
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         response: {
             [StatusCodes.OK]: PlatformWithoutSensitiveData,
@@ -104,7 +104,7 @@ const GetPlatformRequest = {
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         description: 'Get a platform by id',
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         response: {
             [StatusCodes.OK]: PlatformWithoutSensitiveData,

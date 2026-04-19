@@ -1,8 +1,8 @@
 import {
   createAction,
   Property,
-} from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod, propsValidation } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod, propsValidation } from '@openpieces/pieces-common';
 import { z } from 'zod';
 import { invoiceninjaAuth } from '../..';
 

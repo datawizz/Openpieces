@@ -1,6 +1,6 @@
-import { createAction, Property } from "@activepieces/pieces-framework";
+import { createAction, Property } from "@openpieces/pieces-framework";
 import { dashworksAuth } from "../common/auth";
-import {AuthenticationType, httpClient, HttpMethod} from "@activepieces/pieces-common";
+import {AuthenticationType, httpClient, HttpMethod} from "@openpieces/pieces-common";
 
 export const generateAnswerAction = createAction({
     name:'generate-answer',

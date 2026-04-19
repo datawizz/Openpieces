@@ -2,13 +2,13 @@
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import axios from 'axios';
-import { AxiosHttpClient, HttpMethod } from '@activepieces/pieces-common';
+import { AxiosHttpClient, HttpMethod } from '@openpieces/pieces-common';
 
 
 
 beforeEach(() => {
-  process.env['AP_SSRF_PROTECTION_ENABLED'] = 'true';
-  process.env['AP_SSRF_ALLOW_LIST'] = '192.168.1.1';
+  process.env['OP_SSRF_PROTECTION_ENABLED'] = 'true';
+  process.env['OP_SSRF_ALLOW_LIST'] = '192.168.1.1';
 });
 
 afterEach(() => {
@@ -51,7 +51,7 @@ describe('AxiosHttpClient – SSRF protection', () => {
     const requestSpy = vi.fn().mockResolvedValue({ status: 200, headers: {}, data: {} });
     vi.spyOn(axios, 'create').mockReturnValue({ request: requestSpy } as unknown as ReturnType<typeof axios.create>);
 
-    process.env['AP_SSRF_PROTECTION_ENABLED'] = 'false';
+    process.env['OP_SSRF_PROTECTION_ENABLED'] = 'false';
     const client = new AxiosHttpClient();
     await client.sendRequest({ method: HttpMethod.GET, url: 'https://192.168.1.1/data' });
 

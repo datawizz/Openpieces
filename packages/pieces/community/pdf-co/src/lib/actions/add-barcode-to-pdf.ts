@@ -1,5 +1,5 @@
-import { Property, DropdownOption, createAction } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod, HttpError } from '@activepieces/pieces-common';
+import { Property, DropdownOption, createAction } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod, HttpError } from '@openpieces/pieces-common';
 import {
 	PdfCoSuccessResponse,
 	PdfCoErrorResponse,

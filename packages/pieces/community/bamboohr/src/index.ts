@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { reportFieldChanged } from './lib/triggers/report-field-changed';
 import { bambooHrAuth } from './lib/common/auth';
 
@@ -7,7 +7,7 @@ export const bambooHr = createPiece({
   displayName: 'BambooHR',
   auth: bambooHrAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/bamboohr.png',
+  logoUrl: '/cdn/pieces/bamboohr.png',
   authors: ['AdamSelene'],
   actions: [
     createCustomApiCallAction({

@@ -1,8 +1,8 @@
-import { Property, DynamicPropsValue, PiecePropValueSchema } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { Property, DynamicPropsValue, PiecePropValueSchema } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { smartSuiteApiCall, smartSuitePaginatedApiCall, TableStucture } from '.';
 import { smartsuiteAuth } from '../auth';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 
 export const smartsuiteCommon = {
 	solutionId: Property.Dropdown({

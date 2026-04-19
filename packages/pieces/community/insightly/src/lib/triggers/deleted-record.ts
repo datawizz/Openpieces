@@ -2,10 +2,10 @@ import {
     createTrigger,
     Property,
     TriggerStrategy
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
     HttpMethod
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { insightlyAuth, makeInsightlyRequest } from '../common/common';
 
 export const deletedRecord = createTrigger({

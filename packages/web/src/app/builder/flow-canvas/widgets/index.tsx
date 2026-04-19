@@ -17,7 +17,7 @@ const AboveFlowWidgets = React.memo(() => {
       <WidgetWrapper>
         <div
           style={{
-            transform: `translate(0px,-${flowCanvasConsts.AP_NODE_SIZE.STEP.height}px )`,
+            transform: `translate(0px,-${flowCanvasConsts.OP_NODE_SIZE.STEP.height}px )`,
             position: 'absolute',
             pointerEvents: 'auto',
           }}
@@ -48,7 +48,7 @@ const BelowFlowWidget = React.memo(() => {
         >
           <div
             className="flex items-center justify-center gap-2"
-            style={{ width: flowCanvasConsts.AP_NODE_SIZE.STEP.width + 'px' }}
+            style={{ width: flowCanvasConsts.OP_NODE_SIZE.STEP.width + 'px' }}
           >
             <FlowEndWidget></FlowEndWidget>
           </div>
@@ -61,7 +61,7 @@ const BelowFlowWidget = React.memo(() => {
 const WidgetWrapper = ({ children }: { children: React.ReactNode }) => {
   return (
     <div
-      style={{ width: flowCanvasConsts.AP_NODE_SIZE.STEP.width + 'px' }}
+      style={{ width: flowCanvasConsts.OP_NODE_SIZE.STEP.width + 'px' }}
       className="flex items-center justify-center"
     >
       {children}

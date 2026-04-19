@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 
 import { cancelSubscription } from './lib/actions/cancel-subscription';
 import { createCustomer } from './lib/actions/create-customer';
@@ -25,7 +25,7 @@ export const chargebee = createPiece({
   description:
     'Subscription billing and revenue operations platform for managing customers and subscriptions.',
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/chargebee.png',
+  logoUrl: '/cdn/pieces/chargebee.png',
   authors: ['Harmatta', 'sanket-a11y'],
   categories: [PieceCategory.ACCOUNTING, PieceCategory.PAYMENT_PROCESSING],
   auth: chargebeeAuth,

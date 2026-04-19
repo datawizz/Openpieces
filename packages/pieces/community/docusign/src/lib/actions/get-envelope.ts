@@ -1,6 +1,6 @@
 import { EnvelopesApi } from 'docusign-esign';
 
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { docusignAuth } from '../auth';
 import { DocusignAuthType } from '../../';
 import { createApiClient } from '../common';

@@ -1,5 +1,5 @@
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     apId,
     assertNotNullOrUndefined,
     Cursor,
@@ -17,7 +17,7 @@ import {
     UserStatus,
     UserWithBadges,
     UserWithMetaInformation,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import dayjs from 'dayjs'
 import { FastifyBaseLogger } from 'fastify'
 import { In } from 'typeorm'
@@ -75,7 +75,7 @@ export const userService = (log: FastifyBaseLogger) => ({
         assertNotNullOrUndefined(user.platformId, 'platformId')
 
         if (user.platformId !== platformId) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'user',
@@ -86,7 +86,7 @@ export const userService = (log: FastifyBaseLogger) => ({
 
         const platform = await platformService(log).getOneOrThrow(user.platformId)
         if (platform.ownerId === user.id && status === UserStatus.INACTIVE) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.VALIDATION,
                 params: {
                     message: 'Admin cannot be deactivated',
@@ -141,7 +141,7 @@ export const userService = (log: FastifyBaseLogger) => ({
     async getOrThrow({ id }: IdParams): Promise<User> {
         const user = await userRepo().findOneBy({ id })
         if (isNil(user)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: { entityType: 'user', entityId: id },
             })
@@ -154,7 +154,7 @@ export const userService = (log: FastifyBaseLogger) => ({
     async getOneByIdAndPlatformIdOrThrow({ id, platformId }: GetOneByIdAndPlatformIdParams): Promise<UserWithBadges> {
         const user = await userRepo().findOne({ where: { id, platformId } })
         if (isNil(user)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: { entityType: 'user', entityId: id },
             })
@@ -168,7 +168,7 @@ export const userService = (log: FastifyBaseLogger) => ({
     async delete({ id, platformId }: DeleteParams): Promise<void> {
         const platform = await platformService(log).getOneOrThrow(platformId)
         if (platform.ownerId === id) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.VALIDATION,
                 params: {
                     message: 'Platform owner cannot be deleted',

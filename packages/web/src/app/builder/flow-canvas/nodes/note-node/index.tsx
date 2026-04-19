@@ -1,4 +1,4 @@
-import { Note, NoteColorVariant } from '@activepieces/shared';
+import { Note, NoteColorVariant } from '@openpieces/shared';
 import { useDraggable } from '@dnd-kit/core';
 import { Editor } from '@tiptap/core';
 import { NodeProps, NodeResizeControl } from '@xyflow/react';
@@ -16,12 +16,12 @@ import { cn } from '@/lib/utils';
 
 import { useBuilderStateContext } from '../../../builder-hooks';
 import { flowCanvasConsts } from '../../utils/consts';
-import { ApNoteNode } from '../../utils/types';
+import { OpNoteNode } from '../../utils/types';
 
 import { NoteFooter } from './note-footer';
 import { NoteTools } from './note-tools';
 
-const ApNoteCanvasNode = (props: NodeProps & Omit<ApNoteNode, 'position'>) => {
+const OpNoteCanvasNode = (props: NodeProps & Omit<OpNoteNode, 'position'>) => {
   const [draggedNote, resizeNote, note, readonly] = useBuilderStateContext(
     (state) => [
       state.draggedNote,
@@ -114,7 +114,7 @@ const ApNoteCanvasNode = (props: NodeProps & Omit<ApNoteNode, 'position'>) => {
     </div>
   );
 };
-ApNoteCanvasNode.displayName = 'ApNoteCanvasNode';
+OpNoteCanvasNode.displayName = 'OpNoteCanvasNode';
 
 const NoteContent = ({ note, isDragging }: NoteContentProps) => {
   const { id, ownerId: creatorId, color, size } = note;
@@ -215,7 +215,7 @@ const NoteContent = ({ note, isDragging }: NoteContentProps) => {
     </div>
   );
 };
-export { ApNoteCanvasNode, NoteContent };
+export { OpNoteCanvasNode, NoteContent };
 type NoteContentProps = {
   note: Note;
   isDragging: boolean;

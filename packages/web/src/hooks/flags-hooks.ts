@@ -1,4 +1,4 @@
-import { ApFlagId } from '@activepieces/shared';
+import { OpFlagId } from '@openpieces/shared';
 import { useSuspenseQuery } from '@tanstack/react-query';
 
 import { flagsApi, FlagsMap } from '../api/flags-api';
@@ -29,10 +29,10 @@ export const flagsHooks = {
     });
   },
   useWebsiteBranding: () => {
-    const { data: theme } = flagsHooks.useFlag<WebsiteBrand>(ApFlagId.THEME);
+    const { data: theme } = flagsHooks.useFlag<WebsiteBrand>(OpFlagId.THEME);
     return theme!;
   },
-  useFlag: <T>(flagId: ApFlagId) => {
+  useFlag: <T>(flagId: OpFlagId) => {
     const data = useSuspenseQuery<FlagsMap, Error>({
       queryKey: ['flags'],
       queryFn: flagsApi.getAll,

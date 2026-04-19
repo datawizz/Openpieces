@@ -1,4 +1,4 @@
-import { ApFile, createAction, Property } from '@activepieces/pieces-framework';
+import { OpFile, createAction, Property } from '@openpieces/pieces-framework';
 import mime from 'mime-types';
 import MailComposer from 'nodemailer/lib/mail-composer';
 import Mail, { Attachment } from 'nodemailer/lib/mailer';
@@ -106,7 +106,7 @@ export const gmailSendEmailAction = createAction({
       'base64'
     );
     const attachments = context.propsValue.attachments as {
-      file: ApFile;
+      file: OpFile;
       name: string | undefined;
     }[];
     const replyTo = context.propsValue['reply_to']?.filter(

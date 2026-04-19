@@ -1,7 +1,7 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
+import { PieceAuth } from '@openpieces/pieces-framework';
 import { retellAiApiCall } from './client';
-import { HttpMethod } from '@activepieces/pieces-common';
-import { AppConnectionType } from '@activepieces/shared';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { AppConnectionType } from '@openpieces/shared';
 
 // For typing purposes in the client
 export const RetellAiAuth = PieceAuth.SecretText({

@@ -8,7 +8,7 @@ import {
     isFlowRunStateTerminal,
     RunEnvironment,
     StreamStepProgress,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { StatusCodes } from 'http-status-codes'
 import { projectService } from '../../../project/project-service'

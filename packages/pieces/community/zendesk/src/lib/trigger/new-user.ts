@@ -2,12 +2,12 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   AuthenticationType,
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { zendeskAuth } from '../..';
 
 const WEBHOOK_TRIGGER_KEY = 'zendesk_new_user_webhook';
@@ -137,7 +137,7 @@ export const newUser = createTrigger({
         },
         body: {
           webhook: {
-            name: `Activepieces New User Webhook - ${Date.now()}`,
+            name: `OpenPieces New User Webhook - ${Date.now()}`,
             endpoint: context.webhookUrl,
             http_method: 'POST',
             request_format: 'json',

@@ -1,4 +1,4 @@
-import { Principal } from '@activepieces/shared'
+import { Principal } from '@openpieces/shared'
 import jwt, { Algorithm, JwtPayload, SignOptions } from 'jsonwebtoken'
 
 const generateToken = ({
@@ -6,7 +6,7 @@ const generateToken = ({
     algorithm = 'HS256',
     key = 'secret',
     keyId = '1',
-    issuer = 'activepieces',
+    issuer = 'openpieces',
 }: GenerateTokenParams): string => {
     const options: SignOptions = {
         algorithm,
@@ -25,7 +25,7 @@ export const generateMockToken = async (
 
     return generateToken({
         payload: mockPrincipal,
-        issuer: 'activepieces',
+        issuer: 'openpieces',
     })
 }
 

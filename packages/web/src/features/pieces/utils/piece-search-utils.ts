@@ -3,7 +3,7 @@ import {
   FlowTriggerType,
   FlowActionType,
   AI_PIECE_NAME,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 
 import {
@@ -97,15 +97,15 @@ const getPinnedPieces = (
 };
 
 const POPULAR_PIECES_NAMES = [
-  '@activepieces/piece-google-sheets',
-  '@activepieces/piece-slack',
-  '@activepieces/piece-notion',
-  '@activepieces/piece-gmail',
-  '@activepieces/piece-hubspot',
-  '@activepieces/piece-openai',
-  '@activepieces/piece-google-forms',
-  '@activepieces/piece-google-drive',
-  '@activepieces/piece-google-docs',
+  '@openpieces/piece-google-sheets',
+  '@openpieces/piece-slack',
+  '@openpieces/piece-notion',
+  '@openpieces/piece-gmail',
+  '@openpieces/piece-hubspot',
+  '@openpieces/piece-openai',
+  '@openpieces/piece-google-forms',
+  '@openpieces/piece-google-drive',
+  '@openpieces/piece-google-docs',
 ];
 const getPopularPieces = (
   queryResult: StepMetadataWithSuggestions[],
@@ -159,21 +159,21 @@ const sortByPieceNameOrder = (
   });
 };
 const HIGHLIGHTED_PIECES_NAMES_FOR_TRIGGERS = [
-  '@activepieces/piece-webhook',
-  '@activepieces/piece-schedule',
-  '@activepieces/piece-manual-trigger',
-  '@activepieces/piece-forms',
-  '@activepieces/piece-tables',
+  '@openpieces/piece-webhook',
+  '@openpieces/piece-schedule',
+  '@openpieces/piece-manual-trigger',
+  '@openpieces/piece-forms',
+  '@openpieces/piece-tables',
 ];
 
 const HIGHLIGHTED_PIECES_NAMES_FOR_ACTIONS = [
   AI_PIECE_NAME,
-  '@activepieces/piece-http',
-  '@activepieces/piece-tables',
-  '@activepieces/piece-forms',
-  '@activepieces/piece-webhook',
-  '@activepieces/piece-text-helper',
-  '@activepieces/piece-date-helper',
+  '@openpieces/piece-http',
+  '@openpieces/piece-tables',
+  '@openpieces/piece-forms',
+  '@openpieces/piece-webhook',
+  '@openpieces/piece-text-helper',
+  '@openpieces/piece-date-helper',
 ];
 
 export const pieceSearchUtils = {

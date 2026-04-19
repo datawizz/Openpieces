@@ -1,7 +1,7 @@
-import { Property, createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { Property, createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { emailOctopusProps } from '../common/props';
 import { emailOctopusAuth } from '../common/auth';
-import { MarkdownVariant } from '@activepieces/shared';
+import { MarkdownVariant } from '@openpieces/shared';
 
 interface EmailOctopusEvent {
   type: string;

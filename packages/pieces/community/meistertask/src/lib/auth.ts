@@ -1,5 +1,5 @@
-import { PieceAuth, OAuth2PropertyValue } from '@activepieces/pieces-framework';
-import { AuthenticationType, httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { PieceAuth, OAuth2PropertyValue } from '@openpieces/pieces-framework';
+import { AuthenticationType, httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { MEISTERTASK_API_URL } from './common/common';
 
 export const meistertaskAuth = PieceAuth.OAuth2({

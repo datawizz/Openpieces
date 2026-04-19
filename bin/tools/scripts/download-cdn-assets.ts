@@ -2,7 +2,7 @@ import { readFile, mkdir, writeFile, access } from 'node:fs/promises'
 import { join, dirname } from 'node:path'
 import fg from 'fast-glob'
 
-const CDN_DOMAIN = 'cdn.activepieces.com'
+const CDN_DOMAIN = 'cdn.openpieces.com'
 const CDN_URL_REGEX = new RegExp(`https?://${CDN_DOMAIN}/[^\\s'")\`]+`, 'g')
 const OUTPUT_DIR = join(process.cwd(), 'assets', 'cdn')
 const CONCURRENCY = 10

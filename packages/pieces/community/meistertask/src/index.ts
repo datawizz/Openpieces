@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { newAttachment } from './lib/triggers/new-attachment';
 import { newPerson } from './lib/triggers/new-person';
 import { newSection } from './lib/triggers/new-section';
@@ -21,8 +21,8 @@ import { findTask } from './lib/actions/find-task';
 import { findOrCreateAttachment } from './lib/actions/find-or-create-attachment';
 import { findOrCreateTask } from './lib/actions/find-or-create-task';
 import { findOrCreateLabel } from './lib/actions/find-or-create-label';
-import { OAuth2PropertyValue } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod, AuthenticationType, createCustomApiCallAction } from '@activepieces/pieces-common';
+import { OAuth2PropertyValue } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod, AuthenticationType, createCustomApiCallAction } from '@openpieces/pieces-common';
 import { MEISTERTASK_API_URL } from './lib/common/common';
 import { meistertaskAuth } from './lib/auth';
 
@@ -31,7 +31,7 @@ export const meistertask = createPiece({
   description: 'Intuitive online task manager for teams, personal productivity, and everything in between.',
   auth: meistertaskAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/meistertask.png',
+  logoUrl: '/cdn/pieces/meistertask.png',
   categories: [PieceCategory.PRODUCTIVITY],
   authors: ['Ani-4x', 'sanket-a11y'],
   actions: [

@@ -2,9 +2,9 @@ import {
   createCustomApiCallAction,
   httpClient,
   HttpMethod,
-} from '@activepieces/pieces-common';
-import { PieceAuth, createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { PieceAuth, createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { listAffiliates } from './lib/actions/list-affiliates';
 import { findAffiliate } from './lib/actions/find-affiliate';
 import { createAffiliate } from './lib/actions/create-affiliate';
@@ -48,7 +48,7 @@ export const promotekit = createPiece({
   displayName: 'PromoteKit',
   description: 'Affiliate marketing platform integrated with Stripe.',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/promotekit.png',
+  logoUrl: '/cdn/pieces/promotekit.png',
   categories: [PieceCategory.MARKETING],
   auth: promotekitAuth,
   authors: ['BasTech'],

@@ -2,4 +2,4 @@
 
 ## Building
 
-Run `turbo run build --filter=@activepieces/piece-metabase` to build the library.
+Run `turbo run build --filter=@openpieces/piece-metabase` to build the library.

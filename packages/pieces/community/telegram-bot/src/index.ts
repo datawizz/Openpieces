@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceAuth, createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceAuth, createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { telegramCreateInviteLinkAction } from './lib/action/create-invite-link';
 import { telegramGetChatMemberAction } from './lib/action/get-chat-member';
 import { telegramGetFileAction } from './lib/action/get-file.action';
@@ -17,7 +17,7 @@ const markdownDescription = `
 2. Type in "/newbot"
 3. Choose a name for your bot
 4. Choose a username for your bot.
-5. Copy the token value from the Botfather and use it activepieces connection.
+5. Copy the token value from the Botfather and use it openpieces connection.
 6. Congratulations! You can now use your new Telegram connection in your flows.
 `;
 
@@ -31,7 +31,7 @@ export const telegramBot = createPiece({
   displayName: 'Telegram Bot',
   description: 'Build chatbots for Telegram',
   minimumSupportedRelease: '0.82.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/telegram_bot.png',
+  logoUrl: '/cdn/pieces/telegram_bot.png',
   categories: [PieceCategory.COMMUNICATION],
   auth: telegramBotAuth,
   actions: [

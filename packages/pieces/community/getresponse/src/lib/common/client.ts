@@ -1,5 +1,5 @@
-import { httpClient, HttpMethod, HttpRequest } from '@activepieces/pieces-common';
-import { AppConnectionType } from '@activepieces/shared';
+import { httpClient, HttpMethod, HttpRequest } from '@openpieces/pieces-common';
+import { AppConnectionType } from '@openpieces/shared';
 
 import { GetResponseAuthValue } from './auth';
 

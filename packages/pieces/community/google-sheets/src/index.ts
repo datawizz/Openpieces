@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { clearSheetAction } from './lib/actions/clear-sheet';
 import { deleteRowAction } from './lib/actions/delete-row.action';
 import { findRowByNumAction } from './lib/actions/find-row-by-num';
@@ -34,7 +34,7 @@ import { formatRowAction } from './lib/actions/format-spreadsheet-row';
 
 export const googleSheets = createPiece({
 	minimumSupportedRelease: '0.71.4',
-	logoUrl: 'https://cdn.activepieces.com/pieces/google-sheets.png',
+	logoUrl: '/cdn/pieces/google-sheets.png',
 	categories: [PieceCategory.PRODUCTIVITY],
 	authors: [
 		'ShayPunter',
@@ -43,7 +43,7 @@ export const googleSheets = createPiece({
 		'Salem-Alaa',
 		'kishanprmr',
 		'MoShizzle',
-		'AbdulTheActivePiecer',
+		'Abdul',
 		'khaledmashaly',
 		'abuaboud',
 		'geekyme',

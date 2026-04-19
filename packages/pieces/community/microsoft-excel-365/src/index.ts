@@ -1,9 +1,9 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import {
   createPiece,
   OAuth2PropertyValue,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 
 import { addWorksheetAction } from './lib/actions/add-worksheet';
 import { appendRowAction } from './lib/actions/append-row';
@@ -53,7 +53,7 @@ export const microsoftExcel = createPiece({
 
 	auth: excelAuth,
 	minimumSupportedRelease: '0.30.0',
-	logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-excel-365.png',
+	logoUrl: '/cdn/pieces/microsoft-excel-365.png',
 	categories: [PieceCategory.PRODUCTIVITY],
 	authors: [
 		'BastienMe',

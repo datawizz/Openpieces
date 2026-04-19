@@ -1,5 +1,5 @@
-import { PieceAuth, AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
-import { tryCatch } from '@activepieces/shared';
+import { PieceAuth, AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
+import { tryCatch } from '@openpieces/shared';
 
 import { validateGlideAuth } from './common/client';
 

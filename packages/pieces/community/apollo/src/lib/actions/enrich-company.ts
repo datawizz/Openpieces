@@ -3,8 +3,8 @@ import {
   Property,
   StoreScope,
   createAction,
-} from '@activepieces/pieces-framework';
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
 
 export const enrichCompany = createAction({
   name: 'enrichCompany',

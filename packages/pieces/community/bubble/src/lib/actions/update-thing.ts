@@ -1,9 +1,9 @@
-import { createAction } from '@activepieces/pieces-framework';
+import { createAction } from '@openpieces/pieces-framework';
 import {
   AuthenticationType,
   httpClient,
   HttpMethod,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 
 import { bubbleAuth } from '../auth';
 import { bubbleCommon } from '../common';
@@ -28,7 +28,7 @@ export const bubbleUpdateThingAction = createAction({
       method: HttpMethod.PATCH,
       url: server_url,
       headers: {
-        'user-agent': 'activepieces',
+        'user-agent': 'openpieces',
         Authorization: `Bearer ${token}`,
       },
       authentication: {

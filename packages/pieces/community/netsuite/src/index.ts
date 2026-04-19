@@ -3,13 +3,13 @@ import {
   createPiece,
   Property,
   PiecePropValueSchema,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { getVendor } from './lib/actions/get-vendor';
 import { getCustomer } from './lib/actions/get-customer';
 import { runSuiteQL } from './lib/actions/run-suiteql';
 import { executeDataset } from './lib/actions/execute-dataset';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { createOAuthHeader } from './lib/common/oauth';
 
 export const netsuiteAuth = PieceAuth.CustomAuth({
@@ -45,7 +45,7 @@ export const netsuiteAuth = PieceAuth.CustomAuth({
 
 export const netsuite = createPiece({
   displayName: 'NetSuite',
-  logoUrl: 'https://cdn.activepieces.com/pieces/netsuite.png',
+  logoUrl: '/cdn/pieces/netsuite.png',
   categories: [PieceCategory.ACCOUNTING],
   auth: netsuiteAuth,
   authors: ['geekyme', 'danielpoonwj'],

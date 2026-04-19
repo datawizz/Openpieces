@@ -1,12 +1,12 @@
-import { AppConnectionValueForAuthProperty, Property, createTrigger } from '@activepieces/pieces-framework';
-import { TriggerStrategy } from '@activepieces/pieces-framework';
-import { DedupeStrategy, Polling, pollingHelper } from '@activepieces/pieces-common';
+import { AppConnectionValueForAuthProperty, Property, createTrigger } from '@openpieces/pieces-framework';
+import { TriggerStrategy } from '@openpieces/pieces-framework';
+import { DedupeStrategy, Polling, pollingHelper } from '@openpieces/pieces-common';
 
 import { amazonS3Auth } from '../auth';
 import { createS3 } from '../common';
 import dayjs from 'dayjs';
 import { ListObjectsV2CommandInput } from '@aws-sdk/client-s3';
-import { MarkdownVariant } from '@activepieces/shared';
+import { MarkdownVariant } from '@openpieces/shared';
 
 const polling: Polling<AppConnectionValueForAuthProperty<typeof amazonS3Auth>, { folderPath?: string }> = {
 	strategy: DedupeStrategy.TIMEBASED,

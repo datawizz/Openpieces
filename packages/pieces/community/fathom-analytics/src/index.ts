@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { fathomAuth, FATHOM_API_BASE } from './lib/auth';
 import { listSites } from './lib/actions/list-sites';
 import { getSite } from './lib/actions/get-site';
@@ -13,7 +13,7 @@ export const fathomAnalytics = createPiece({
   description:
     'Privacy-focused website analytics. Query your site traffic, manage sites and events, and generate custom reports.',
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/fathom-analytics.png',
+  logoUrl: '/cdn/pieces/fathom-analytics.png',
   categories: [PieceCategory.MARKETING, PieceCategory.BUSINESS_INTELLIGENCE],
   auth: fathomAuth,
   actions: [

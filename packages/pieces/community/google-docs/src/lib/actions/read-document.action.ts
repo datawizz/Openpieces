@@ -1,5 +1,5 @@
 import { googleDocsAuth, createGoogleClient } from '../auth';
-import { Property, createAction } from '@activepieces/pieces-framework';
+import { Property, createAction } from '@openpieces/pieces-framework';
 import { google } from 'googleapis';
 
 export const readDocument = createAction({

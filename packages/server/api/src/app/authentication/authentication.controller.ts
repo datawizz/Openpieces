@@ -5,7 +5,7 @@ import { ApplicationEventName,
     SignUpRequest,
     SwitchPlatformRequest,
     UserIdentityProvider,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { RateLimitOptions } from '@fastify/rate-limit'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { securityAccess } from '../core/security/authorization/fastify-security'

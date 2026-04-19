@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 
 import { createAccountAction } from './lib/actions/create-account';
 import { createSubscriptionAction } from './lib/actions/create-subscription';
@@ -13,7 +13,7 @@ export const recurly = createPiece({
   description:
     'Manage subscriptions, billing accounts, and recurring revenue with Recurly.',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/recurly.png',
+  logoUrl: '/cdn/pieces/recurly.png',
   categories: [PieceCategory.COMMERCE, PieceCategory.PAYMENT_PROCESSING],
   authors: ['veri5ied'],
   auth: recurlyAuth,

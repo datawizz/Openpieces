@@ -2,7 +2,7 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { folkAuth } from '../common/auth';
 import { folkClient } from '../common/client';
 import { folkProps } from '../common/props';
@@ -47,7 +47,7 @@ export const companyRemoved = createTrigger({
 
     const webhook = await folkClient.createWebhook({
       apiKey: context.auth,
-      name: `Activepieces Company Removed - ${Date.now()}`,
+      name: `OpenPieces Company Removed - ${Date.now()}`,
       targetUrl: context.webhookUrl,
       subscribedEvents,
     });

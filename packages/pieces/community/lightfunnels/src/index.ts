@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { OAuth2GrantType, PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { OAuth2GrantType, PieceCategory } from '@openpieces/shared';
 import { newOrderTrigger } from './lib/triggers/new-order';
 import { newLeadTrigger } from './lib/triggers/new-lead';
 import { listProducts } from './lib/actions/list-products';
@@ -18,7 +18,7 @@ export const lightfunnels = createPiece({
   displayName: 'Lightfunnels',
   auth: lightfunnelsAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/lightfunnels.png',
+  logoUrl: '/cdn/pieces/lightfunnels.png',
   categories: [PieceCategory.SALES_AND_CRM, PieceCategory.COMMERCE],
   authors: ['aminefrira','sanket-a11y'],
   actions: [

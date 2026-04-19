@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { documergeAuth } from './lib/common/auth';
 import { combineFiles } from './lib/actions/combine-files';
 import { convertFileToPdf } from './lib/actions/convert-file-to-pdf';
@@ -14,7 +14,7 @@ export const documerge = createPiece({
   description: 'Merge and generate documents with dynamic data',
   auth: documergeAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/documerge.png',
+  logoUrl: '/cdn/pieces/documerge.png',
   categories: [PieceCategory.CONTENT_AND_FILES],
   authors: ['onyedikachi-david'],
   actions: [combineFiles, convertFileToPdf, createDataRouteMerge, createDocumentMerge, splitPdf],

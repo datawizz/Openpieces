@@ -1,4 +1,4 @@
-import { FlowRunStatus } from '@activepieces/shared'
+import { FlowRunStatus } from '@openpieces/shared'
 import { FastifyPluginAsync } from 'fastify'
 import { entitiesMustBeOwnedByCurrentProject } from '../../authentication/authorization'
 import { SystemJobData, SystemJobName } from '../../helper/system-jobs/common'

@@ -1,4 +1,4 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { cancelBooking } from './lib/actions/cancel-booking';
 import { createBooking } from './lib/actions/create-booking';
 import { createBookingComment } from './lib/actions/create-booking-comment';
@@ -21,7 +21,7 @@ export const simplybookme = createPiece({
   displayName: 'SimplyBook.me',
   auth: simplybookAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/simplybookme.png',
+  logoUrl: '/cdn/pieces/simplybookme.png',
   authors: ['fortunamide','sanket-a11y'],
   actions: [
     // Write Actions

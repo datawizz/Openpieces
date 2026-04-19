@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { OptionalArrayFromQuery, OptionalBooleanFromQuery } from '../../../core/common/base-model'
 import { SeekPage } from '../../../core/common/seek-page'
-import { ApEdition } from '../../../core/flag/flag'
+import { OpEdition } from '../../../core/flag/flag'
 import { PieceCategory } from '../piece'
 
 export const EXACT_VERSION_PATTERN = '^[0-9]+\\.[0-9]+\\.[0-9]+$'
@@ -48,7 +48,7 @@ export const ListPiecesRequestQuery = z.object({
     release: ExactVersionType.optional(),
     includeTags: OptionalBooleanFromQuery,
     includeHidden: OptionalBooleanFromQuery,
-    edition: z.nativeEnum(ApEdition).optional(),
+    edition: z.nativeEnum(OpEdition).optional(),
     searchQuery: z.string().optional(),
     sortBy: z.nativeEnum(PieceSortBy).optional(),
     orderBy: z.nativeEnum(PieceOrderBy).optional(),
@@ -62,7 +62,7 @@ export type ListPiecesRequestQuery = z.infer<typeof ListPiecesRequestQuery>
 
 export const RegistryPiecesRequestQuery = z.object({
     release: ExactVersionType,
-    edition: z.nativeEnum(ApEdition),
+    edition: z.nativeEnum(OpEdition),
 })
 
 export type RegistryPiecesRequestQuery = z.infer<typeof RegistryPiecesRequestQuery>

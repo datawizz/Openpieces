@@ -1,5 +1,5 @@
-import { PieceAuth, createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceAuth, createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { createApprovalLink } from './lib/actions/create-approval-link';
 import { waitForApprovalLink } from './lib/actions/wait-for-approval';
 
@@ -8,7 +8,7 @@ export const approval = createPiece({
   description: 'Build approval process in your workflows',
   auth: PieceAuth.None(),
   minimumSupportedRelease: '0.82.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/new-core/approvals.svg',
+  logoUrl: '/cdn/pieces/new-core/approvals.svg',
   authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
   categories: [PieceCategory.CORE, PieceCategory.FLOW_CONTROL],
   actions: [waitForApprovalLink, createApprovalLink],

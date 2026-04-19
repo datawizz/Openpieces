@@ -1,5 +1,5 @@
-import { createAction, PieceAuth, Property } from '@activepieces/pieces-framework';
-import { MarkdownVariant } from '@activepieces/shared';
+import { createAction, PieceAuth, Property } from '@openpieces/pieces-framework';
+import { MarkdownVariant } from '@openpieces/shared';
 
 export const createApprovalLink = createAction({
   auth: PieceAuth.None(),

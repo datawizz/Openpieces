@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from "@activepieces/pieces-framework";
+import { createPiece, PieceAuth } from "@openpieces/pieces-framework";
 import { sendMessageAction } from "./lib/actions/send-message";
-import { PieceCategory } from "@activepieces/shared";
+import { PieceCategory } from "@openpieces/shared";
 import { chatflyAuth } from './lib/auth';
 
 export const chatfly = createPiece({
@@ -9,7 +9,7 @@ export const chatfly = createPiece({
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   auth: chatflyAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/chatfly.png",
+  logoUrl: "/cdn/pieces/chatfly.png",
   authors: ["onyedikachi-david"],
   actions: [sendMessageAction],
   triggers: [],

@@ -1,9 +1,9 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import {
   httpClient,
   HttpMethod,
   AuthenticationType,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import FormData from 'form-data';
 import { googleDriveAuth, getAccessToken } from '../auth';
 import mime from 'mime-types';

@@ -1,7 +1,7 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { githubAuth } from '../auth';
 import { githubApiCall, githubCommon } from '../common';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 
 interface WebhookInformation {
   webhookId: number;
@@ -35,11 +35,11 @@ export const newCommitTrigger = createTrigger({
         id: 'def456',
         message: 'Add new feature',
         timestamp: '2026-02-15T12:34:56Z',
-        url: 'https://github.com/activepieces/activepieces/commit/def456',
+        url: 'https://github.com/openpieces/openpieces/commit/def456',
       },
     ],
     repository: {
-      full_name: 'activepieces/activepieces',
+      full_name: 'openpieces/openpieces',
     },
     sender: {
       login: 'Logan',

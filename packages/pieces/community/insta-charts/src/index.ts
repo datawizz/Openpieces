@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from "@activepieces/pieces-framework";
-import { PieceCategory } from "@activepieces/shared";
+import { createPiece, PieceAuth } from "@openpieces/pieces-framework";
+import { PieceCategory } from "@openpieces/shared";
 import { instaChartsGenerateChartImageAction } from "./lib/actions/generate-chart-image";
 import { instaChartsAuth } from './lib/auth';
 
@@ -7,7 +7,7 @@ export const instaCharts = createPiece({
   displayName: "InstaCharts",
   description: "Chart creation and visualization platform",
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/insta-charts.png",
+  logoUrl: "/cdn/pieces/insta-charts.png",
   categories: [PieceCategory.MARKETING, PieceCategory.PRODUCTIVITY],
   authors: ['onyedikachi-david'],
   auth: instaChartsAuth,

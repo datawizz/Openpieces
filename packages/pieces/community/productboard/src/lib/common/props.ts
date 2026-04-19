@@ -1,5 +1,5 @@
-import { Property } from '@activepieces/pieces-framework';
-import { HttpMethod, HttpResponse } from '@activepieces/pieces-common';
+import { Property } from '@openpieces/pieces-framework';
+import { HttpMethod, HttpResponse } from '@openpieces/pieces-common';
 import { productboardCommon } from './client';
 import { productboardAuth } from './auth';
 

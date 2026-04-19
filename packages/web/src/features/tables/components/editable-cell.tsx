@@ -1,14 +1,14 @@
-import { FieldType } from '@activepieces/shared';
+import { FieldType } from '@openpieces/shared';
 import { useEffect, useRef, useState } from 'react';
 import { CalculatedColumn } from 'react-data-grid';
 import { ErrorBoundary } from 'react-error-boundary';
 
 import { cn } from '@/lib/utils';
 
-import { ClientField } from '../stores/store/ap-tables-client-state';
+import { ClientField } from '../stores/store/op-tables-client-state';
 import { Row } from '../types/types';
 
-import { useTableState } from './ap-table-state-provider';
+import { useTableState } from './op-table-state-provider';
 import { CellProvider } from './cell-context';
 import { DateEditor } from './date-editor';
 import { DropdownEditor } from './dropdown-editor';

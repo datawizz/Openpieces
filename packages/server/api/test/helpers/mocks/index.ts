@@ -1,5 +1,5 @@
-import { LATEST_CONTEXT_VERSION, PieceMetadata } from '@activepieces/pieces-framework'
-import { apDayjs } from '@activepieces/server-utils'
+import { LATEST_CONTEXT_VERSION, PieceMetadata } from '@openpieces/pieces-framework'
+import { apDayjs } from '@openpieces/server-utils'
 import {
     AIProvider,
     AIProviderName,
@@ -50,7 +50,7 @@ import {
     UserIdentity,
     UserIdentityProvider,
     UserInvitation,
-    UserStatus } from '@activepieces/shared'
+    UserStatus } from '@openpieces/shared'
 import { faker } from '@faker-js/faker'
 import bcrypt from 'bcrypt'
 import dayjs from 'dayjs'

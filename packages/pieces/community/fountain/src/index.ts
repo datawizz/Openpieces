@@ -1,5 +1,5 @@
 
-import { createPiece, PieceAuth, Property } from "@activepieces/pieces-framework";
+import { createPiece, PieceAuth, Property } from "@openpieces/pieces-framework";
 import { fountainCreateApplicant } from './lib/actions/create-applicant';
 import { fountainDeleteApplicant } from './lib/actions/delete-applicant';
 import { fountainGetApplicantDetails } from './lib/actions/get-applicant-details';
@@ -22,7 +22,7 @@ export const fountain = createPiece({
   description: "Automate your complete HR hiring and onboarding workflow. Manage applicants, job openings, interview scheduling, and track progress through hiring stages with real-time webhooks.",
   auth: fountainAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/fountain.png",
+  logoUrl: "/cdn/pieces/fountain.png",
   authors: ["onyedikachi-david"],
   actions: [fountainCreateApplicant, fountainDeleteApplicant, fountainGetApplicantDetails, fountainGetInterviewSessions, fountainGetOpening, fountainGetStage, fountainListApplicants, fountainListOpenings, fountainListStages, fountainUpdateApplicant],
   triggers: [fountainApplicantWebhook, fountainWorkerWebhook, fountainCustomAttributeWebhook, fountainUniversalTasksWebhook],

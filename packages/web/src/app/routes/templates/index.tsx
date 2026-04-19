@@ -2,7 +2,7 @@ import {
   Template,
   TemplateType,
   UncategorizedFolderId,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { Plus } from 'lucide-react';
 import { useCallback, useMemo } from 'react';

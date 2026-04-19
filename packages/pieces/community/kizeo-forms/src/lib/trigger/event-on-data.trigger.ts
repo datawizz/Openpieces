@@ -2,12 +2,12 @@ import {
   HttpRequest,
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
   Property,
   TriggerStrategy,
   createTrigger,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { endpoint, kizeoFormsCommon } from '../common';
 import { kizeoFormsAuth } from '../..';
 
@@ -246,7 +246,7 @@ export const eventOnData = createTrigger({
         url: webhookUrl,
         http_verb: 'POST',
         body_content_choice: 'json_v4',
-        third_party: 'ActivePieces ',
+        third_party: 'OpenPieces ',
         third_party_id: workflowId,
       },
       headers: {

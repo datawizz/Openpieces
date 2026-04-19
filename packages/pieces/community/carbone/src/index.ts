@@ -1,6 +1,6 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 import { renderDocumentAction } from './lib/actions/render-document';
 import { uploadTemplateAction } from './lib/actions/upload-template';
 import { deleteTemplateAction } from './lib/actions/delete-template';
@@ -17,7 +17,7 @@ export const carbone = createPiece({
     'Generate documents (PDF, DOCX, XLSX, ODS, and more) from templates and JSON data using the Carbone report generator.',
   auth: carboneAuth,
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/carbone.png',
+  logoUrl: '/cdn/pieces/carbone.png',
   categories: [PieceCategory.PRODUCTIVITY],
   authors: ['Harmatta', 'onyedikachi-david'],
   actions: [

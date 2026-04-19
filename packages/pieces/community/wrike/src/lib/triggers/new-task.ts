@@ -1,11 +1,11 @@
-import { Property } from '@activepieces/pieces-framework';
+import { Property } from '@openpieces/pieces-framework';
 import { wrikeAuth } from '../common/auth';
 import {
   HttpMethod,
   HttpRequest,
   httpClient,
-} from '@activepieces/pieces-common';
-import { TriggerStrategy, createTrigger } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { TriggerStrategy, createTrigger } from '@openpieces/pieces-framework';
 import { wrikeCommon } from '../common/client';
 
 export const newTask = createTrigger({

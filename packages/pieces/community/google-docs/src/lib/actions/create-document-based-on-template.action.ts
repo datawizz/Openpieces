@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { googleDocsAuth, createGoogleClient } from '../auth';
-import { Property, createAction } from '@activepieces/pieces-framework';
+import { Property, createAction } from '@openpieces/pieces-framework';
 import { google } from 'googleapis';
 
 const PLACEHOLDER_FORMATS: Record<string, string> = {

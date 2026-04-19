@@ -1,4 +1,4 @@
-import { FlowRunStatus } from '@activepieces/shared'
+import { FlowRunStatus } from '@openpieces/shared'
 import { vi } from 'vitest'
 import { FlowExecutorContext } from '../../src/lib/handler/context/flow-execution-context'
 import { flowExecutor } from '../../src/lib/handler/flow-executor'
@@ -35,7 +35,7 @@ describe('flow waitpoint response propagation', () => {
 
         const action = buildPieceAction({
             name: 'http',
-            pieceName: '@activepieces/piece-webhook',
+            pieceName: '@openpieces/piece-webhook',
             actionName: 'return_response_and_wait_for_next_webhook',
             input: {
                 responseType: 'json',
@@ -51,7 +51,7 @@ describe('flow waitpoint response propagation', () => {
             action,
             executionState: FlowExecutorContext.empty(),
             constants: generateMockEngineConstants({
-                triggerPieceName: '@activepieces/piece-webhook',
+                triggerPieceName: '@openpieces/piece-webhook',
                 workerHandlerId: 'test-handler-id',
                 httpRequestId: 'test-request-id',
             }),
@@ -76,7 +76,7 @@ describe('flow waitpoint response propagation', () => {
     it('should not call sendFlowResponse when triggerPieceName does not match', async () => {
         const action = buildPieceAction({
             name: 'http',
-            pieceName: '@activepieces/piece-webhook',
+            pieceName: '@openpieces/piece-webhook',
             actionName: 'return_response_and_wait_for_next_webhook',
             input: {
                 responseType: 'json',

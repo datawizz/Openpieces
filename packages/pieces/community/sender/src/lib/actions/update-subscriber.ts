@@ -1,6 +1,6 @@
-import { createAction, Property} from '@activepieces/pieces-framework';
+import { createAction, Property} from '@openpieces/pieces-framework';
 import { makeSenderRequest, senderAuth, subscriberDropdownSingle } from '../common/common';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { subscribe } from 'diagnostics_channel';
 
 

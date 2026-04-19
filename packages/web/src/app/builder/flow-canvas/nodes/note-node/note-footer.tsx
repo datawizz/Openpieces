@@ -1,13 +1,13 @@
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 
-import { ApAvatar } from '@/components/custom/ap-avatar';
+import { OpAvatar } from '@/components/custom/op-avatar';
 
 export const NoteFooter = ({ creatorId, isDragging }: NoteFooterProps) => {
   return (
     <div className="flex items-center justify-between gap-2 cursor-grabbing overflow-hidden">
       <div className="grow">
         {!isNil(creatorId) && (
-          <ApAvatar
+          <OpAvatar
             size="xsmall"
             id={creatorId}
             includeName={true}

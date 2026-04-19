@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { vercelAuth } from './lib/common/auth';
 import {
   createDeployment,
@@ -14,7 +14,7 @@ export const vercel = createPiece({
   displayName: 'Vercel',
   auth: vercelAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/vercel.png',
+  logoUrl: '/cdn/pieces/vercel.png',
   description: 'Deploy projects and manage environment variables on Vercel.',
   categories: [PieceCategory.DEVELOPER_TOOLS],
   authors: ['atlas-hunter'],

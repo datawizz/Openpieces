@@ -2,16 +2,16 @@ import { openRouterAuth } from '../auth';
 import {
   Property,
   createAction,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { openRouterModels, promptResponse } from '../common';
 import {
   AuthenticationType,
   HttpMethod,
   HttpRequest,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { z } from 'zod';
-import { propsValidation } from '@activepieces/pieces-common';
+import { propsValidation } from '@openpieces/pieces-common';
 
 export const askOpenRouterAction = createAction({
   name: 'ask-lmm',

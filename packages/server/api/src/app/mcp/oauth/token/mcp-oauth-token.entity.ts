@@ -1,6 +1,6 @@
-import { McpOAuthToken } from '@activepieces/shared'
+import { McpOAuthToken } from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
-import { ApIdSchema, BaseColumnSchemaPart } from '../../../database/database-common'
+import { OpIdSchema, BaseColumnSchemaPart } from '../../../database/database-common'
 
 export const McpOAuthTokenEntity = new EntitySchema<McpOAuthToken>({
     name: 'mcp_oauth_token',
@@ -16,9 +16,9 @@ export const McpOAuthTokenEntity = new EntitySchema<McpOAuthToken>({
             length: 64,
             nullable: false,
         },
-        userId: ApIdSchema,
-        projectId: ApIdSchema,
-        platformId: ApIdSchema,
+        userId: OpIdSchema,
+        projectId: OpIdSchema,
+        platformId: OpIdSchema,
         scopes: {
             type: String,
             array: true,

@@ -2,10 +2,10 @@ import {
   AppConnectionValueForAuthProperty,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { tenzoApiCall } from './client';
-import { AppConnectionType } from '@activepieces/shared';
+import { AppConnectionType } from '@openpieces/shared';
 
 const TENZO_SCOPES = [
   'tenzo/area:read',

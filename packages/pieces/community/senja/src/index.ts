@@ -3,9 +3,9 @@ import {
   httpClient,
   HttpMethod,
   AuthenticationType,
-} from '@activepieces/pieces-common';
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 
 import { listTestimonialsAction } from './lib/actions/list-testimonials';
 import { getTestimonialAction } from './lib/actions/get-testimonial';
@@ -42,7 +42,7 @@ export const senja = createPiece({
   displayName: 'Senja',
   description: 'Collect, manage, and share testimonials with Senja.',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/senja.png',
+  logoUrl: '/cdn/pieces/senja.png',
   categories: [PieceCategory.MARKETING],
   auth: senjaAuth,
   authors: ['bst1n', 'onyedikachi-david'],

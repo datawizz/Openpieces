@@ -1,6 +1,6 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { createTrigger, Property, TriggerStrategy } from '@activepieces/pieces-framework';
-import { MarkdownVariant } from '@activepieces/shared';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { createTrigger, Property, TriggerStrategy } from '@openpieces/pieces-framework';
+import { MarkdownVariant } from '@openpieces/shared';
 import { ampecoAuth } from '../common/auth';
 import { makeAmpecoApiCall } from '../common/utils';
 

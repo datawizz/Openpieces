@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { createWootricSurvey } from './lib/actions/create-survey';
-import { OAuth2GrantType } from '@activepieces/shared';
+import { OAuth2GrantType } from '@openpieces/shared';
 import { wootricAuth } from './lib/auth';
 
 export const WOOTRIC_API_URL = 'https://api.wootric.com';

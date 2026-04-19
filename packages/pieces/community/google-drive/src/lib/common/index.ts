@@ -3,8 +3,8 @@ import {
   HttpMethod,
   AuthenticationType,
   HttpRequest,
-} from '@activepieces/pieces-common';
-import { Property } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { Property } from '@openpieces/pieces-framework';
 import dayjs from 'dayjs';
 import { google } from 'googleapis';
 import { googleDriveAuth, GoogleDriveAuthValue, getAccessToken, createGoogleClient } from '../auth';

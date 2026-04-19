@@ -1,9 +1,9 @@
-import { Property, createAction } from '@activepieces/pieces-framework';
-import { MarkdownVariant } from '@activepieces/shared';
+import { Property, createAction } from '@openpieces/pieces-framework';
+import { MarkdownVariant } from '@openpieces/shared';
 import { jiraCloudAuth } from '../../auth';
 import { searchIssuesByJql, mapFieldNames } from '../common';
 import { z } from 'zod';
-import { propsValidation } from '@activepieces/pieces-common';
+import { propsValidation } from '@openpieces/pieces-common';
 
 export const searchIssues = createAction({
   name: 'search_issues',

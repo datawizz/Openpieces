@@ -2,12 +2,12 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   AuthenticationType,
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { zendeskAuth } from '../..';
 
 const WEBHOOK_TRIGGER_KEY = 'zendesk_suspended_ticket_webhook';
@@ -126,7 +126,7 @@ export const newSuspendedTicket = createTrigger({
         },
         body: {
           webhook: {
-            name: `Activepieces Suspended Ticket Webhook - ${Date.now()}`,
+            name: `OpenPieces Suspended Ticket Webhook - ${Date.now()}`,
             endpoint: context.webhookUrl,
             http_method: 'POST',
             request_format: 'json',

@@ -1,5 +1,5 @@
 import { clockodoCommon, emptyToNull, makeClient } from '../../common';
-import { Property, createAction } from '@activepieces/pieces-framework';
+import { Property, createAction } from '@openpieces/pieces-framework';
 import { clockodoAuth } from '../../auth';
 
 export default createAction({

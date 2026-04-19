@@ -1,4 +1,4 @@
-import { Property, createAction } from '@activepieces/pieces-framework';
+import { Property, createAction } from '@openpieces/pieces-framework';
 import { clockodoCommon, makeClient } from '../../common';
 import { clockodoAuth } from '../../auth';
 

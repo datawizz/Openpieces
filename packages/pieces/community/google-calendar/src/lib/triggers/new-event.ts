@@ -2,7 +2,7 @@ import {
   createTrigger,
   TriggerStrategy,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { googleCalendarCommon, googleCalendarAuth, GoogleCalendarAuthValue } from '../common';
 import { stopWatchEvent, watchEvent, getLatestEvent } from '../common/helper';
 import { GoogleWatchResponse, GoogleCalendarEvent } from '../common/types';

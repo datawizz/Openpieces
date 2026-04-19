@@ -1,4 +1,4 @@
-import { AgentMcpTool, ApId, buildAuthHeaders, isNil, McpAuthConfig, McpProtocol, Permission, PrincipalType, SERVICE_KEY_SECURITY_OPENAPI, UpdateMcpServerRequest } from '@activepieces/shared'
+import { AgentMcpTool, OpId, buildAuthHeaders, isNil, McpAuthConfig, McpProtocol, Permission, PrincipalType, SERVICE_KEY_SECURITY_OPENAPI, UpdateMcpServerRequest } from '@openpieces/shared'
 import { experimental_createMCPClient as createMCPClient, MCPClient, MCPTransport } from '@ai-sdk/mcp'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
@@ -104,7 +104,7 @@ export const UpdateMcpRequest = {
         description: 'Update the project MCP server configuration',
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         params: z.object({
-            projectId: ApId,
+            projectId: OpId,
         }),
         body: UpdateMcpServerRequest,
     },
@@ -124,7 +124,7 @@ export const AddMcpServerToolRequest = {
         tags: ['agent'],
         description: 'Validate agent MCP tool',
         params: z.object({
-            projectId: ApId,
+            projectId: OpId,
         }),
         body: AgentMcpTool.omit({ auth: true }).merge(
             z.object({
@@ -149,7 +149,7 @@ const GetMcpRequest = {
         description: 'Get an MCP server by ID',
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         params: z.object({
-            projectId: ApId,
+            projectId: OpId,
         }),
     },
 }
@@ -169,7 +169,7 @@ const RotateTokenRequest = {
         description: 'Rotate the MCP server token',
     },
     params: z.object({
-        projectId: ApId,
+        projectId: OpId,
     }),
 }
 

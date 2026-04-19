@@ -1,11 +1,11 @@
 import {
   Property,
   createAction,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { ContentfulAuth, PropertyKeys, makeClient } from '../../common';
 import { ContentfulProperty } from '../../properties';
 import { z } from 'zod';
-import { propsValidation } from '@activepieces/pieces-common';
+import { propsValidation } from '@openpieces/pieces-common';
 
 export const ContentfulSearchRecordsAction = createAction({
   name: 'contentful_record_search',

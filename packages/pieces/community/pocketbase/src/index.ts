@@ -1,12 +1,12 @@
-import { createPiece, PieceAuth, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createPiece, PieceAuth, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { getFullList } from './lib/actions/get-full-list';
 import { getList } from './lib/actions/get-list';
 import { getRecord } from './lib/actions/get-record';
 import { createRecord } from './lib/actions/create-record';
 import { updateRecord } from './lib/actions/update-record';
 import { deleteRecord } from './lib/actions/delete-record';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 
 const markdown = `
 Provide your PocketBase **host URL** and **superuser credentials**.
@@ -102,7 +102,7 @@ export const pocketbase = createPiece({
   auth: pocketbaseAuth,
   categories: [PieceCategory.DEVELOPER_TOOLS],
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/pocketbase.png',
+  logoUrl: '/cdn/pieces/pocketbase.png',
   authors: ["anasaijaz"],
   actions: [getFullList, getList, getRecord, createRecord, updateRecord, deleteRecord],
   triggers: [],

@@ -1,14 +1,14 @@
-import { ApEdition, ApFlagId } from '@activepieces/shared';
+import { OpEdition, OpFlagId } from '@openpieces/shared';
 
 import { flagsHooks } from '@/hooks/flags-hooks';
 
 type EditionGuardProps = {
   children: React.ReactNode;
-  allowedEditions: ApEdition[];
+  allowedEditions: OpEdition[];
 };
 
 const EditionGuard = ({ children, allowedEditions }: EditionGuardProps) => {
-  const { data: edition } = flagsHooks.useFlag<ApEdition>(ApFlagId.EDITION);
+  const { data: edition } = flagsHooks.useFlag<OpEdition>(OpFlagId.EDITION);
 
   if (!edition || !allowedEditions.includes(edition)) {
     return null;

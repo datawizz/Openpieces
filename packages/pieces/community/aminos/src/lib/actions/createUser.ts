@@ -1,8 +1,8 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-//import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+//import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { aminosAuth } from '../..';
 export const createUser = createAction({
-  // auth: check https://www.activepieces.com/docs/developers/piece-reference/authentication,
+  // auth: check https://www.openpieces.com/docs/developers/piece-reference/authentication,
   auth: aminosAuth,
   name: 'createUser',
   displayName: 'Create User on Aminos One',

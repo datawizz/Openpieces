@@ -1,4 +1,4 @@
-import { ProjectType, ProjectWithLimits, SeekPage } from '@activepieces/shared';
+import { ProjectType, ProjectWithLimits, SeekPage } from '@openpieces/shared';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { jwtDecode } from 'jwt-decode';
@@ -127,7 +127,7 @@ function McpAuthorizePage() {
           </CardTitle>
           <CardDescription>
             <span className="font-semibold text-foreground">{clientName}</span>{' '}
-            {t('wants to connect to your Activepieces account')}
+            {t('wants to connect to your OpenPieces account')}
           </CardDescription>
         </CardHeader>
 

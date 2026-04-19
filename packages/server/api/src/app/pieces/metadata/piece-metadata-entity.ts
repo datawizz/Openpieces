@@ -1,15 +1,15 @@
-import { PieceMetadataModel } from '@activepieces/pieces-framework'
+import { PieceMetadataModel } from '@openpieces/pieces-framework'
 import {
-    ApId,
+    OpId,
     BaseModel,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
 import {
     BaseColumnSchemaPart,
     COLLATION,
 } from '../../database/database-common'
 
-export type PieceMetadataSchema = BaseModel<ApId> & PieceMetadataModel
+export type PieceMetadataSchema = BaseModel<OpId> & PieceMetadataModel
 
 export const PieceMetadataEntity =
   new EntitySchema<PieceMetadataSchema>({

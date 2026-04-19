@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece, OAuth2PropertyValue, PieceAuth } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece, OAuth2PropertyValue, PieceAuth } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { createItemAction } from './lib/actions/items/create-item';
 import { deleteItemAction } from './lib/actions/items/delete-item';
 import { searchItemsAction } from './lib/actions/items/search-items';
@@ -21,7 +21,7 @@ export const weekdone = createPiece({
   description:
     'Goal-setting and progress tracking software that helps teams align their objectives and key results (OKRs).',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/week-done.png',
+  logoUrl: '/cdn/pieces/week-done.png',
   categories: [PieceCategory.PRODUCTIVITY],
   authors: ['onyedikachi-david'],
   auth: weekdoneAuth,

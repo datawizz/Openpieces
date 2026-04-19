@@ -1,5 +1,5 @@
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
-import { AppConnectionType } from '@activepieces/shared';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
+import { AppConnectionType } from '@openpieces/shared';
 
 import {
   GlideAddRowsResponse,

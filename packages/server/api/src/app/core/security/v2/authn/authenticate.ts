@@ -1,4 +1,4 @@
-import { isNil, Principal, PrincipalType } from '@activepieces/shared'
+import { isNil, Principal, PrincipalType } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { nanoid } from 'nanoid'
 import { accessTokenManager } from '../../../../authentication/lib/access-token-manager'

@@ -9,10 +9,10 @@ import {
     TableWebhook,
     TriggerEvent,
     User,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
 import {
-    ApIdSchema,
+    OpIdSchema,
     BaseColumnSchemaPart,
 } from '../../database/database-common'
 
@@ -32,11 +32,11 @@ export const FlowEntity = new EntitySchema<FlowSchema>({
     columns: {
         ...BaseColumnSchemaPart,
         projectId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: false,
         },
         folderId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: true,
         },
         status: {
@@ -50,7 +50,7 @@ export const FlowEntity = new EntitySchema<FlowSchema>({
             nullable: false,
         },
         publishedVersionId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: true,
             unique: true,
         },

@@ -1,5 +1,5 @@
-import { createTrigger, TriggerStrategy, Property, AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
-import { DedupeStrategy, Polling, pollingHelper, httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createTrigger, TriggerStrategy, Property, AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
+import { DedupeStrategy, Polling, pollingHelper, httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { autocallsAuth } from '../..';
 import { baseApiUrl } from '../..';
 import dayjs from 'dayjs';

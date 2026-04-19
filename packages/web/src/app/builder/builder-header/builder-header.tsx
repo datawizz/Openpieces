@@ -1,11 +1,11 @@
 import {
-  ApFlagId,
+  OpFlagId,
   FlowOperationType,
   FlowVersionState,
   Permission,
   supportUrl,
   UncategorizedFolderId,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { ChevronDown, CircleHelp, HistoryIcon } from 'lucide-react';
@@ -51,7 +51,7 @@ export const BuilderHeader = () => {
   const queryClient = useQueryClient();
   const openNewWindow = useNewWindow();
   const { data: showSupport } = flagsHooks.useFlag<boolean>(
-    ApFlagId.SHOW_COMMUNITY,
+    OpFlagId.SHOW_COMMUNITY,
   );
 
   const hasPermissionToReadRuns = useAuthorization().checkAccess(

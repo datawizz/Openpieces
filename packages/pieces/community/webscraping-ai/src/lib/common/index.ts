@@ -2,9 +2,9 @@ import {
     httpClient,
     HttpMethod,
     QueryParams,
-} from '@activepieces/pieces-common';
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
-import { pickBy } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
+import { pickBy } from '@openpieces/shared';
 
 const baseRequestProperties = {
   url: Property.ShortText({

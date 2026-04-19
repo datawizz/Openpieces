@@ -1,4 +1,4 @@
-import { HttpMethod } from "@activepieces/pieces-common";
+import { HttpMethod } from "@openpieces/pieces-common";
 
 export type VehicleEventsParams = {
   webhookId?: string;

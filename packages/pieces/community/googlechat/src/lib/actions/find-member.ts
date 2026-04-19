@@ -1,5 +1,5 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { propsValidation } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { propsValidation } from '@openpieces/pieces-common';
 import { googleChatApiAuth, googleChatCommon } from '../common';
 import { spacesDropdown } from '../common/props';
 import { googleChatAPIService } from '../common/requests';

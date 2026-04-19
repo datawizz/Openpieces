@@ -2,4 +2,4 @@
 
 ## Building
 
-Run `turbo run build --filter=@activepieces/piece-microsoft-excel-365` to build the library.
+Run `turbo run build --filter=@openpieces/piece-microsoft-excel-365` to build the library.

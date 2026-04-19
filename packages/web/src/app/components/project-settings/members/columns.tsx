@@ -2,7 +2,7 @@ import {
   Permission,
   UserInvitation,
   UserWithMetaInformation,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useQuery } from '@tanstack/react-query';
 import { ColumnDef } from '@tanstack/react-table';
 import { t } from 'i18next';

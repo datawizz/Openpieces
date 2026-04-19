@@ -4,9 +4,9 @@ import { z } from 'zod'
 const ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
 const ID_LENGTH = 21
 
-export const ApId = z.string().regex(new RegExp(`^[0-9a-zA-Z]{${ID_LENGTH}}$`))
+export const OpId = z.string().regex(new RegExp(`^[0-9a-zA-Z]{${ID_LENGTH}}$`))
 
-export type ApId = z.infer<typeof ApId>
+export type OpId = z.infer<typeof OpId>
 
 export const apId = customAlphabet(ALPHABET, ID_LENGTH)
 

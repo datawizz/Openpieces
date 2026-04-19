@@ -2,7 +2,7 @@ import {
   isNil,
   Permission,
   ProjectType,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { Puzzle, Settings, Users } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { projectCollectionUtils } from '@/features/projects';
-import { ApProjectDisplay } from '@/features/projects/components/ap-project-display';
+import { OpProjectDisplay } from '@/features/projects/components/op-project-display';
 import { useAuthorization } from '@/hooks/authorization-hooks';
 import { cn } from '@/lib/utils';
 
@@ -172,7 +172,7 @@ export function ProjectSettingsDialog({
         <div className="flex h-[700px]">
           <div className="w-[238px]">
             <nav className="bg-sidebar space-y-1 bg-muted rounded-sm rounded-r-none h-full flex flex-col rounded-l-md">
-              <ApProjectDisplay
+              <OpProjectDisplay
                 title={form.watch('projectName') ?? project.displayName}
                 icon={form.watch('icon') ?? project.icon}
                 containerClassName="px-3 my-4"

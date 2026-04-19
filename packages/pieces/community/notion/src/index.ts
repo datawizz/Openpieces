@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { notionAuth } from './lib/auth';
 import { getNotionToken, NotionAuthValue } from './lib/common';
 import { appendToPage } from './lib/actions/append-to-page';
@@ -23,7 +23,7 @@ import { findPage } from './lib/actions/find-page';
 export const notion = createPiece({
   displayName: 'Notion',
   description: 'The all-in-one workspace',
-  logoUrl: 'https://cdn.activepieces.com/pieces/notion.png',
+  logoUrl: '/cdn/pieces/notion.png',
   categories: [PieceCategory.PRODUCTIVITY],
   minimumSupportedRelease: '0.30.0',
   authors: [

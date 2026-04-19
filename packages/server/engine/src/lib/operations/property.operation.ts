@@ -1,9 +1,9 @@
-import { ExecutePropsResult, PropertyType } from '@activepieces/pieces-framework'
+import { ExecutePropsResult, PropertyType } from '@openpieces/pieces-framework'
 import {
     EngineResponse,
     EngineResponseStatus,
     ExecutePropsOptions,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { pieceHelper } from '../helper/piece-helper'
 
 

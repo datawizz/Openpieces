@@ -2,7 +2,7 @@ import {
     EngineOperationType,
     ExecuteExtractPieceMetadataJobData,
     WorkerJobType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { provisioner } from '../../cache/provisioner'
 import { workerSettings } from '../../config/worker-settings'
 import { JobContext, JobHandler, JobResultKind, SynchronousJobResult } from '../types'

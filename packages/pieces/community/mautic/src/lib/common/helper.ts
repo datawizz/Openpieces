@@ -1,13 +1,13 @@
-import { DynamicPropsValue, Property } from '@activepieces/pieces-framework';
+import { DynamicPropsValue, Property } from '@openpieces/pieces-framework';
 import {
   httpClient,
   HttpMethod,
   HttpRequest,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { mauticAuth } from '../auth';
 
 // Function Section
-export const mapMauticToActivepiecesProperty = (
+export const mapMauticToOpenPiecesProperty = (
   type: string,
   fieldMetadata: {
     displayName: string;
@@ -95,7 +95,7 @@ export const fetchDynamicFieldsFromMetadata = async (
           required: false,
         };
         if (!type) return {};
-        const f = mapMauticToActivepiecesProperty(
+        const f = mapMauticToOpenPiecesProperty(
           type,
           fieldMetadata,
           properties

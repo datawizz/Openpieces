@@ -2,12 +2,12 @@ import {
   DynamicPropsValue,
   DropdownState,
   Property,
-} from '@activepieces/pieces-framework';
-import { AppConnectionType } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { AppConnectionType } from '@openpieces/shared';
 import { snowflakeAuth } from '../auth';
 import snowflake from 'snowflake-sdk';
 
-const DEFAULT_APPLICATION_NAME = 'ActivePieces';
+const DEFAULT_APPLICATION_NAME = 'OpenPieces';
 const DEFAULT_QUERY_TIMEOUT = 30000;
 
 export type SnowflakeAuthValue =

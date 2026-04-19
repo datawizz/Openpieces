@@ -1,15 +1,15 @@
 {
-  "name": "@activepieces/piece-discord",
+  "name": "@openpieces/piece-discord",
   "version": "0.5.0",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
   "dependencies": {
-    "@activepieces/pieces-common": "workspace:*",
-    "@activepieces/pieces-framework": "workspace:*",
-    "@activepieces/shared": "workspace:*",
     "dayjs": "catalog:",
     "form-data": "catalog:",
-    "tslib": "catalog:"
+    "tslib": "catalog:",
+    "@openpieces/pieces-common": "workspace:*",
+    "@openpieces/pieces-framework": "workspace:*",
+    "@openpieces/shared": "workspace:*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.lib.json && cp package.json dist/",

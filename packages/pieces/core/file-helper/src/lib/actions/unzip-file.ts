@@ -2,7 +2,7 @@ import {
   Property,
   createAction,
   PieceAuth,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   ZipReader,
   BlobReader,

@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from "@activepieces/pieces-framework";
-import { AuthenticationType, httpClient, HttpMethod } from '@activepieces/pieces-common';
-import { PieceCategory } from "@activepieces/shared";
+import { createPiece, PieceAuth } from "@openpieces/pieces-framework";
+import { AuthenticationType, httpClient, HttpMethod } from '@openpieces/pieces-common';
+import { PieceCategory } from "@openpieces/shared";
 import { freeAgentCreateTask } from './lib/actions/create-task';
 import { freeAgentCreateContact } from './lib/actions/create-contact';
 import { freeAgentNewInvoiceTrigger } from './lib/triggers/new-invoice';
@@ -14,7 +14,7 @@ export const freeAgent = createPiece({
   description: "Accounting and invoicing software for small businesses",
   auth: freeAgentAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/free-agent.png",
+  logoUrl: "/cdn/pieces/free-agent.png",
   authors: ['onyedikachi-david'],
   categories: [PieceCategory.ACCOUNTING],
   actions: [freeAgentCreateTask, freeAgentCreateContact],

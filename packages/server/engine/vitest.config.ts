@@ -5,10 +5,10 @@ import { defineConfig } from 'vitest/config'
 const repoRoot = path.resolve(__dirname, '../../..')
 process.chdir(repoRoot)
 
-process.env.AP_EXECUTION_MODE = 'UNSANDBOXED'
-process.env.AP_BASE_CODE_DIRECTORY = 'packages/server/engine/test/resources/codes'
-process.env.AP_TEST_MODE = 'true'
-process.env.AP_DEV_PIECES = 'http,data-mapper,approval,webhook,delay'
+process.env.OP_EXECUTION_MODE = 'UNSANDBOXED'
+process.env.OP_BASE_CODE_DIRECTORY = 'packages/server/engine/test/resources/codes'
+process.env.OP_TEST_MODE = 'true'
+process.env.OP_DEV_PIECES = 'http,data-mapper,approval,webhook,delay'
 
 export default defineConfig({
   test: {
@@ -19,9 +19,9 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@activepieces/shared': path.resolve(__dirname, '../../../packages/shared/src/index.ts'),
-      '@activepieces/pieces-framework': path.resolve(__dirname, '../../../packages/pieces/framework/src/index.ts'),
-      '@activepieces/pieces-common': path.resolve(__dirname, '../../../packages/pieces/common/src/index.ts'),
+      '@openpieces/shared': path.resolve(__dirname, '../../../packages/shared/src/index.ts'),
+      '@openpieces/pieces-framework': path.resolve(__dirname, '../../../packages/pieces/framework/src/index.ts'),
+      '@openpieces/pieces-common': path.resolve(__dirname, '../../../packages/pieces/common/src/index.ts'),
     },
   },
 })

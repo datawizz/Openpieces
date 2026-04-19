@@ -3,7 +3,7 @@ import {
   Step,
   FlowTriggerType,
   flowStructureUtil,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useDraggable } from '@dnd-kit/core';
 import { Handle, NodeProps, Position } from '@xyflow/react';
 import React, { useMemo } from 'react';
@@ -17,19 +17,19 @@ import { cn } from '@/lib/utils';
 
 import { flowCanvasConsts } from '../../utils/consts';
 import { flowCanvasUtils } from '../../utils/flow-canvas-utils';
-import { ApStepNode } from '../../utils/types';
+import { OpStepNode } from '../../utils/types';
 
 import { StepNodeChevron } from './step-node-chevron';
 import { StepNodeDisplayName } from './step-node-display-name';
 import { StepNodeLogo } from './step-node-logo';
 import { StepNodeName } from './step-node-name';
-import { ApStepNodeSkippedStatus } from './step-node-skipped-status';
-import { ApStepNodeStatusInDraft } from './step-node-status-in-draft';
-import { ApStepNodeStatusInRun } from './step-node-status-in-run';
+import { OpStepNodeSkippedStatus } from './step-node-skipped-status';
+import { OpStepNodeStatusInDraft } from './step-node-status-in-draft';
+import { OpStepNodeStatusInRun } from './step-node-status-in-run';
 import { TriggerWidget } from './trigger-widget';
 
-const ApStepCanvasNode = React.memo(
-  ({ data: { step } }: NodeProps & Omit<ApStepNode, 'position'>) => {
+const OpStepCanvasNode = React.memo(
+  ({ data: { step } }: NodeProps & Omit<OpStepNode, 'position'>) => {
     const [
       selectStepByName,
       isSelected,
@@ -124,9 +124,9 @@ const ApStepCanvasNode = React.memo(
           [`data-${flowCanvasConsts.STEP_CONTEXT_MENU_ATTRIBUTE}`]: step.name,
         }}
         style={{
-          height: `${flowCanvasConsts.AP_NODE_SIZE.STEP.height}px`,
-          width: `${flowCanvasConsts.AP_NODE_SIZE.STEP.width}px`,
-          maxWidth: `${flowCanvasConsts.AP_NODE_SIZE.STEP.width}px`,
+          height: `${flowCanvasConsts.OP_NODE_SIZE.STEP.height}px`,
+          width: `${flowCanvasConsts.OP_NODE_SIZE.STEP.width}px`,
+          maxWidth: `${flowCanvasConsts.OP_NODE_SIZE.STEP.width}px`,
         }}
         onContextMenu={(e) => handleContextMenu(e)}
         className={cn(
@@ -149,9 +149,9 @@ const ApStepCanvasNode = React.memo(
       >
         {isTrigger && <TriggerWidget isSelected={isSelected} />}
         <LoopIterationInput stepName={step.name} />
-        <ApStepNodeStatusInRun stepName={step.name} />
-        <ApStepNodeSkippedStatus stepName={step.name} />
-        <ApStepNodeStatusInDraft stepName={step.name} />
+        <OpStepNodeStatusInRun stepName={step.name} />
+        <OpStepNodeSkippedStatus stepName={step.name} />
+        <OpStepNodeStatusInDraft stepName={step.name} />
         <StepNodeName stepName={step.name} />
         <div className="px-3 h-full w-full overflow-hidden">
           {!isDragging && (
@@ -205,8 +205,8 @@ const ApStepCanvasNode = React.memo(
   },
 );
 
-ApStepCanvasNode.displayName = 'ApStepCanvasNode';
-export { ApStepCanvasNode };
+OpStepCanvasNode.displayName = 'OpStepCanvasNode';
+export { OpStepCanvasNode };
 
 function getPieceSelectorOperationType(step: Step) {
   if (flowStructureUtil.isTrigger(step.type)) {

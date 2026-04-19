@@ -1,4 +1,4 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { coralogixAuth } from './lib/common/auth';
 import { sendLogs } from './lib/actions/send-logs';
 import { listIncidents } from './lib/actions/list-incidents';
@@ -9,7 +9,7 @@ import { assignIncidents } from './lib/actions/assign-incidents';
 import { getIncidentById } from './lib/actions/get-incident-by-id';
 import { getIncidentEvents } from './lib/actions/get-incident-events';
 import { setAlertActive } from './lib/actions/set-alert-active';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { newAlertEvent } from './lib/triggers/new-alert-event';
 import { newIncident } from './lib/triggers/new-incident';
 
@@ -17,7 +17,7 @@ export const coralogix = createPiece({
   displayName: 'Coralogix',
   auth: coralogixAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/coralogix.png',
+  logoUrl: '/cdn/pieces/coralogix.png',
   authors: ['sanket-a11y'],
   actions: [
     sendLogs,

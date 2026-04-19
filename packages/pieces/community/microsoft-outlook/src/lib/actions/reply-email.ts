@@ -1,4 +1,4 @@
-import { ApFile, createAction, Property, OAuth2PropertyValue } from '@activepieces/pieces-framework';
+import { OpFile, createAction, Property, OAuth2PropertyValue } from '@openpieces/pieces-framework';
 import { getGraphBaseUrl } from '../common/microsoft-cloud';
 import { microsoftOutlookAuth } from '../common/auth';
 import { BodyType, Message } from '@microsoft/microsoft-graph-types';
@@ -106,7 +106,7 @@ export const replyEmailAction = createAction({
     const ccRecipients = context.propsValue.ccRecipients as string[];
     const bccRecipients = context.propsValue.bccRecipients as string[];
     const attachments = context.propsValue.attachments as Array<{
-      file: ApFile;
+      file: OpFile;
       fileName: string;
     }>;
     const mailPayload: Message = {

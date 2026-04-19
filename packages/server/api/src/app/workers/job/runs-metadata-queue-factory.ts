@@ -1,12 +1,12 @@
-import { apDayjsDuration } from '@activepieces/server-utils'
-import { apId, ApId, FlowRunStatus, RunEnvironment } from '@activepieces/shared'
+import { apDayjsDuration } from '@openpieces/server-utils'
+import { apId, OpId, FlowRunStatus, RunEnvironment } from '@openpieces/shared'
 import { Queue } from 'bullmq'
 import { BullMQOtel } from 'bullmq-otel'
 import Redis from 'ioredis'
 import { DistributedStore } from '../../database/redis/distributed-store-factory'
 import { QueueName } from './index'
 
-export const redisMetadataKey = (runId: ApId): string => `runs_metadata:${runId}`
+export const redisMetadataKey = (runId: OpId): string => `runs_metadata:${runId}`
 
 export const runsMetadataQueueFactory = ({
     createRedisConnection,

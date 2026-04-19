@@ -60,7 +60,7 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
 COPY . .
 
 # Build frontend, engine, server API, worker, and ALL pieces
-RUN npx turbo run build --filter=web --filter=@activepieces/engine --filter=api --filter=worker --filter='@activepieces/piece-*'
+RUN npx turbo run build --filter=web --filter=@openpieces/engine --filter=api --filter=worker --filter='@openpieces/piece-*'
 
 # Generate migration manifest (ordered list of migration names) for image-tag-based rollback
 RUN node -e "\
@@ -111,7 +111,7 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
 # Copy frontend files
 COPY --from=build /usr/src/app/dist/packages/web ./dist/packages/web/
 
-LABEL service=activepieces
+LABEL service=openpieces
 
 ENTRYPOINT ["./docker-entrypoint.sh"]
 EXPOSE 80

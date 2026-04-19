@@ -2,8 +2,8 @@ import {
   HttpMethod,
   HttpRequest,
   httpClient,
-} from '@activepieces/pieces-common';
-import { DynamicPropsValue, Property } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { DynamicPropsValue, Property } from '@openpieces/pieces-framework';
 import { SubscriberListFieldType } from './constants';
 import {
   GetListsResponse,

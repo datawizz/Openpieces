@@ -2,15 +2,15 @@ import {
   HttpMethod,
   HttpRequest,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
   TriggerStrategy,
   createTrigger,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import dayjs from 'dayjs';
 import { bambooHrAuth } from '../common/auth';
-import { isEmpty, isNil } from '@activepieces/shared';
+import { isEmpty, isNil } from '@openpieces/shared';
 
 async function getReportById(
   companyDomain: string,

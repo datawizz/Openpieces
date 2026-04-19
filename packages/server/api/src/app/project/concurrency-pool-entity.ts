@@ -1,7 +1,7 @@
-import { ConcurrencyPool, Platform } from '@activepieces/shared'
+import { ConcurrencyPool, Platform } from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
 import {
-    ApIdSchema,
+    OpIdSchema,
     BaseColumnSchemaPart,
 } from '../database/database-common'
 
@@ -14,7 +14,7 @@ export const ConcurrencyPoolEntity = new EntitySchema<ConcurrencyPoolSchema>({
     columns: {
         ...BaseColumnSchemaPart,
         platformId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
         },
         key: {
             type: String,

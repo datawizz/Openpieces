@@ -4,11 +4,11 @@ import {
   PieceAuth,
   Property,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   assertNotNullOrUndefined,
   MarkdownVariant,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { createHmac, timingSafeEqual } from 'crypto';
 
 const liveMarkdown = `**Live URL:**

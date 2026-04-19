@@ -1,7 +1,7 @@
 import { googleSheetsAuth } from '../common/common';
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { google } from 'googleapis';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import { includeTeamDrivesProp, spreadsheetIdProp } from '../common/props';
 import { createGoogleClient } from '../common/common';
 

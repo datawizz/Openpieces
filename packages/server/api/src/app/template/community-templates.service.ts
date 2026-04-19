@@ -2,11 +2,11 @@ import {
     ListTemplatesRequestQuery,
     SeekPage,
     Template,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 
 /**
  * Community templates service - disabled in monolith fork.
- * Previously fetched templates from cloud.activepieces.com.
+ * Previously fetched templates from cloud.openpieces.com.
  */
 export const communityTemplates = {
     getOrThrow: async (_id: string): Promise<Template> => {

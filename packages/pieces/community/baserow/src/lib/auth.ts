@@ -2,9 +2,9 @@ import {
   AppConnectionValueForAuthProperty,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
-import { AppConnectionType } from '@activepieces/shared';
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { AppConnectionType } from '@openpieces/shared';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
 
 const databaseTokenAuth = PieceAuth.CustomAuth({
   displayName: 'Database Token',

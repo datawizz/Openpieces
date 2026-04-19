@@ -1,19 +1,19 @@
-import { StepLocationRelativeToParent } from '@activepieces/shared';
+import { StepLocationRelativeToParent } from '@openpieces/shared';
 import { BaseEdge, EdgeProps } from '@xyflow/react';
 
 import { flowCanvasConsts } from '../utils/consts';
-import { ApLoopReturnEdge } from '../utils/types';
+import { OpLoopReturnEdge } from '../utils/types';
 
-import { ApAddButton } from './add-button';
+import { OpAddButton } from './add-button';
 
-export const ApLoopReturnLineCanvasEdge = ({
+export const OpLoopReturnLineCanvasEdge = ({
   sourceX,
   sourceY,
   targetX,
   targetY,
   data,
   id,
-}: EdgeProps & ApLoopReturnEdge) => {
+}: EdgeProps & OpLoopReturnEdge) => {
   const horizontalLineLength =
     Math.abs(sourceX - targetX) - 2 * flowCanvasConsts.ARC_LENGTH;
 
@@ -49,7 +49,7 @@ export const ApLoopReturnLineCanvasEdge = ({
       sourceX -
       horizontalLineLength / 2 -
       flowCanvasConsts.ARC_LENGTH -
-      flowCanvasConsts.AP_NODE_SIZE.ADD_BUTTON.width / 2,
+      flowCanvasConsts.OP_NODE_SIZE.ADD_BUTTON.width / 2,
     y: sourceY + endLineLength / 2,
   };
   const showDebugForLineEndPoint = false;
@@ -74,15 +74,15 @@ export const ApLoopReturnLineCanvasEdge = ({
         <foreignObject
           x={buttonPosition.x}
           y={buttonPosition.y}
-          width={flowCanvasConsts.AP_NODE_SIZE.ADD_BUTTON.width}
-          height={flowCanvasConsts.AP_NODE_SIZE.ADD_BUTTON.height}
+          width={flowCanvasConsts.OP_NODE_SIZE.ADD_BUTTON.width}
+          height={flowCanvasConsts.OP_NODE_SIZE.ADD_BUTTON.height}
           className="overflow-visible"
         >
-          <ApAddButton
+          <OpAddButton
             edgeId={id}
             stepLocationRelativeToParent={StepLocationRelativeToParent.AFTER}
             parentStepName={data.parentStepName}
-          ></ApAddButton>
+          ></OpAddButton>
         </foreignObject>
       }
 

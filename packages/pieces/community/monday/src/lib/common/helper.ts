@@ -1,8 +1,8 @@
 import {
   DynamicPropsValue,
   Property,
-} from '@activepieces/pieces-framework';
-import { isEmpty } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { isEmpty } from '@openpieces/shared';
 import dayjs from 'dayjs';
 import { MondayColumnType } from './constants';
 import { ColumnValue, MondayColumn } from './models';
@@ -20,8 +20,8 @@ export function generateColumnIdTypeMap(
   return result;
 }
 
-// creates activepiece prop type for monday column
-export const convertMondayColumnToActivepiecesProp = (column: MondayColumn) => {
+// creates openpiece prop type for monday column
+export const convertMondayColumnToOpenPiecesProp = (column: MondayColumn) => {
   switch (column.type) {
     case MondayColumnType.CHECKBOX:
       return Property.Checkbox({

@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { veroAuth } from './lib/common/auth';
 import { aliasAUser } from './lib/actions/alias-a-user';
 import { createOrUpdateUser } from './lib/actions/create-or-update-user';
@@ -24,7 +24,7 @@ export const vero = createPiece({
   displayName: 'Vero',
   auth: veroAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/vero.png',
+  logoUrl: '/cdn/pieces/vero.png',
   description:
     'Vero is an event-based messaging platform. Increase conversions and customer satisfaction by sending more targeted emails.',
   categories: [PieceCategory.COMMUNICATION],

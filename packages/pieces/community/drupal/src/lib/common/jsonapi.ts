@@ -5,7 +5,7 @@
  *
  * Layer 1 (Generic): Pure JSON:API operations that work with any JSON:API server
  * - jsonApi.get(), jsonApi.list(), jsonApi.create(), etc.
- * - Could be extracted to @activepieces/pieces-common for reuse across pieces
+ * - Could be extracted to @openpieces/pieces-common for reuse across pieces
  * - Handles raw JSON:API requests, URLs, and response formats
  *
  * Layer 2 (Drupal-specific): Convenience functions for Drupal entity operations
@@ -17,11 +17,11 @@
 import {
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
   AppConnectionValueForAuthProperty,
   PiecePropValueSchema,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { drupalAuth } from '../auth';
 
 export type DrupalAuthType = AppConnectionValueForAuthProperty<typeof drupalAuth>;
@@ -255,7 +255,7 @@ function buildQueryParams(options: {
 // LAYER 1: Generic JSON:API Operations
 //
 // These functions work with any JSON:API server and handle the raw JSON:API
-// specification. They could be extracted to @activepieces/pieces-common for
+// specification. They could be extracted to @openpieces/pieces-common for
 // reuse across different pieces (Rails API, Laravel API, etc.)
 // =============================================================================
 

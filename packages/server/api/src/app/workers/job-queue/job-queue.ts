@@ -1,5 +1,5 @@
-import { apDayjsDuration, memoryLock } from '@activepieces/server-utils'
-import { ApId, EventDestinationJobData, ExecuteFlowJobData, getDefaultJobPriority, isNil, JOB_PRIORITY, JobData, PollingJobData, RenewWebhookJobData, ScheduleOptions, UserInteractionJobData, WebhookJobData, WorkerJobType } from '@activepieces/shared'
+import { apDayjsDuration, memoryLock } from '@openpieces/server-utils'
+import { OpId, EventDestinationJobData, ExecuteFlowJobData, getDefaultJobPriority, isNil, JOB_PRIORITY, JobData, PollingJobData, RenewWebhookJobData, ScheduleOptions, UserInteractionJobData, WebhookJobData, WorkerJobType } from '@openpieces/shared'
 import { Job, Queue } from 'bullmq'
 import { BullMQOtel } from 'bullmq-otel'
 import { FastifyBaseLogger } from 'fastify'
@@ -55,7 +55,7 @@ export const jobQueue = (log: FastifyBaseLogger) => ({
         }
     },
 
-    async removeRepeatingJob({ flowVersionId }: { flowVersionId: ApId }): Promise<void> {
+    async removeRepeatingJob({ flowVersionId }: { flowVersionId: OpId }): Promise<void> {
         const allQueues = [...dedicatedWorkersQueues.values()].filter(queue => !isNil(queue))
 
         await Promise.allSettled(
@@ -67,7 +67,7 @@ export const jobQueue = (log: FastifyBaseLogger) => ({
         }, '[jobQueue#removeRepeatingJob] removed jobs from all queues')
     },
 
-    async removeOneTimeJob({ jobId, platformId }: { jobId: ApId, platformId: string | null }): Promise<void> {
+    async removeOneTimeJob({ jobId, platformId }: { jobId: OpId, platformId: string | null }): Promise<void> {
         const queueName = getQueueName(platformId, log)
         const queue = await ensureQueueExists({ log, queueName })
         const job = await queue.getJob(jobId)
@@ -180,7 +180,7 @@ export enum JobType {
 }
 
 type BaseAddParams<JD extends Omit<JobData, 'engineToken'>, JT extends JobType> = {
-    id: ApId
+    id: OpId
     data: JD
     type: JT
     delay?: number

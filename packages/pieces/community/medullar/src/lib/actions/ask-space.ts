@@ -1,6 +1,6 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { medullarAuth } from '../auth';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { getUser, medullarCommon, medullarPropsCommon } from '../common';
 
 export const askSpace = createAction({
@@ -67,7 +67,7 @@ export const askSpace = createAction({
         method: HttpMethod.POST,
         url: `${medullarCommon.aiUrl}/chats/`,
         body: {
-          name: 'activepieces automated',
+          name: 'openpieces automated',
           space: {
             uuid: context.propsValue['spaceId'],
           },

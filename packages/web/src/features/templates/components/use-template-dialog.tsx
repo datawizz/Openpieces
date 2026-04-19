@@ -3,7 +3,7 @@ import {
   Template,
   UncategorizedFolderId,
   isNil,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useMutation } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { useState, useEffect } from 'react';
@@ -30,7 +30,7 @@ import {
 import { flowHooks } from '@/features/flows';
 import { foldersApi, foldersHooks } from '@/features/folders';
 import { projectCollectionUtils } from '@/features/projects';
-import { ApProjectDisplay } from '@/features/projects/components/ap-project-display';
+import { OpProjectDisplay } from '@/features/projects/components/op-project-display';
 import { authenticationSession } from '@/lib/authentication-session';
 
 type UseTemplateDialogProps = {
@@ -151,7 +151,7 @@ export const UseTemplateDialog = ({
               <SelectContent>
                 {projects?.map((project) => (
                   <SelectItem key={project.id} value={project.id}>
-                    <ApProjectDisplay
+                    <OpProjectDisplay
                       title={project.displayName}
                       icon={project.icon}
                       projectType={project.type}

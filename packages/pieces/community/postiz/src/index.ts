@@ -1,6 +1,6 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 import { createPost } from './lib/actions/create-post';
 import { listPosts } from './lib/actions/list-posts';
 import { deletePost } from './lib/actions/delete-post';
@@ -17,7 +17,7 @@ export const postiz = createPiece({
   description:
     'Open-source social media scheduling tool supporting 30+ platforms',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/postiz.png',
+  logoUrl: '/cdn/pieces/postiz.png',
   categories: [PieceCategory.MARKETING],
   auth: postizAuth,
   authors: ['bst1n', 'onyedikachi-david'],

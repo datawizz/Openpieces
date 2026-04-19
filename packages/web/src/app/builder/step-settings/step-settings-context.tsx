@@ -2,13 +2,13 @@ import {
   PieceMetadataModel,
   PiecePropertyMap,
   piecePropertiesUtils,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   FlowAction,
   setAtPath,
   FlowTrigger,
   PropertyExecutionType,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import {
   createContext,
   ReactNode,

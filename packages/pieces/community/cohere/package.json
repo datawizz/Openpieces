@@ -1,13 +1,13 @@
 {
-  "name": "@activepieces/piece-cohere",
+  "name": "@openpieces/piece-cohere",
   "version": "0.0.2",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
   "dependencies": {
-    "@activepieces/pieces-common": "workspace:*",
-    "@activepieces/pieces-framework": "workspace:*",
-    "@activepieces/shared": "workspace:*",
-    "tslib": "catalog:"
+    "tslib": "catalog:",
+    "@openpieces/pieces-common": "workspace:*",
+    "@openpieces/pieces-framework": "workspace:*",
+    "@openpieces/shared": "workspace:*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.lib.json && cp package.json dist/",

@@ -1,8 +1,8 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import {
   createCustomApiCallAction,
   HttpMethod,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { createLead } from './lib/actions/create-lead';
 import { findLead } from './lib/actions/find-lead';
 import { newLeadAdded } from './lib/triggers/new-lead-added';
@@ -19,7 +19,7 @@ export const close = createPiece({
   description: 'Sales automation and CRM integration for Close',
   auth: closeAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/close.png',
+  logoUrl: '/cdn/pieces/close.png',
   authors: ['Ani-4x', 'kishanprmr'],
   actions: [
     createLead,

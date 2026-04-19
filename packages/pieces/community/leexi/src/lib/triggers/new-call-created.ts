@@ -1,10 +1,10 @@
-import { AppConnectionValueForAuthProperty, createTrigger, TriggerStrategy } from "@activepieces/pieces-framework";
+import { AppConnectionValueForAuthProperty, createTrigger, TriggerStrategy } from "@openpieces/pieces-framework";
 import { leexiAuth } from "../common/auth";
-import { AuthenticationType, DedupeStrategy, httpClient, HttpMethod, Polling, pollingHelper, QueryParams } from "@activepieces/pieces-common";
+import { AuthenticationType, DedupeStrategy, httpClient, HttpMethod, Polling, pollingHelper, QueryParams } from "@openpieces/pieces-common";
 import dayjs from 'dayjs';
 import { BASE_URL } from "../common/constants";
 import { ListCallResponse } from "../common/types";
-import { isEmpty } from "@activepieces/shared";
+import { isEmpty } from "@openpieces/shared";
 
 const polling: Polling<AppConnectionValueForAuthProperty<typeof leexiAuth>, Record<string, never>> = {
     strategy: DedupeStrategy.TIMEBASED,

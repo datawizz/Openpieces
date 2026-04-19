@@ -4,7 +4,7 @@ import {
     FileType,
     isNil,
     StepFileUpsertResponse,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import dayjs from 'dayjs'
 import { FastifyBaseLogger } from 'fastify'
 import { jwtUtils } from '../../helper/jwt-utils'

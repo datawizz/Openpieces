@@ -1,4 +1,4 @@
-# Ampeco ActivePieces Integration
+# Ampeco OpenPieces Integration
 
 This piece provides integration with the Ampeco API for managing EV charging infrastructure.
 
@@ -17,7 +17,7 @@ API: AMPECO.CHARGE Public API
 This piece uses API token (bearer) authentication. You will need to:
 
 1. Create API token in your Ampeco account
-2. Use the API token and your tenant URL when configuring the piece in ActivePieces
+2. Use the API token and your tenant URL when configuring the piece in OpenPieces
 
 ## Actions
 

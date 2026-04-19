@@ -1,7 +1,7 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
+import { PieceAuth } from '@openpieces/pieces-framework';
 import { makeRequest } from './client';
-import { HttpMethod } from '@activepieces/pieces-common';
-import { AppConnectionType } from '@activepieces/shared';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { AppConnectionType } from '@openpieces/shared';
 
 export const openmicAiAuth = PieceAuth.SecretText({
   displayName: 'Openmic AI API Key',

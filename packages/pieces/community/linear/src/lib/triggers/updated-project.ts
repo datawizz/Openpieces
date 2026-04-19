@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { linearAuth } from '../..';
 import { makeClient } from '../common/client';
 import { props } from '../common/props';
@@ -48,7 +48,7 @@ export const linearUpdatedProject = createTrigger({
   async onEnable(context) {
     const client = makeClient(context.auth);
     const webhook = await client.createWebhook({
-      label: 'ActivePieces Updated Project',
+      label: 'OpenPieces Updated Project',
       url: context.webhookUrl,
       resourceTypes: ['Project'],
       allPublicTeams: true,

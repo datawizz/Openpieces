@@ -2,8 +2,8 @@ import {
   AppConnectionValueForAuthProperty,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
-import { AppConnectionType } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { AppConnectionType } from '@openpieces/shared';
 import { google } from 'googleapis';
 import { OAuth2Client } from 'googleapis-common';
 

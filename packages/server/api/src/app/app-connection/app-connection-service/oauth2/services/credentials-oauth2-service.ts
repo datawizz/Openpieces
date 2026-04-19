@@ -1,5 +1,5 @@
-import { OAuth2AuthorizationMethod } from '@activepieces/pieces-framework'
-import { ActivepiecesError,
+import { OAuth2AuthorizationMethod } from '@openpieces/pieces-framework'
+import { OpenPiecesError,
     AppConnectionType,
     BaseOAuth2ConnectionValue,
     ErrorCode,
@@ -7,10 +7,10 @@ import { ActivepiecesError,
     OAuth2ConnectionValueWithApp,
     OAuth2GrantType,
     resolveValueFromProps,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { AxiosError } from 'axios'
 import { FastifyBaseLogger } from 'fastify'
-import { apAxios } from '../../../../helper/ap-axios'
+import axios from 'axios'
 import {
     ClaimOAuth2Request,
     OAuth2Service,
@@ -70,7 +70,7 @@ export const credentialsOauth2Service = (log: FastifyBaseLogger): OAuth2Service<
             }
             const urlSearchParams = new URLSearchParams(Object.fromEntries(Object.entries(body).map(([key, value]) => [key, String(value)])))
             const response = (
-                await apAxios.post(request.tokenUrl, urlSearchParams, {
+                await axios.post(request.tokenUrl, urlSearchParams, {
                     headers,
                 })
             ).data
@@ -99,7 +99,7 @@ export const credentialsOauth2Service = (log: FastifyBaseLogger): OAuth2Service<
                 log.error('Unknown Error:')
                 log.error(e)
             }
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.INVALID_CLAIM,
                 params: {
                     clientId: request.clientId,
@@ -164,7 +164,7 @@ export const credentialsOauth2Service = (log: FastifyBaseLogger): OAuth2Service<
                 throw new Error(`Unknown authorization method: ${authorizationMethod}`)
         }
         const response = (
-            await apAxios.post(appConnection.token_url, new URLSearchParams(body), {
+            await axios.post(appConnection.token_url, new URLSearchParams(body), {
                 headers,
                 timeout: 20000,
             })

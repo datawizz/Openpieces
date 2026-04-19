@@ -1,5 +1,5 @@
 import { isBinaryContentType, extractHeaderFromRequest } from '../../../../src/app/webhooks/webhook-request-converter'
-import { PARENT_RUN_ID_HEADER, FAIL_PARENT_ON_FAILURE_HEADER } from '@activepieces/shared'
+import { PARENT_RUN_ID_HEADER, FAIL_PARENT_ON_FAILURE_HEADER } from '@openpieces/shared'
 
 describe('isBinaryContentType', () => {
     it.each([

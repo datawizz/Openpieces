@@ -1,4 +1,4 @@
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import React, { ComponentType } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 

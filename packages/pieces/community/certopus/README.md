@@ -2,4 +2,4 @@
 
 ## Building
 
-Run `turbo run build --filter=@activepieces/piece-certopus` to build the library.
+Run `turbo run build --filter=@openpieces/piece-certopus` to build the library.

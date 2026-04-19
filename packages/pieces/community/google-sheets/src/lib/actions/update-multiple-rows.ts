@@ -3,7 +3,7 @@ import {
   createAction,
   DynamicPropsValue,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   areSheetIdsValid,
   createGoogleClient,
@@ -13,7 +13,7 @@ import {
   objectToArray,
   ValueInputOption,
 } from '../common/common';
-import { isString, MarkdownVariant } from '@activepieces/shared';
+import { isString, MarkdownVariant } from '@openpieces/shared';
 import { getWorkSheetName } from '../triggers/helpers';
 import { google, sheets_v4 } from 'googleapis';
 import { commonProps } from '../common/props';

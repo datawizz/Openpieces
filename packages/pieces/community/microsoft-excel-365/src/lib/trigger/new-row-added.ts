@@ -2,8 +2,8 @@ import {
   AppConnectionValueForAuthProperty,
   Property,
   createTrigger,
-} from '@activepieces/pieces-framework';
-import { TriggerStrategy } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
+import { TriggerStrategy } from '@openpieces/pieces-framework';
 import { excelCommon } from '../common/common';
 import { commonProps } from '../common/props';
 import { getDrivePath } from '../common/helpers';
@@ -11,8 +11,8 @@ import {
   DedupeStrategy,
   Polling,
   pollingHelper,
-} from '@activepieces/pieces-common';
-import { isNil } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { isNil } from '@openpieces/shared';
 import { excelAuth } from '../auth';
 
 const polling: Polling<

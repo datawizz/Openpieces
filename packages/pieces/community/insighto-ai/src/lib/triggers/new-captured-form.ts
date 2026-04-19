@@ -1,5 +1,5 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { CapturedFormWebhookSchema } from '../schemas';
 import { insightoAuth } from '../..';
 
@@ -40,7 +40,7 @@ export const newCapturedForm = createTrigger({
         queryParams: { api_key: apiKey },
         body: {
           endpoint: webhookUrl,
-          name: 'Activepieces Captured Form Webhook',
+          name: 'OpenPieces Captured Form Webhook',
           enabled: true,
         },
         headers: {

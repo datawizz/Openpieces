@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { AppConnectionType, PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { AppConnectionType, PieceCategory } from '@openpieces/shared';
 
 import { createContactAction } from './lib/actions/create-contact';
 import { createNewsletterAction } from './lib/actions/create-newsletter';
@@ -14,7 +14,7 @@ export const getresponse = createPiece({
   description:
     'Email marketing and automation platform for contacts, campaigns, and newsletters.',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/getresponse.png',
+  logoUrl: '/cdn/pieces/getresponse.png',
   categories: [PieceCategory.MARKETING],
   authors: ['veri5ied'],
   auth: getresponseAuth,

@@ -1,11 +1,11 @@
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
-import { PieceAuth } from '@activepieces/pieces-framework';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
+import { PieceAuth } from '@openpieces/pieces-framework';
 import { PAGERDUTY_API_BASE_URL, pagerDutyHeaders } from './common/client';
 
 export const pagerDutyAuth = PieceAuth.SecretText({
   displayName: 'PagerDuty API Key',
   description:
-    'PagerDuty REST API token from Integrations > API Access Keys. Activepieces sends it as Authorization: Token token=<API_KEY>.',
+    'PagerDuty REST API token from Integrations > API Access Keys. OpenPieces sends it as Authorization: Token token=<API_KEY>.',
   required: true,
   validate: async ({ auth }) => {
     try {

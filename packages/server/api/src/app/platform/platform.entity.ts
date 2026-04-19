@@ -1,7 +1,7 @@
-import { Platform, User } from '@activepieces/shared'
+import { Platform, User } from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
 import {
-    ApIdSchema,
+    OpIdSchema,
     BaseColumnSchemaPart,
 } from '../database/database-common'
 
@@ -14,7 +14,7 @@ export const PlatformEntity = new EntitySchema<PlatformSchema>({
     columns: {
         ...BaseColumnSchemaPart,
         ownerId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: false,
         },
         name: {

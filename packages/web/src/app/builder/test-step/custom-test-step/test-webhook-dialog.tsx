@@ -1,5 +1,5 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { FlowAction, ApFlagId, FlowTrigger } from '@activepieces/shared';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { FlowAction, OpFlagId, FlowTrigger } from '@openpieces/shared';
 import { useMutation } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { useState } from 'react';
@@ -84,7 +84,7 @@ const TestTriggerWebhookDialog = ({
   onOpenChange,
 }: TestTriggerWebhookDialogProps) => {
   const { data: webhookPrefixUrl } = flagsHooks.useFlag<string>(
-    ApFlagId.WEBHOOK_URL_PREFIX,
+    OpFlagId.WEBHOOK_URL_PREFIX,
   );
   const flowId = useBuilderStateContext((state) => state.flow.id);
   const [isLoading, setIsLoading] = useState(false);

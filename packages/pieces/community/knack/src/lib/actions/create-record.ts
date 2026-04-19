@@ -1,5 +1,5 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { createAction } from '@activepieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { createAction } from '@openpieces/pieces-framework';
 import { knackApiCall } from '../common/client';
 import { knackAuth } from '../common/auth';
 import {

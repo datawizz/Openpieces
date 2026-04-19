@@ -1,4 +1,4 @@
-import { ApFlagId, Permission } from '@activepieces/shared';
+import { OpFlagId, Permission } from '@openpieces/shared';
 import { nanoid } from 'nanoid';
 import { useRef, useEffect } from 'react';
 import DataGrid, { DataGridHandle } from 'react-data-grid';
@@ -7,8 +7,8 @@ import { useNavigate } from 'react-router-dom';
 
 import { useTheme } from '@/components/providers/theme-provider';
 import {
-  ApTableFooter,
-  ApTableHeader,
+  OpTableFooter,
+  OpTableHeader,
   useTableState,
   useTableColumns,
   mapRecordsToRows,
@@ -24,7 +24,7 @@ import { cn } from '@/lib/utils';
 
 import './react-data-grid.css';
 
-const ApTableEditorPage = () => {
+const OpTableEditorPage = () => {
   const navigate = useNavigate();
   const projectId = authenticationSession.getProjectId();
   const [
@@ -60,7 +60,7 @@ const ApTableEditorPage = () => {
   const gridRef = useRef<DataGridHandle>(null);
   const { theme } = useTheme();
   const { data: maxRecords } = flagsHooks.useFlag<number>(
-    ApFlagId.MAX_RECORDS_PER_TABLE,
+    OpFlagId.MAX_RECORDS_PER_TABLE,
   );
   const userHasTableWritePermission = useAuthorization().checkAccess(
     Permission.WRITE_TABLE,
@@ -113,7 +113,7 @@ const ApTableEditorPage = () => {
   return (
     <div className="w-full flex flex-col justify-start items-start h-full">
       <div className="flex items-center justify-between w-full pr-4 border-b">
-        <ApTableHeader
+        <OpTableHeader
           onBack={handleBack}
           lockedBy={lockedBy}
           takeOver={takeOver}
@@ -142,7 +142,7 @@ const ApTableEditorPage = () => {
               }
             />
           </div>
-          <ApTableFooter
+          <OpTableFooter
             fieldsCount={fields.length}
             recordsCount={records.length}
           />
@@ -152,6 +152,6 @@ const ApTableEditorPage = () => {
   );
 };
 
-ApTableEditorPage.displayName = 'ApTableEditorPage';
+OpTableEditorPage.displayName = 'OpTableEditorPage';
 
-export { ApTableEditorPage };
+export { OpTableEditorPage };

@@ -1,4 +1,4 @@
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import { googleSheetsAuth } from '../common/common';
 import { areSheetIdsValid, columnToLabel, GoogleSheetsAuthValue, labelToColumn } from '../common/common';
 import {
@@ -20,7 +20,7 @@ import {
 	WebhookRenewStrategy,
 	Property,
 	DropdownOption,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 
 import crypto from 'crypto';
 import { commonProps } from '../common/props';

@@ -1,6 +1,6 @@
-import { createAction } from '@activepieces/pieces-framework';
-import { Property } from '@activepieces/pieces-framework';
-import { HttpMethod, getAccessTokenOrThrow } from '@activepieces/pieces-common';
+import { createAction } from '@openpieces/pieces-framework';
+import { Property } from '@openpieces/pieces-framework';
+import { HttpMethod, getAccessTokenOrThrow } from '@openpieces/pieces-common';
 import { callClickUpApi3, clickupCommon } from '../../common';
 import { clickupAuth } from '../../auth';
 

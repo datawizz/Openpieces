@@ -1,10 +1,10 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { greenptAuth } from './lib/common/auth';
 import { chatCompletion } from './lib/actions/chat-completion';
 import { createEmbeddings } from './lib/actions/create-embeddings';
 import { transcribeAudio } from './lib/actions/transcribe-audio';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 
 export const greenpt = createPiece({
   displayName: 'GreenPT',
@@ -12,7 +12,7 @@ export const greenpt = createPiece({
     'GreenPT is a green AI and privacy friendly GPT-powered chat platform',
   auth: greenptAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/greenpt.png',
+  logoUrl: '/cdn/pieces/greenpt.png',
   authors: ['sanket-a11y'],
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [

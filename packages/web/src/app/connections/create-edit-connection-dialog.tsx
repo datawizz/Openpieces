@@ -4,22 +4,22 @@ import {
   PieceMetadataModel,
   PieceMetadataModelSummary,
   PropertyType,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
-  ApFlagId,
+  OpFlagId,
   AppConnectionScope,
   AppConnectionType,
   AppConnectionWithoutSensitiveData,
   BOTH_CLIENT_CREDENTIALS_AND_AUTHORIZATION_CODE,
   isNil,
   UpsertAppConnectionRequestBody,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from 'i18next';
 import { useState } from 'react';
 import { Resolver, useForm } from 'react-hook-form';
 
-import { ApMarkdown } from '@/components/custom/markdown';
+import { OpMarkdown } from '@/components/custom/markdown';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -82,7 +82,7 @@ function CreateOrEditConnectionSection({
     reconnectConnection,
   );
   const { data: redirectUrl } = flagsHooks.useFlag<string>(
-    ApFlagId.THIRD_PARTY_AUTH_PROVIDER_REDIRECT_URL,
+    OpFlagId.THIRD_PARTY_AUTH_PROVIDER_REDIRECT_URL,
   );
   const form = useForm<ConnectionFormValues>({
     defaultValues: {
@@ -143,12 +143,12 @@ function CreateOrEditConnectionSection({
             viewPortClassName="max-h-[calc(70vh-180px)] px-4 py-2 mb-1"
           >
             {' '}
-            <ApMarkdown
+            <OpMarkdown
               markdown={selectedAuth.authProperty.description}
               variables={{
                 redirectUrl: redirectUrl ?? '',
               }}
-            ></ApMarkdown>
+            ></OpMarkdown>
             {selectedAuth.authProperty.description && (
               <Separator className="my-4" />
             )}

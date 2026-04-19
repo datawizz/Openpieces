@@ -5,7 +5,7 @@ import { promisify } from 'util'
 import {
     assertNotNullOrUndefined,
     isNil,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { Mutex } from 'async-mutex'
 import { z } from 'zod'
 import { RedisType } from '../database/redis/types'

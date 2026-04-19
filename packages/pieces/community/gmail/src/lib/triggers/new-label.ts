@@ -1,8 +1,8 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { gmailAuth, createGoogleClient } from '../auth';
 import { google } from 'googleapis';
 import { getFirstFiveOrAll } from '../common/data';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 
 const TRIGGER_KEY = 'labels';
 

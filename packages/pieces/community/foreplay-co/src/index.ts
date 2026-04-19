@@ -1,6 +1,6 @@
 
-import { createPiece, PieceAuth } from "@activepieces/pieces-framework";
-import { PieceCategory } from "@activepieces/shared";
+import { createPiece, PieceAuth } from "@openpieces/pieces-framework";
+import { PieceCategory } from "@openpieces/shared";
 import { getAdById, getAdsByPage, findBrands, findAds, findBoards } from "./lib/actions";
 import { newAdInSpyder, newAdInBoard, newSwipefileAd } from "./lib/triggers";
 
@@ -14,7 +14,7 @@ export const foreplayCo = createPiece({
   description: "Competitive advertising data and creative insights platform. Search, filter, and analyze ads and brands with live and historical ad creatives, metadata, and competitive intelligence.",
     auth: foreplayCoAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/foreplay-co.png",
+  logoUrl: "/cdn/pieces/foreplay-co.png",
   categories: [PieceCategory.MARKETING],
   authors: ['fortunamide', 'onyedikachi-david'],
   actions: [getAdById, getAdsByPage, findBrands, findAds, findBoards],

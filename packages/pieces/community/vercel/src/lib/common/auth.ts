@@ -1,9 +1,9 @@
-import { AuthenticationType, HttpMethod, httpClient } from '@activepieces/pieces-common';
+import { AuthenticationType, HttpMethod, httpClient } from '@openpieces/pieces-common';
 import {
   AppConnectionValueForAuthProperty,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 
 export const vercelAuth = PieceAuth.CustomAuth({
   description:

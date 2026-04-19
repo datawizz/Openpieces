@@ -1,6 +1,6 @@
-import { createPiece } from "@activepieces/pieces-framework";
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from "@activepieces/pieces-common";
+import { createPiece } from "@openpieces/pieces-framework";
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from "@openpieces/pieces-common";
 import { Buffer } from 'buffer'; 
 
 // Auth
@@ -35,7 +35,7 @@ export const zendeskSell = createPiece({
   description: "Sales CRM for pipeline management, lead tracking, and contact organization.",
   auth: zendeskSellAuth,
   minimumSupportedRelease: '0.3.61',
-  logoUrl: "https://cdn.activepieces.com/pieces/zendesk-sell.png",
+  logoUrl: "/cdn/pieces/zendesk-sell.png",
   authors: ['Pranith124', 'onyedikachi-david'], 
   categories: [PieceCategory.SALES_AND_CRM], 
   actions: [

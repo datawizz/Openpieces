@@ -4,14 +4,14 @@ import {
   createPiece,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 import { createApiClient } from './lib/common';
 import { listEnvelopes } from './lib/actions/list-envelopes';
 import { getEnvelope } from './lib/actions/get-envelope';
 import { getDocument } from './lib/actions/get-document';
-import { AppConnectionType } from '@activepieces/shared';
+import { AppConnectionType } from '@openpieces/shared';
 import { docusignAuth } from './lib/auth';
 
 export type DocusignAuthType = {
@@ -26,7 +26,7 @@ export const docusign = createPiece({
   displayName: 'Docusign',
   auth: docusignAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/docusign.png',
+  logoUrl: '/cdn/pieces/docusign.png',
   authors: ['AdamSelene'],
   actions: [
     listEnvelopes,

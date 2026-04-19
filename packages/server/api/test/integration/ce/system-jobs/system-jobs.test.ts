@@ -2,7 +2,7 @@ import { FastifyInstance } from 'fastify'
 import { setupTestEnvironment, teardownTestEnvironment } from '../../../helpers/test-setup'
 import { systemJobsQueue, systemJobsSchedule } from '../../../../src/app/helper/system-jobs/system-job'
 import { SystemJobName } from '../../../../src/app/helper/system-jobs/common'
-import { apDayjs } from '@activepieces/server-utils'
+import { apDayjs } from '@openpieces/server-utils'
 
 const TEST_PREFIX = 'test-'
 

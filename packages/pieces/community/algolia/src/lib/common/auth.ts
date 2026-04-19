@@ -1,5 +1,5 @@
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
-import { tryCatch } from '@activepieces/shared';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
+import { tryCatch } from '@openpieces/shared';
 
 import { validateAlgoliaAuth } from './client';
 

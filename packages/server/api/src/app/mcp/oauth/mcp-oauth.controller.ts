@@ -1,4 +1,4 @@
-import { isNil, PopulatedMcpServer } from '@activepieces/shared'
+import { isNil, PopulatedMcpServer } from '@openpieces/shared'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import { FastifyBaseLogger } from 'fastify'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'

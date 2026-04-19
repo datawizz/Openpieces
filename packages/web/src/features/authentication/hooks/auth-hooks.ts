@@ -2,7 +2,7 @@ import {
   AuthenticationResponse,
   SignInRequest,
   SignUpRequest,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useMutation } from '@tanstack/react-query';
 
 import { authenticationApi } from '@/api/authentication-api';

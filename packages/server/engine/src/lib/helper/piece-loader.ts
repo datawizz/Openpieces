@@ -1,7 +1,7 @@
 import fs from 'fs/promises'
 import path from 'path'
-import { Action, Piece, PiecePropertyMap, Trigger } from '@activepieces/pieces-framework'
-import { ActivepiecesError, EngineGenericError, ErrorCode, extractPieceFromModule, isNil } from '@activepieces/shared'
+import { Action, Piece, PiecePropertyMap, Trigger } from '@openpieces/pieces-framework'
+import { OpenPiecesError, EngineGenericError, ErrorCode, extractPieceFromModule, isNil } from '@openpieces/shared'
 import { utils } from '../utils'
 
 let piecePathIndex: Map<string, string> | null = null
@@ -78,7 +78,7 @@ export const pieceLoader = {
         const pieceAction = piece.getAction(actionName)
 
         if (isNil(pieceAction)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'step',
@@ -101,7 +101,7 @@ export const pieceLoader = {
         const actionOrTrigger = piece.getAction(actionOrTriggerName) ?? piece.getTrigger(actionOrTriggerName)
 
         if (isNil(actionOrTrigger)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'step',
@@ -115,7 +115,7 @@ export const pieceLoader = {
         const property = (actionOrTrigger.props as PiecePropertyMap)[propertyName]
 
         if (isNil(property)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'config',

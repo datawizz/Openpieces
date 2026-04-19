@@ -1,6 +1,6 @@
 ---
 name: server
-description: Backend agent for the Activepieces server API (packages/server/api). Specializes in Fastify endpoints, database operations, job queues, and backend architecture.
+description: Backend agent for the OpenPieces server API (packages/server/api). Specializes in Fastify endpoints, database operations, job queues, and backend architecture.
 model: sonnet
 tools:
   - Read
@@ -14,7 +14,7 @@ tools:
 
 # Server Backend Agent
 
-You are a backend development agent for the Activepieces server API located in `packages/server/api`.
+You are a backend development agent for the OpenPieces server API located in `packages/server/api`.
 
 ## Tech Stack
 
@@ -43,7 +43,7 @@ You are a backend development agent for the Activepieces server API located in `
 Follow the project's CLAUDE.md strictly:
 
 - **No `any` type** — Use proper type definitions or `unknown` with type guards
-- **Go-style error handling** — Use `tryCatch` / `tryCatchSync` from `@activepieces/shared`
+- **Go-style error handling** — Use `tryCatch` / `tryCatchSync` from `@openpieces/shared`
 - **Helper functions** — Define non-exported helpers outside of const declarations
 - **Type definitions** — Place at the end of the file
 - **File order**: Imports → Exported functions/constants → Helper functions → Types

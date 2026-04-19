@@ -1,8 +1,8 @@
 import {
-  ApFlagId,
+  OpFlagId,
   ThirdPartyAuthnProviderEnum,
   ThirdPartyAuthnProvidersToShowMap,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import React from 'react';
 
@@ -21,10 +21,10 @@ const ThirdPartyIcon = ({ icon }: { icon: string }) => {
 const ThirdPartyLogin = React.memo(({ isSignUp }: { isSignUp: boolean }) => {
   const { data: thirdPartyAuthProviders } =
     flagsHooks.useFlag<ThirdPartyAuthnProvidersToShowMap>(
-      ApFlagId.THIRD_PARTY_AUTH_PROVIDERS_TO_SHOW_MAP,
+      OpFlagId.THIRD_PARTY_AUTH_PROVIDERS_TO_SHOW_MAP,
     );
   const { data: thirdPartyRedirectUrl } = flagsHooks.useFlag<string>(
-    ApFlagId.THIRD_PARTY_AUTH_PROVIDER_REDIRECT_URL,
+    OpFlagId.THIRD_PARTY_AUTH_PROVIDER_REDIRECT_URL,
   );
   const thirdPartyLogin = oauth2Utils.useThirdPartyLogin();
 

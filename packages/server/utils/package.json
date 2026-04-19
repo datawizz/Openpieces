@@ -1,5 +1,5 @@
 {
-  "name": "@activepieces/server-utils",
+  "name": "@openpieces/server-utils",
   "version": "0.1.1",
   "type": "commonjs",
   "main": "./dist/src/index.js",
@@ -9,11 +9,11 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@activepieces/shared": "workspace:*",
     "async-mutex": "0.4.0",
     "check-disk-space": "3.4.0",
     "dayjs": "1.11.9",
-    "systeminformation": "5.25.11"
+    "systeminformation": "5.25.11",
+    "@openpieces/shared": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "24.11.0",

@@ -1,6 +1,6 @@
-import { KnowledgeBaseFile } from '@activepieces/shared'
+import { KnowledgeBaseFile } from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
-import { ApIdSchema, BaseColumnSchemaPart } from '../database/database-common'
+import { OpIdSchema, BaseColumnSchemaPart } from '../database/database-common'
 
 type KnowledgeBaseChunkSchema = {
     id: string
@@ -20,11 +20,11 @@ export const KnowledgeBaseChunkEntity = new EntitySchema<KnowledgeBaseChunkSchem
     columns: {
         ...BaseColumnSchemaPart,
         projectId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: false,
         },
         knowledgeBaseFileId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: false,
         },
         content: {

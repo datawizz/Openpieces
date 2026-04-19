@@ -3,8 +3,8 @@ import {
   PieceAuth,
   Property,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
-import { MarkdownVariant } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { MarkdownVariant } from '@openpieces/shared';
 
 const liveMarkdown = `**Live URL:**
 \`\`\`text

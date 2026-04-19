@@ -6,9 +6,9 @@ import {
   HttpRequest,
   HttpResponse,
   QueryParams,
-} from '@activepieces/pieces-common';
-import { Property, OAuth2PropertyValue } from '@activepieces/pieces-framework';
-import { isNil } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { Property, OAuth2PropertyValue } from '@openpieces/pieces-framework';
+import { isNil } from '@openpieces/shared';
 import { githubAuth } from '../auth';
 
 export const githubCommon = {

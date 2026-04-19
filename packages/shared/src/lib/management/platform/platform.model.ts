@@ -1,8 +1,8 @@
 import { z } from 'zod'
 import { BaseModelSchema, DateOrString, Nullable } from '../../core/common/base-model'
-import { ApId } from '../../core/common/id-generator'
+import { OpId } from '../../core/common/id-generator'
 
-export type PlatformId = ApId
+export type PlatformId = OpId
 
 export enum FilteredPieceBehavior {
     ALLOWED = 'ALLOWED',
@@ -27,12 +27,12 @@ export type PlatformUsage = z.infer<typeof PlatformUsage>
 export enum PlanName {
     STANDARD = 'standard',
     ENTERPRISE = 'enterprise',
-    APPSUMO_ACTIVEPIECES_TIER1 = 'appsumo_activepieces_tier1',
-    APPSUMO_ACTIVEPIECES_TIER2 = 'appsumo_activepieces_tier2',
-    APPSUMO_ACTIVEPIECES_TIER3 = 'appsumo_activepieces_tier3',
-    APPSUMO_ACTIVEPIECES_TIER4 = 'appsumo_activepieces_tier4',
-    APPSUMO_ACTIVEPIECES_TIER5 = 'appsumo_activepieces_tier5',
-    APPSUMO_ACTIVEPIECES_TIER6 = 'appsumo_activepieces_tier6',
+    APPSUMO_OPENPIECES_TIER1 = 'appsumo_openpieces_tier1',
+    APPSUMO_OPENPIECES_TIER2 = 'appsumo_openpieces_tier2',
+    APPSUMO_OPENPIECES_TIER3 = 'appsumo_openpieces_tier3',
+    APPSUMO_OPENPIECES_TIER4 = 'appsumo_openpieces_tier4',
+    APPSUMO_OPENPIECES_TIER5 = 'appsumo_openpieces_tier5',
+    APPSUMO_OPENPIECES_TIER6 = 'appsumo_openpieces_tier6',
 }
 
 export enum TeamProjectsLimit {
@@ -106,7 +106,7 @@ export type PlatformPlanWithOnlyLimits = Omit<PlatformPlanLimits, 'stripeSubscri
 
 export const Platform = z.object({
     ...BaseModelSchema,
-    ownerId: ApId,
+    ownerId: OpId,
     name: z.string(),
     primaryColor: z.string(),
     logoIconUrl: z.string(),
@@ -122,7 +122,7 @@ export const PlatformWithoutSensitiveData = z.object({
     id: z.string(),
     created: DateOrString,
     updated: DateOrString,
-    ownerId: ApId,
+    ownerId: OpId,
     name: z.string(),
     primaryColor: z.string(),
     logoIconUrl: z.string(),

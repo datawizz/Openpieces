@@ -1,10 +1,10 @@
 import { carboneAuth } from '../auth';
-import { Property, createAction } from '@activepieces/pieces-framework';
+import { Property, createAction } from '@openpieces/pieces-framework';
 import {
   HttpMethod,
   HttpRequest,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 
 import { CARBONE_API_URL, CARBONE_VERSION } from '../common/constants';
 import { carboneProps } from '../common/props';

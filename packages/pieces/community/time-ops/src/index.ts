@@ -1,10 +1,10 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import {
   createCustomApiCallAction,
   httpClient,
   HttpMethod,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 
 import { BASE_URL } from './lib/common';
 import { createCustomer } from './lib/actions/create-customer';
@@ -48,7 +48,7 @@ export const timeOps = createPiece({
   description: 'Time tracking and project management for teams and freelancers.',
   auth: timeOpsAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/time-ops.png',
+  logoUrl: '/cdn/pieces/time-ops.png',
   authors: ['onyedikachi-david'],
   categories: [PieceCategory.PRODUCTIVITY],
   actions: [

@@ -1,4 +1,4 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { kudosityAuth } from './lib/common/auth';
 import { addUpdateContact } from './lib/actions/add-update-contact';
 import { deleteContact } from './lib/actions/delete-contact';
@@ -9,14 +9,14 @@ import { getSmsInfo } from './lib/actions/get-sms-info';
 import { linkHit } from './lib/triggers/link-hit';
 import { smsReceived } from './lib/triggers/sms-received';
 import { smsSent } from './lib/triggers/sms-sent';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 
 export const kudosity = createPiece({
   displayName: 'Kudosity',
   auth: kudosityAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/kudosity.png',
+  logoUrl: '/cdn/pieces/kudosity.png',
   authors: ['sanket-a11y'],
   description:
     'Kudosity is a cloud-based SMS platform that enables businesses to send and receive text messages globally.',

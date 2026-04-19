@@ -1,6 +1,6 @@
-import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@activepieces/pieces-framework';
+import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@openpieces/pieces-framework';
 import { CopperApiService } from './requests';
-import { AppConnectionType } from '@activepieces/shared';
+import { AppConnectionType } from '@openpieces/shared';
 
 export const BASE_URL = 'https://api.copper.com/developer_api';
 

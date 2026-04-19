@@ -13,9 +13,9 @@ import {
   AgentFlowTool,
   mcpToolNameUtils,
   RAW_PAYLOAD_HEADER,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { z, ZodObject } from 'zod';
-import { AuthenticationType, httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { AuthenticationType, httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { Tool } from 'ai';
 
 export const agentUtils = {

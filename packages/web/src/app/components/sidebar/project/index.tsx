@@ -3,7 +3,7 @@ import {
   PROJECT_COLOR_PALETTE,
   ProjectType,
   ProjectWithLimits,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { User } from 'lucide-react';
 
 import { Avatar } from '@/components/ui/avatar';

@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { newLead } from './lib/triggers/new-lead';
 import { facebookLeadsAuth } from './lib/auth';
 import crypto from 'node:crypto';
@@ -9,8 +9,8 @@ export const facebookLeads = createPiece({
 	displayName: 'Facebook Leads',
 	description: 'Capture leads from Facebook',
 	minimumSupportedRelease: '0.30.0',
-	logoUrl: 'https://cdn.activepieces.com/pieces/facebook.png',
-	authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'AbdulTheActivePiecer'],
+	logoUrl: '/cdn/pieces/facebook.png',
+	authors: ['kishanprmr', 'MoShizzle', 'khaledmashaly', 'abuaboud', 'Abdul'],
 	categories: [PieceCategory.MARKETING],
 	auth: facebookLeadsAuth,
 	actions: [],
@@ -19,7 +19,7 @@ export const facebookLeads = createPiece({
 		parseAndReply: (context) => {
 			const payload = context.payload;
 			const payloadBody = payload.body as PayloadBody;
-			if (payload.queryParams['hub.verify_token'] == 'activepieces') {
+			if (payload.queryParams['hub.verify_token'] == 'openpieces') {
 				return {
 					reply: {
 						body: payload.queryParams['hub.challenge'],

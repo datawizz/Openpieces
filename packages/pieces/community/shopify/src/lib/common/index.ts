@@ -4,7 +4,7 @@ import {
   HttpResponse,
   QueryParams,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
   ShopifyAuth,
   ShopifyCheckout,

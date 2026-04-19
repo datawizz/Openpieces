@@ -9,7 +9,7 @@ All changes flow through a staging environment before reaching production. There
 
 Five separate workflows cover the full delivery lifecycle:
 
-1. **Merge to `main`** (Mon–Thu, 9 AM–5 PM UTC) — `continuous-delivery-stg.yml` automatically builds a Docker image and deploys to **staging** (`stg.activepieces.com`).
+1. **Merge to `main`** (Mon–Thu, 9 AM–5 PM UTC) — `continuous-delivery-stg.yml` automatically builds a Docker image and deploys to **staging** (`stg.openpieces.com`).
 2. **Staging freeze (5 PM UTC)** — merges to `main` after 5 PM UTC are accepted but **not deployed** to staging. The content team uses the frozen staging environment overnight.
 3. **Daily 9 AM UTC** — `continuous-delivery-canary.yml` builds a `version.sha.canary` image from the latest `main` and deploys it to the **canary** environment. Breaking migrations block the deployment. See the [Canary Deployment playbook](/handbook/engineering/playbooks/canary-deployment) for details.
 4. **Thursday 5 PM UTC** — `tag-release-candidate` job tags the current staging image and commit as `release-candidate`.
@@ -20,10 +20,10 @@ Five separate workflows cover the full delivery lifecycle:
 
 | Environment | URL | Purpose |
 |---|---|---|
-| Preview | `branch-name.activepieces.com` | Per-PR ephemeral environment for review. *Requires the `preview` label on the PR.* |
-| Staging | `stg.activepieces.com` | Internal testing, content team daily use |
-| Canary | `canary.activepieces.com` | Daily cut from `main`; catches issues before they reach production |
-| Production | `cloud.activepieces.com` | Live customers |
+| Preview | `branch-name.openpieces.com` | Per-PR ephemeral environment for review. *Requires the `preview` label on the PR.* |
+| Staging | `stg.openpieces.com` | Internal testing, content team daily use |
+| Canary | `canary.openpieces.com` | Daily cut from `main`; catches issues before they reach production |
+| Production | `cloud.openpieces.com` | Live customers |
 
 ## Hotfix Workflow
 
@@ -66,7 +66,7 @@ To run any workflow manually, go to the repo's **Actions** tab, select the workf
 
 | Trigger | What happens |
 |---|---|
-| **Scheduled (Mondays 9 AM UTC)** | Publishes a GitHub release with changelog, creates a git tag, and re-tags `ghcr.io/activepieces/activepieces-cloud:release-candidate` as `activepieces/activepieces:X.Y.Z` + `latest` on Docker Hub and GHCR. |
+| **Scheduled (Mondays 9 AM UTC)** | Publishes a GitHub release with changelog, creates a git tag, and re-tags `ghcr.io/datawizz/openpieces-cloud:release-candidate` as `datawizz/openpieces:X.Y.Z` + `latest` on Docker Hub and GHCR. |
 | **Manual dispatch** | Same as above, on demand. Use this if a Monday run was skipped or you need an off-cycle release. |
 
 ### `continuous-delivery-canary.yml` — Canary

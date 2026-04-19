@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 
 import { createConversationAction } from './lib/actions/create-conversation';
 import { createCustomerAction } from './lib/actions/create-customer';
@@ -15,7 +15,7 @@ export const kustomer = createPiece({
   description:
     'Create and manage Kustomer customers, conversations, and custom objects.',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/kustomer.png',
+  logoUrl: '/cdn/pieces/kustomer.png',
   categories: [PieceCategory.CUSTOMER_SUPPORT],
   authors: ['veri5ied', 'sanket-a11y'],
   auth: kustomerAuth,

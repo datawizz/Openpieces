@@ -10,7 +10,7 @@ import {
     LATEST_JOB_DATA_SCHEMA_VERSION,
     TriggerHookType,
     WorkerJobType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 
 let app: FastifyInstance
 

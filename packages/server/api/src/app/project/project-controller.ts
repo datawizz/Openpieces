@@ -1,4 +1,4 @@
-import { ApId, PrincipalType, Project, SeekPage, SERVICE_KEY_SECURITY_OPENAPI, UpdateProjectRequestInCommunity } from '@activepieces/shared'
+import { OpId, PrincipalType, Project, SeekPage, SERVICE_KEY_SECURITY_OPENAPI, UpdateProjectRequestInCommunity } from '@openpieces/shared'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { StatusCodes } from 'http-status-codes'
 import { z } from 'zod'
@@ -52,7 +52,7 @@ const GetProjectRequest = {
     schema: {
         tags: ['projects'],
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         response: {
             [StatusCodes.OK]: Project,

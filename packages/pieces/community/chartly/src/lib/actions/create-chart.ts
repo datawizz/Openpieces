@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { chartlyAuth } from '../common/auth';
 
 export const createChartAction = createAction({

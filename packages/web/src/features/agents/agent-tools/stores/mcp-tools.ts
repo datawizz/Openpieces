@@ -1,4 +1,4 @@
-import { AgentMcpTool } from '@activepieces/shared';
+import { AgentMcpTool } from '@openpieces/shared';
 import { create } from 'zustand';
 
 interface McpToolDialogState {

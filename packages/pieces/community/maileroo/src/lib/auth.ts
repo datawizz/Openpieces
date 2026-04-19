@@ -1,5 +1,5 @@
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
-import { HttpError } from '@activepieces/pieces-common';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
+import { HttpError } from '@openpieces/pieces-common';
 import FormData from 'form-data';
 import { checkEmail, sendFormData } from './common/send-utils';
 

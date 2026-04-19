@@ -2,8 +2,8 @@ import {
   httpClient,
   HttpMethod,
   propsValidation,
-} from '@activepieces/pieces-common';
-import { createAction, Property } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { z } from 'zod';
 import { joggAiAuth } from '../..';
 

@@ -1,5 +1,5 @@
-import { createAction, Property, PieceAuth } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { createAction, Property, PieceAuth } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { ibmCognoseAuth } from '../auth';
 import { CognosClient } from '../common/cognos-client';
 

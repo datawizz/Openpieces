@@ -1,4 +1,4 @@
-import { ApId, CountTablesRequest, CreateTableRequest, CreateTableWebhookRequest, ExportTableResponse, ListTablesRequest, Permission, PrincipalType, SeekPage, SERVICE_KEY_SECURITY_OPENAPI, SharedTemplate, Table, UpdateTableRequest } from '@activepieces/shared'
+import { OpId, CountTablesRequest, CreateTableRequest, CreateTableWebhookRequest, ExportTableResponse, ListTablesRequest, Permission, PrincipalType, SeekPage, SERVICE_KEY_SECURITY_OPENAPI, SharedTemplate, Table, UpdateTableRequest } from '@openpieces/shared'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { StatusCodes } from 'http-status-codes'
 import { z } from 'zod'
@@ -173,7 +173,7 @@ const DeleteRequest = {
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         description: 'Delete a table',
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         response: {
             [StatusCodes.NO_CONTENT]: z.never(),
@@ -193,7 +193,7 @@ const GetTableByIdRequest = {
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         description: 'Get a table by id',
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         response: {
             [StatusCodes.OK]: Table,
@@ -287,7 +287,7 @@ const ClearTableRequest = {
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         description: 'Clear all records from a table',
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         response: {
             [StatusCodes.NO_CONTENT]: z.never(),
@@ -309,7 +309,7 @@ const GetTableTemplateRequestOptions = {
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         description: 'Export table as template',
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         response: {
             [StatusCodes.OK]: SharedTemplate,

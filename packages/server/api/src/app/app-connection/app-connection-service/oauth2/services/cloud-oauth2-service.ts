@@ -1,13 +1,13 @@
 
-import { OAuth2AuthorizationMethod } from '@activepieces/pieces-framework'
+import { OAuth2AuthorizationMethod } from '@openpieces/pieces-framework'
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     AppConnectionType,
     CloudOAuth2ConnectionValue,
     ErrorCode,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
-import { apAxios } from '../../../../helper/ap-axios'
+import axios from 'axios'
 import { system } from '../../../../helper/system/system'
 import {
     ClaimOAuth2Request,
@@ -29,7 +29,7 @@ export const cloudOAuth2Service = (log: FastifyBaseLogger): OAuth2Service<CloudO
             tokenUrl: connectionValue.token_url,
         }
         const response = (
-            await apAxios.post('https://secrets.activepieces.com/refresh', requestBody, {
+            await axios.post('https://secrets.openpieces.com/refresh', requestBody, {
                 timeout: 20000,
             })
         ).data
@@ -55,8 +55,8 @@ export const cloudOAuth2Service = (log: FastifyBaseLogger): OAuth2Service<CloudO
                 edition: system.getEdition(),
             }
             const value = (
-                await apAxios.post<CloudOAuth2ConnectionValue>(
-                    'https://secrets.activepieces.com/claim',
+                await axios.post<CloudOAuth2ConnectionValue>(
+                    'https://secrets.openpieces.com/claim',
                     cloudRequest,
                     {
                         timeout: 10000,
@@ -71,7 +71,7 @@ export const cloudOAuth2Service = (log: FastifyBaseLogger): OAuth2Service<CloudO
         }
         catch (e: unknown) {
             log.error(e)
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.INVALID_CLOUD_CLAIM,
                 params: {
                     pieceName,

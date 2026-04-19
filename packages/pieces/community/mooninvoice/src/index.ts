@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { mooninvoiceAuth } from './lib/common/auth';
 import { createCreditNote } from './lib/actions/create-credit-note';
 import { createInvoice } from './lib/actions/create-invoice';
@@ -12,7 +12,7 @@ export const mooninvoice = createPiece({
   displayName: 'Moon Invoice',
   auth: mooninvoiceAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/mooninvoice.png',
+  logoUrl: '/cdn/pieces/mooninvoice.png',
   authors: ['sanket-a11y'],
   actions: [
     addNewContact,

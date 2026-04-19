@@ -1,19 +1,19 @@
-import { MarkdownVariant, isNil } from '@activepieces/shared';
+import { MarkdownVariant, isNil } from '@openpieces/shared';
 import { hubspotAuth } from '../auth';
 import {
 	createTrigger,
 	PiecePropValueSchema,
 	Property,
 	TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { getDefaultPropertiesForObject, standardObjectPropertiesDropdown } from '../common/props';
 import { OBJECT_TYPE, MAX_SEARCH_PAGE_SIZE, MAX_SEARCH_TOTAL_RESULTS } from '../common/constants';
-import { DedupeStrategy, Polling, pollingHelper } from '@activepieces/pieces-common';
+import { DedupeStrategy, Polling, pollingHelper } from '@openpieces/pieces-common';
 import { Client } from '@hubspot/api-client';
 import { FilterOperatorEnum } from '../common/types';
 import dayjs from 'dayjs';
 
-import { AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
+import { AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
 const polling: Polling<AppConnectionValueForAuthProperty<typeof hubspotAuth>,{ additionalPropertiesToRetrieve?: string[] | string }> = {
 	strategy: DedupeStrategy.TIMEBASED,
 	async items({ auth, propsValue, lastFetchEpochMS }) {
@@ -124,7 +124,7 @@ export const newOrUpdatedCompanyTrigger = createTrigger({
 			country: null,
 			createdate: '2024-12-20T10:08:20.243Z',
 			description: 'Automation',
-			domain: 'www.activepieces.com',
+			domain: 'www.openpieces.com',
 			founded_year: null,
 			hs_createdate: null,
 			hs_lastmodifieddate: '2024-12-25T10:04:47.382Z',
@@ -132,7 +132,7 @@ export const newOrUpdatedCompanyTrigger = createTrigger({
 			industry: 'COMPUTER_SOFTWARE',
 			is_public: null,
 			lifecyclestage: 'lead',
-			name: 'Activepieces',
+			name: 'OpenPieces',
 			numberofemployees: '6',
 			owneremail: null,
 			ownername: null,
@@ -143,7 +143,7 @@ export const newOrUpdatedCompanyTrigger = createTrigger({
 			total_revenue: null,
 			type: 'OTHER',
 			web_technologies: null,
-			website: 'www.activepieces.com',
+			website: 'www.openpieces.com',
 			zip: null,
 		},
 		updatedAt: '2024-12-25T10:04:47.382Z',

@@ -1,6 +1,6 @@
 // core
 export * from './lib/core/common'
-export * from './lib/core/common/activepieces-error'
+export * from './lib/core/common/openpieces-error'
 export * from './lib/core/common/seek-page'
 export * from './lib/core/common/id-generator'
 export * from './lib/core/common/base-model'

@@ -3,10 +3,10 @@ import {
   StepLocationRelativeToParent,
   FlowTrigger,
   Note,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { Edge } from '@xyflow/react';
 
-export enum ApNodeType {
+export enum OpNodeType {
   STEP = 'STEP',
   ADD_BUTTON = 'ADD_BUTTON',
   BIG_ADD_BUTTON = 'BIG_ADD_BUTTON',
@@ -16,16 +16,16 @@ export enum ApNodeType {
   LOOP_RETURN_NODE = 'LOOP_RETURN_NODE',
   NOTE = 'NOTE',
 }
-export type ApBoundingBox = {
+export type OpBoundingBox = {
   width: number;
   height: number;
   left: number;
   right: number;
 };
 
-export type ApStepNode = {
+export type OpStepNode = {
   id: string;
-  type: ApNodeType.STEP;
+  type: OpNodeType.STEP;
   position: {
     x: number;
     y: number;
@@ -38,9 +38,9 @@ export type ApStepNode = {
   draggable?: boolean;
 };
 
-export type ApNoteNode = {
+export type OpNoteNode = {
   id: string;
-  type: ApNodeType.NOTE;
+  type: OpNodeType.NOTE;
   position: {
     x: number;
     y: number;
@@ -48,9 +48,9 @@ export type ApNoteNode = {
   data: Pick<Note, 'content' | 'ownerId' | 'color' | 'size'>;
 };
 
-export type ApLoopReturnNode = {
+export type OpLoopReturnNode = {
   id: string;
-  type: ApNodeType.LOOP_RETURN_NODE;
+  type: OpNodeType.LOOP_RETURN_NODE;
   position: {
     x: number;
     y: number;
@@ -59,7 +59,7 @@ export type ApLoopReturnNode = {
   selectable?: boolean;
 };
 
-export type ApButtonData = {
+export type OpButtonData = {
   edgeId: string;
 } & (
   | {
@@ -75,21 +75,21 @@ export type ApButtonData = {
     }
 );
 
-export type ApBigAddButtonNode = {
+export type OpBigAddButtonNode = {
   id: string;
-  type: ApNodeType.BIG_ADD_BUTTON;
+  type: OpNodeType.BIG_ADD_BUTTON;
   position: {
     x: number;
     y: number;
   };
-  data: ApButtonData;
+  data: OpButtonData;
   selectable?: boolean;
   style?: React.CSSProperties;
 };
 
-export type ApGraphEndNode = {
+export type OpGraphEndNode = {
   id: string;
-  type: ApNodeType.GRAPH_END_WIDGET;
+  type: OpNodeType.GRAPH_END_WIDGET;
   position: {
     x: number;
     y: number;
@@ -100,24 +100,24 @@ export type ApGraphEndNode = {
   selectable?: boolean;
 };
 
-export type ApNode =
-  | ApStepNode
-  | ApGraphEndNode
-  | ApBigAddButtonNode
-  | ApLoopReturnNode
-  | ApNoteNode;
+export type OpNode =
+  | OpStepNode
+  | OpGraphEndNode
+  | OpBigAddButtonNode
+  | OpLoopReturnNode
+  | OpNoteNode;
 
-export enum ApEdgeType {
-  STRAIGHT_LINE = 'ApStraightLineEdge',
-  LOOP_START_EDGE = 'ApLoopStartEdge',
-  LOOP_CLOSE_EDGE = 'ApLoopCloseEdge',
-  LOOP_RETURN_EDGE = 'ApLoopReturnEdge',
-  ROUTER_START_EDGE = 'ApRouterStartEdge',
-  ROUTER_END_EDGE = 'ApRouterEndEdge',
+export enum OpEdgeType {
+  STRAIGHT_LINE = 'OpStraightLineEdge',
+  LOOP_START_EDGE = 'OpLoopStartEdge',
+  LOOP_CLOSE_EDGE = 'OpLoopCloseEdge',
+  LOOP_RETURN_EDGE = 'OpLoopReturnEdge',
+  ROUTER_START_EDGE = 'OpRouterStartEdge',
+  ROUTER_END_EDGE = 'OpRouterEndEdge',
 }
 
-export type ApStraightLineEdge = Edge & {
-  type: ApEdgeType.STRAIGHT_LINE;
+export type OpStraightLineEdge = Edge & {
+  type: OpEdgeType.STRAIGHT_LINE;
   data: {
     drawArrowHead: boolean;
     hideAddButton?: boolean;
@@ -125,19 +125,19 @@ export type ApStraightLineEdge = Edge & {
   };
 };
 
-export type ApLoopStartEdge = Edge & {
-  type: ApEdgeType.LOOP_START_EDGE;
+export type OpLoopStartEdge = Edge & {
+  type: OpEdgeType.LOOP_START_EDGE;
   data: {
     isLoopEmpty: boolean;
   };
 };
 
-export type ApLoopCloseEdge = Edge & {
-  type: ApEdgeType.LOOP_CLOSE_EDGE;
+export type OpLoopCloseEdge = Edge & {
+  type: OpEdgeType.LOOP_CLOSE_EDGE;
 };
 
-export type ApLoopReturnEdge = Edge & {
-  type: ApEdgeType.LOOP_RETURN_EDGE;
+export type OpLoopReturnEdge = Edge & {
+  type: OpEdgeType.LOOP_RETURN_EDGE;
   data: {
     parentStepName: string;
     isLoopEmpty: boolean;
@@ -146,8 +146,8 @@ export type ApLoopReturnEdge = Edge & {
   };
 };
 
-export type ApRouterStartEdge = Edge & {
-  type: ApEdgeType.ROUTER_START_EDGE;
+export type OpRouterStartEdge = Edge & {
+  type: OpEdgeType.ROUTER_START_EDGE;
   data: {
     isBranchEmpty: boolean;
     label: string;
@@ -159,8 +159,8 @@ export type ApRouterStartEdge = Edge & {
   };
 };
 
-export type ApRouterEndEdge = Edge & {
-  type: ApEdgeType.ROUTER_END_EDGE;
+export type OpRouterEndEdge = Edge & {
+  type: OpEdgeType.ROUTER_END_EDGE;
   data: {
     drawHorizontalLine: boolean;
     verticalSpaceBetweenLastNodeInBranchAndEndLine: number;
@@ -176,13 +176,13 @@ export type ApRouterEndEdge = Edge & {
   );
 };
 
-export type ApEdge =
-  | ApLoopStartEdge
-  | ApLoopReturnEdge
-  | ApStraightLineEdge
-  | ApRouterStartEdge
-  | ApRouterEndEdge;
-export type ApGraph = {
-  nodes: ApNode[];
-  edges: ApEdge[];
+export type OpEdge =
+  | OpLoopStartEdge
+  | OpLoopReturnEdge
+  | OpStraightLineEdge
+  | OpRouterStartEdge
+  | OpRouterEndEdge;
+export type OpGraph = {
+  nodes: OpNode[];
+  edges: OpEdge[];
 };

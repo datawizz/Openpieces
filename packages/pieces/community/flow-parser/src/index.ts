@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { flowParserAuth } from './lib/common/auth';
 import { uploadDocument } from './lib/actions/upload-document';
 import { newParsedDocumentByTemplate } from './lib/triggers/new-parsed-document-by-template';
@@ -10,7 +10,7 @@ export const flowParser = createPiece({
   description: 'Upload, process, and manage documents programmatically with FlowParser\'s REST API.',
   auth: flowParserAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/flow-parser.png',
+  logoUrl: '/cdn/pieces/flow-parser.png',
   categories: [PieceCategory.DEVELOPER_TOOLS],
   authors: ["onyedikachi-david"],
   actions: [uploadDocument],

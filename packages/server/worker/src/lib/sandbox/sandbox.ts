@@ -1,6 +1,6 @@
 import { ChildProcess } from 'child_process'
 import { createServer, Server as HttpServer } from 'http'
-import { ActivepiecesError, assertNotNullOrUndefined, createNotifyServer, createRpcClient, createRpcServer, EngineContract, EngineOperation, EngineOperationType, EngineResponse, EngineStderr, EngineStdout, ErrorCode, isNil, WorkerContract, WorkerNotifyContract } from '@activepieces/shared'
+import { OpenPiecesError, assertNotNullOrUndefined, createNotifyServer, createRpcClient, createRpcServer, EngineContract, EngineOperation, EngineOperationType, EngineResponse, EngineStderr, EngineStdout, ErrorCode, isNil, WorkerContract, WorkerNotifyContract } from '@openpieces/shared'
 import { Socket, Server as SocketIOServer } from 'socket.io'
 import treeKill from 'tree-kill'
 import { Sandbox, SandboxInitOptions, SandboxLogger, SandboxOptions, SandboxProcessMaker, SandboxResult } from './types'
@@ -223,26 +223,26 @@ function handleProcessExit(log: SandboxLogger, params: ProcessExitParams): void 
     const isLogSizeExceeded = stdError.includes('Flow run data size exceeded the maximum allowed size')
 
     if (killedByTimeout) {
-        reject(new ActivepiecesError({
+        reject(new OpenPiecesError({
             code: ErrorCode.SANDBOX_EXECUTION_TIMEOUT,
             params: { standardOutput: stdOut, standardError: stdError },
         }))
     }
     else if (isRamIssue) {
-        reject(new ActivepiecesError({
+        reject(new OpenPiecesError({
             code: ErrorCode.SANDBOX_MEMORY_ISSUE,
             params: { standardOutput: stdOut, standardError: stdError },
         }))
     }
     else if (isLogSizeExceeded) {
-        reject(new ActivepiecesError({
+        reject(new OpenPiecesError({
             code: ErrorCode.SANDBOX_LOG_SIZE_EXCEEDED,
             params: { standardOutput: stdOut, standardError: stdError },
         }))
     }
     else {
         const reason = 'Worker exited with code ' + code + ' and signal ' + signal
-        reject(new ActivepiecesError({
+        reject(new OpenPiecesError({
             code: ErrorCode.SANDBOX_INTERNAL_ERROR,
             params: {
                 reason,
@@ -286,5 +286,5 @@ type ProcessExitParams = {
     killedByTimeout: boolean
     stdOut: string
     stdError: string
-    reject: (error: ActivepiecesError) => void
+    reject: (error: OpenPiecesError) => void
 }

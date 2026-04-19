@@ -1,5 +1,5 @@
-import { DedupeStrategy, Polling, pollingHelper } from '@activepieces/pieces-common';
-import { AppConnectionValueForAuthProperty, TriggerStrategy, createTrigger } from '@activepieces/pieces-framework';
+import { DedupeStrategy, Polling, pollingHelper } from '@openpieces/pieces-common';
+import { AppConnectionValueForAuthProperty, TriggerStrategy, createTrigger } from '@openpieces/pieces-framework';
 import { workdayAuth } from '../auth';
 import { workdayWqlRequest } from '../common';
 

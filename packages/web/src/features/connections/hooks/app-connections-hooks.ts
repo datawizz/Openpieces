@@ -1,9 +1,9 @@
 import {
   getAuthPropertyForValue,
   PieceAuthProperty,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
-  ApErrorParams,
+  OpErrorParams,
   AppConnectionScope,
   AppConnectionWithoutSensitiveData,
   ErrorCode,
@@ -11,7 +11,7 @@ import {
   ListAppConnectionsRequestQuery,
   ReplaceAppConnectionsRequestBody,
   UpsertAppConnectionRequestBody,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { UseFormReturn } from 'react-hook-form';
@@ -107,7 +107,7 @@ export const appConnectionsMutations = {
             message: err.message,
           });
         } else if (api.isError(err)) {
-          const apError = err.response?.data as ApErrorParams;
+          const apError = err.response?.data as OpErrorParams;
           switch (apError.code) {
             case ErrorCode.INVALID_CLOUD_CLAIM: {
               setErrorMessage(

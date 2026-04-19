@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
 import { createBedrockClient } from './common';
 import { ListFoundationModelsCommand } from '@aws-sdk/client-bedrock';
 

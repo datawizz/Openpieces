@@ -1,6 +1,6 @@
 import { cloutlyAuth } from '../auth';
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 
 export const sendReviewInvite = createAction({
   auth:cloutlyAuth,
@@ -73,7 +73,7 @@ export const sendReviewInvite = createAction({
       body: data,
       headers: {
         'Content-Type': 'application/json',
-        'x-app': 'activepieces',
+        'x-app': 'openpieces',
         'x-api-key': apiKey
       }
     })

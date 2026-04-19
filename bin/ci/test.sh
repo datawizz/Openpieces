@@ -6,7 +6,7 @@ source "$SCRIPT_DIR/setup.sh"
 
 pids=()
 
-npx turbo run test --filter=@activepieces/engine --filter=@activepieces/shared &
+npx turbo run test --filter=@openpieces/engine --filter=@openpieces/shared &
 pids+=($!)
 
 npx turbo run test-ce test-ee test-cloud check-migrations --filter=api --concurrency=1 &

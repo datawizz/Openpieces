@@ -1,5 +1,5 @@
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     apId,
     Cursor,
     EngineResponse,
@@ -19,7 +19,7 @@ import {
     TriggerEventWithPayload,
     TriggerHookType,
     WorkerJobType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { repoFactory } from '../../core/db/repo-factory'
 import { fileService } from '../../file/file.service'
@@ -92,7 +92,7 @@ export const triggerEventService = (log: FastifyBaseLogger) => ({
                     flowId: flow.id,
                 })
                 if (engineResponse.status !== EngineResponseStatus.OK) {
-                    throw new ActivepiecesError({
+                    throw new OpenPiecesError({
                         code: ErrorCode.TEST_TRIGGER_FAILED,
                         params: {
                             message: engineResponse.error ?? 'Unknown trigger error',

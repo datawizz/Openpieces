@@ -3,7 +3,7 @@ import {
   Property,
   PieceAuth,
   ArraySubProps,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   AgentOutputField,
   AgentPieceProps,
@@ -19,7 +19,7 @@ import {
   KnowledgeBaseSourceType,
   normalizeToolOutputToExecuteResponse,
   spreadIfDefined,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { hasToolCall, stepCountIs, streamText } from 'ai';
 import { agentOutputBuilder } from './agent-output-builder';
 import { createAIModel, createEmbeddingModel } from '../../common/ai-sdk';

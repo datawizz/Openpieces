@@ -3,7 +3,7 @@ import { nanoid } from 'nanoid';
 import dayjs from 'dayjs';
 import crypto from 'crypto';
 import { columnToLabel, createGoogleClient, GoogleSheetsAuthValue } from '../common/common';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 
 export async function getWorkSheetName(
 	auth: GoogleSheetsAuthValue,

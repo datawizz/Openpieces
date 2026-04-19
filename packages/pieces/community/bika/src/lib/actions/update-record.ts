@@ -3,7 +3,7 @@ import {
 	PiecePropValueSchema,
 	Property,
 	createAction,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { BikaCommon, createNewFields, makeClient } from '../common';
 import { BikaAuth } from '../auth';
 

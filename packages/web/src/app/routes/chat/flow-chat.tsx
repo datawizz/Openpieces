@@ -1,10 +1,10 @@
 import {
-  ApErrorParams,
+  OpErrorParams,
   ChatUIResponse,
   ErrorCode,
   isNil,
   HumanInputFormResultTypes,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { nanoid } from 'nanoid';
@@ -30,7 +30,7 @@ interface FlowChatProps {
   className?: string;
   showWelcomeMessage?: boolean;
   mode: ChatDrawerSource | null;
-  onError?: (error: ApErrorParams | null) => void;
+  onError?: (error: OpErrorParams | null) => void;
   onSendingMessage?: (message: ChatMessage) => void;
   closeChat?: () => void;
   messages?: Messages;
@@ -92,12 +92,12 @@ export function FlowChat({
 
   const previousInputRef = useRef('');
   const previousFilesRef = useRef<File[]>([]);
-  const [sendingError, setSendingError] = useState<ApErrorParams | null>(null);
+  const [sendingError, setSendingError] = useState<OpErrorParams | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [imageDialogOpen, setImageDialogOpen] = useState(false);
 
   const botName =
-    chatUI?.props.botName ?? `${chatUI?.platformName ?? 'Activepieces'} Bot`;
+    chatUI?.props.botName ?? `${chatUI?.platformName ?? 'OpenPieces'} Bot`;
 
   const { mutate: sendMessage, isPending: isSending } = useMutation({
     mutationFn: async ({
@@ -147,7 +147,7 @@ export function FlowChat({
         closeChat?.();
       }
       if (!result) {
-        const error: ApErrorParams = {
+        const error: OpErrorParams = {
           code: ErrorCode.NO_CHAT_RESPONSE,
           params: {},
         };
@@ -201,7 +201,7 @@ export function FlowChat({
     },
 
     onError: (error: AxiosError) => {
-      const errorData = error.response?.data as ApErrorParams;
+      const errorData = error.response?.data as OpErrorParams;
       setSendingError(errorData);
       onError?.(errorData);
       scrollToBottom();

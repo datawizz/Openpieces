@@ -12,7 +12,7 @@ import {
     tryCatch,
     WebhookJobData,
     WorkerJobType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { flowCache } from '../../cache/flow/flow-cache'
 import { workerSettings } from '../../config/worker-settings'
 import { FireAndForgetJobResult, JobContext, JobHandler, JobResultKind } from '../types'
@@ -29,7 +29,7 @@ function getAppWebhookDetails(flowVersion: FlowVersion, publicApiUrl: string, ap
     }
     const secrets = parseToJsonIfPossible(appWebhookSecretsJson) as Record<string, { webhookSecret: string | Record<string, string> }> | undefined
     const webhookSecret = secrets?.[pieceName]?.webhookSecret
-    const pieceUrlName = pieceName.replace('@activepieces/piece-', '')
+    const pieceUrlName = pieceName.replace('@openpieces/piece-', '')
     return {
         appWebhookUrl: getAppWebhookUrl(publicApiUrl, pieceUrlName),
         webhookSecret,

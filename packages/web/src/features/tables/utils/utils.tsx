@@ -1,4 +1,4 @@
-import { ExportTableResponse, FieldType } from '@activepieces/shared';
+import { ExportTableResponse, FieldType } from '@openpieces/shared';
 import JSZip from 'jszip';
 import { Type, Calendar, Hash, ChevronDownCircle } from 'lucide-react';
 import { createContext, ReactNode } from 'react';
@@ -8,7 +8,7 @@ import { downloadFile } from '@/lib/dom-utils';
 import {
   ClientField,
   ClientRecordData,
-} from '../stores/store/ap-tables-client-state';
+} from '../stores/store/op-tables-client-state';
 
 function getColumnIcon(type: FieldType): ReactNode {
   switch (type) {

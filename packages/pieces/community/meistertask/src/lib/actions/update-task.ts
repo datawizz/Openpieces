@@ -1,8 +1,8 @@
 import { meistertaskAuth } from '../auth';
 import { meisterTaskCommon, makeRequest } from '../common/common';
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
-import { Project } from '@activepieces/shared';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { Project } from '@openpieces/shared';
 
 export const updateTask = createAction({
   auth: meistertaskAuth,

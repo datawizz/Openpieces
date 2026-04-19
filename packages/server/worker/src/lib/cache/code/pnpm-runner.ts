@@ -1,5 +1,5 @@
-import { apDayjsDuration, fileSystemUtils } from '@activepieces/server-utils'
-import { tryCatch } from '@activepieces/shared'
+import { apDayjsDuration, fileSystemUtils } from '@openpieces/server-utils'
+import { tryCatch } from '@openpieces/shared'
 import { Logger } from 'pino'
 import { CommandOutput, spawnWithKill } from '../../utils/exec'
 

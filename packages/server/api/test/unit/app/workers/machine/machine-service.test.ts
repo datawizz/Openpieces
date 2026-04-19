@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { ExecutionMode } from '@activepieces/shared'
+import { ExecutionMode } from '@openpieces/shared'
 
 vi.mock('../../../../../src/app/workers/machine/machine-cache', () => ({
     workerMachineCache: vi.fn(() => ({

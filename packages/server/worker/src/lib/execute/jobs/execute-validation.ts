@@ -1,12 +1,12 @@
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     AppConnectionValue,
     EngineOperationType,
     EngineResponseStatus,
     ErrorCode,
     ExecuteValidateAuthJobData,
     WorkerJobType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { provisioner } from '../../cache/provisioner'
 import { workerSettings } from '../../config/worker-settings'
 import { JobContext, JobHandler, JobResultKind, SynchronousJobResult } from '../types'
@@ -53,7 +53,7 @@ export const executeValidationJob: JobHandler<ExecuteValidateAuthJobData, Synchr
         }
         catch (e) {
             await ctx.sandboxManager.invalidate(ctx.log)
-            if (e instanceof ActivepiecesError && e.error.code === ErrorCode.SANDBOX_EXECUTION_TIMEOUT) {
+            if (e instanceof OpenPiecesError && e.error.code === ErrorCode.SANDBOX_EXECUTION_TIMEOUT) {
                 return {
                     kind: JobResultKind.SYNCHRONOUS,
                     status: EngineResponseStatus.TIMEOUT,

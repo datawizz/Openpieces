@@ -1,5 +1,5 @@
-import { PieceMetadataModel, PiecePropertyMap, PropertyType } from '@activepieces/pieces-framework'
-import { isNil } from '@activepieces/shared'
+import { PieceMetadataModel, PiecePropertyMap, PropertyType } from '@openpieces/pieces-framework'
+import { isNil } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { pieceMetadataService } from '../../pieces/metadata/piece-metadata-service'
 
@@ -61,14 +61,14 @@ function diagnosePieceProps({ props, input, pieceAuth, requireAuth, componentTyp
     }
     const hasAuth = pieceAuth !== undefined && pieceAuth !== null && requireAuth
     if (hasAuth && !input.auth) {
-        missing.push('auth (connection required — use ap_list_connections)')
+        missing.push('auth (connection required — use op_list_connections)')
     }
     const parts: string[] = []
     if (missing.length > 0) {
         parts.push(`Missing required inputs: ${missing.join(', ')}.`)
     }
     if (uiRequired.length > 0) {
-        parts.push(`These inputs require selection from your account and must be configured in the Activepieces UI: ${uiRequired.join(', ')}.`)
+        parts.push(`These inputs require selection from your account and must be configured in the OpenPieces UI: ${uiRequired.join(', ')}.`)
     }
     if (allProps.length > 0) {
         parts.push(`Expected inputs: ${allProps.join(', ')}.`)
@@ -99,10 +99,10 @@ function buildPropSummaries(props: PiecePropertyMap): PropSummary[] {
                 summary.options = prop.options.options.map((o: { label: string, value: unknown }) => ({ label: o.label, value: o.value }))
             }
             if (prop.type === PropertyType.DROPDOWN || prop.type === PropertyType.MULTI_SELECT_DROPDOWN) {
-                summary.note = 'Dynamic dropdown — options load from your account via API. Configure in the Activepieces UI, or provide a known value.'
+                summary.note = 'Dynamic dropdown — options load from your account via API. Configure in the OpenPieces UI, or provide a known value.'
             }
             if (prop.type === PropertyType.DYNAMIC) {
-                summary.note = 'DYNAMIC — call ap_get_piece_props with auth+input to resolve sub-fields.'
+                summary.note = 'DYNAMIC — call op_get_piece_props with auth+input to resolve sub-fields.'
             }
             return summary
         })
@@ -117,7 +117,7 @@ function normalizePieceName(pieceName: string | undefined): string | undefined {
     }
     const stripped = pieceName.startsWith('piece-') ? pieceName.slice('piece-'.length) : pieceName
     const normalized = stripped.replace(/_/g, '-')
-    return `@activepieces/piece-${normalized}`
+    return `@openpieces/piece-${normalized}`
 }
 
 async function lookupPieceComponent({ pieceName, componentName, componentType, projectId, log }: LookupPieceComponentParams): Promise<LookupPieceComponentResult> {
@@ -127,7 +127,7 @@ async function lookupPieceComponent({ pieceName, componentName, componentType, p
     }
     const piece = await pieceMetadataService(log).get({ name: normalized, projectId })
     if (isNil(piece)) {
-        return { error: { content: [{ type: 'text', text: `❌ Piece "${normalized}" not found. Use ap_list_pieces to get valid piece names.` }] } }
+        return { error: { content: [{ type: 'text', text: `❌ Piece "${normalized}" not found. Use op_list_pieces to get valid piece names.` }] } }
     }
     const componentMap = componentType === 'action' ? piece.actions : piece.triggers
     const label = componentType === 'action' ? 'Action' : 'Trigger'
@@ -151,7 +151,7 @@ function findResolvableProps({ props, componentProps, auth, providedInput }: Fin
 
 function validateAuth(auth: string | undefined): { content: [{ type: 'text', text: string }] } | null {
     if (auth !== undefined && /['{}\[\]]/.test(auth)) {
-        return { content: [{ type: 'text', text: '❌ auth must be a plain externalId with no special characters. Use the exact value from ap_list_connections.' }] }
+        return { content: [{ type: 'text', text: '❌ auth must be a plain externalId with no special characters. Use the exact value from op_list_connections.' }] }
     }
     return null
 }

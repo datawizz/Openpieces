@@ -1,6 +1,6 @@
 
-import { createPiece } from "@activepieces/pieces-framework";
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from "@openpieces/pieces-framework";
+import { PieceCategory } from '@openpieces/shared';
 import { servicenowAuth } from './lib/common/props';
 import { createRecordAction } from './lib/actions/create-record';
 import { updateRecordAction } from './lib/actions/update-record';
@@ -16,7 +16,7 @@ export const serviceNow = createPiece({
   description: "Enterprise IT service management platform for incident, change, and service request management",
   auth: servicenowAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/service-now.png",
+  logoUrl: "/cdn/pieces/service-now.png",
   authors: ["sparkybug"],
   categories: [PieceCategory.PRODUCTIVITY],
   actions: [

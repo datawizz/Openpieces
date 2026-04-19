@@ -1,6 +1,6 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { createTrigger, TriggerStrategy, Property } from '@activepieces/pieces-framework';
-import { isNil } from '@activepieces/shared';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { createTrigger, TriggerStrategy, Property } from '@openpieces/pieces-framework';
+import { isNil } from '@openpieces/shared';
 import { wufooAuth } from '../auth';
 import { wufooApiCall } from '../common/client';
 import { formIdentifier } from '../common/props';

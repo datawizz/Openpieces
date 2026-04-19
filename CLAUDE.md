@@ -1,11 +1,11 @@
-# Activepieces — Coding Rules
+# OpenPieces — Coding Rules
 
 ## Coding Conventions
 
 - **No `any` type** — Use proper type definitions or `unknown` with type guards.
 - **No type casting** — Do not use `as SomeType` to force types. Remove unnecessary casts.
 - **No deprecated APIs** — Check JSDoc before using any library method. If it carries `@deprecated`, use the recommended replacement (e.g. prefer `z.enum` over `z.nativeEnum`).
-- **Go-style error handling** — Use `tryCatch` / `tryCatchSync` from `@activepieces/shared`.
+- **Go-style error handling** — Use `tryCatch` / `tryCatchSync` from `@openpieces/shared`.
 - **Named parameters** — Always use a single destructured object parameter instead of positional arguments for functions with more than one parameter.
 - **Exported types and constants at end of file** — Place them after all logic (functions, hooks, components, classes). This keeps logic front and centre and groups the public contract at a predictable location.
 - **Helper functions** — Define non-exported helpers outside of const declarations.
@@ -46,14 +46,14 @@
 
 ### Database Migrations
 
-- Before creating or modifying a migration, **read the [Database Migrations Playbook](https://www.activepieces.com/docs/handbook/engineering/playbooks/database-migration)** first.
+- Before creating or modifying a migration, **read the [Database Migrations Playbook](https://www.openpieces.com/docs/handbook/engineering/playbooks/database-migration)** first.
 - Migrations are generated and managed via TypeORM.
 - Never modify entities directly without a migration.
 - Keep enterprise features isolated in `src/app/ee/`.
 
 ### Engine Error Handling
 
-- **Always throw `ExecutionError` subclasses** (from `@activepieces/shared`) instead of plain `Error`. The engine uses `tryCatchAndThrowOnEngineError` which only propagates errors of type `ExecutionErrorType.ENGINE` — plain `Error` instances are silently swallowed and treated as user-level failures.
+- **Always throw `ExecutionError` subclasses** (from `@openpieces/shared`) instead of plain `Error`. The engine uses `tryCatchAndThrowOnEngineError` which only propagates errors of type `ExecutionErrorType.ENGINE` — plain `Error` instances are silently swallowed and treated as user-level failures.
 - Use `EngineGenericError` for engine-level failures (e.g. failed API calls to the server).
 - Use existing specific error classes (`ConnectionNotFoundError`, `StorageLimitError`, `PausedFlowTimeoutError`, etc.) when applicable.
 
@@ -152,5 +152,5 @@ return useQuery({
 
 ## Useful Links
 
-- [Database Migrations Playbook](https://www.activepieces.com/docs/handbook/engineering/playbooks/database-migration)
+- [Database Migrations Playbook](https://www.openpieces.com/docs/handbook/engineering/playbooks/database-migration)
 - [TypeORM Migrations Docs](https://orkhan.gitbook.io/typeorm/docs/migrations)

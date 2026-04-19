@@ -1,14 +1,14 @@
 {
-  "name": "@activepieces/piece-xml",
+  "name": "@openpieces/piece-xml",
   "version": "0.1.13",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
   "dependencies": {
-    "@activepieces/pieces-common": "workspace:*",
-    "@activepieces/pieces-framework": "workspace:*",
-    "@activepieces/shared": "workspace:*",
     "json2xml": "catalog:",
-    "tslib": "catalog:"
+    "tslib": "catalog:",
+    "@openpieces/pieces-common": "workspace:*",
+    "@openpieces/pieces-framework": "workspace:*",
+    "@openpieces/shared": "workspace:*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.lib.json && cp package.json dist/",

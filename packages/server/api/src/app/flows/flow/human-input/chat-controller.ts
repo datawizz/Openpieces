@@ -1,8 +1,8 @@
 import {
-    ApId,
+    OpId,
     OptionalBooleanFromQuery,
     USE_DRAFT_QUERY_PARAM_NAME,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { z } from 'zod'
 import { securityAccess } from '../../../core/security/authorization/fastify-security'
@@ -21,7 +21,7 @@ const GetChatRequest = {
     schema: {
         description: 'Get a chat UI by flow id',
         params: z.object({
-            flowId: ApId,
+            flowId: OpId,
         }),
         querystring: z.object({
             [USE_DRAFT_QUERY_PARAM_NAME]: OptionalBooleanFromQuery,

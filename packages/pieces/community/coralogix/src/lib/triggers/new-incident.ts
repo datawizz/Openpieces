@@ -2,8 +2,8 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { coralogixAuth } from '../common/auth';
 import { makeRequest } from '../common/client';
 

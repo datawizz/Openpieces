@@ -1,9 +1,9 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { nuelinkAuth } from '../..';
 
 export const createPost = createAction({
-  // auth: check https://www.activepieces.com/docs/developers/piece-reference/authentication,
+  // auth: check https://www.openpieces.com/docs/developers/piece-reference/authentication,
   name: 'createPost',
   auth: nuelinkAuth,
   displayName: 'Create Post',

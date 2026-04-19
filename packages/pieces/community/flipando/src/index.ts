@@ -1,17 +1,17 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { flipandoAuth } from './lib/common/auth';
 import { runApp } from './lib/actions/run-app';
 import { getTask } from './lib/actions/get-task';
 import { runAppGenerator } from './lib/actions/run-app-generator';
 import { getAllApps } from './lib/actions/get-all-apps';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 
 export const flipando = createPiece({
   displayName: 'Flipando AI',
   auth: flipandoAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/flipando.png',
+  logoUrl: '/cdn/pieces/flipando.png',
   description:
     'Autonomous AI Agents Revolutionizing Compliance with Smart, Adaptive Workflows.',
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],

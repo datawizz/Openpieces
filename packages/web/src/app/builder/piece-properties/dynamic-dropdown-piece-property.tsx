@@ -1,5 +1,5 @@
-import { DropdownState, PropertyType } from '@activepieces/pieces-framework';
-import { AUTHENTICATION_PROPERTY_NAME, isNil } from '@activepieces/shared';
+import { DropdownState, PropertyType } from '@openpieces/pieces-framework';
+import { AUTHENTICATION_PROPERTY_NAME, isNil } from '@openpieces/shared';
 import deepEqual from 'deep-equal';
 import { t } from 'i18next';
 import React, { useContext, useEffect, useRef, useState } from 'react';

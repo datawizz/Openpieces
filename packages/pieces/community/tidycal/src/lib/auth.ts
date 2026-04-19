@@ -1,6 +1,6 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
-import { AppConnectionType } from '@activepieces/shared';
+import { PieceAuth } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { AppConnectionType } from '@openpieces/shared';
 import { calltidycalapi } from './common';
 
 const markdown = `

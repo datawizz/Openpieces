@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { logrocketAuth } from './lib/common/auth';
 import { requestHighlights } from './lib/actions/request-highlights';
 import { identifyUser } from './lib/actions/identify-user';
@@ -10,7 +10,7 @@ export const logrocket = createPiece({
   description: 'Get AI-generated summaries of user sessions to understand customer behavior and troubleshoot issues faster.',
   auth: logrocketAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/logrocket.png',
+  logoUrl: '/cdn/pieces/logrocket.png',
   categories: [PieceCategory.DEVELOPER_TOOLS],
   authors: ["onyedikachi-david"],
   actions: [requestHighlights, identifyUser],

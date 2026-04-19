@@ -1,8 +1,8 @@
 import {
-  ApFlagId,
+  OpFlagId,
   ErrorCode,
   FlowRunWithRetryError,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { ExternalLink } from 'lucide-react';
 
@@ -34,7 +34,7 @@ export const FailedRetryRunsDialog = ({
 }: FailedRetryRunsDialogProps) => {
   const openNewWindow = useNewWindow();
   const { data: retentionDays } = flagsHooks.useFlag<number>(
-    ApFlagId.EXECUTION_DATA_RETENTION_DAYS,
+    OpFlagId.EXECUTION_DATA_RETENTION_DAYS,
   );
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

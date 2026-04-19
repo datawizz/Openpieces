@@ -1,5 +1,5 @@
 
-import { createPiece, PieceAuth } from "@activepieces/pieces-framework";
+import { createPiece, PieceAuth } from "@openpieces/pieces-framework";
 import { convertTextToJson } from "./lib/actions/convert-text-to-json";
 import { convertJsonToText } from "./lib/actions/convert-json-to-text";
 import { runJsonataQuery } from "./lib/actions/run-jsonata-query";
@@ -15,7 +15,7 @@ export const json = createPiece({
   description: "Convert JSON to text and vice versa",
   auth: PieceAuth.None(),
   minimumSupportedRelease: '0.30.0',
-  logoUrl: "https://cdn.activepieces.com/pieces/new-core/json-helper.svg",
+  logoUrl: "/cdn/pieces/new-core/json-helper.svg",
   authors: ["leenmashni","abuaboud","bertrandong"],
   actions: [convertJsonToText, convertTextToJson, runJsonataQuery],
   triggers: [],

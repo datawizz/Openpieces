@@ -1,16 +1,16 @@
 {
-  "name": "@activepieces/piece-pipedrive",
+  "name": "@openpieces/piece-pipedrive",
   "version": "0.8.6",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
   "dependencies": {
-    "@activepieces/pieces-common": "workspace:*",
-    "@activepieces/pieces-framework": "workspace:*",
-    "@activepieces/shared": "workspace:*",
     "@opentelemetry/api": "catalog:",
     "dayjs": "catalog:",
     "form-data": "catalog:",
-    "tslib": "catalog:"
+    "tslib": "catalog:",
+    "@openpieces/pieces-common": "workspace:*",
+    "@openpieces/pieces-framework": "workspace:*",
+    "@openpieces/shared": "workspace:*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.lib.json && cp package.json dist/",

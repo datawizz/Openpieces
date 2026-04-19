@@ -1,9 +1,9 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import {
   createCustomApiCallAction,
   HttpMethod,
-} from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 import { listNotesAction } from './lib/actions/list-notes';
 import { getNoteAction } from './lib/actions/get-note';
 import { newNoteTrigger } from './lib/triggers/new-note';
@@ -39,7 +39,7 @@ export const granola = createPiece({
   description:
     'AI-powered meeting notes — automatically captures and summarizes your meetings.',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/granola.png',
+  logoUrl: '/cdn/pieces/granola.png',
   categories: [PieceCategory.PRODUCTIVITY],
   auth: granolaAuth,
   authors: ['bst1n'],

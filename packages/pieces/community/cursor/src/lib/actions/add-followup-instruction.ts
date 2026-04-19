@@ -1,11 +1,11 @@
-import { createAction, Property, ApFile } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { createAction, Property, OpFile } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { cursorAuth } from '../common/auth';
 import { makeCursorRequest } from '../common/client';
 import { agentDropdown } from '../common/props';
 
 interface ImageItem {
-  image: ApFile;
+  image: OpFile;
   width: number;
   height: number;
 }

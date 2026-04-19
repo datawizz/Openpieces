@@ -1,11 +1,11 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
+import { PieceAuth } from '@openpieces/pieces-framework';
 import {
   httpClient,
   HttpMethod,
   HttpMessageBody,
   HttpRequest,
   QueryParams,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 
 export const BASE_URL = 'https://api.detecting-ai.com';
 

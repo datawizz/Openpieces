@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { placidAuth } from '../auth';
 import { PlacidClient } from '../common/client';
 

@@ -2,7 +2,7 @@ import {
   AppConnectionWithoutSensitiveData,
   Permission,
   UpdateProjectPlatformRequest,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { useForm } from 'react-hook-form';

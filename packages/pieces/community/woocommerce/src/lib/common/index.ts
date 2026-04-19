@@ -2,8 +2,8 @@ import {
   AuthenticationType,
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
-import { PiecePropValueSchema } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { PiecePropValueSchema } from '@openpieces/pieces-framework';
 import { wooAuth } from '../auth';
 
 export const wooCommon = {

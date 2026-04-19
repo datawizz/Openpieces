@@ -1,4 +1,4 @@
-import { ActivepiecesError, apId, ErrorCode, FlowId, FlowVersion, isNil, PopulatedTriggerSource, TriggerSource } from '@activepieces/shared'
+import { OpenPiecesError, apId, ErrorCode, FlowId, FlowVersion, isNil, PopulatedTriggerSource, TriggerSource } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { In } from 'typeorm'
 import { repoFactory } from '../../core/db/repo-factory'
@@ -121,7 +121,7 @@ export const triggerSourceService = (log: FastifyBaseLogger) => {
                 },
             })
             if (isNil(triggerSource)) {
-                throw new ActivepiecesError({
+                throw new OpenPiecesError({
                     code: ErrorCode.ENTITY_NOT_FOUND,
                     params: {
                         entityType: 'trigger',

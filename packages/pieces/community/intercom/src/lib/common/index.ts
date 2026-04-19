@@ -1,10 +1,10 @@
-import { getAccessTokenOrThrow } from '@activepieces/pieces-common';
+import { getAccessTokenOrThrow } from '@openpieces/pieces-common';
 import { IntercomClient } from 'intercom-client';
 import {
   AppConnectionValueForAuthProperty,
   Property,
-} from '@activepieces/pieces-framework';
-import { AppConnectionType } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { AppConnectionType } from '@openpieces/shared';
 import { intercomAuth } from '../auth';
 
 export type IntercomAuthValue = AppConnectionValueForAuthProperty<

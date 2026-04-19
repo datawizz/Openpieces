@@ -1,5 +1,5 @@
 import { supabaseAuth } from '../auth';
-import { Property, createAction } from '@activepieces/pieces-framework';
+import { Property, createAction } from '@openpieces/pieces-framework';
 import { createClient } from '@supabase/supabase-js';
 
 export const uploadFile = createAction({

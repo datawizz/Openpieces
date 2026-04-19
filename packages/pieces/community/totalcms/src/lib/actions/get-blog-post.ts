@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { getBlogPost } from '../api';
 import { cmsAuth } from '../auth';
 

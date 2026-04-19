@@ -1,6 +1,6 @@
 # Web Frontend
 
-You are working in the Activepieces web application (`packages/web`).
+You are working in the OpenPieces web application (`packages/web`).
 
 ## Tech Stack
 
@@ -33,7 +33,7 @@ You are working in the Activepieces web application (`packages/web`).
 
 ## React Hook Form
 
-- **Zod error messages must use `formErrors`** — For standard validation messages (e.g. required fields) use the `formErrors` constant from `@activepieces/shared`. `FormMessage` automatically calls `t()` on every error message, so the string must be a valid message string.
+- **Zod error messages must use `formErrors`** — For standard validation messages (e.g. required fields) use the `formErrors` constant from `@openpieces/shared`. `FormMessage` automatically calls `t()` on every error message, so the string must be a valid message string.
 - **Always use `zodResolver`** — Wire the Zod schema directly to the form: `useForm({ resolver: zodResolver(MySchema) })`.
 - **Always set `defaultValues`** — Prevents uncontrolled→controlled warnings and ensures clean resets. Derive them from a helper, not inline literals.
 - **Use `mode: 'onChange'`** — Gives immediate validation feedback as the user types.

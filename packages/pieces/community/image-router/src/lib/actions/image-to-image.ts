@@ -1,18 +1,18 @@
-import { createAction, Property, ApFile } from '@activepieces/pieces-framework';
-import { HttpMethod, httpClient, AuthenticationType } from '@activepieces/pieces-common';
+import { createAction, Property, OpFile } from '@openpieces/pieces-framework';
+import { HttpMethod, httpClient, AuthenticationType } from '@openpieces/pieces-common';
 import { imageRouterAuth } from '../common/auth';
 import { modelDropdown } from '../common/props';
 import { BASE_URL } from '../common/client';
 import FormData from 'form-data';
 import { randomBytes } from 'node:crypto';
-import { kebabCase } from '@activepieces/shared';
+import { kebabCase } from '@openpieces/shared';
 
 interface ImageItem {
-  image: ApFile;
+  image: OpFile;
 }
 
 interface MaskItem {
-  mask: ApFile;
+  mask: OpFile;
 }
 
 export const imageToImage = createAction({

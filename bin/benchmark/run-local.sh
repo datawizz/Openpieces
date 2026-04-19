@@ -27,10 +27,10 @@ cleanup() {
 trap cleanup EXIT
 
 echo "=== Building image ==="
-docker build -t activepieces-benchmark:local -f docker/Dockerfile .
+docker build -t openpieces-benchmark:local -f docker/Dockerfile .
 
 echo "=== Starting stack (mode=$EXECUTION_MODE, apps=$APP_REPLICAS, workers=$WORKER_REPLICAS) ==="
-AP_EXECUTION_MODE=$EXECUTION_MODE \
+OP_EXECUTION_MODE=$EXECUTION_MODE \
 APP_REPLICAS=$APP_REPLICAS \
 WORKER_REPLICAS=$WORKER_REPLICAS \
   $COMPOSE up -d

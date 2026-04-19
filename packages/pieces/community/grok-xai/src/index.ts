@@ -1,11 +1,11 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { grokAuth } from './lib/common/auth';
 import { askGrok } from './lib/actions/ask-grok';
 import { extractDataFromText } from './lib/actions/extract-data';
 import { categorizeText } from './lib/actions/categorize-text';
 import { generateImage } from './lib/actions/generate-image';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { XAI_BASE_URL } from './lib/common/constants';
 
 export const grokXai = createPiece({
@@ -13,7 +13,7 @@ export const grokXai = createPiece({
   description: 'AI chatbot by xAI that answers questions, generates text, extracts data, and provides real-time insights.',
   auth: grokAuth,
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/grok-xai.png',
+  logoUrl: '/cdn/pieces/grok-xai.png',
   categories: [
     PieceCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['sparkybug'],

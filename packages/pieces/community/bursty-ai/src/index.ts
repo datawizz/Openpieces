@@ -1,13 +1,13 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { runWorkflow } from './lib/actions/run-workflow';
 import { burstyAiAuth } from './lib/common/auth';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 
 export const burstyAi = createPiece({
   displayName: 'BurstyAI',
   auth: burstyAiAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/bursty-ai.png',
+  logoUrl: '/cdn/pieces/bursty-ai.png',
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   description:
     "Automate content creation, SEO optimization, email outreach, and influencer partnerships with BurstyAI's no-code AI workflows.",

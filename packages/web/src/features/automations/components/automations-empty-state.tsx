@@ -3,7 +3,7 @@ import {
   Template,
   TemplateType,
   UncategorizedFolderId,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import {
   ChevronRight,

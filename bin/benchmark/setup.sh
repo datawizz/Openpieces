@@ -22,7 +22,7 @@ done
 # Wait for webhook piece to be synced (pieces sync from cloud in batches)
 echo "Waiting for webhook piece to be available..." >&2
 for i in $(seq 1 300); do
-  HAS_WEBHOOK=$(curl -sf "$BASE_URL/pieces" 2>/dev/null | jq '[.[].name] | any(. == "@activepieces/piece-webhook")' 2>/dev/null || echo "false")
+  HAS_WEBHOOK=$(curl -sf "$BASE_URL/pieces" 2>/dev/null | jq '[.[].name] | any(. == "@openpieces/piece-webhook")' 2>/dev/null || echo "false")
   if [ "$HAS_WEBHOOK" = "true" ]; then
     echo "Webhook piece is available (took ${i}s)" >&2
     break
@@ -38,7 +38,7 @@ done
 echo "Creating user account..." >&2
 SIGNUP_RESPONSE=$(curl -s --fail-with-body "$BASE_URL/authentication/sign-up" \
   -H "Content-Type: application/json" \
-  -d '{"email":"bench@activepieces.com","password":"BenchmarkPass1","firstName":"Bench","lastName":"Mark","trackEvents":false,"newsLetter":false}')
+  -d '{"email":"bench@openpieces.com","password":"BenchmarkPass1","firstName":"Bench","lastName":"Mark","trackEvents":false,"newsLetter":false}')
 
 TOKEN=$(echo "$SIGNUP_RESPONSE" | jq -r '.token')
 PROJECT_ID=$(echo "$SIGNUP_RESPONSE" | jq -r '.projectId')
@@ -79,7 +79,7 @@ curl -s --fail-with-body "$BASE_URL/flows/$FLOW_ID" \
         "displayName": "Catch Webhook",
         "type": "PIECE_TRIGGER",
         "settings": {
-          "pieceName": "@activepieces/piece-webhook",
+          "pieceName": "@openpieces/piece-webhook",
           "pieceVersion": "~0.1.29",
           "triggerName": "catch_webhook",
           "input": {
@@ -128,7 +128,7 @@ curl -s --fail-with-body "$BASE_URL/flows/$FLOW_ID" \
                 "respond": "stop",
                 "responseType": "json"
               },
-              "pieceName": "@activepieces/piece-webhook",
+              "pieceName": "@openpieces/piece-webhook",
               "actionName": "return_response",
               "sampleData": {},
               "pieceVersion": "~0.1.29",

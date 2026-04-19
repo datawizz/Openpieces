@@ -1,8 +1,8 @@
 import { spawn } from 'node:child_process'
 import { copyFile } from 'node:fs/promises'
 import { join } from 'path'
-import { memoryLock } from '@activepieces/server-utils'
-import { isNil, WebsocketClientEvent } from '@activepieces/shared'
+import { memoryLock } from '@openpieces/server-utils'
+import { isNil, WebsocketClientEvent } from '@openpieces/shared'
 import chokidar from 'chokidar'
 import { FastifyInstance } from 'fastify'
 import { system } from '../helper/system/system'
@@ -22,9 +22,9 @@ async function buildPieces(app: FastifyInstance, piecesInfo: PieceInfo[]): Promi
 
     const pieceFilters = piecesInfo.map(p => `--filter=${p.packageName}`)
     const filterArgs = [
-        '--filter=@activepieces/pieces-framework',
-        '--filter=@activepieces/pieces-common',
-        '--filter=@activepieces/shared',
+        '--filter=@openpieces/pieces-framework',
+        '--filter=@openpieces/pieces-common',
+        '--filter=@openpieces/shared',
         ...pieceFilters,
         '--force',
     ]

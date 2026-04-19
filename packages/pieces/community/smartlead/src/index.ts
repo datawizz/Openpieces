@@ -1,6 +1,6 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 import { smartleadAuth } from './lib/auth';
 import { BASE_URL } from './lib/common/client';
@@ -15,7 +15,7 @@ export const smartlead = createPiece({
     'Powerful cold email outreach platform with multi-account rotation, email warmup, unified inbox, and advanced analytics.',
   auth: smartleadAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/smartlead.png',
+  logoUrl: '/cdn/pieces/smartlead.png',
   categories: [PieceCategory.MARKETING, PieceCategory.SALES_AND_CRM],
   authors: ['Harmatta'],
   actions: [

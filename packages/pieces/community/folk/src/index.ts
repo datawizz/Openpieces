@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { folkAuth } from './lib/common/auth';
 import { companyAdded } from './lib/triggers/company-added';
 import { companyRemoved } from './lib/triggers/company-removed';
@@ -22,7 +22,7 @@ export const folk = createPiece({
   displayName: 'Folk',
   auth: folkAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/folk.png',
+  logoUrl: '/cdn/pieces/folk.png',
   authors: ['sparkybug'],
   categories: [PieceCategory.SALES_AND_CRM],
   description:

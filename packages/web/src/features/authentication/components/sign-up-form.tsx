@@ -1,4 +1,4 @@
-import { ApEdition, ApFlagId, ErrorCode, isNil } from '@activepieces/shared';
+import { OpEdition, OpFlagId, ErrorCode, isNil } from '@openpieces/shared';
 import { t } from 'i18next';
 import { useMemo, useRef, useState } from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
@@ -42,10 +42,10 @@ type SignUpSchema = {
 const SignUpForm = () => {
   const [searchParams] = useSearchParams();
   const { data: termsOfServiceUrl } = flagsHooks.useFlag<string>(
-    ApFlagId.TERMS_OF_SERVICE_URL,
+    OpFlagId.TERMS_OF_SERVICE_URL,
   );
   const { data: privacyPolicyUrl } = flagsHooks.useFlag<string>(
-    ApFlagId.PRIVACY_POLICY_URL,
+    OpFlagId.PRIVACY_POLICY_URL,
   );
 
   const form = useForm<SignUpSchema>({
@@ -56,25 +56,25 @@ const SignUpForm = () => {
     },
   });
   const websiteName = flagsHooks.useWebsiteBranding()?.websiteName;
-  const { data: edition } = flagsHooks.useFlag<ApEdition>(ApFlagId.EDITION);
+  const { data: edition } = flagsHooks.useFlag<OpEdition>(OpFlagId.EDITION);
   const showNewsLetterCheckbox = useMemo(() => {
     if (!edition || !websiteName) {
       return false;
     }
     switch (edition) {
-      case ApEdition.CLOUD: {
+      case OpEdition.CLOUD: {
         if (
           typeof websiteName === 'string' &&
-          websiteName.toLowerCase() === 'activepieces'
+          websiteName.toLowerCase() === 'openpieces'
         ) {
           form.setValue('newsLetter', true);
           return true;
         }
         return false;
       }
-      case ApEdition.ENTERPRISE:
+      case OpEdition.ENTERPRISE:
         return false;
-      case ApEdition.COMMUNITY: {
+      case OpEdition.COMMUNITY: {
         form.setValue('newsLetter', true);
         return true;
       }
@@ -280,7 +280,7 @@ const SignUpForm = () => {
                     ></Checkbox>
                   </FormControl>
                   <Label htmlFor="newsLetter">
-                    {t(`Receive updates and newsletters from activepieces`)}
+                    {t(`Receive updates and newsletters from openpieces`)}
                   </Label>
                   <FormMessage />
                 </FormItem>
@@ -303,7 +303,7 @@ const SignUpForm = () => {
         </form>
       </Form>
 
-      {edition === ApEdition.CLOUD && (
+      {edition === OpEdition.CLOUD && (
         <div
           className={cn('text-center text-sm', {
             'mt-4': termsOfServiceUrl || privacyPolicyUrl,

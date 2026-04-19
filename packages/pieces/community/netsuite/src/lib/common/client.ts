@@ -2,7 +2,7 @@ import {
   httpClient,
   HttpMethod,
   QueryParams,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { createOAuthHeader } from './oauth';
 
 const PAGE_SIZE = 1000;

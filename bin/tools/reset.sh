@@ -1,5 +1,5 @@
-rm -rf ~/.activepieces
+rm -rf ~/.openpieces
 docker compose -f docker/docker-compose.yml down
-docker volume rm activepieces_redis_data
-docker volume rm activepieces_postgres_data
-echo "Deleted activepieces dockers and volumes."
+docker volume rm openpieces_redis_data
+docker volume rm openpieces_postgres_data
+echo "Deleted openpieces dockers and volumes."

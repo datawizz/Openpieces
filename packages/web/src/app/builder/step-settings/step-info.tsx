@@ -6,7 +6,7 @@ import {
   FlowTriggerType,
   flowStructureUtil,
   flowPieceUtil,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { ChevronLeftIcon, ChevronRightIcon, Info } from 'lucide-react';
 import React from 'react';

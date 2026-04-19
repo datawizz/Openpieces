@@ -1,6 +1,6 @@
-import { apDayjs } from '@activepieces/server-utils'
+import { apDayjs } from '@openpieces/server-utils'
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     apId,
     Cursor,
     ErrorCode,
@@ -24,7 +24,7 @@ import {
     StreamStepProgress,
     UploadLogsBehavior,
     WorkerJobType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { context, propagation, trace } from '@opentelemetry/api'
 import { FastifyBaseLogger } from 'fastify'
 import pLimit from 'p-limit'
@@ -140,7 +140,7 @@ export const flowRunService = (log: FastifyBaseLogger) => ({
             isFlowRunStateTerminal({ status: oldFlowRun.status, ignoreInternalError: false }) &&
             isOutsideRetentionWindow(oldFlowRun.created, retentionDays)
         ) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.FLOW_RUN_RETRY_OUTSIDE_RETENTION,
                 params: {
                     flowRunId: oldFlowRun.id,
@@ -243,7 +243,7 @@ export const flowRunService = (log: FastifyBaseLogger) => ({
             if (result.status === 'fulfilled') {
                 return result.value
             }
-            const error = result.reason instanceof ActivepiecesError ? result.reason : undefined
+            const error = result.reason instanceof OpenPiecesError ? result.reason : undefined
             return {
                 ...filteredFlowRuns[i],
                 error: {
@@ -386,7 +386,7 @@ export const flowRunService = (log: FastifyBaseLogger) => ({
         const flowRun = await this.getOne(params)
 
         if (isNil(flowRun)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'flow_run',
@@ -574,7 +574,7 @@ export async function addToQueue(params: AddToQueueParams, log: FastifyBaseLogge
 export async function findFlowRunOrThrow(flowRunId: FlowRunId): Promise<FlowRun> {
     const flowRun = await queryBuilderForFlowRun(flowRunRepo()).where({ id: flowRunId }).getOne()
     if (isNil(flowRun)) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.ENTITY_NOT_FOUND,
             params: {
                 entityType: 'flow_run',

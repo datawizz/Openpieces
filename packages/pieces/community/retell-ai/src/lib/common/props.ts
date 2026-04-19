@@ -1,7 +1,7 @@
-import { Property } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { Property } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { retellAiApiCall } from './client';
-import { PiecePropValueSchema } from '@activepieces/pieces-framework';
+import { PiecePropValueSchema } from '@openpieces/pieces-framework';
 import { retellAiAuth } from './auth';
 
 interface RetellAiAgent {

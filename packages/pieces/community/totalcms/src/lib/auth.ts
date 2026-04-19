@@ -1,8 +1,8 @@
-import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@activepieces/pieces-framework';
+import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@openpieces/pieces-framework';
 import { z } from 'zod';
-import { propsValidation } from '@activepieces/pieces-common';
+import { propsValidation } from '@openpieces/pieces-common';
 import { saveContent } from './api';
-import { AppConnectionType } from '@activepieces/shared';
+import { AppConnectionType } from '@openpieces/shared';
 
 export type TotalCMSAuthType = AppConnectionValueForAuthProperty<typeof cmsAuth>;
 
@@ -30,7 +30,7 @@ export const cmsAuth = PieceAuth.CustomAuth({
     const response = await saveContent({
       type: AppConnectionType.CUSTOM_AUTH,
       props: auth,
-    }, 'text', 'activepieces', {
+    }, 'text', 'openpieces', {
       text: 'verified',
     });
     if (response.success !== true) {

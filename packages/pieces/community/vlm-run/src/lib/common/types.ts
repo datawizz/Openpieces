@@ -1,4 +1,4 @@
-import { ApFile } from "@activepieces/pieces-framework";
+import { OpFile } from "@openpieces/pieces-framework";
 
 export interface AuthenticationParams {
   apiKey: string;
@@ -7,7 +7,7 @@ export interface AuthenticationParams {
 // Request types
 
 export interface UploadFileParams extends AuthenticationParams {
-  file: ApFile;
+  file: OpFile;
 }
 
 export interface AnalyzeAudioParams extends AuthenticationParams {

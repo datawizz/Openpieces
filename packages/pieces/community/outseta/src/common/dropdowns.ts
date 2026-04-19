@@ -1,4 +1,4 @@
-import { Property } from '@activepieces/pieces-framework';
+import { Property } from '@openpieces/pieces-framework';
 import { OutsetaClient } from './client';
 import { outsetaAuth } from '../auth';
 

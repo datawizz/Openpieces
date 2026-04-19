@@ -1,5 +1,5 @@
-import { createPiece } from "@activepieces/pieces-framework";
-import { PieceCategory } from "@activepieces/shared";
+import { createPiece } from "@openpieces/pieces-framework";
+import { PieceCategory } from "@openpieces/shared";
 import { lettaAuth } from "./lib/common/auth";
 import { createAgentFromTemplate } from "./lib/actions/create-agent-from-template";
 import { createIdentity } from "./lib/actions/create-identity";
@@ -13,7 +13,7 @@ export const letta = createPiece({
   description: "Letta is the platform for building stateful agents: open AI with advanced memory that can learn and self-improve over time.",
   auth: lettaAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/letta.png",
+  logoUrl: "/cdn/pieces/letta.png",
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["onyedikachi-david"],
   actions: [

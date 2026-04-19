@@ -1,5 +1,5 @@
-import { createPiece } from "@activepieces/pieces-framework";
-import { PieceCategory } from "@activepieces/shared";
+import { createPiece } from "@openpieces/pieces-framework";
+import { PieceCategory } from "@openpieces/shared";
 import { giftbitAuth } from "./lib/common/auth";
 import { sendReward } from "./lib/actions/send-reward";
 
@@ -10,7 +10,7 @@ export const giftbit = createPiece({
   description: "Send digital gift cards and rewards to recipients via email.",
   auth: giftbitAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/giftbit.png",
+  logoUrl: "/cdn/pieces/giftbit.png",
   categories: [PieceCategory.MARKETING],
   authors: ["onyedikachi-david"],
   actions: [sendReward],

@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createPiece, PieceAuth, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { searchAction } from './lib/actions/search';
 import { googleSearchAuth } from './lib/auth';
 
@@ -20,7 +20,7 @@ export const googleSearch = createPiece({
   description: 'Search using Vertex AI Search (Discovery Engine)',
   auth: googleSearchAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-search.png',
+  logoUrl: '/cdn/pieces/google-search.png',
   authors: ['onyedikachi-david'],
   actions: [searchAction],
   triggers: [],

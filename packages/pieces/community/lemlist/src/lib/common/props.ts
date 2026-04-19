@@ -1,4 +1,4 @@
-import { Property } from '@activepieces/pieces-framework';
+import { Property } from '@openpieces/pieces-framework';
 import { lemlistApiService } from './requests';
 import { lemlistAuth } from './constants';
 

@@ -1,5 +1,5 @@
-import { BasicAuthProperty } from '@activepieces/pieces-framework';
-import { UpsertBasicAuthRequest } from '@activepieces/shared';
+import { BasicAuthProperty } from '@openpieces/pieces-framework';
+import { UpsertBasicAuthRequest } from '@openpieces/shared';
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
 import { z } from 'zod';

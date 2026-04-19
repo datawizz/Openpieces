@@ -2,14 +2,14 @@ import {
   PieceAuth,
   createPiece,
   Property,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { createMemory } from './lib/actions/create-memory';
 import { retrieveMemories } from './lib/actions/retrieve-memories';
 import { deleteMemory } from './lib/actions/delete-memory';
 import { getMemory } from './lib/actions/get-memory';
 import { createSpace } from './lib/actions/create-space';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 
 export const goodmemAuth = PieceAuth.CustomAuth({
   displayName: 'GoodMem Authentication',
@@ -58,7 +58,7 @@ export const goodmem = createPiece({
     'Store documents as memories with vector embeddings and perform similarity-based semantic retrieval using GoodMem',
   auth: goodmemAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/goodmem.png',
+  logoUrl: '/cdn/pieces/goodmem.png',
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['bashareid', 'sanket-a11y'],
   actions: [

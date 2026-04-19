@@ -1,6 +1,6 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { common } from '../common';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 
 export const countUniques = createAction({
   name: 'countUniques',

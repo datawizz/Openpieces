@@ -1,12 +1,12 @@
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     AppConnection,
     assertNotNullOrUndefined,
     EnginePrincipal,
     ErrorCode,
     GetAppConnectionForWorkerRequestQuery,
     isNil,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { securityAccess } from '../core/security/authorization/fastify-security'
 import { appConnectionService } from './app-connection-service/app-connection-service'
@@ -23,7 +23,7 @@ export const appConnectionWorkerController: FastifyPluginAsyncZod = async (app) 
         })
 
         if (isNil(appConnection)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityId: `externalId=${request.params.externalId}`,

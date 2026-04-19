@@ -2,9 +2,9 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
-import { MarkdownVariant } from '@activepieces/shared';
-import { HttpMethod } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { MarkdownVariant } from '@openpieces/shared';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { senjaAuth } from '../../';
 import { senjaApiCall } from '../common';
 

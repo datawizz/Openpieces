@@ -5,9 +5,9 @@ import {
 	HttpMessageBody,
 	HttpMethod,
 	HttpRequest,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { GetField, PaginatedV2Response, PaginatedV1Response, RequestParams } from './types';
-import { isEmpty, isNil } from '@activepieces/shared';
+import { isEmpty, isNil } from '@openpieces/shared';
 import dayjs from 'dayjs';
 
 type FlexibleQueryParams = Record<

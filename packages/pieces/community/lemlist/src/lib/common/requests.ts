@@ -2,9 +2,9 @@ import {
   AuthenticationType,
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { API_ENDPOINTS, BASE_URL } from './constants';
-import { AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
+import { AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
 import { lemlistAuth } from './constants';
 
 async function fireHttpRequest({

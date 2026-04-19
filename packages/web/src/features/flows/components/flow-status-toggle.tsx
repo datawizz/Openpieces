@@ -3,7 +3,7 @@ import {
   Permission,
   PopulatedFlow,
   isNil,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { useEffect, useState } from 'react';
 

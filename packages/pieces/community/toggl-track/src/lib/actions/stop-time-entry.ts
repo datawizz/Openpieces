@@ -1,5 +1,5 @@
-import { createAction } from '@activepieces/pieces-framework';
-import { HttpMethod, httpClient, HttpError } from '@activepieces/pieces-common';
+import { createAction } from '@openpieces/pieces-framework';
+import { HttpMethod, httpClient, HttpError } from '@openpieces/pieces-common';
 import { togglTrackAuth } from '../..';
 import { togglCommon } from '../common';
 

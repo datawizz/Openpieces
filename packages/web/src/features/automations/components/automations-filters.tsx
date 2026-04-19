@@ -1,9 +1,9 @@
-import { PieceMetadataModelSummary } from '@activepieces/pieces-framework';
+import { PieceMetadataModelSummary } from '@openpieces/pieces-framework';
 import {
   AppConnectionWithoutSensitiveData,
   FlowStatus,
   FolderDto,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import {
   Filter,

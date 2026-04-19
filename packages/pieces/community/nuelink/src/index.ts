@@ -1,7 +1,7 @@
 
-import { createPiece, PieceAuth } from "@activepieces/pieces-framework";
+import { createPiece, PieceAuth } from "@openpieces/pieces-framework";
 import { createPost } from "./lib/actions/create-post";
-import { PieceCategory } from "@activepieces/shared";
+import { PieceCategory } from "@openpieces/shared";
 
 export const nuelinkAuth = PieceAuth.SecretText({
   displayName: 'API Key',
@@ -13,7 +13,7 @@ export const nuelink = createPiece({
   displayName: "Nuelink",
   auth: nuelinkAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/nuelink.png",
+  logoUrl: "/cdn/pieces/nuelink.png",
   categories:[PieceCategory.CONTENT_AND_FILES,PieceCategory.MARKETING],
   authors: ['AouladLahceneOussama'],
   actions: [createPost],

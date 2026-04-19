@@ -8,7 +8,7 @@ import {
   WebhookCondition,
   WebhookEventType
 } from 'apify-client';
-import { Property } from '@activepieces/pieces-framework';
+import { Property } from '@openpieces/pieces-framework';
 import { createHash } from 'crypto';
 import { apifyAuth } from '../..';
 
@@ -91,7 +91,7 @@ export const createApifyClient = (apiKey: string): ApifyClient => {
         if (!request.headers) {
           request.headers = {};
         }
-        request.headers['x-apify-integration-platform'] = 'activepieces';
+        request.headers['x-apify-integration-platform'] = 'openpieces';
         return request;
       },
     ],

@@ -3,13 +3,13 @@ import {
   PiecePropValueSchema,
   Property,
   createTrigger,
-} from '@activepieces/pieces-framework';
-import { TriggerStrategy } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
+import { TriggerStrategy } from '@openpieces/pieces-framework';
 import {
   DedupeStrategy,
   Polling,
   pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 
 import dayjs from 'dayjs';
 import { googleDriveAuth } from '../auth';
@@ -92,7 +92,7 @@ export const newFile = createTrigger({
     mimeType: 'image/png',
     id: '1dpv4-sKJfKRwI9qx1vWqQhEGEn3EpbI5',
     name: 'google-drive.png',
-    link: 'https://cdn.activepieces.com/pieces/google-drive.png'
+    link: '/cdn/pieces/google-drive.png'
   },
 });
 

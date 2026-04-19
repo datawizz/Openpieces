@@ -1,6 +1,6 @@
 import fs from 'fs'
 import os from 'os'
-import { MachineInformation, tryCatch } from '@activepieces/shared'
+import { MachineInformation, tryCatch } from '@openpieces/shared'
 import checkDiskSpace from 'check-disk-space'
 import si from 'systeminformation'
 import { fileSystemUtils } from './file-system-utils'

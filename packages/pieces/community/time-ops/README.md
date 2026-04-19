@@ -2,4 +2,4 @@
 
 ## Building
 
-Run `turbo run build --filter=@activepieces/piece-time-ops` to build the library.
+Run `turbo run build --filter=@openpieces/piece-time-ops` to build the library.

@@ -1,4 +1,4 @@
-import { EngineResponseStatus, JobData, WorkerJobType, WorkerToApiContract } from '@activepieces/shared'
+import { EngineResponseStatus, JobData, WorkerJobType, WorkerToApiContract } from '@openpieces/shared'
 import { Logger } from 'pino'
 import { SandboxManager } from './sandbox-manager'
 

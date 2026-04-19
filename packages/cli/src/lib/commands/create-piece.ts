@@ -65,9 +65,9 @@ const scaffoldPiece = async (
     main: './dist/src/index.js',
     types: './dist/src/index.d.ts',
     dependencies: {
-      '@activepieces/pieces-common': 'workspace:*',
-      '@activepieces/pieces-framework': 'workspace:*',
-      '@activepieces/shared': 'workspace:*',
+      '@openpieces/pieces-common': 'workspace:*',
+      '@openpieces/pieces-framework': 'workspace:*',
+      '@openpieces/shared': 'workspace:*',
       tslib: '2.6.2',
     },
     scripts: {
@@ -147,14 +147,14 @@ const scaffoldPiece = async (
     })
     .join('');
 
-  const indexTemplate = `import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+  const indexTemplate = `import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 
 export const ${pieceNameCamelCase} = createPiece({
   displayName: '${capitalizeFirstLetter(pieceName)}',
   description: '',
   auth: PieceAuth.None(),
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/${pieceName}.png',
+  logoUrl: '/cdn/pieces/${pieceName}.png',
   authors: [],
   actions: [],
   triggers: [],
@@ -195,7 +195,7 @@ export const createPieceCommand = new Command('create')
         name: 'packageName',
         message: 'Enter the package name:',
         default: (answers: Record<string, string>) =>
-          `@activepieces/piece-${answers.pieceName}`,
+          `@openpieces/piece-${answers.pieceName}`,
         when: (answers: Record<string, string>) =>
           answers.pieceName !== undefined,
       },

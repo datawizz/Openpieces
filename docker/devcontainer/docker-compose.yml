@@ -1,7 +1,7 @@
 version: '3.8'
 
 networks:
-  activepieces:
+  openpieces:
     driver: bridge
 
 services:
@@ -16,7 +16,7 @@ services:
       - ~/.claude:/root/.claude:cached
 
     networks:
-      - activepieces
+      - openpieces
 
     command: sleep infinity
 
@@ -30,12 +30,12 @@ services:
       - sh
       - -c
       - |
-        export POSTGRES_DB="$$AP_POSTGRES_DATABASE"
-        export POSTGRES_USER="$$AP_POSTGRES_USERNAME"
-        export POSTGRES_PASSWORD="$$AP_POSTGRES_PASSWORD"
+        export POSTGRES_DB="$$OP_POSTGRES_DATABASE"
+        export POSTGRES_USER="$$OP_POSTGRES_USERNAME"
+        export POSTGRES_PASSWORD="$$OP_POSTGRES_PASSWORD"
         exec docker-entrypoint.sh postgres
     networks:
-      - activepieces
+      - openpieces
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -44,7 +44,7 @@ services:
   redis:
     image: redis:7.0.7
     networks:
-      - activepieces
+      - openpieces
     volumes:
       - redis_data:/data
     ports:

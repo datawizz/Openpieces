@@ -2,7 +2,7 @@ import {
   AppConnectionOwners,
   UserWithMetaInformation,
   validateIndexBound,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { ColumnDef } from '@tanstack/react-table';
 import { t } from 'i18next';
 import { User } from 'lucide-react';
@@ -14,7 +14,7 @@ import {
 } from '@/components/custom/data-table';
 import { DataTableColumnHeader } from '@/components/custom/data-table/data-table-column-header';
 
-import { ApAvatar } from '../components/custom/ap-avatar';
+import { OpAvatar } from '../components/custom/op-avatar';
 
 function useOwnerColumn<T extends HasOwner | HasOwnerId>(
   columns: ColumnDef<RowDataWithActions<T>, unknown>[],
@@ -84,7 +84,7 @@ const OwnerColumn = ({ ownerId }: { ownerId: string | null | undefined }) => {
   return (
     <div className="text-left">
       {ownerId && (
-        <ApAvatar
+        <OpAvatar
           id={ownerId}
           includeAvatar={true}
           includeName={true}

@@ -1,4 +1,4 @@
-import { httpClient, HttpMethod, AuthenticationType, HttpMessageBody, HttpResponse } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod, AuthenticationType, HttpMessageBody, HttpResponse } from '@openpieces/pieces-common';
 
 export const SAVVYCAL_BASE_URL = 'https://api.savvycal.com/v1';
 

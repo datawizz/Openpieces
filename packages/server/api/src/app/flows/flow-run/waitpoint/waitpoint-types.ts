@@ -1,4 +1,4 @@
-import { ApId, FlowRunStatus, PauseType, RespondResponse, WaitpointVersion } from '@activepieces/shared'
+import { OpId, FlowRunStatus, PauseType, RespondResponse, WaitpointVersion } from '@openpieces/shared'
 
 enum WaitpointStatus {
     PENDING = 'PENDING',
@@ -17,11 +17,11 @@ type WaitpointResumePayload = {
 } | null
 
 type Waitpoint = {
-    id: ApId
+    id: OpId
     created: string
     updated: string
-    flowRunId: ApId
-    projectId: ApId
+    flowRunId: OpId
+    projectId: OpId
     type: `${PauseType}`
     version: WaitpointVersion
     status: WaitpointStatus
@@ -34,8 +34,8 @@ type Waitpoint = {
 }
 
 type CreateForPauseParams = {
-    flowRunId: ApId
-    projectId: ApId
+    flowRunId: OpId
+    projectId: OpId
     stepName: string
     type: `${PauseType}`
     version: WaitpointVersion
@@ -51,9 +51,9 @@ type CreateForPauseResult = {
 }
 
 type CompleteParams = {
-    flowRunId: ApId
-    projectId: ApId
-    waitpointId: ApId
+    flowRunId: OpId
+    projectId: OpId
+    waitpointId: OpId
     resumePayload: WaitpointResumePayload
     workerHandlerId?: string
 }
@@ -64,17 +64,17 @@ type CompleteResult = {
 }
 
 type HandleResumeSignalParams = {
-    flowRunId: ApId
-    waitpointId: ApId
+    flowRunId: OpId
+    waitpointId: OpId
     flowRunStatus: FlowRunStatus
-    projectId: ApId
+    projectId: OpId
     resumePayload: WaitpointResumePayload
     workerHandlerId?: string
     onReady: (waitpoint: Waitpoint) => Promise<void>
 }
 
 type FindPendingByVersionParams = {
-    flowRunId: ApId
+    flowRunId: OpId
     version: WaitpointVersion
 }
 

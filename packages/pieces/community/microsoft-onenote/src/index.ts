@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { appendNote } from './lib/actions/append-note';
 import { createImageNote } from './lib/actions/create-image-note';
 import { createNoteInSection } from './lib/actions/create-note-in-section';
@@ -16,7 +16,7 @@ export const microsoftOnenote = createPiece({
   categories: [PieceCategory.PRODUCTIVITY],
   auth: oneNoteAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-onenote.png',
+  logoUrl: '/cdn/pieces/microsoft-onenote.png',
   authors: ['fortunamide', 'onyedikachi-david'],
   actions: [
     createNotebook,

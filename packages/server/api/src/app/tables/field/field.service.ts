@@ -1,4 +1,4 @@
-import { ActivepiecesError, apId, assertNotNullOrUndefined, CreateFieldRequest, ErrorCode, Field, FieldType, isNil, UpdateFieldRequest } from '@activepieces/shared'
+import { OpenPiecesError, apId, assertNotNullOrUndefined, CreateFieldRequest, ErrorCode, Field, FieldType, isNil, UpdateFieldRequest } from '@openpieces/shared'
 
 type FieldState = {
     name: string
@@ -55,7 +55,7 @@ export const fieldService = {
                 })
             }
             default: {
-                throw new ActivepiecesError({
+                throw new OpenPiecesError({
                     code: ErrorCode.VALIDATION,
                     params: {
                         message: `Unsupported field type: ${field.type}`,
@@ -97,7 +97,7 @@ export const fieldService = {
         })
 
         if (isNil(field)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'Field',
@@ -134,7 +134,7 @@ export const fieldService = {
     async validateCount(params: CountParams): Promise<void> {
         const countRes = await this.count(params)
         if (countRes + 1 > system.getNumberOrThrow(AppSystemProp.MAX_FIELDS_PER_TABLE)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.VALIDATION,
                 params: { message: `Max fields per table reached: ${system.getNumberOrThrow(AppSystemProp.MAX_FIELDS_PER_TABLE)}`,
                 },

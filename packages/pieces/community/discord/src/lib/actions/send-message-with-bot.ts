@@ -1,15 +1,15 @@
-import { ApFile, createAction, Property } from '@activepieces/pieces-framework';
+import { OpFile, createAction, Property } from '@openpieces/pieces-framework';
 import {
   HttpRequest,
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { discordAuth } from '../auth';
 import { discordCommon } from '../common';
 import FormData from 'form-data';
 
 interface FileObject {
-  file:ApFile
+  file:OpFile
 }
 
 export const sendMessageWithBot = createAction({

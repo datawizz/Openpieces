@@ -1,5 +1,5 @@
 import { vi, describe, it, expect, beforeEach } from 'vitest'
-import { MachineInformation, WorkerMachineStatus, WorkerMachineType } from '@activepieces/shared'
+import { MachineInformation, WorkerMachineStatus, WorkerMachineType } from '@openpieces/shared'
 import { workerMachineCache, WorkerMachine } from '../../../../../src/app/workers/machine/machine-cache'
 import { machineService } from '../../../../../src/app/workers/machine/machine-service'
 

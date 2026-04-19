@@ -1,4 +1,4 @@
-import { httpClient, HttpMethod, HttpMessageBody } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod, HttpMessageBody } from '@openpieces/pieces-common';
 
 export const BASE_URL = 'https://api.imagerouter.io';
 

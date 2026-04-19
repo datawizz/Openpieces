@@ -4,8 +4,8 @@ import {
   httpClient,
   HttpRequest,
   AuthenticationType,
-} from '@activepieces/pieces-common';
-import { AppConnectionValueForAuthProperty, Property } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { AppConnectionValueForAuthProperty, Property } from '@openpieces/pieces-framework';
 import { comfyIcuAuth } from '../auth';
 
 export async function comfyIcuApiCall({

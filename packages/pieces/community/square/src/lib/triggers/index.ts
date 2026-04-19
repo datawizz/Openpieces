@@ -1,5 +1,5 @@
 import { squareAuth } from '../auth';
-import { TriggerStrategy, createTrigger } from '@activepieces/pieces-framework';
+import { TriggerStrategy, createTrigger } from '@openpieces/pieces-framework';
 
 const triggerData = [
   {

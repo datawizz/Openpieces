@@ -1,15 +1,15 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { chatnodeAuth } from './lib/common/auth';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 import { askChatbotAction } from './lib/actions/ask-chatbot';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { BASE_URL } from './lib/common/constants';
 
 export const chatnode = createPiece({
   displayName: 'ChatNode',
   auth: chatnodeAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/chatnode.png',
+  logoUrl: '/cdn/pieces/chatnode.png',
   categories: [
     PieceCategory.ARTIFICIAL_INTELLIGENCE,
     PieceCategory.PRODUCTIVITY,

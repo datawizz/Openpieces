@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { amazonTextractAuth } from './lib/auth';
 import { analyzeDocument } from './lib/actions/analyze-document';
 import { detectDocumentText } from './lib/actions/detect-document-text';
@@ -11,7 +11,7 @@ export const amazonTextract = createPiece({
   displayName: 'AWS Textract',
   description:
     'Extract text, forms, tables, signatures, and structured data from documents using AWS Textract.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/amazon-textract.png',
+  logoUrl: '/cdn/pieces/amazon-textract.png',
   minimumSupportedRelease: '0.30.0',
   authors: ["AhmadTash"],
   categories: [PieceCategory.DEVELOPER_TOOLS],

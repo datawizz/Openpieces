@@ -1,6 +1,6 @@
-import { apDayjs, apDayjsDuration } from '@activepieces/server-utils'
+import { apDayjs, apDayjsDuration } from '@openpieces/server-utils'
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     apId,
     assertNotNullOrUndefined,
     CreateFlowRequest,
@@ -29,7 +29,7 @@ import {
     UncategorizedFolderId,
     UserId,
     UserWithMetaInformation,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import dayjs from 'dayjs'
 import { FastifyBaseLogger } from 'fastify'
 import { EntityManager, In, IsNull, Not } from 'typeorm'
@@ -192,7 +192,7 @@ export const flowService = (log: FastifyBaseLogger) => ({
 
         const populatedFlows = await Promise.all(paginationResult.data.map(async (flow) => {
             if (isNil(flow.version)) {
-                throw new ActivepiecesError({
+                throw new OpenPiecesError({
                     code: ErrorCode.ENTITY_NOT_FOUND,
                     params: {
                         entityType: 'FlowVersion',
@@ -333,7 +333,7 @@ export const flowService = (log: FastifyBaseLogger) => ({
                 projectId,
             })
             if (flow.operationStatus === FlowOperationStatus.DELETING) {
-                throw new ActivepiecesError({
+                throw new OpenPiecesError({
                     code: ErrorCode.FLOW_OPERATION_IN_PROGRESS,
                     params: {
                         message: 'This flow is getting deleted.',
@@ -479,7 +479,7 @@ export const flowService = (log: FastifyBaseLogger) => ({
             projectId,
         })
         if (flow.operationStatus !== FlowOperationStatus.NONE) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.FLOW_OPERATION_IN_PROGRESS,
                 params: {
                     message: `Flow ${id} is already being ${flow.operationStatus}`,
@@ -727,7 +727,7 @@ const assertFlowIsNotNull: <T extends Flow>(
     flow: T | null
 ) => asserts flow is T = <T>(flow: T | null) => {
     if (isNil(flow)) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.ENTITY_NOT_FOUND,
             params: {},
         })

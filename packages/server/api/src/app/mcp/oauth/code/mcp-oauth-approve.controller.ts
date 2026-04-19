@@ -1,4 +1,4 @@
-import { Permission, PrincipalType } from '@activepieces/shared'
+import { Permission, PrincipalType } from '@openpieces/shared'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { z } from 'zod'
 import { ProjectResourceType } from '../../../core/security/authorization/common'

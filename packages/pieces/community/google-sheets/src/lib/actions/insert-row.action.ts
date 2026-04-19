@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import {
 	areSheetIdsValid,
 	Dimension,
@@ -10,13 +10,13 @@ import {
 	ValueInputOption,
 } from '../common/common';
 import { googleSheetsAuth } from '../common/common';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import {
 	AuthenticationType,
 	httpClient,
 	HttpMethod,
 	HttpRequest,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { commonProps, isFirstRowHeaderProp, rowValuesProp } from '../common/props';
 
 export const insertRowAction = createAction({

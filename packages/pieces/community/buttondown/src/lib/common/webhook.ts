@@ -1,5 +1,5 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { createTrigger, Property, TriggerStrategy } from '@activepieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { createTrigger, Property, TriggerStrategy } from '@openpieces/pieces-framework';
 import { buttondownAuth } from './auth';
 import { buttondownRequest } from './client';
 import { ButtondownWebhook, ButtondownWebhookEvent } from './types';

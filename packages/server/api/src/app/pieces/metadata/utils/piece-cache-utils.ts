@@ -1,4 +1,4 @@
-import { apId, PackageType, PieceType } from '@activepieces/shared'
+import { apId, PackageType, PieceType } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import semVer from 'semver'
 import { PieceMetadataSchema } from '../piece-metadata-entity'

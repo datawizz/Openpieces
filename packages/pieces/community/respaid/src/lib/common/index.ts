@@ -1,5 +1,5 @@
-import { TriggerHookContext, TriggerStrategy, SecretTextProperty } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from "@activepieces/pieces-common";
+import { TriggerHookContext, TriggerStrategy, SecretTextProperty } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from "@openpieces/pieces-common";
 
 interface ActionPayloadProps {
   unique_identifier?: string;

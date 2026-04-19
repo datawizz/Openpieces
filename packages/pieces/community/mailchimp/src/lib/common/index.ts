@@ -1,11 +1,11 @@
-import { Property, OAuth2PropertyValue } from '@activepieces/pieces-framework';
+import { Property, OAuth2PropertyValue } from '@openpieces/pieces-framework';
 import {
   HttpRequest,
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import mailchimp from '@mailchimp/mailchimp_marketing';
-import { AuthenticationType } from '@activepieces/pieces-common';
+import { AuthenticationType } from '@openpieces/pieces-common';
 import crypto from 'crypto';
 import { mailchimpAuth } from '../..';
 

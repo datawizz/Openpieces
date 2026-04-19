@@ -1,5 +1,5 @@
-import { fileSystemUtils } from '@activepieces/server-utils'
-import { PiecePackage } from '@activepieces/shared'
+import { fileSystemUtils } from '@openpieces/server-utils'
+import { PiecePackage } from '@openpieces/shared'
 import { trace } from '@opentelemetry/api'
 import { Logger } from 'pino'
 import { getGlobalCacheCommonPath, getGlobalCachePathLatestVersion, getGlobalCodeCachePath } from './cache-paths'

@@ -12,7 +12,7 @@ import {
   FlowTrigger,
   FlowTriggerType,
   Note,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 
 import { flowRunUtils } from '@/features/flow-runs';
@@ -20,25 +20,25 @@ import { NEW_FLOW_QUERY_PARAM } from '@/lib/route-utils';
 
 import { flowCanvasConsts } from './consts';
 import {
-  ApBigAddButtonNode,
-  ApButtonData,
-  ApEdge,
-  ApEdgeType,
-  ApGraph,
-  ApGraphEndNode,
-  ApLoopReturnNode,
-  ApNodeType,
-  ApStepNode,
-  ApStraightLineEdge,
+  OpBigAddButtonNode,
+  OpButtonData,
+  OpEdge,
+  OpEdgeType,
+  OpGraph,
+  OpGraphEndNode,
+  OpLoopReturnNode,
+  OpNodeType,
+  OpStepNode,
+  OpStraightLineEdge,
 } from './types';
 
 const createBigAddButtonGraph: (
   parentStep: LoopOnItemsAction | RouterAction,
-  nodeData: ApBigAddButtonNode['data'],
-) => ApGraph = (parentStep, nodeData) => {
-  const bigAddButtonNode: ApBigAddButtonNode = {
+  nodeData: OpBigAddButtonNode['data'],
+) => OpGraph = (parentStep, nodeData) => {
+  const bigAddButtonNode: OpBigAddButtonNode = {
     id: `${parentStep.name}-big-add-button-${nodeData.edgeId}`,
-    type: ApNodeType.BIG_ADD_BUTTON,
+    type: OpNodeType.BIG_ADD_BUTTON,
     position: { x: 0, y: 0 },
     data: nodeData,
     selectable: false,
@@ -46,24 +46,24 @@ const createBigAddButtonGraph: (
       pointerEvents: 'all',
     },
   };
-  const graphEndNode: ApGraphEndNode = {
+  const graphEndNode: OpGraphEndNode = {
     id: `${parentStep.name}-subgraph-end-${nodeData.edgeId}`,
-    type: ApNodeType.GRAPH_END_WIDGET as const,
+    type: OpNodeType.GRAPH_END_WIDGET as const,
     position: {
-      x: flowCanvasConsts.AP_NODE_SIZE.STEP.width / 2,
+      x: flowCanvasConsts.OP_NODE_SIZE.STEP.width / 2,
       y:
-        flowCanvasConsts.AP_NODE_SIZE.STEP.height +
+        flowCanvasConsts.OP_NODE_SIZE.STEP.height +
         flowCanvasConsts.VERTICAL_SPACE_BETWEEN_STEPS,
     },
     data: {},
     selectable: false,
   };
 
-  const straightLineEdge: ApStraightLineEdge = {
+  const straightLineEdge: OpStraightLineEdge = {
     id: `big-button-straight-line-for${nodeData.edgeId}`,
     source: `${parentStep.name}-big-add-button-${nodeData.edgeId}`,
     target: `${parentStep.name}-subgraph-end-${nodeData.edgeId}`,
-    type: ApEdgeType.STRAIGHT_LINE as const,
+    type: OpEdgeType.STRAIGHT_LINE as const,
     data: {
       drawArrowHead: false,
       hideAddButton: true,
@@ -79,10 +79,10 @@ const createBigAddButtonGraph: (
 const createStepGraph: (
   step: FlowAction | FlowTrigger,
   graphHeight: number,
-) => ApGraph = (step, graphHeight) => {
-  const stepNode: ApStepNode = {
+) => OpGraph = (step, graphHeight) => {
+  const stepNode: OpStepNode = {
     id: step.name,
-    type: ApNodeType.STEP as const,
+    type: OpNodeType.STEP as const,
     position: { x: 0, y: 0 },
     data: {
       step,
@@ -94,22 +94,22 @@ const createStepGraph: (
     },
   };
 
-  const graphEndNode: ApGraphEndNode = {
+  const graphEndNode: OpGraphEndNode = {
     id: `${step.name}-subgraph-end`,
-    type: ApNodeType.GRAPH_END_WIDGET as const,
+    type: OpNodeType.GRAPH_END_WIDGET as const,
     position: {
-      x: flowCanvasConsts.AP_NODE_SIZE.STEP.width / 2,
+      x: flowCanvasConsts.OP_NODE_SIZE.STEP.width / 2,
       y: graphHeight,
     },
     data: {},
     selectable: false,
   };
 
-  const straightLineEdge: ApStraightLineEdge = {
+  const straightLineEdge: OpStraightLineEdge = {
     id: `${step.name}-${step.nextAction?.name ?? 'graph-end'}-edge`,
     source: step.name,
     target: `${step.name}-subgraph-end`,
-    type: ApEdgeType.STRAIGHT_LINE as const,
+    type: OpEdgeType.STRAIGHT_LINE as const,
     data: {
       drawArrowHead: !isNil(step.nextAction),
       parentStepName: step.name,
@@ -127,7 +127,7 @@ const createStepGraph: (
 
 const buildFlowGraph: (
   step: FlowAction | FlowTrigger | undefined,
-) => ApGraph = (step) => {
+) => OpGraph = (step) => {
   if (isNil(step)) {
     return {
       nodes: [],
@@ -135,9 +135,9 @@ const buildFlowGraph: (
     };
   }
 
-  const graph: ApGraph = createStepGraph(
+  const graph: OpGraph = createStepGraph(
     step,
-    flowCanvasConsts.AP_NODE_SIZE.STEP.height +
+    flowCanvasConsts.OP_NODE_SIZE.STEP.height +
       flowCanvasConsts.VERTICAL_SPACE_BETWEEN_STEPS,
   );
   const childGraph =
@@ -159,9 +159,9 @@ const buildFlowGraph: (
 };
 
 function offsetGraph(
-  graph: ApGraph,
+  graph: OpGraph,
   offset: { x: number; y: number },
-): ApGraph {
+): OpGraph {
   return {
     nodes: graph.nodes.map((node) => ({
       ...node,
@@ -178,7 +178,7 @@ function offsetGraph(
   };
 }
 
-function mergeGraph(graph1: ApGraph, graph2: ApGraph): ApGraph {
+function mergeGraph(graph1: OpGraph, graph2: OpGraph): OpGraph {
   return {
     nodes: [...graph1.nodes, ...graph2.nodes],
     edges: [...graph1.edges, ...graph2.edges],
@@ -194,7 +194,7 @@ function createFocusStepInGraphParams(stepName: string) {
   };
 }
 
-const calculateGraphBoundingBox = (graph: ApGraph) => {
+const calculateGraphBoundingBox = (graph: OpGraph) => {
   const minX = Math.min(
     ...graph.nodes
       .filter((node) => flowCanvasConsts.doesNodeAffectBoundingBox(node.type))
@@ -205,7 +205,7 @@ const calculateGraphBoundingBox = (graph: ApGraph) => {
     ...graph.nodes
       .filter((node) => flowCanvasConsts.doesNodeAffectBoundingBox(node.type))
       .map(
-        (node) => node.position.x + flowCanvasConsts.AP_NODE_SIZE.STEP.width,
+        (node) => node.position.x + flowCanvasConsts.OP_NODE_SIZE.STEP.width,
       ),
   );
   const maxY = Math.max(...graph.nodes.map((node) => node.position.y));
@@ -215,14 +215,14 @@ const calculateGraphBoundingBox = (graph: ApGraph) => {
   return {
     width,
     height,
-    left: -minX + flowCanvasConsts.AP_NODE_SIZE.STEP.width / 2,
-    right: maxX - flowCanvasConsts.AP_NODE_SIZE.STEP.width / 2,
+    left: -minX + flowCanvasConsts.OP_NODE_SIZE.STEP.width / 2,
+    right: maxX - flowCanvasConsts.OP_NODE_SIZE.STEP.width / 2,
     top: minY,
     bottom: maxY,
   };
 };
 
-const buildLoopChildGraph: (step: LoopOnItemsAction) => ApGraph = (step) => {
+const buildLoopChildGraph: (step: LoopOnItemsAction) => OpGraph = (step) => {
   const childGraph = step.firstLoopAction
     ? buildFlowGraph(step.firstLoopAction)
     : createBigAddButtonGraph(step, {
@@ -235,21 +235,21 @@ const buildLoopChildGraph: (step: LoopOnItemsAction) => ApGraph = (step) => {
   const deltaLeftX =
     -(
       childGraphBoundingBox.width +
-      flowCanvasConsts.AP_NODE_SIZE.STEP.width +
+      flowCanvasConsts.OP_NODE_SIZE.STEP.width +
       flowCanvasConsts.HORIZONTAL_SPACE_BETWEEN_NODES -
-      flowCanvasConsts.AP_NODE_SIZE.STEP.width / 2 -
+      flowCanvasConsts.OP_NODE_SIZE.STEP.width / 2 -
       childGraphBoundingBox.right
     ) /
       2 -
-    flowCanvasConsts.AP_NODE_SIZE.STEP.width / 2;
+    flowCanvasConsts.OP_NODE_SIZE.STEP.width / 2;
 
-  const loopReturnNode: ApLoopReturnNode = {
+  const loopReturnNode: OpLoopReturnNode = {
     id: `${step.name}-loop-return-node`,
-    type: ApNodeType.LOOP_RETURN_NODE,
+    type: OpNodeType.LOOP_RETURN_NODE,
     position: {
-      x: deltaLeftX + flowCanvasConsts.AP_NODE_SIZE.STEP.width / 2,
+      x: deltaLeftX + flowCanvasConsts.OP_NODE_SIZE.STEP.width / 2,
       y:
-        flowCanvasConsts.AP_NODE_SIZE.STEP.height +
+        flowCanvasConsts.OP_NODE_SIZE.STEP.height +
         flowCanvasConsts.VERTICAL_OFFSET_BETWEEN_LOOP_AND_CHILD +
         childGraphBoundingBox.height / 2,
     },
@@ -259,19 +259,19 @@ const buildLoopChildGraph: (step: LoopOnItemsAction) => ApGraph = (step) => {
   const childGraphAfterOffset = offsetGraph(childGraph, {
     x:
       deltaLeftX +
-      flowCanvasConsts.AP_NODE_SIZE.STEP.width +
+      flowCanvasConsts.OP_NODE_SIZE.STEP.width +
       flowCanvasConsts.HORIZONTAL_SPACE_BETWEEN_NODES +
       childGraphBoundingBox.left,
     y:
       flowCanvasConsts.VERTICAL_OFFSET_BETWEEN_LOOP_AND_CHILD +
-      flowCanvasConsts.AP_NODE_SIZE.STEP.height,
+      flowCanvasConsts.OP_NODE_SIZE.STEP.height,
   });
-  const edges: ApEdge[] = [
+  const edges: OpEdge[] = [
     {
       id: `${step.name}-loop-start-edge`,
       source: step.name,
       target: `${childGraph.nodes[0].id}`,
-      type: ApEdgeType.LOOP_START_EDGE as const,
+      type: OpEdgeType.LOOP_START_EDGE as const,
       data: {
         isLoopEmpty: isNil(step.firstLoopAction),
       },
@@ -280,7 +280,7 @@ const buildLoopChildGraph: (step: LoopOnItemsAction) => ApGraph = (step) => {
       id: `${step.name}-loop-return-node`,
       source: `${childGraph.nodes[childGraph.nodes.length - 1].id}`,
       target: `${step.name}-loop-return-node`,
-      type: ApEdgeType.LOOP_RETURN_EDGE as const,
+      type: OpEdgeType.LOOP_RETURN_EDGE as const,
       data: {
         parentStepName: step.name,
         isLoopEmpty: isNil(step.firstLoopAction),
@@ -292,13 +292,13 @@ const buildLoopChildGraph: (step: LoopOnItemsAction) => ApGraph = (step) => {
     },
   ];
 
-  const subgraphEndSubNode: ApGraphEndNode = {
+  const subgraphEndSubNode: OpGraphEndNode = {
     id: `${step.name}-loop-subgraph-end`,
-    type: ApNodeType.GRAPH_END_WIDGET,
+    type: OpNodeType.GRAPH_END_WIDGET,
     position: {
-      x: flowCanvasConsts.AP_NODE_SIZE.STEP.width / 2,
+      x: flowCanvasConsts.OP_NODE_SIZE.STEP.width / 2,
       y:
-        flowCanvasConsts.AP_NODE_SIZE.STEP.height +
+        flowCanvasConsts.OP_NODE_SIZE.STEP.height +
         flowCanvasConsts.VERTICAL_OFFSET_BETWEEN_LOOP_AND_CHILD +
         childGraphBoundingBox.height +
         flowCanvasConsts.ARC_LENGTH +
@@ -333,13 +333,13 @@ const buildRouterChildGraph = (step: RouterAction) => {
     ...childGraphsAfterOffset.map((cg) => calculateGraphBoundingBox(cg).height),
   );
 
-  const subgraphEndSubNode: ApGraphEndNode = {
+  const subgraphEndSubNode: OpGraphEndNode = {
     id: `${step.name}-branch-subgraph-end`,
-    type: ApNodeType.GRAPH_END_WIDGET,
+    type: OpNodeType.GRAPH_END_WIDGET,
     position: {
-      x: flowCanvasConsts.AP_NODE_SIZE.STEP.width / 2,
+      x: flowCanvasConsts.OP_NODE_SIZE.STEP.width / 2,
       y:
-        flowCanvasConsts.AP_NODE_SIZE.STEP.height +
+        flowCanvasConsts.OP_NODE_SIZE.STEP.height +
         flowCanvasConsts.VERTICAL_OFFSET_BETWEEN_ROUTER_AND_CHILD +
         maxHeight +
         flowCanvasConsts.ARC_LENGTH +
@@ -348,14 +348,14 @@ const buildRouterChildGraph = (step: RouterAction) => {
     data: {},
     selectable: false,
   };
-  const edges: ApEdge[] = childGraphsAfterOffset
+  const edges: OpEdge[] = childGraphsAfterOffset
     .map((childGraph, branchIndex) => {
       return [
         {
           id: `${step.name}-branch-${branchIndex}-start-edge`,
           source: step.name,
           target: `${childGraph.nodes[0].id}`,
-          type: ApEdgeType.ROUTER_START_EDGE as const,
+          type: OpEdgeType.ROUTER_START_EDGE as const,
           data: {
             isBranchEmpty: isNil(step.children[branchIndex]),
             label:
@@ -374,7 +374,7 @@ const buildRouterChildGraph = (step: RouterAction) => {
           id: `${step.name}-branch-${branchIndex}-end-edge`,
           source: `${childGraph.nodes.at(-1)!.id}`,
           target: subgraphEndSubNode.id,
-          type: ApEdgeType.ROUTER_END_EDGE as const,
+          type: OpEdgeType.ROUTER_END_EDGE as const,
           data: {
             drawEndingVerticalLine: branchIndex === 0,
             verticalSpaceBetweenLastNodeInBranchAndEndLine:
@@ -402,7 +402,7 @@ const buildRouterChildGraph = (step: RouterAction) => {
   };
 };
 
-const offsetRouterChildSteps = (childGraphs: ApGraph[]) => {
+const offsetRouterChildSteps = (childGraphs: OpGraph[]) => {
   const childGraphsBoundingBoxes = childGraphs.map((childGraph) =>
     calculateGraphBoundingBox(childGraph),
   );
@@ -426,13 +426,13 @@ const offsetRouterChildSteps = (childGraphs: ApGraph[]) => {
     return offsetGraph(childGraphs[index], {
       x,
       y:
-        flowCanvasConsts.AP_NODE_SIZE.STEP.height +
+        flowCanvasConsts.OP_NODE_SIZE.STEP.height +
         flowCanvasConsts.VERTICAL_OFFSET_BETWEEN_ROUTER_AND_CHILD,
     });
   });
 };
 
-const createAddOperationFromAddButtonData = (data: ApButtonData) => {
+const createAddOperationFromAddButtonData = (data: OpButtonData) => {
   if (
     data.stepLocationRelativeToParent ===
     StepLocationRelativeToParent.INSIDE_BRANCH
@@ -494,11 +494,11 @@ const getStepStatus = (
   );
   return stepOutput?.status;
 };
-function buildNotesGraph(notes: Note[]): ApGraph {
+function buildNotesGraph(notes: Note[]): OpGraph {
   return {
     nodes: notes.map((note) => ({
       id: note.id,
-      type: ApNodeType.NOTE,
+      type: OpNodeType.NOTE,
       draggable: true,
       position: note.position,
       data: {
@@ -536,12 +536,12 @@ const doesSelectionRectangleExist = () => {
   );
 };
 export const flowCanvasUtils = {
-  createFlowGraph(version: FlowVersion, notes: Note[]): ApGraph {
+  createFlowGraph(version: FlowVersion, notes: Note[]): OpGraph {
     const stepsGraph = buildFlowGraph(version.trigger);
     const notesGraph = buildNotesGraph(notes);
     const graphEndWidget = stepsGraph.nodes.findLast(
-      (node) => node.type === ApNodeType.GRAPH_END_WIDGET,
-    ) as ApGraphEndNode;
+      (node) => node.type === OpNodeType.GRAPH_END_WIDGET,
+    ) as OpGraphEndNode;
     if (graphEndWidget) {
       graphEndWidget.data.showWidget = true;
     } else {

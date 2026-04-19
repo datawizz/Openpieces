@@ -1,6 +1,6 @@
 import {
-    ActivepiecesError,
-    ApEnvironment,
+    OpenPiecesError,
+    OpEnvironment,
     apId,
     AppConnection,
     AppConnectionId,
@@ -29,7 +29,7 @@ import {
     UserIdentity,
     UserWithMetaInformation,
     WorkerJobType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 
 type ConnectionState = {
@@ -181,7 +181,7 @@ export const appConnectionService = (log: FastifyBaseLogger) => ({
             ...(params.projectId ? { projectIds: ArrayContains([params.projectId]) } : {}),
         })
         if (isNil(connectionById)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'AppConnection',
@@ -220,7 +220,7 @@ export const appConnectionService = (log: FastifyBaseLogger) => ({
         })
         
         if (sourceAppConnection.pieceName !== targetAppConnection.pieceName) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.VALIDATION,
                 params: {
                     message: 'Connections must be from the same app',
@@ -378,7 +378,7 @@ async function assertProjectIds(projectIds: ProjectId[], platformId: string): Pr
         platformId,
     })
     if (filteredProjects !== projectIds.length) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.ENTITY_NOT_FOUND,
             params: {
                 entityType: 'Project',
@@ -489,7 +489,7 @@ const engineValidateAuth = async (
     log: FastifyBaseLogger,
 ): Promise<void> => {
     const environment = system.getOrThrow(AppSystemProp.ENVIRONMENT)
-    if (environment === ApEnvironment.TESTING) {
+    if (environment === OpEnvironment.TESTING) {
         return
     }
     const { pieceName, auth, projectId, platformId } = params
@@ -516,7 +516,7 @@ const engineValidateAuth = async (
             { engineResponse },
             'Engine validate auth failed',
         )
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.ENGINE_OPERATION_FAILURE,
             params: {
                 message: 'Failed to run engine validate auth',
@@ -528,7 +528,7 @@ const engineValidateAuth = async (
     const validateAuthResult = engineResponse.response
 
     if (!validateAuthResult.valid) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.INVALID_APP_CONNECTION,
             params: {
                 error: validateAuthResult.error,
@@ -601,7 +601,7 @@ function mapToUserWithMetaInformation(owner: (User & { identity?: UserIdentity }
 
 function validatePieceVersion(pieceVersion: string): void {
     if (!semver.valid(pieceVersion)) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.VALIDATION,
             params: {
                 message: 'Invalid piece version',

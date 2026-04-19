@@ -3,7 +3,7 @@ import {
   PieceMetadataModelSummary,
   PropertyType,
   ExecutePropsResult,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   FlowActionType,
   flowPieceUtil,
@@ -11,9 +11,9 @@ import {
   PieceOptionRequest,
   PlatformWithoutSensitiveData,
   FlowTriggerType,
-  ApFlagId,
-  ApEnvironment,
-} from '@activepieces/shared';
+  OpFlagId,
+  OpEnvironment,
+} from '@openpieces/shared';
 import { useMutation, useQueries, useQuery } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { useTranslation } from 'react-i18next';
@@ -162,8 +162,8 @@ export const piecesHooks = {
     data: CategorizedStepMetadataWithSuggestions[];
   } => {
     const { selectedTab } = usePieceSelectorTabs();
-    const { data: environment } = flagsHooks.useFlag<ApEnvironment>(
-      ApFlagId.ENVIRONMENT,
+    const { data: environment } = flagsHooks.useFlag<OpEnvironment>(
+      OpFlagId.ENVIRONMENT,
     );
     const { metadata, isLoading: isLoadingPieces } =
       stepsHooks.useAllStepsMetadata(props);
@@ -346,13 +346,13 @@ const getExploreTabContent = (
   queryResult: StepMetadataWithSuggestions[],
   platform: PlatformWithoutSensitiveData,
   type: 'action' | 'trigger',
-  environment: ApEnvironment | null,
+  environment: OpEnvironment | null,
 ) => {
   const popularCategory: CategorizedStepMetadataWithSuggestions = {
     title: t('Popular'),
-    metadata: environment === ApEnvironment.DEVELOPMENT ? queryResult : [],
+    metadata: environment === OpEnvironment.DEVELOPMENT ? queryResult : [],
   };
-  if (environment === ApEnvironment.DEVELOPMENT) {
+  if (environment === OpEnvironment.DEVELOPMENT) {
     return [popularCategory];
   }
   const pinnedPieces = getPinnedPieces(

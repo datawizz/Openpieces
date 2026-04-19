@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from "@activepieces/pieces-framework";
-import { httpClient, HttpMethod, createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createPiece, PieceAuth } from "@openpieces/pieces-framework";
+import { httpClient, HttpMethod, createCustomApiCallAction } from '@openpieces/pieces-common';
 import { BASE_URL, extractApiKey } from './lib/common/props';
 import { getLeads } from "./lib/actions/get-leads";
 import { createLead } from "./lib/actions/create-lead";
@@ -7,7 +7,7 @@ import { getLead } from "./lib/actions/get-lead";
 import { deleteLead } from "./lib/actions/delete-lead";
 import { getLeadStats } from "./lib/actions/get-lead-stats";
 import { updateLead } from "./lib/actions/update-lead";
-import { PieceCategory } from "@activepieces/shared";
+import { PieceCategory } from "@openpieces/shared";
 import { bookedinAuth } from './lib/auth';
 
 // --- Authentication ---
@@ -15,7 +15,7 @@ import { bookedinAuth } from './lib/auth';
 export const bookedin = createPiece({
   displayName: 'Bookedin',
   description: 'AI agents for lead conversion and appointment booking.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/bookedin.png',
+  logoUrl: '/cdn/pieces/bookedin.png',
   categories: [PieceCategory.SALES_AND_CRM],
   auth: bookedinAuth,
   minimumSupportedRelease: '0.36.1',

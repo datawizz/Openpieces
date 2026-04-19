@@ -1,4 +1,4 @@
-import { ActivepiecesError, apId, CreateTemplateRequestBody, ErrorCode, FlowVersionTemplate, isNil, ListTemplatesRequestQuery, SeekPage, spreadIfDefined, Template, TemplateStatus, TemplateType, UpdateTemplateRequestBody } from '@activepieces/shared'
+import { OpenPiecesError, apId, CreateTemplateRequestBody, ErrorCode, FlowVersionTemplate, isNil, ListTemplatesRequestQuery, SeekPage, spreadIfDefined, Template, TemplateStatus, TemplateType, UpdateTemplateRequestBody } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { ArrayContains, ArrayOverlap, Equal, IsNull } from 'typeorm'
 import { repoFactory } from '../core/db/repo-factory'
@@ -15,7 +15,7 @@ export const templateService = (log: FastifyBaseLogger) => ({
     async getOneOrThrow({ id }: GetParams): Promise<Template> {
         const template = await templateRepo().findOneBy({ id })
         if (isNil(template)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'template',
@@ -153,7 +153,7 @@ export const templateService = (log: FastifyBaseLogger) => ({
             case TemplateType.CUSTOM:
                 commonFilters.type = Equal(TemplateType.CUSTOM)
                 if (isNil(platformId)) {
-                    throw new ActivepiecesError({
+                    throw new OpenPiecesError({
                         code: ErrorCode.VALIDATION,
                         params: {
                             message: 'Platform ID is required to list custom templates',
@@ -163,7 +163,7 @@ export const templateService = (log: FastifyBaseLogger) => ({
                 commonFilters.platformId = Equal(platformId)
                 break
             case TemplateType.SHARED:
-                throw new ActivepiecesError({
+                throw new OpenPiecesError({
                     code: ErrorCode.VALIDATION,
                     params: {
                         message: 'Shared templates are not supported to being listed',

@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'path'
-import { fileSystemUtils, memoryLock } from '@activepieces/server-utils'
-import { isNil } from '@activepieces/shared'
+import { fileSystemUtils, memoryLock } from '@openpieces/server-utils'
+import { isNil } from '@openpieces/shared'
 import writeFileAtomic from 'write-file-atomic'
 
 type CacheMap = Record<string, string>

@@ -1,6 +1,6 @@
-import { PieceMetadataModel, PieceMetadataModelSummary } from '@activepieces/pieces-framework'
+import { PieceMetadataModel, PieceMetadataModelSummary } from '@openpieces/pieces-framework'
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     ALL_PRINCIPAL_TYPES,
     EngineResponse,
     ErrorCode,
@@ -20,7 +20,7 @@ import {
     RegistryPiecesRequestQuery,
     SampleDataFileType,
     WorkerJobType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { ProjectResourceType } from '../../core/security/authorization/common'
 import { securityAccess } from '../../core/security/authorization/fastify-security'
@@ -48,7 +48,7 @@ const basePiecesController: FastifyPluginAsyncZod = async (app) => {
 
         const oldSyncCall = !isNil(query.release)
         if (oldSyncCall) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.PIECE_SYNC_NOT_SUPPORTED,
                 params: {
                     message: 'This endpoint is deprecated. Please use it without release parameter.',

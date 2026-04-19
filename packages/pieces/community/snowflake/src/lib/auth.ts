@@ -2,7 +2,7 @@ import {
   PieceAuth,
   Property,
   OAuth2AuthorizationMethod,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import snowflake from 'snowflake-sdk';
 
 // Suppress the SDK's verbose INFO/DEBUG logs so they don't corrupt stdout IPC
@@ -48,16 +48,16 @@ export const snowflakeOAuth2Auth = PieceAuth.OAuth2({
 Open a **SQL Worksheet** in your Snowflake console and run:
 
 \`\`\`sql
-CREATE SECURITY INTEGRATION "activepieces"
+CREATE SECURITY INTEGRATION "openpieces"
   TYPE = OAUTH
   OAUTH_CLIENT = CUSTOM
   OAUTH_CLIENT_TYPE = 'CONFIDENTIAL'
-  OAUTH_REDIRECT_URI = 'https://cloud.activepieces.com/redirect'
+  OAUTH_REDIRECT_URI = 'https://openpieces.com/redirect'
   ENABLED = TRUE
   OAUTH_ISSUE_REFRESH_TOKENS = TRUE;
 \`\`\`
 
-> Replace the redirect URI with the one shown on your Activepieces OAuth connection page.
+> Replace the redirect URI with the one shown on your OpenPieces OAuth connection page.
 
 ---
 
@@ -66,7 +66,7 @@ CREATE SECURITY INTEGRATION "activepieces"
 Run the following query to get your **Client ID** and **Client Secret**:
 
 \`\`\`sql
-SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS('activepieces');
+SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS('openpieces');
 \`\`\`
 
 Copy \`OAUTH_CLIENT_ID\` and \`OAUTH_CLIENT_SECRET\` from the JSON result.
@@ -82,7 +82,7 @@ Copy the **Account Identifier** (e.g. \`xy12345.us-east-1\` or \`orgname-account
 
 ### Step 4 — Connect
 
-Enter the **Client ID** and **Client Secret** in the Activepieces OAuth2 settings for this connection, fill in the **Account Identifier** below, then click **Connect**.`,
+Enter the **Client ID** and **Client Secret** in the OpenPieces OAuth2 settings for this connection, fill in the **Account Identifier** below, then click **Connect**.`,
   authUrl: 'https://{account}.snowflakecomputing.com/oauth/authorize',
   tokenUrl: 'https://{account}.snowflakecomputing.com/oauth/token-request',
   scope: ['session:role-any', 'refresh_token'],
@@ -124,7 +124,7 @@ Enter the **Client ID** and **Client Secret** in the Activepieces OAuth2 setting
         database: auth.props!['database'] as string | undefined,
         warehouse: auth.props!['warehouse'] as string | undefined,
         role: auth.props!['role'] as string | undefined,
-        application: 'ActivePieces',
+        application: 'OpenPieces',
       });
       await connectAsync(conn);
       await destroyAsync(conn);
@@ -240,7 +240,7 @@ ALTER USER <your_username>
         database: auth.database,
         warehouse: auth.warehouse,
         role: auth.role,
-        application: 'ActivePieces',
+        application: 'OpenPieces',
       };
       if (auth.privateKey) {
         connectionOptions.authenticator = 'SNOWFLAKE_JWT';

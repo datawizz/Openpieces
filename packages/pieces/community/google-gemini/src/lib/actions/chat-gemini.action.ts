@@ -3,12 +3,12 @@ import {
   Property,
   StoreScope,
   createAction,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import mime from 'mime-types';
 import { z } from 'zod';
 import { googleGeminiAuth } from '../auth';
 import { defaultLLM, getGeminiModelOptions } from '../common/common';
-import { propsValidation } from '@activepieces/pieces-common';
+import { propsValidation } from '@openpieces/pieces-common';
 
 export const chatGemini = createAction({
   auth: googleGeminiAuth,

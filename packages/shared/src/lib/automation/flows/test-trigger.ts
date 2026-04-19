@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ApId } from '../../core/common/id-generator'
+import { OpId } from '../../core/common/id-generator'
 
 export enum TriggerTestStrategy {
     SIMULATION = 'SIMULATION',
@@ -7,9 +7,9 @@ export enum TriggerTestStrategy {
 }
 
 export const TestTriggerRequestBody = z.object({
-    projectId: ApId,
-    flowId: ApId,
-    flowVersionId: ApId,
+    projectId: OpId,
+    flowId: OpId,
+    flowVersionId: OpId,
     testStrategy: z.nativeEnum(TriggerTestStrategy),
 })
 
@@ -17,8 +17,8 @@ export type TestTriggerRequestBody = z.infer<typeof TestTriggerRequestBody>
 
 
 export const CancelTestTriggerRequestBody = z.object({
-    projectId: ApId,
-    flowId: ApId,
+    projectId: OpId,
+    flowId: OpId,
 })
 
 export type CancelTestTriggerRequestBody = z.infer<typeof CancelTestTriggerRequestBody>

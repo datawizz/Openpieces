@@ -1,13 +1,13 @@
 import {
   FlowAction,
-  ApErrorParams,
+  OpErrorParams,
   ErrorCode,
   parseToJsonIfPossible,
   StepRunResponse,
   FlowTrigger,
   TriggerEventWithPayload,
   TriggerTestStrategy,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useMutation } from '@tanstack/react-query';
 import deepEqual from 'deep-equal';
 import { t } from 'i18next';
@@ -152,7 +152,7 @@ export const testStepHooks = {
       },
       onError: (error) => {
         if (api.isError(error)) {
-          const apError = error.response?.data as ApErrorParams;
+          const apError = error.response?.data as OpErrorParams;
           let message =
             'Failed to run test step, please ensure settings are correct.';
           if (apError.code === ErrorCode.TEST_TRIGGER_FAILED) {

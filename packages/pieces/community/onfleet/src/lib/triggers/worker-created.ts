@@ -1,10 +1,10 @@
 import {
   TriggerStrategy,
   createTrigger,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { common, OnfleetWebhookTriggers } from '../common';
 import { onfleetAuth } from '../..';
-import { WebhookHandshakeStrategy } from '@activepieces/shared';
+import { WebhookHandshakeStrategy } from '@openpieces/shared';
 export const workerCreated = createTrigger({
   auth: onfleetAuth,
   name: 'worker_created',

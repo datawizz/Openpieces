@@ -1,5 +1,5 @@
-import { createCustomApiCallAction, HttpMethod } from '@activepieces/pieces-common';
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createCustomApiCallAction, HttpMethod } from '@openpieces/pieces-common';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { createTaskAction } from './lib/actions/create-task';
 import { createTimeEntryAction } from './lib/actions/create-time-entry';
 import { findRunningTimerAction } from './lib/actions/find-running-timer';
@@ -17,7 +17,7 @@ export const clockify = createPiece({
 	displayName: 'Clockify',
 	auth: clockifyAuth,
 	minimumSupportedRelease: '0.36.1',
-	logoUrl: 'https://cdn.activepieces.com/pieces/clockify.png',
+	logoUrl: '/cdn/pieces/clockify.png',
 	authors: ['rimjhimyadav', 'kishanprmr'],
 	actions: [
 		createTaskAction,

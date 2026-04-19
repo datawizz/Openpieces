@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy, Property } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy, Property } from '@openpieces/pieces-framework';
 import { tableauAuth } from '../auth';
 import { createWebhook, deleteWebhook, WebhookData } from '../common';
 
@@ -36,7 +36,7 @@ export const datasourceRefreshEventTrigger = createTrigger({
   async onEnable(context) {
     const eventType = context.propsValue.eventType;
     const webhookData: WebhookData = {
-      name: `ActivePieces_Datasource_Refresh_${eventType}_${context.webhookUrl.substring(context.webhookUrl.lastIndexOf('/') + 1)}`,
+      name: `OpenPieces_Datasource_Refresh_${eventType}_${context.webhookUrl.substring(context.webhookUrl.lastIndexOf('/') + 1)}`,
       event: eventType,
       destinationUrl: context.webhookUrl,
     };

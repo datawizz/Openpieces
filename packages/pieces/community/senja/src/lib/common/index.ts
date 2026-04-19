@@ -4,7 +4,7 @@ import {
   AuthenticationType,
   HttpMessageBody,
   HttpResponse,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 
 const BASE_URL = 'https://api.senja.io/v1';
 

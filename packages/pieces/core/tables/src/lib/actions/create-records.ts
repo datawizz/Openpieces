@@ -1,6 +1,6 @@
-import { createAction, PieceAuth, Property } from '@activepieces/pieces-framework';
-import { AuthenticationType, httpClient, HttpMethod, propsValidation } from '@activepieces/pieces-common';
-import { CreateRecordsRequest } from '@activepieces/shared';
+import { createAction, PieceAuth, Property } from '@openpieces/pieces-framework';
+import { AuthenticationType, httpClient, HttpMethod, propsValidation } from '@openpieces/pieces-common';
+import { CreateRecordsRequest } from '@openpieces/shared';
 import { tablesCommon } from '../common';
 
 export const createRecords = createAction({

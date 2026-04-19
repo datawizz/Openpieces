@@ -1,17 +1,17 @@
 import { microsoftTeamsAuth } from '../auth';
-import { DedupeStrategy, Polling, pollingHelper } from '@activepieces/pieces-common';
+import { DedupeStrategy, Polling, pollingHelper } from '@openpieces/pieces-common';
 import {
 	createTrigger,
 	AppConnectionValueForAuthProperty,
 	TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { microsoftTeamsCommon } from '../common';
 import { createGraphClient } from '../common/graph';
 import { PageCollection } from '@microsoft/microsoft-graph-client';
 import { Channel } from '@microsoft/microsoft-graph-types';
 import dayjs from 'dayjs';
 
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 
 type Props = {
 	teamId: string;

@@ -2,7 +2,7 @@ import {
     EngineResponseStatus,
     EventDestinationJobData,
     WorkerJobType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { workerSettings } from '../../config/worker-settings'
 import { FireAndForgetJobResult, JobContext, JobHandler, JobResultKind } from '../types'
 

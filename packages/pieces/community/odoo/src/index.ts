@@ -2,7 +2,7 @@ import {
   createPiece,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import Odoo from './commom/index';
 import actions from './lib/actions';
 import { odooAuth } from './lib/auth';
@@ -12,7 +12,7 @@ export const odoo = createPiece({
   description: 'Open source all-in-one management software',
   auth: odooAuth,
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/odoo.png',
+  logoUrl: '/cdn/pieces/odoo.png',
   authors: ["mariomeyer","kishanprmr","abuaboud"],
   actions,
   triggers: [],

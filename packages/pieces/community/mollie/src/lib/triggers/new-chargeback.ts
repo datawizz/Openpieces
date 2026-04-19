@@ -4,13 +4,13 @@ import {
   PiecePropValueSchema,
   Property,
   AppConnectionValueForAuthProperty,
-} from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import {
   DedupeStrategy,
   Polling,
   pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { mollieCommon } from '../common';
 import { mollieAuth } from '../auth';
 import dayjs from 'dayjs';

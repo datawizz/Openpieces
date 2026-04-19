@@ -1,4 +1,4 @@
-import { apId, FlowAction, FlowActionType, FlowOperationStatus, FlowStatus, FlowTrigger, FlowTriggerType, FlowVersion, FlowVersionState, PopulatedFlow, PropertyExecutionType } from '@activepieces/shared'
+import { apId, FlowAction, FlowActionType, FlowOperationStatus, FlowStatus, FlowTrigger, FlowTriggerType, FlowVersion, FlowVersionState, PopulatedFlow, PropertyExecutionType } from '@openpieces/shared'
 import dayjs from 'dayjs'
 import { faker } from '@faker-js/faker'
 
@@ -72,7 +72,7 @@ function generateAction(): FlowAction {
         lastUpdatedDate: dayjs().toISOString(),
         settings: {
             input: {},
-            pieceName: faker.helpers.arrayElement(['@activepieces/piece-schedule', '@activepieces/piece-webhook']),
+            pieceName: faker.helpers.arrayElement(['@openpieces/piece-schedule', '@openpieces/piece-webhook']),
             pieceVersion: faker.system.semver(),
             actionName: faker.hacker.noun(),
             propertySettings: {},
@@ -88,7 +88,7 @@ function generateTrigger(): FlowTrigger {
         name: apId(),
         lastUpdatedDate: dayjs().toISOString(),
         settings: {
-            pieceName: faker.helpers.arrayElement(['@activepieces/piece-schedule', '@activepieces/piece-webhook']),
+            pieceName: faker.helpers.arrayElement(['@openpieces/piece-schedule', '@openpieces/piece-webhook']),
             pieceVersion: faker.system.semver(),
             triggerName: faker.hacker.noun(),
             input: {},

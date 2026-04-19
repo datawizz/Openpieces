@@ -1,5 +1,5 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
-import { AuthenticationType, httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { PieceAuth } from '@openpieces/pieces-framework';
+import { AuthenticationType, httpClient, HttpMethod } from '@openpieces/pieces-common';
 
 export const dumplingAuth = PieceAuth.SecretText({
 	displayName: 'API Key',
@@ -16,7 +16,7 @@ export const dumplingAuth = PieceAuth.SecretText({
 					token: auth,
 				},
 				body: {
-					query: 'Activepieces',
+					query: 'OpenPieces',
 				},
 			});
 

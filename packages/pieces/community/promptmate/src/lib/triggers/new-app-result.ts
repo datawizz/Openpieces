@@ -1,6 +1,6 @@
-import { createTrigger, TriggerStrategy, Property } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy, Property } from '@openpieces/pieces-framework';
 import { promptmateAuth } from '../..';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { getAppDropdownOptions } from '../common';
 
 interface WebhookInfo {
@@ -73,7 +73,7 @@ export const newAppResult = createTrigger({
   async onEnable(context) {
     const { restrictedAppIds, webhookType, webhookReference } = context.propsValue;
 
-    const webhookName = `ActivePieces-${webhookReference || `webhook-${Date.now()}`}`;
+    const webhookName = `OpenPieces-${webhookReference || `webhook-${Date.now()}`}`;
 
     const requestBody: any = {
       webhookName,

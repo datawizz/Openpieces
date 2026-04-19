@@ -3,9 +3,9 @@ import {
     createPiece,
     PieceAuth,
     Property,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 const authDesc = `
 Connect to your Oracle Fusion Cloud ERP instance using Basic Authentication.
@@ -54,7 +54,7 @@ export const oracleFusionCloudErp = createPiece({
     displayName: 'Oracle Fusion Cloud ERP',
     description: 'Enterprise resource planning suite covering financials, procurement, project accounting, supply chain, and more.',
     minimumSupportedRelease: '0.36.1',
-    logoUrl: 'https://cdn.activepieces.com/pieces/oracle-fusion-cloud-erp.png',
+    logoUrl: '/cdn/pieces/oracle-fusion-cloud-erp.png',
     authors: ['owuzo', 'onyedikachi-david'],
     categories: [PieceCategory.ACCOUNTING],
     auth: oracleFusionCloudErpAuth,

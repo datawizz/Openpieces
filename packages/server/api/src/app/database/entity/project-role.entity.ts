@@ -1,4 +1,4 @@
-import { PlatformId, ProjectRole } from '@activepieces/shared'
+import { PlatformId, ProjectRole } from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
 import { BaseColumnSchemaPart } from '../database-common'
 

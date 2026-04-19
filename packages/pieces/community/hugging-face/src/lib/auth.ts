@@ -1,4 +1,4 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
+import { PieceAuth } from '@openpieces/pieces-framework';
 
 export const huggingFaceAuth = PieceAuth.SecretText({
   displayName: 'API Token',

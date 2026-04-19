@@ -2,8 +2,8 @@ import {
 	AppConnectionValueForAuthProperty,
 	TriggerStrategy,
 	createTrigger,
-} from '@activepieces/pieces-framework';
-import { DedupeStrategy, Polling, pollingHelper } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { DedupeStrategy, Polling, pollingHelper } from '@openpieces/pieces-common';
 import { codaAuth } from '../auth';
 import { CodaRow, codaClient } from '../common/types';
 import dayjs from 'dayjs';

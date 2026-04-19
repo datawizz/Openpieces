@@ -1,8 +1,8 @@
 import { z } from 'zod'
 import { BaseModelSchema, Nullable } from '../common/base-model'
-import { ApId } from '../common/id-generator'
+import { OpId } from '../common/id-generator'
 
-export type FileId = ApId
+export type FileId = OpId
 
 export enum FileType {
     UNKNOWN = 'UNKNOWN',
@@ -11,7 +11,7 @@ export enum FileType {
     FLOW_STEP_FILE = 'FLOW_STEP_FILE',
     SAMPLE_DATA = 'SAMPLE_DATA',
     /*
-    @deprecated activepieces no longer stores trigger payload
+    @deprecated openpieces no longer stores trigger payload
     */
     TRIGGER_PAYLOAD = 'TRIGGER_PAYLOAD',
     SAMPLE_DATA_INPUT = 'SAMPLE_DATA_INPUT',

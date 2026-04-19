@@ -11,11 +11,11 @@ export const BrandingPage = () => {
     <LockedFeatureGuard
       featureKey="BRANDING"
       locked={!platform.plan.customAppearanceEnabled}
-      lockTitle={t('Brand Activepieces')}
+      lockTitle={t('Brand OpenPieces')}
       lockDescription={t(
         'Give your users an experience that looks like you by customizing the color, logo and more',
       )}
-      lockVideoUrl="https://cdn.activepieces.com/videos/showcase/appearance.mp4"
+      lockVideoUrl="https://cdn.openpieces.com/videos/showcase/appearance.mp4"
     >
       <CenteredPage
         title={t('Branding')}

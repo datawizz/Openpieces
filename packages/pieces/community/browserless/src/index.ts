@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { browserlessAuth } from './lib/common/auth';
 import { captureScreenshot } from './lib/actions/capture-screenshot';
 import { generatePdf } from './lib/actions/generate-pdf';
@@ -10,7 +10,7 @@ import { getWebsitePerformance } from './lib/actions/get-website-performance';
 export const browserless = createPiece({
     displayName: 'Browserless',
     minimumSupportedRelease: '0.36.1',
-    logoUrl: 'https://cdn.activepieces.com/pieces/browserless.png',
+    logoUrl: '/cdn/pieces/browserless.png',
     categories: [PieceCategory.DEVELOPER_TOOLS],
     description: 'Browserless is a headless browser automation tool that allows you to scrape websites, take screenshots, and more.',
     authors: ['owuzo', 'onyedikachi-david'],

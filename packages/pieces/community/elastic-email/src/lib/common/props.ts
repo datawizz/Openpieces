@@ -1,5 +1,5 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { Property } from '@activepieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { Property } from '@openpieces/pieces-framework';
 
 import { elasticEmailAuth } from '../auth';
 import { elasticEmailRequest } from './client';

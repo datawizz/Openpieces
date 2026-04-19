@@ -3,11 +3,11 @@ import {
 	createTrigger,
 	AppConnectionValueForAuthProperty,
 	TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { standardObjectPropertiesDropdown } from '../common/props';
 import { OBJECT_TYPE, MAX_SEARCH_PAGE_SIZE, MAX_SEARCH_TOTAL_RESULTS } from '../common/constants';
-import { DedupeStrategy, Polling, pollingHelper } from '@activepieces/pieces-common';
-import { chunk, isNil } from '@activepieces/shared';
+import { DedupeStrategy, Polling, pollingHelper } from '@openpieces/pieces-common';
+import { chunk, isNil } from '@openpieces/shared';
 
 import { Client } from '@hubspot/api-client';
 import dayjs from 'dayjs';
@@ -162,10 +162,10 @@ export const newCompanyPropertyChangeTrigger = createTrigger({
 		id: '27656515180',
 		properties: {
 			createdate: '2024-12-26T08:36:10.463Z',
-			domain: 'www.activepieces.com',
+			domain: 'www.openpieces.com',
 			hs_lastmodifieddate: '2024-12-26T08:58:48.657Z',
 			hs_object_id: '27656515180',
-			name: 'Activepieces',
+			name: 'OpenPieces',
 		},
 		createdAt: '2024-12-26T08:36:10.463Z',
 		updatedAt: '2024-12-26T08:58:48.657Z',

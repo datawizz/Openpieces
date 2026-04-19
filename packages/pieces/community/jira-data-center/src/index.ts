@@ -1,7 +1,7 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 import { JiraDataCenterAuth, jiraDataCenterAuth } from './auth';
 import { createIssueAction } from './lib/actions/create-issue';
 import { searchIssuesAction } from './lib/actions/search-issues';
@@ -27,7 +27,7 @@ export const jiraDataCenter = createPiece({
 
 	auth: jiraDataCenterAuth,
 	minimumSupportedRelease: '0.36.1',
-	logoUrl: 'https://cdn.activepieces.com/pieces/jira.png',
+	logoUrl: '/cdn/pieces/jira.png',
 	categories: [PieceCategory.PRODUCTIVITY],
 	authors: [],
 	actions: [

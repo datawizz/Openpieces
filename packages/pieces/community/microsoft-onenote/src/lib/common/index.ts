@@ -1,4 +1,4 @@
-import { OAuth2PropertyValue } from '@activepieces/pieces-framework';
+import { OAuth2PropertyValue } from '@openpieces/pieces-framework';
 import { getGraphBaseUrl } from './microsoft-cloud';
 import { Client } from '@microsoft/microsoft-graph-client';
 

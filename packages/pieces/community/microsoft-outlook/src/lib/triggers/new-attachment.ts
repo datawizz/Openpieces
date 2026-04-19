@@ -1,11 +1,11 @@
-import { FilesService, TriggerStrategy, createTrigger,  Property } from '@activepieces/pieces-framework';
+import { FilesService, TriggerStrategy, createTrigger,  Property } from '@openpieces/pieces-framework';
 import { getGraphBaseUrl } from '../common/microsoft-cloud';
 import { Client, PageCollection } from '@microsoft/microsoft-graph-client';
 import { Message, FileAttachment } from '@microsoft/microsoft-graph-types';
 import dayjs from 'dayjs';
 import { microsoftOutlookAuth } from '../common/auth';
 import { mailFolderIdDropdown } from '../common/props';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 
 async function enrichAttachments(
 	client: Client,

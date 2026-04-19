@@ -1,4 +1,4 @@
-import { MarkdownVariant } from '@activepieces/shared';
+import { MarkdownVariant } from '@openpieces/shared';
 import { useMutation } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { Check, Copy, Info, AlertTriangle, Lightbulb } from 'lucide-react';
@@ -68,7 +68,7 @@ const Container = ({
   );
 };
 
-const ApMarkdown = React.memo(
+const OpMarkdown = React.memo(
   ({ markdown, variables, variant, className, loading }: MarkdownProps) => {
     const [copiedText, setCopiedText] = useState<string | null>(null);
 
@@ -212,5 +212,5 @@ const ApMarkdown = React.memo(
   },
 );
 
-ApMarkdown.displayName = 'ApMarkdown';
-export { ApMarkdown };
+OpMarkdown.displayName = 'OpMarkdown';
+export { OpMarkdown };

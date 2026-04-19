@@ -1,9 +1,9 @@
 import { instaChartsAuth } from '../auth';
-import { OAuth2PropertyValue } from '@activepieces/pieces-framework';
+import { OAuth2PropertyValue } from '@openpieces/pieces-framework';
 import {
   createAction,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 
 export const instaChartsGenerateChartImageAction = createAction({
   auth: instaChartsAuth,

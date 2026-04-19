@@ -1,5 +1,5 @@
-import { createAction, OAuth2PropertyValue, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createAction, OAuth2PropertyValue, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { getPowerBiBaseUrl, getMicrosoftCloudFromAuth } from '../common/microsoft-cloud';
 import { microsoftPowerBiAuth } from '../auth';
 
@@ -25,7 +25,7 @@ export const createDatasetAction = createAction({
             displayName: 'Dataset Name',
             description: 'Name of the dataset to create',
             required: true,
-            defaultValue: 'ActivepiecesDataset'
+            defaultValue: 'OpenPiecesDataset'
         }),
         mode: Property.StaticDropdown({
             displayName: 'Dataset Mode',

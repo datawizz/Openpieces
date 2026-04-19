@@ -4,12 +4,12 @@ import {
   HttpMethod,
   HttpRequest,
   QueryParams,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
   AppConnectionValueForAuthProperty,
   CustomAuthProps,
   StaticPropsValue,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { metabaseAuth } from '..';
 
 export async function queryMetabaseApi(

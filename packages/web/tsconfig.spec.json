@@ -8,13 +8,13 @@
       "@/*": [
         "./src/*"
       ],
-      "@activepieces/shared": [
+      "@openpieces/shared": [
         "../../packages/shared/src"
       ],
-      "@activepieces/pieces-framework": [
+      "@openpieces/pieces-framework": [
         "../../packages/pieces/framework/src"
       ],
-      "@activepieces/pieces-common": [
+      "@openpieces/pieces-common": [
         "../../packages/pieces/common/src"
       ]
     },

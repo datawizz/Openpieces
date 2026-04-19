@@ -3,7 +3,7 @@ import {
     RAW_PAYLOAD_HEADER,
     WebhookUrlParams,
     WebsocketClientEvent,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { trace } from '@opentelemetry/api'
 import { FastifyRequest } from 'fastify'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'

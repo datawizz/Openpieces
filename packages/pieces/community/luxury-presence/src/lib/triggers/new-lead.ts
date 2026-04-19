@@ -1,6 +1,6 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { luxuryPresenceAuth } from '../common/auth';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 const LUXURY_PRESENCE_API_BASE = 'https://api.luxurypresence.com/crm/v1';
 
 export const newLead = createTrigger({
@@ -24,7 +24,7 @@ export const newLead = createTrigger({
         'Content-Type': 'application/json',
       },
       body: {
-        name: 'ActivePieces New Lead Webhook',
+        name: 'OpenPieces New Lead Webhook',
         url: context.webhookUrl,
         events: ['leads'],
       },

@@ -6,8 +6,8 @@ import {
   FlowRun,
   FlowRunStatus,
   isNil,
-  ApFlagId,
-} from '@activepieces/shared';
+  OpFlagId,
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { Info, Timer } from 'lucide-react';
 import { useMemo } from 'react';
@@ -64,7 +64,7 @@ export const FlowStepInputOutput = () => {
     ignoreInternalError: true,
   });
   const { data: rententionDays } = flagsHooks.useFlag<number>(
-    ApFlagId.EXECUTION_DATA_RETENTION_DAYS,
+    OpFlagId.EXECUTION_DATA_RETENTION_DAYS,
   );
 
   if (

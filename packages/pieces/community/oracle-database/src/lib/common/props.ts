@@ -1,4 +1,4 @@
-import { Property } from '@activepieces/pieces-framework';
+import { Property } from '@openpieces/pieces-framework';
 import { OracleDbClient } from './client';
   import { OracleDbAuth } from './types';
 import { oracleDbAuth } from './auth';

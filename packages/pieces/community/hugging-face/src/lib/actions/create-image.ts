@@ -1,7 +1,7 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { InferenceClient } from '@huggingface/inference';
 import type { TextToImageInput } from '@huggingface/tasks';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { huggingFaceAuth } from '../auth';
 
 export const createImage = createAction({

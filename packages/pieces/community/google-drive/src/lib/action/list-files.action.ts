@@ -1,6 +1,6 @@
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
 import { googleDriveAuth, getAccessToken } from '../auth';
-import { Property, createAction } from "@activepieces/pieces-framework";
+import { Property, createAction } from "@openpieces/pieces-framework";
 import querystring from 'querystring';
 import { common } from '../common';
 import { downloadFileFromDrive } from '../common/get-file-content';

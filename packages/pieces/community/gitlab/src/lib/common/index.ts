@@ -1,5 +1,5 @@
-import { getAccessTokenOrThrow } from '@activepieces/pieces-common';
-import { OAuth2PropertyValue, Property } from '@activepieces/pieces-framework';
+import { getAccessTokenOrThrow } from '@openpieces/pieces-common';
+import { OAuth2PropertyValue, Property } from '@openpieces/pieces-framework';
 import { GitlabApi } from './client';
 import { gitlabAuth } from '../auth';
 

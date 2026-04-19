@@ -1,7 +1,7 @@
 
 import { workableAuth } from '../auth';
-import { createTrigger, Property, TriggerStrategy, WebhookResponse } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createTrigger, Property, TriggerStrategy, WebhookResponse } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { getAccountSubdomain } from '../common/get-subdomain';
 import { workableCommon } from '../common/webhooks';
 

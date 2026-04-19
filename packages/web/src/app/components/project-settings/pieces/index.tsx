@@ -1,4 +1,4 @@
-import { PieceMetadataModelSummary } from '@activepieces/pieces-framework';
+import { PieceMetadataModelSummary } from '@openpieces/pieces-framework';
 import { ColumnDef } from '@tanstack/react-table';
 import { t } from 'i18next';
 import { Package, Puzzle, Tag, Hash, GitBranch } from 'lucide-react';

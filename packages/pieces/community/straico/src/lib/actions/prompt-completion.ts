@@ -1,11 +1,11 @@
 import { straicoAuth } from '../auth';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import {
   AuthenticationType,
   HttpMethod,
   httpClient,
   propsValidation,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { z } from 'zod';
 
 import { baseUrlv1 } from '../common/common';

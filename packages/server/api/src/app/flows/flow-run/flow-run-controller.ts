@@ -1,6 +1,6 @@
 import {
-    ActivepiecesError,
-    ApId,
+    OpenPiecesError,
+    OpId,
     BulkActionOnRunsRequestBody,
     BulkArchiveActionOnRunsRequestBody,
     BulkCancelFlowRequestBody,
@@ -14,7 +14,7 @@ import {
     RunEnvironment,
     SeekPage,
     SERVICE_KEY_SECURITY_OPENAPI,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { StatusCodes } from 'http-status-codes'
 import { z } from 'zod'
@@ -63,7 +63,7 @@ export const flowRunController: FastifyPluginAsyncZod = async (app) => {
         })
 
         if (isNil(flowRun)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'flow_run',
@@ -152,7 +152,7 @@ const GetRequest = {
         description: 'Get Flow Run',
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         response: {
             [StatusCodes.OK]: FlowRun,
@@ -171,7 +171,7 @@ const RetryFlowRequest = {
     },
     schema: {
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         body: RetryFlowRequestBody,
     },

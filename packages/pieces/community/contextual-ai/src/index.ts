@@ -1,6 +1,6 @@
 
-import { PieceAuth, createPiece, Property } from "@activepieces/pieces-framework";
-import { PieceCategory } from '@activepieces/shared';
+import { PieceAuth, createPiece, Property } from "@openpieces/pieces-framework";
+import { PieceCategory } from '@openpieces/shared';
 import { ContextualAI } from 'contextual-client';
 import { queryAgentAction } from './lib/actions/query-agent';
 import { generateAction } from './lib/actions/generate';
@@ -38,7 +38,7 @@ export const contextualAi = createPiece({
   description: "Integrate with Contextual AI to automate document processing and AI workflows",
   auth: contextualAiAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/contextual-ai.png",
+  logoUrl: "/cdn/pieces/contextual-ai.png",
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["onyedikachi-david"],
   actions: [queryAgentAction, generateAction, ingestDocumentAction, parseFileAction, createAgentAction, inviteUsersAction, createDatastoreAction],

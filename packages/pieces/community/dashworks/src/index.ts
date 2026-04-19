@@ -1,8 +1,8 @@
 
-import { createPiece } from "@activepieces/pieces-framework";
-import { PieceCategory } from "@activepieces/shared";
+import { createPiece } from "@openpieces/pieces-framework";
+import { PieceCategory } from "@openpieces/shared";
 import { generateAnswerAction } from "./lib/actions/generate-answer";
-import { createCustomApiCallAction } from "@activepieces/pieces-common";
+import { createCustomApiCallAction } from "@openpieces/pieces-common";
 import { dashworksAuth } from "./lib/common/auth";
 
 export const dashworks = createPiece({
@@ -10,7 +10,7 @@ export const dashworks = createPiece({
   categories: [PieceCategory.PRODUCTIVITY],
   auth: dashworksAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/dashworks.png",
+  logoUrl: "/cdn/pieces/dashworks.png",
   authors: ["kishanprmr"],
   actions: [generateAnswerAction,
     createCustomApiCallAction({

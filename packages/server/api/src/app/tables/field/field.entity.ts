@@ -1,6 +1,6 @@
-import { Cell, Field, FieldType, Project, Table } from '@activepieces/shared'
+import { Cell, Field, FieldType, Project, Table } from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
-import { ApIdSchema, BaseColumnSchemaPart } from '../../database/database-common'
+import { OpIdSchema, BaseColumnSchemaPart } from '../../database/database-common'
 
 type FieldSchema = Field & {
     table: Table
@@ -21,11 +21,11 @@ export const FieldEntity = new EntitySchema<FieldSchema>({
             enum: FieldType,
         },
         tableId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: false,
         },
         projectId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: false,
         },
         externalId: {

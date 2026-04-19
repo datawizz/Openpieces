@@ -1,5 +1,5 @@
-import { createAction } from '@activepieces/pieces-framework';
-import { AuthenticationType, httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createAction } from '@openpieces/pieces-framework';
+import { AuthenticationType, httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { BASE_URL, subscriberId, tagIdDropdown } from '../common/props';
 import { manychatAuth } from '../auth';
 

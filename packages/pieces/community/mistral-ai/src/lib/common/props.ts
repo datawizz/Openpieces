@@ -1,5 +1,5 @@
-import { Property, DropdownOption } from '@activepieces/pieces-framework';
-import { HttpMethod, httpClient, AuthenticationType } from '@activepieces/pieces-common';
+import { Property, DropdownOption } from '@openpieces/pieces-framework';
+import { HttpMethod, httpClient, AuthenticationType } from '@openpieces/pieces-common';
 import { mistralAuth } from './auth';
 
 export const modelDropdown = Property.Dropdown({

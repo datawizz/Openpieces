@@ -1,4 +1,4 @@
-import { ActivepiecesError, ApEdition, ApEnvironment, assertNotNullOrUndefined, AuthenticationResponse, EndpointScope, ErrorCode, isNil, PrincipalType, Project, ProjectType, User, UserIdentity, UserIdentityProvider, UserStatus } from '@activepieces/shared'
+import { OpenPiecesError, OpEdition, OpEnvironment, assertNotNullOrUndefined, AuthenticationResponse, EndpointScope, ErrorCode, isNil, PrincipalType, Project, ProjectType, User, UserIdentity, UserIdentityProvider, UserStatus } from '@openpieces/shared'
 import { FastifyBaseLogger, FastifyRequest } from 'fastify'
 import { system } from '../helper/system/system'
 import { AppSystemProp } from '../helper/system/system-props'
@@ -20,7 +20,7 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
             
         })
         if (!isInvited) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.INVITATION_ONLY_SIGN_UP,
                 params: {
                     message: 'User is not invited to the platform',
@@ -40,7 +40,7 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
             ? findPersonalProject(projects, params.userId) ?? projects?.[0]
             : projects.find((project) => project.id === params.projectId)
         if (isNil(project)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.INVITATION_ONLY_SIGN_UP,
                 params: {
                     message: 'No project found for user',
@@ -49,7 +49,7 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
         }
         const identity = await userIdentityService(log).getOneOrFail({ id: user.identityId })
         if (!identity.verified) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.EMAIL_IS_NOT_VERIFIED,
                 params: {
                     email: identity.email,
@@ -57,7 +57,7 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
             })
         }
         if (user.status === UserStatus.INACTIVE) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.USER_IS_INACTIVE,
                 params: {
                     email: identity.email,
@@ -98,7 +98,7 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
         provider,
     }: AssertEmailAuthIsEnabledParams): Promise<void> {
         const edition = system.getEdition()
-        if (edition === ApEdition.COMMUNITY) {
+        if (edition === OpEdition.COMMUNITY) {
             return
         }
         const platform = await platformService(log).getOneWithPlanOrThrow(platformId)
@@ -109,7 +109,7 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
             return
         }
         if (!platform.emailAuthEnabled) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.EMAIL_AUTH_DISABLED,
                 params: {},
             })
@@ -119,12 +119,12 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
     async saveNewsLetterSubscriber(user: User, platformId: string, identity: UserIdentity): Promise<void> {
         const platform = await platformService(log).getOneWithPlanOrThrow(platformId)
         const environment = system.get(AppSystemProp.ENVIRONMENT)
-        if (environment !== ApEnvironment.PRODUCTION) {
+        if (environment !== OpEnvironment.PRODUCTION) {
             return
         }
         try {
             const response = await fetch(
-                'https://us-central1-activepieces-b3803.cloudfunctions.net/addContact',
+                'https://us-central1-openpieces-b3803.cloudfunctions.net/addContact',
                 {
                     method: 'POST',
                     headers: {

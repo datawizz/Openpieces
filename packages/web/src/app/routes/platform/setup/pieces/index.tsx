@@ -1,8 +1,8 @@
 import {
   PieceMetadataModelSummary,
   PropertyType,
-} from '@activepieces/pieces-framework';
-import { isNil, OAuth2GrantType } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { isNil, OAuth2GrantType } from '@openpieces/shared';
 import { ColumnDef } from '@tanstack/react-table';
 import { t } from 'i18next';
 import { CheckIcon, Package, Hash, GitBranch, Puzzle } from 'lucide-react';

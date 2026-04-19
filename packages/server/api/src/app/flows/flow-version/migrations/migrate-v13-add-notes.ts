@@ -1,7 +1,7 @@
 import {
     FlowVersion,
     isNil,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { Migration } from '.'
 
 export const migrateV13AddNotes: Migration = {

@@ -5,8 +5,8 @@ import {
     FlowVersionState,
     PackageType,
     PieceType,
-} from '@activepieces/shared'
-import type { FlowVersion } from '@activepieces/shared'
+} from '@openpieces/shared'
+import type { FlowVersion } from '@openpieces/shared'
 import { extractPiecePackages, extractCodeArtifacts, provisionFlowPieces } from '../../../../src/lib/execute/utils/flow-helpers'
 import { PieceNotFoundError } from '../../../../src/lib/cache/pieces/piece-cache'
 
@@ -54,7 +54,7 @@ const pieceTrigger = {
     displayName: 'Gmail Trigger',
     type: FlowTriggerType.PIECE as const,
     settings: {
-        pieceName: '@activepieces/piece-gmail',
+        pieceName: '@openpieces/piece-gmail',
         pieceVersion: '0.1.0',
         triggerName: 'new_email',
         input: {},
@@ -68,7 +68,7 @@ const pieceAction = {
     displayName: 'Slack Action',
     type: FlowActionType.PIECE as const,
     settings: {
-        pieceName: '@activepieces/piece-slack',
+        pieceName: '@openpieces/piece-slack',
         pieceVersion: '0.2.0',
         actionName: 'send_message',
         input: {},
@@ -110,8 +110,8 @@ describe('extractPiecePackages', () => {
         const packages = await extractPiecePackages(fv, mockPlatformId, mockLog, mockApiClient)
         expect(packages).toHaveLength(2)
         expect(packages).toEqual([
-            { pieceName: '@activepieces/piece-gmail', pieceVersion: '0.1.0', packageType: PackageType.REGISTRY, pieceType: PieceType.OFFICIAL },
-            { pieceName: '@activepieces/piece-slack', pieceVersion: '0.2.0', packageType: PackageType.REGISTRY, pieceType: PieceType.OFFICIAL },
+            { pieceName: '@openpieces/piece-gmail', pieceVersion: '0.1.0', packageType: PackageType.REGISTRY, pieceType: PieceType.OFFICIAL },
+            { pieceName: '@openpieces/piece-slack', pieceVersion: '0.2.0', packageType: PackageType.REGISTRY, pieceType: PieceType.OFFICIAL },
         ])
     })
 
@@ -138,8 +138,8 @@ describe('extractPiecePackages', () => {
         })
         const packages = await extractPiecePackages(fv, mockPlatformId, mockLog, mockApiClient)
         expect(packages).toHaveLength(2)
-        expect(packages[0].pieceName).toBe('@activepieces/piece-gmail')
-        expect(packages[1].pieceName).toBe('@activepieces/piece-slack')
+        expect(packages[0].pieceName).toBe('@openpieces/piece-gmail')
+        expect(packages[1].pieceName).toBe('@openpieces/piece-slack')
     })
 })
 
@@ -228,7 +228,7 @@ describe('provisionFlowPieces', () => {
     })
 
     it('returns false and calls disableFlow when piece metadata is not found', async () => {
-        mockGetPiece.mockRejectedValue(new PieceNotFoundError('@activepieces/piece-agent', '0.3.7'))
+        mockGetPiece.mockRejectedValue(new PieceNotFoundError('@openpieces/piece-agent', '0.3.7'))
         const fv = makeFlowVersion({
             ...pieceTrigger,
             nextAction: { ...pieceAction },
@@ -266,7 +266,7 @@ describe('provisionFlowPieces', () => {
     })
 
     it('returns false even if disableFlow fails', async () => {
-        mockGetPiece.mockRejectedValue(new PieceNotFoundError('@activepieces/piece-agent', '0.3.7'))
+        mockGetPiece.mockRejectedValue(new PieceNotFoundError('@openpieces/piece-agent', '0.3.7'))
         mockDisableFlow.mockRejectedValue(new Error('Network error'))
         const mockError = vi.fn()
         const logWithError = { warn: mockWarn, error: mockError } as any

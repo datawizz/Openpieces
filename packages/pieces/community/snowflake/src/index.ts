@@ -1,7 +1,7 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { runMultipleQueries } from './lib/actions/run-multiple-queries';
 import { runQuery } from './lib/actions/run-query';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 import { insertRowAction } from './lib/actions/insert-row';
 import { updateRowAction } from './lib/actions/update-row';
 import { deleteRowAction } from './lib/actions/delete-row';
@@ -27,7 +27,7 @@ export const snowflake = createPiece({
 
   auth: snowflakeAuth,
   minimumSupportedRelease: '0.27.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/snowflake.png',
+  logoUrl: '/cdn/pieces/snowflake.png',
   categories: [PieceCategory.DEVELOPER_TOOLS],
   authors: [
     'AdamSelene',

@@ -4,7 +4,7 @@ import { StatusCodes } from 'http-status-codes';
 import { HttpHeader } from '../../../packages/pieces/common/src';
 import { AP_CLOUD_API_BASE, findNewPieces, pieceMetadataExists } from '../utils/piece-script-utils';
 import { chunk } from '../../../packages/shared/src/lib/core/common/utils/utils';
-assert(process.env['AP_CLOUD_API_KEY'], 'API Key is not defined');
+assert(process.env['OP_CLOUD_API_KEY'], 'API Key is not defined');
 
 const { AP_CLOUD_API_KEY } = process.env;
 

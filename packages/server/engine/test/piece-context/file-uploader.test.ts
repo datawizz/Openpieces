@@ -1,4 +1,4 @@
-import { FileSizeError, FileStoreError } from '@activepieces/shared'
+import { FileSizeError, FileStoreError } from '@openpieces/shared'
 import { createFileUploader } from '../../src/lib/piece-context/file-uploader'
 
 const SERVICE_PARAMS = {
@@ -11,9 +11,9 @@ const SERVICE_PARAMS = {
 describe('file-uploader service', () => {
 
     beforeEach(() => {
-        process.env.AP_MAX_FILE_SIZE_MB = '10'
-        process.env.AP_FILE_STORAGE_LOCATION = 'DB'
-        process.env.AP_S3_USE_SIGNED_URLS = 'false'
+        process.env.OP_MAX_FILE_SIZE_MB = '10'
+        process.env.OP_FILE_STORAGE_LOCATION = 'DB'
+        process.env.OP_S3_USE_SIGNED_URLS = 'false'
         vi.restoreAllMocks()
     })
 
@@ -39,7 +39,7 @@ describe('file-uploader service', () => {
     })
 
     it('throws when file exceeds size limit', async () => {
-        process.env.AP_MAX_FILE_SIZE_MB = '1'
+        process.env.OP_MAX_FILE_SIZE_MB = '1'
         const files = createFileUploader(SERVICE_PARAMS)
         const twoMbBuffer = Buffer.alloc(2 * 1024 * 1024)
         await expect(
@@ -62,8 +62,8 @@ describe('file-uploader service', () => {
     })
 
     it('signed URL upload posts metadata then PUTs to signed URL', async () => {
-        process.env.AP_FILE_STORAGE_LOCATION = 'S3'
-        process.env.AP_S3_USE_SIGNED_URLS = 'true'
+        process.env.OP_FILE_STORAGE_LOCATION = 'S3'
+        process.env.OP_S3_USE_SIGNED_URLS = 'true'
 
         const signedUrl = 'https://s3.example.com/upload?signed=true'
         const resultUrl = 'https://s3.example.com/files/abc123'
@@ -83,8 +83,8 @@ describe('file-uploader service', () => {
     })
 
     it('throws FileStoreError when upload URL is missing in signed mode', async () => {
-        process.env.AP_FILE_STORAGE_LOCATION = 'S3'
-        process.env.AP_S3_USE_SIGNED_URLS = 'true'
+        process.env.OP_FILE_STORAGE_LOCATION = 'S3'
+        process.env.OP_S3_USE_SIGNED_URLS = 'true'
 
         vi.spyOn(global, 'fetch').mockResolvedValue(new Response(
             JSON.stringify({ url: 'https://s3.example.com/files/abc123', uploadUrl: null }),
@@ -110,8 +110,8 @@ describe('file-uploader service', () => {
     })
 
     it('throws FileStoreError when signed URL PUT fails', async () => {
-        process.env.AP_FILE_STORAGE_LOCATION = 'S3'
-        process.env.AP_S3_USE_SIGNED_URLS = 'true'
+        process.env.OP_FILE_STORAGE_LOCATION = 'S3'
+        process.env.OP_S3_USE_SIGNED_URLS = 'true'
 
         const signedUrl = 'https://s3.example.com/upload?signed=true'
         vi.spyOn(global, 'fetch')

@@ -3,7 +3,7 @@ import {
   HttpMessageBody,
   httpClient,
   HttpResponse,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 
 type PingResponse = {
   message: string;

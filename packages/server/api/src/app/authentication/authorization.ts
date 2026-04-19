@@ -1,10 +1,10 @@
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     ErrorCode,
     isNil,
     isObject,
     PrincipalType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { preSerializationHookHandler } from 'fastify'
 
 export function extractResourceName(url: string): string | undefined {
@@ -50,7 +50,7 @@ export const entitiesMustBeOwnedByCurrentProject: preSerializationHookHandler<Pa
                 principalProjectId,
                 route: request.routeOptions.config,
             }, 'Authorization denied: entity not owned by current project')
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.AUTHORIZATION,
                 params: {
                     message: 'not owned by current project',

@@ -1,5 +1,5 @@
 import { openaiAuth } from '../auth';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import OpenAI from 'openai';
 import { notLLMs } from '../common/common';
 

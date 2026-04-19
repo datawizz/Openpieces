@@ -5,10 +5,10 @@ import {
     FlowVersion,
     Project,
     User,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
 import {
-    ApIdSchema,
+    OpIdSchema,
     BaseColumnSchemaPart,
 } from '../../database/database-common'
 
@@ -26,19 +26,19 @@ export const FlowRunEntity = new EntitySchema<FlowRunSchema>({
     name: 'flow_run',
     columns: {
         ...BaseColumnSchemaPart,
-        projectId: ApIdSchema,
-        flowId: ApIdSchema,
-        flowVersionId: ApIdSchema,
+        projectId: OpIdSchema,
+        flowId: OpIdSchema,
+        flowVersionId: OpIdSchema,
         environment: {
             type: String,
             nullable: true,
         },
         logsFileId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: true,
         },
         parentRunId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: true,
         },
         failParentOnFailure: {

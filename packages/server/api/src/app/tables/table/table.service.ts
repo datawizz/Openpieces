@@ -1,5 +1,5 @@
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     apId,
     CreateTableRequest,
     CreateTableWebhookRequest,
@@ -21,7 +21,7 @@ import {
     UncategorizedFolderId,
     UpdateTableRequest,
     UserWithMetaInformation,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { ArrayContains, ILike, In, IsNull } from 'typeorm'
 import { repoFactory } from '../../core/db/repo-factory'
@@ -37,7 +37,7 @@ import { TableEntity } from './table.entity'
 export const tableRepo = repoFactory(TableEntity)
 export const recordRepo = repoFactory(RecordEntity)
 const tableWebhookRepo = repoFactory(TableWebhookEntity)
-const tablePieceName = '@activepieces/piece-tables'
+const tablePieceName = '@openpieces/piece-tables'
 
 export const tableService = {
     async create({
@@ -107,7 +107,7 @@ export const tableService = {
             where: { projectId, id },
         })
         if (isNil(table)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'Table',
@@ -124,7 +124,7 @@ export const tableService = {
     }: GetOneByExternalIdParams): Promise<Table> {
         const table = await tableRepo().findOneBy({ projectId, externalId })
         if (isNil(table)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'Table',

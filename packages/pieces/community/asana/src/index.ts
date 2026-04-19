@@ -1,10 +1,10 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import {
   OAuth2PropertyValue,
   PieceAuth,
   createPiece,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { asanaCreateTaskAction } from './lib/actions/create-task';
 import { asanaAuth } from './lib/auth';
 
@@ -12,7 +12,7 @@ export const asana = createPiece({
   displayName: 'Asana',
   description: "Work management platform designed to help teams organize, track, and manage their work.",
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/asana.png',
+  logoUrl: '/cdn/pieces/asana.png',
   categories: [PieceCategory.PRODUCTIVITY],
   authors: ["ShayPunter","kishanprmr","MoShizzle","khaledmashaly","abuaboud"],
   auth: asanaAuth,

@@ -1,4 +1,4 @@
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
 export const baseUrl = 'https://pollybot.app/api/v1';
 
 export const leadStatusOptions = {
@@ -46,7 +46,7 @@ export function formatError(e: unknown): string {
 //         Authorization: `Bearer ${apiKey}`,
 //       },
 //       body: {
-//         name: `Activepieces - New Lead (${new Date().toISOString()})`,
+//         name: `OpenPieces - New Lead (${new Date().toISOString()})`,
 //         url: webhookUrl,
 //         eventTypes: ['LEAD_CREATED'],
 //         maxRetries: 3,

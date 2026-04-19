@@ -1,4 +1,4 @@
-import { createPiece, OAuth2PropertyValue } from '@activepieces/pieces-framework';
+import { createPiece, OAuth2PropertyValue } from '@openpieces/pieces-framework';
 import { addContactToMailingList } from './lib/actions/add-contact-to-mailing-list';
 import { addTagToContact } from './lib/actions/add-tag-to-contact';
 import { addUpdateContact } from './lib/actions/add-update-contact';
@@ -13,7 +13,7 @@ import { zohoCampaignsAuth, zohoCampaignsCommon } from './lib/common';
 import { newCampaign } from './lib/triggers/new-campaign';
 import { newContact } from './lib/triggers/new-contact';
 import { unsubscribe } from './lib/triggers/unsubscribe';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 export const zohoCampaigns = createPiece({
   displayName: 'Zoho Campaigns',
@@ -21,7 +21,7 @@ export const zohoCampaigns = createPiece({
     'Zoho Campaigns is an email marketing platform for managing mailing lists, sending campaigns, tracking engagement, and automating subscriber workflows.',
   auth: zohoCampaignsAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/zoho-campaigns.png',
+  logoUrl: '/cdn/pieces/zoho-campaigns.png',
   authors: ['LuizDMM', 'onyedikachi-david'],
   actions: [
     // Write Actions

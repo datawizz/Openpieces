@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { oracleDbAuth } from '../common/auth';
 import { OracleDbClient } from '../common/client';
 import { oracleDbProps } from '../common/props';

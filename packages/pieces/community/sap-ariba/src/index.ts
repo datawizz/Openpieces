@@ -1,4 +1,4 @@
-import { createPiece } from "@activepieces/pieces-framework";
+import { createPiece } from "@openpieces/pieces-framework";
 import { sapAribaAuth } from "./lib/auth";
 import { listPurchaseOrders } from "./lib/actions/list-purchase-orders";
 import { listPurchaseOrderItems } from "./lib/actions/list-purchase-order-items";
@@ -14,14 +14,14 @@ import { createContractWorkspace } from "./lib/actions/create-contract-workspace
 import { updateContractWorkspace } from "./lib/actions/update-contract-workspace";
 import { updateContractStatus } from "./lib/actions/update-contract-status";
 import { deleteContractWorkspace } from "./lib/actions/delete-contract-workspace";
-import { PieceCategory } from "@activepieces/shared";
+import { PieceCategory } from "@openpieces/shared";
 
 export const sapAriba = createPiece({
   displayName: "SAP Ariba",
   description: "Automate procurement, contracts, and invoices with SAP Ariba.",
   auth: sapAribaAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/sap-ariba.png",
+  logoUrl: "/cdn/pieces/sap-ariba.png",
   categories: [PieceCategory.BUSINESS_INTELLIGENCE, PieceCategory.COMMERCE],
   authors: ['onyedikachi-david'],
   actions: [

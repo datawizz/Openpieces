@@ -1,15 +1,15 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { roeAiAuth } from './lib/common/auth';
 import { runQuery } from './lib/actions/run-query';
 import { runAgent } from './lib/actions/run-agent';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { auth } from '@modelcontextprotocol/sdk/client/auth';
 
 export const roeAi = createPiece({
   displayName: 'Roe AI',
   auth: roeAiAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/roe-ai.png',
+  logoUrl: '/cdn/pieces/roe-ai.png',
   authors: ['sanket-a11y'],
   actions: [
     runAgent,

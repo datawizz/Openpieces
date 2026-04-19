@@ -4,7 +4,7 @@ import {
   SendUserInvitationRequest,
   UserInvitation,
   UserInvitationWithLink,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 
 import { api } from '../../../lib/api';
 

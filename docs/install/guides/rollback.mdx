@@ -1,11 +1,11 @@
 ---
 title: "Rollback Guide"
-description: "How to rollback Activepieces to a previous version"
+description: "How to rollback OpenPieces to a previous version"
 ---
 
 ## Overview
 
-Activepieces ships a rollback command that reverses database migrations when you need to downgrade to a previous version. Most releases are fully rollback-safe — the release notes will let you know if one isn't.
+OpenPieces ships a rollback command that reverses database migrations when you need to downgrade to a previous version. Most releases are fully rollback-safe — the release notes will let you know if one isn't.
 
 ## Backups
 
@@ -19,7 +19,7 @@ pg_dump -Fc $DATABASE_URL > backup-pre-upgrade.dump
 
 ### PGLite
 
-Copy the `pglite` folder inside your configured `AP_CONFIG_PATH`:
+Copy the `pglite` folder inside your configured `OP_CONFIG_PATH`:
 
 ```bash
 cp -r /path/to/config/pglite /path/to/config/pglite-backup
@@ -33,7 +33,7 @@ Releases that include non-reversible database changes will have a note at the bo
 
 The rollback command runs against the **current (newer) image** since it has the migration reversal logic. After rolling back the database, you swap to the older image.
 
-### Step 1: Stop Activepieces
+### Step 1: Stop OpenPieces
 
 ```bash
 docker compose down
@@ -45,7 +45,7 @@ Replace `0.78.0` with your current version and `0.77.0` with the version you wan
 
 ```bash
 docker run --rm --env-file .env --entrypoint npm \
-  activepieces/activepieces:0.78.0 \
+  datawizz/openpieces:0.78.0 \
   run rollback -- --to 0.77.0
 ```
 
@@ -53,7 +53,7 @@ If the release has breaking migrations, the command will ask you to confirm with
 
 ```bash
 docker run --rm --env-file .env --entrypoint npm \
-  activepieces/activepieces:0.78.0 \
+  datawizz/openpieces:0.78.0 \
   run rollback -- --to 0.77.0 --force
 ```
 
@@ -63,11 +63,11 @@ Update your `docker-compose.yml`:
 
 ```yaml
 services:
-  activepieces:
-    image: activepieces/activepieces:0.77.0
+  openpieces:
+    image: datawizz/openpieces:0.77.0
 ```
 
-### Step 4: Start Activepieces
+### Step 4: Start OpenPieces
 
 ```bash
 docker compose up -d
@@ -78,12 +78,12 @@ docker compose up -d
 If you took a backup and prefer to restore from it:
 
 ```bash
-dropdb activepieces
-createdb activepieces
-pg_restore -d activepieces backup-pre-upgrade.dump
+dropdb openpieces
+createdb openpieces
+pg_restore -d openpieces backup-pre-upgrade.dump
 ```
 
-Then switch your `docker-compose.yml` to the previous image version and start Activepieces.
+Then switch your `docker-compose.yml` to the previous image version and start OpenPieces.
 
 ## For Contributors
 

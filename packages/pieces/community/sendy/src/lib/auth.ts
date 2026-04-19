@@ -2,11 +2,11 @@ import {
   AppConnectionValueForAuthProperty,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { getLists } from './api';
 import { z } from 'zod';
-import { propsValidation } from '@activepieces/pieces-common';
-import { AppConnectionType } from '@activepieces/shared';
+import { propsValidation } from '@openpieces/pieces-common';
+import { AppConnectionType } from '@openpieces/shared';
 
 export type SendyAuthType = AppConnectionValueForAuthProperty<typeof sendyAuth>;
 

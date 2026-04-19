@@ -1,5 +1,5 @@
-import { Property, createTrigger } from '@activepieces/pieces-framework';
-import { TriggerStrategy } from '@activepieces/pieces-framework';
+import { Property, createTrigger } from '@openpieces/pieces-framework';
+import { TriggerStrategy } from '@openpieces/pieces-framework';
 
 import { googlePubsubAuth } from '../..';
 import { common } from '../common';

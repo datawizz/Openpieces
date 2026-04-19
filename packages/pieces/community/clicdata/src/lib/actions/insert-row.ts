@@ -1,8 +1,8 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { clicdataAuth } from '../common/auth';
 import { clicdataApiCall } from '../common/client';
 import { clicdataCommonProps } from '../common/props';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 
 export const insertRow = createAction({
   auth: clicdataAuth,

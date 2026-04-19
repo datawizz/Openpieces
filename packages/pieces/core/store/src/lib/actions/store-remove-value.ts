@@ -5,10 +5,10 @@ import {
   Property,
   ShortTextProperty,
   StaticDropdownProperty,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { common, getScopeAndKey, PieceStoreScope } from './common';
 import { z } from 'zod';
-import { propsValidation } from '@activepieces/pieces-common';
+import { propsValidation } from '@openpieces/pieces-common';
 
 async function executeStorageRemoveValue(context: ActionContext<PieceAuthProperty | undefined, {
   key: ShortTextProperty<true>;

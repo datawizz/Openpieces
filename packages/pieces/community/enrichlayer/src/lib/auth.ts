@@ -1,4 +1,4 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
+import { PieceAuth } from '@openpieces/pieces-framework';
 import { enrichlayerApiCall } from './common/client';
 import { ENDPOINTS } from './common/constants';
 

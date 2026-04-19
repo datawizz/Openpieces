@@ -1,6 +1,6 @@
-import { PieceAuth, createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
+import { PieceAuth, createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
 import { createClient } from './lib/actions/create-client';
 import { createProject } from './lib/actions/create-project';
 import { createTask } from './lib/actions/create-task';
@@ -61,7 +61,7 @@ export const togglTrack = createPiece({
   description: 'Toggl Track is a time tracking application that allows users to track their daily activities across different platforms.',
   auth: togglTrackAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/toggl-track.png',
+  logoUrl: '/cdn/pieces/toggl-track.png',
   categories: [PieceCategory.PRODUCTIVITY],
   authors: ["Pranith124", "onyedikachi-david"],
   actions: [

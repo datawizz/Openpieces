@@ -1,10 +1,10 @@
-import { Permission } from '@activepieces/shared';
+import { Permission } from '@openpieces/shared';
 import React, { Suspense } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 
 import { PageTitle } from '@/app/components/page-title';
 import { RouteLoadingBar } from '@/components/custom/route-loading-bar';
-import { ApTableStateProvider } from '@/features/tables';
+import { OpTableStateProvider } from '@/features/tables';
 import { routesThatRequireProjectId } from '@/lib/route-utils';
 
 import { BuilderLayout } from '../components/builder-layout';
@@ -27,8 +27,8 @@ const FlowRunPage = React.lazy(() =>
 const AppConnectionsPage = React.lazy(() =>
   import('./connections').then((m) => ({ default: m.AppConnectionsPage })),
 );
-const ApTableEditorPage = React.lazy(() =>
-  import('./tables/id').then((m) => ({ default: m.ApTableEditorPage })),
+const OpTableEditorPage = React.lazy(() =>
+  import('./tables/id').then((m) => ({ default: m.OpTableEditorPage })),
 );
 
 const SettingsRerouter = () => {
@@ -126,11 +126,11 @@ export const projectRoutes = [
       <RoutePermissionGuard requiredPermissions={Permission.READ_TABLE}>
         <PageTitle title="Table">
           <BuilderLayout>
-            <ApTableStateProvider>
+            <OpTableStateProvider>
               <SuspenseWrapper>
-                <ApTableEditorPage />
+                <OpTableEditorPage />
               </SuspenseWrapper>
-            </ApTableStateProvider>
+            </OpTableStateProvider>
           </BuilderLayout>
         </PageTitle>
       </RoutePermissionGuard>

@@ -1,16 +1,16 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { launchPhantom } from './lib/actions/launch-phantom';
 import { phantombusterAuth } from './lib/common/auth';
 import { newOutput } from './lib/triggers/new-output';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { BASE_URL } from './lib/common/client';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 
 export const phantombuster = createPiece({
   displayName: 'PhantomBuster',
   auth: phantombusterAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/phantombuster.png',
+  logoUrl: '/cdn/pieces/phantombuster.png',
   description: 'Automate your web scraping and web automation tasks',
   categories: [PieceCategory.MARKETING, PieceCategory.SALES_AND_CRM],
   authors: ['sanket-a11y'],

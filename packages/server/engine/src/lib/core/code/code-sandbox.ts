@@ -1,7 +1,7 @@
-import { EngineGenericError, ExecutionMode, isNil } from '@activepieces/shared'
+import { EngineGenericError, ExecutionMode, isNil } from '@openpieces/shared'
 import { CodeSandbox } from '../../core/code/code-sandbox-common'
 
-export const EXECUTION_MODE = process.env.AP_EXECUTION_MODE as ExecutionMode | undefined
+export const EXECUTION_MODE = process.env.OP_EXECUTION_MODE as ExecutionMode | undefined
 
 const loadNoOpCodeSandbox = async (): Promise<CodeSandbox> => {
     const noOpCodeSandboxModule = await import('./no-op-code-sandbox')

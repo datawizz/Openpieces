@@ -1,9 +1,9 @@
-import { AgentToolType, AIProviderName } from '@activepieces/shared';
+import { AgentToolType, AIProviderName } from '@openpieces/shared';
 import type {
   AgentKnowledgeBaseTool,
   AgentPieceTool,
   AgentTool,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { Plus } from 'lucide-react';
 import { ControllerRenderProps } from 'react-hook-form';
@@ -23,10 +23,10 @@ import {
 import { AgentPieceDialog } from './piece-tool-dialog';
 
 const icons = [
-  'https://cdn.activepieces.com/pieces/youtube.png',
-  'https://cdn.activepieces.com/pieces/slack.png',
-  'https://cdn.activepieces.com/pieces/github.png',
-  'https://cdn.activepieces.com/pieces/notion.png',
+  'https://cdn.openpieces.com/pieces/youtube.png',
+  'https://cdn.openpieces.com/pieces/slack.png',
+  'https://cdn.openpieces.com/pieces/github.png',
+  'https://cdn.openpieces.com/pieces/notion.png',
 ];
 
 interface AgentToolsProps {

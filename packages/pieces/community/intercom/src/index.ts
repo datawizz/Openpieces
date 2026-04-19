@@ -3,12 +3,12 @@ import {
 	createCustomApiCallAction,
 	httpClient,
 	HttpMethod,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
 	PieceAuth,
 	createPiece,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { getIntercomRegion, getIntercomToken, IntercomAuthValue } from './lib/common';
 import { sendMessageAction } from './lib/actions/send-message.action';
 import crypto from 'node:crypto';
@@ -58,13 +58,13 @@ export const intercom = createPiece({
 	displayName: 'Intercom',
 	description: 'Customer messaging platform for sales, marketing, and support',
 	minimumSupportedRelease: '0.79.0',
-	logoUrl: 'https://cdn.activepieces.com/pieces/intercom.png',
+	logoUrl: '/cdn/pieces/intercom.png',
 	categories: [PieceCategory.CUSTOMER_SUPPORT],
 	auth: intercomAuth,
 	authors: [
 		'kishanprmr',
 		'MoShizzle',
-		'AbdulTheActivePiecer',
+		'Abdul',
 		'khaledmashaly',
 		'abuaboud',
 		'AdamSelene',

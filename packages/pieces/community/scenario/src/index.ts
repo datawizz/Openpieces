@@ -2,9 +2,9 @@ import {
   createPiece,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { BasicAuthConnectionValue } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { BasicAuthConnectionValue } from '@openpieces/shared';
 
 export const scenarioAuth = PieceAuth.BasicAuth({
   description:
@@ -25,7 +25,7 @@ export const scenario = createPiece({
   displayName: 'Scenario',
   auth: scenarioAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/scenario.png',
+  logoUrl: '/cdn/pieces/scenario.png',
   authors: ['AdamSelene'],
   actions: [
     createCustomApiCallAction({

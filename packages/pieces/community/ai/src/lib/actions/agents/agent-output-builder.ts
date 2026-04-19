@@ -13,7 +13,7 @@ import {
   ToolCallContentBlock,
   ToolCallStatus,
   ToolCallType,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 
 export const agentOutputBuilder = (prompt: string) => {
   let status: AgentTaskStatus = AgentTaskStatus.IN_PROGRESS;

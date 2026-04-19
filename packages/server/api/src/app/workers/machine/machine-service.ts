@@ -7,7 +7,7 @@ import {
     WorkerMachineType,
     WorkerMachineWithStatus,
     WorkerSettingsResponse,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 
 import dayjs from 'dayjs'
 import utc from 'dayjs/plugin/utc'

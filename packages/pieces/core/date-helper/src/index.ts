@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { addSubtractDateAction } from './lib/actions/add-subtract-date';
 import { dateDifferenceAction } from './lib/actions/date-difference';
 import { extractDateParts } from './lib/actions/extract-date-parts';
@@ -17,13 +17,13 @@ export const utilityDate = createPiece({
   auth: PieceAuth.None(),
   minimumSupportedRelease: '0.36.1',
   categories: [PieceCategory.CORE],
-  logoUrl: 'https://cdn.activepieces.com/pieces/new-core/date-helper.svg',
+  logoUrl: '/cdn/pieces/new-core/date-helper.svg',
   authors: [
     'joeworkman',
     'kishanprmr',
     'MoShizzle',
     'abuaboud',
-    'abdultheactivepiecer',
+    'Abdul',
     'onyedikachi-david',
   ],
   actions: [

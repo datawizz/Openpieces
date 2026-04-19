@@ -1,4 +1,4 @@
-import { PlatformRole } from '@activepieces/shared';
+import { PlatformRole } from '@openpieces/shared';
 import { t } from 'i18next';
 
 import {

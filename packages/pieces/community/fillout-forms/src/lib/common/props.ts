@@ -1,6 +1,6 @@
-import { DropdownOption, Property } from '@activepieces/pieces-framework';
+import { DropdownOption, Property } from '@openpieces/pieces-framework';
 import { makeRequest } from '.';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { filloutFormsAuth } from '../auth';
 
 export const formIdDropdown = Property.Dropdown({

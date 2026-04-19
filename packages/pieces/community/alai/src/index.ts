@@ -1,18 +1,18 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { alaiAuth } from './lib/common/auth';
 import { generatePresentation } from './lib/actions/generate-presentation';
 import { getGeneration } from './lib/actions/get-generation';
 import { exportPresentation } from './lib/actions/export-presentation';
 import { addSlide } from './lib/actions/add-slide';
 import { deletePresentation } from './lib/actions/delete-presentation';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 export const alai = createPiece({
   displayName: 'Alai',
   auth: alaiAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/alai.png',
+  logoUrl: '/cdn/pieces/alai.png',
   authors: ['getalai','sanket-a11y'],
   description:
     'AI-powered presentation generation API. Create, export, and manage professional presentations from text.',

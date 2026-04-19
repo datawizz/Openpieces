@@ -1,4 +1,4 @@
-import { ApId,
+import { OpId,
     AppConnectionOwners,
     AppConnectionScope,
     AppConnectionWithoutSensitiveData,
@@ -14,7 +14,7 @@ import { ApId,
     SERVICE_KEY_SECURITY_OPENAPI,
     UpdateConnectionValueRequestBody,
     UpsertAppConnectionRequestBody,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyPluginCallbackZod } from 'fastify-type-provider-zod'
 import { StatusCodes } from 'http-status-codes'
 import { z } from 'zod'
@@ -189,7 +189,7 @@ const UpdateConnectionValueRequest = {
         description: 'Update an app connection value',
         body: UpdateConnectionValueRequestBody,
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
     },
 }
@@ -272,7 +272,7 @@ const DeleteAppConnectionRequest = {
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         description: 'Delete an app connection',
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         response: {
             [StatusCodes.NO_CONTENT]: z.never(),

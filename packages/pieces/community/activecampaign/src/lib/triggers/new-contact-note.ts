@@ -1,5 +1,5 @@
 import { activeCampaignAuth } from '../auth';
-import { TriggerStrategy, createTrigger } from '@activepieces/pieces-framework';
+import { TriggerStrategy, createTrigger } from '@openpieces/pieces-framework';
 import { makeClient } from '../common';
 import { CreateWebhookResponse } from '../common/types';
 import { WEBHOOK_SOURCES } from '../common/constants';
@@ -14,7 +14,7 @@ export const newContactNoteTrigger = createTrigger({
 	async onEnable(context) {
 		const client = makeClient(context.auth.props);
 		const res = await client.subscribeWebhook({
-			name: `Activepieces New Contact Note Hook`,
+			name: `OpenPieces New Contact Note Hook`,
 			url: context.webhookUrl,
 			events: ['subscriber_note'],
 			sources: WEBHOOK_SOURCES,

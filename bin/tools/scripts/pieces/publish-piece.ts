@@ -3,7 +3,7 @@ import { argv } from 'node:process'
 import { exec } from '../utils/exec'
 import { readPackageJson } from '../utils/files'
 import { findAllPiecesDirectoryInSource } from '../utils/piece-script-utils'
-import { isNil } from '@activepieces/shared'
+import { isNil } from '@openpieces/shared'
 import chalk from 'chalk'
 import path from 'node:path'
 import { publishNpmPackage } from '../utils/publish-npm-package'
@@ -18,7 +18,7 @@ export const publishPiece = async (name: string): Promise<void> => {
     return
   }
 
-  await exec(`turbo run build --filter=@activepieces/piece-${name}`)
+  await exec(`turbo run build --filter=@openpieces/piece-${name}`)
 
   await publishNpmPackage(directory)
 

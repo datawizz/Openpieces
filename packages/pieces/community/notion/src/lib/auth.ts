@@ -2,11 +2,11 @@ import {
   AuthenticationType,
   httpClient,
   HttpMethod,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
   OAuth2AuthorizationMethod,
   PieceAuth,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 
 export const notionOAuth2Auth = PieceAuth.OAuth2({
   authUrl: 'https://api.notion.com/v1/oauth/authorize',

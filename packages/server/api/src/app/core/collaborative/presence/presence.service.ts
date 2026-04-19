@@ -1,4 +1,4 @@
-import { PresenceUser } from '@activepieces/shared'
+import { PresenceUser } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { redisConnections } from '../../../database/redis-connections'
 

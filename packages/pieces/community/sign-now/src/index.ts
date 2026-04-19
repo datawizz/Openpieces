@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { signNowAuth } from './lib/common/auth';
 import { cancelInviteAction } from './lib/actions/cancel-invite';
 import { createDocumentFromTemplateAndSendInviteAction } from './lib/actions/create-document-from-template-and-send-invite';
@@ -21,7 +21,7 @@ export const signNow = createPiece({
     'eSignature platform for sending, signing, and managing documents.',
   auth: signNowAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/sign-now.png',
+  logoUrl: '/cdn/pieces/sign-now.png',
   categories: [PieceCategory.PRODUCTIVITY],
   authors: [],
   actions: [

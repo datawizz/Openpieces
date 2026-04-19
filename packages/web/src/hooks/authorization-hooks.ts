@@ -1,10 +1,10 @@
 import {
-  ApEdition,
-  ApFlagId,
+  OpEdition,
+  OpFlagId,
   isNil,
   Permission,
   PlatformRole,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useQuery } from '@tanstack/react-query';
 
 import { authenticationApi } from '@/api/authentication-api';
@@ -14,7 +14,7 @@ import { userHooks } from '@/hooks/user-hooks';
 import { authenticationSession } from '@/lib/authentication-session';
 
 export const useAuthorization = () => {
-  const { data: edition } = flagsHooks.useFlag(ApFlagId.EDITION);
+  const { data: edition } = flagsHooks.useFlag(OpFlagId.EDITION);
 
   const platformId = authenticationSession.getPlatformId();
   const { data: projectRole, isLoading } = useQuery({
@@ -31,11 +31,11 @@ export const useAuthorization = () => {
     },
     retry: false,
     enabled:
-      !isNil(edition) && edition !== ApEdition.COMMUNITY && !isNil(platformId),
+      !isNil(edition) && edition !== OpEdition.COMMUNITY && !isNil(platformId),
   });
 
   const checkAccess = (permission: Permission) => {
-    if (isLoading || edition === ApEdition.COMMUNITY) {
+    if (isLoading || edition === OpEdition.COMMUNITY) {
       return true;
     }
     return projectRole?.permissions?.includes(permission) ?? true;

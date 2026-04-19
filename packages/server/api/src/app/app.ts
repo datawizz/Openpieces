@@ -1,5 +1,5 @@
-import { PieceMetadata } from '@activepieces/pieces-framework'
-import { ApEnvironment, AppConnectionWithoutSensitiveData, ApplicationEventName, AuthenticationEvent, ConnectionEvent, Flow, FlowCreatedEvent, FlowDeletedEvent, FlowRun, FlowRunEvent, FlowUpdatedEvent, Folder, FolderEvent, isNil, ProjectWithLimits, SignUpEvent, UserInvitation, UserWithMetaInformation } from '@activepieces/shared'
+import { PieceMetadata } from '@openpieces/pieces-framework'
+import { OpEnvironment, AppConnectionWithoutSensitiveData, ApplicationEventName, AuthenticationEvent, ConnectionEvent, Flow, FlowCreatedEvent, FlowDeletedEvent, FlowRun, FlowRunEvent, FlowUpdatedEvent, Folder, FolderEvent, isNil, ProjectWithLimits, SignUpEvent, UserInvitation, UserWithMetaInformation } from '@openpieces/shared'
 import replyFrom from '@fastify/reply-from'
 import swagger from '@fastify/swagger'
 import { createAdapter } from '@socket.io/redis-adapter'
@@ -63,7 +63,7 @@ export const setupApp = async (app: FastifyInstance): Promise<FastifyInstance> =
         openapi: {
             servers: [
                 {
-                    url: 'https://cloud.activepieces.com/api',
+                    url: 'https://cloud.openpieces.com/api',
                     description: 'Production Server',
                 },
             ],
@@ -104,11 +104,11 @@ export const setupApp = async (app: FastifyInstance): Promise<FastifyInstance> =
                 },
             },
             info: {
-                title: 'Activepieces Documentation',
+                title: 'OpenPieces Documentation',
                 version: '0.0.0',
             },
             externalDocs: {
-                url: 'https://www.activepieces.com/docs',
+                url: 'https://www.openpieces.com/docs',
                 description: 'Find more info here',
             },
         },
@@ -240,11 +240,11 @@ export async function appPostBoot(app: FastifyInstance): Promise<void> {
 The application started on ${networkUtils.combineUrl(system.getOrThrow(AppSystemProp.FRONTEND_URL), '')}, as specified by the AP_FRONTEND_URL variables.`)
 
     const environment = system.get(AppSystemProp.ENVIRONMENT)
-    const pieces = process.env.AP_DEV_PIECES
+    const pieces = process.env.OP_DEV_PIECES
 
     await migrateQueuesAndRunConsumers(app)
     app.log.info('Queues migrated and consumers run')
-    if (environment === ApEnvironment.DEVELOPMENT) {
+    if (environment === OpEnvironment.DEVELOPMENT) {
         app.log.warn(
             `[WARNING]: The application is running in ${environment} mode.`,
         )

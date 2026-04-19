@@ -1,4 +1,4 @@
-import { ApId, ApplicationEventName,
+import { OpId, ApplicationEventName,
     CountFlowsRequest,
     CreateFlowRequest,
     FlowOperationRequest,
@@ -14,7 +14,7 @@ import { ApId, ApplicationEventName,
     SeekPage,
     SERVICE_KEY_SECURITY_OPENAPI,
     SharedTemplate,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { StatusCodes } from 'http-status-codes'
 import { z } from 'zod'
@@ -65,7 +65,7 @@ export const flowController: FastifyPluginAsyncZod = async (app) => {
             security: [SERVICE_KEY_SECURITY_OPENAPI],
             body: FlowOperationRequest,
             params: z.object({
-                id: ApId,
+                id: OpId,
             }),
         },
         preValidation: async (request) => {
@@ -266,7 +266,7 @@ const GetFlowTemplateRequestOptions = {
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         description: 'Export flow as template',
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         querystring: GetFlowTemplateRequestQuery,
         response: {
@@ -289,7 +289,7 @@ const GetFlowRequestOptions = {
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         description: 'Get a flow by id',
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         querystring: GetFlowQueryParamsRequest,
         response: {
@@ -312,7 +312,7 @@ const DeleteFlowRequestOptions = {
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         description: 'Delete a flow',
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         response: {
             [StatusCodes.NO_CONTENT]: z.never(),

@@ -3,7 +3,7 @@ import {
   FlowVersionState,
   flowStructureUtil,
   isNil,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { RouteOff } from 'lucide-react';
 
@@ -12,7 +12,7 @@ import { flowRunUtils } from '@/features/flow-runs';
 import { useBuilderStateContext } from '../../../builder-hooks';
 import { flowCanvasUtils } from '../../utils/flow-canvas-utils';
 
-const ApStepNodeSkippedStatus = ({ stepName }: { stepName: string }) => {
+const OpStepNodeSkippedStatus = ({ stepName }: { stepName: string }) => {
   const [run, stepType, isInDraft, isSkipped] = useBuilderStateContext(
     (state) => [
       state.run,
@@ -42,5 +42,5 @@ const ApStepNodeSkippedStatus = ({ stepName }: { stepName: string }) => {
   );
 };
 
-ApStepNodeSkippedStatus.displayName = 'ApStepNodeSkippedStatus';
-export { ApStepNodeSkippedStatus };
+OpStepNodeSkippedStatus.displayName = 'OpStepNodeSkippedStatus';
+export { OpStepNodeSkippedStatus };

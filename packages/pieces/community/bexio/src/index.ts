@@ -1,9 +1,9 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import {
   createPiece,
   PieceAuth,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { BexioClient } from './lib/common/client';
 import { createManualEntryAction } from './lib/actions/create-manual-entry';
 import { createCompanyAction } from './lib/actions/create-company';
@@ -42,7 +42,7 @@ export const bexio = createPiece({
   description: 'Swiss business software for accounting, invoicing, and project management',
   auth: bexioAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/bexio.png',
+  logoUrl: '/cdn/pieces/bexio.png',
   authors: ["onyedikachi-david"],
   categories: [PieceCategory.BUSINESS_INTELLIGENCE],
   actions: [

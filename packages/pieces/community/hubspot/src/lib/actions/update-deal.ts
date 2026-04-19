@@ -3,9 +3,9 @@ import { hubspotAuth } from '../auth';
 import {
 	Property,
 	createAction,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 
-import { MarkdownVariant } from '@activepieces/shared';
+import { MarkdownVariant } from '@openpieces/shared';
 import { OBJECT_TYPE } from '../common/constants';
 import {
 	getDefaultPropertiesForObject,

@@ -1,8 +1,8 @@
 import { createServer } from 'http'
 import os from 'os'
-import { systemUsage } from '@activepieces/server-utils'
+import { systemUsage } from '@openpieces/server-utils'
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     ConsumeJobRequest,
     createRpcClient,
     EngineResponseStatus,
@@ -14,7 +14,7 @@ import {
     WorkerMachineHealthcheckRequest,
     WorkerSettingsResponse,
     WorkerToApiContract,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { trace } from '@opentelemetry/api'
 import { nanoid } from 'nanoid'
 import { io, Socket } from 'socket.io-client'
@@ -297,7 +297,7 @@ function buildErrorMessage(execError: Error | undefined, result: JobResult | und
 }
 
 function extractLogs(execError: Error | undefined, result: JobResult | undefined): string | undefined {
-    if (execError instanceof ActivepiecesError) {
+    if (execError instanceof OpenPiecesError) {
         const params = execError.error.params as Record<string, unknown>
         const parts: string[] = []
         if (params?.['standardOutput']) parts.push(`stdout:\n${params['standardOutput']}`)

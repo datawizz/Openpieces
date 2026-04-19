@@ -3,12 +3,12 @@ import {
   createTrigger,
   PiecePropValueSchema,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   DedupeStrategy,
   Polling,
   pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { wordpressCommon } from '../common';
 import dayjs from 'dayjs';
 import { wordpressAuth } from '../..';

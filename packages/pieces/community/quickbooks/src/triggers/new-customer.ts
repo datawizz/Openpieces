@@ -3,7 +3,7 @@ import {
   createTrigger,
   PiecePropValueSchema,
   AppConnectionValueForAuthProperty,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { quickbooksAuth } from '../lib/auth';
 import {
   DedupeStrategy,
@@ -11,7 +11,7 @@ import {
   HttpMethod,
   Polling,
   pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { quickbooksCommon, QuickbooksEntityResponse } from '../lib/common';
 import dayjs from 'dayjs';
 import { QuickbooksCustomer } from '../lib/types';

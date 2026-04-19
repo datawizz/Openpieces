@@ -1,9 +1,9 @@
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 import {
   OAuth2PropertyValue,
   Property,
   createAction,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { weekdoneAuth } from '../../auth';
 import { weekdoneApiCall, weekdoneTeamsDropdown, weekdoneUsersDropdown } from '../../common';
 

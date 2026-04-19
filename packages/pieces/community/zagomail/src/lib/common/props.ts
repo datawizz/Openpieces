@@ -1,4 +1,4 @@
-import { DynamicPropsValue, Property } from '@activepieces/pieces-framework';
+import { DynamicPropsValue, Property } from '@openpieces/pieces-framework';
 import { zagoMailApiService } from './request';
 import { zagomailAuth } from '../auth';
 

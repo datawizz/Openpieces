@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { folkAuth } from '../common/auth';
 import { folkClient } from '../common/client';
 
@@ -43,7 +43,7 @@ export const companyCustomFieldUpdated = createTrigger({
 
     const webhook = await folkClient.createWebhook({
       apiKey: context.auth,
-      name: `Activepieces Company Groups Updated - ${Date.now()}`,
+      name: `OpenPieces Company Groups Updated - ${Date.now()}`,
       targetUrl: context.webhookUrl,
       subscribedEvents,
     });

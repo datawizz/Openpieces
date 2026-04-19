@@ -1,7 +1,7 @@
 import {
   Property,
   createAction,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { BikaCommon, makeClient } from '../common';
 import { BikaAuth } from '../auth';
 

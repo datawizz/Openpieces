@@ -8,13 +8,13 @@ import {
     WorkerJobType,
     EngineResponseStatus,
     WebsocketServerEvent,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { JobResultKind } from '../../src/lib/execute/types'
 import type {
     WorkerToApiContract,
     ExecuteExtractPieceMetadataJobData,
     ConsumeJobRequest,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 
 const mockGetHandler = vi.fn()
 
@@ -54,7 +54,7 @@ function buildExtractPieceJob(): ExecuteExtractPieceMetadataJobData {
         projectId: undefined,
         platformId: 'plat-1',
         piece: {
-            pieceName: '@activepieces/piece-test',
+            pieceName: '@openpieces/piece-test',
             pieceVersion: '0.1.0',
             packageType: PackageType.REGISTRY,
             pieceType: PieceType.OFFICIAL,
@@ -91,8 +91,8 @@ describe('worker integration', () => {
                 resolve()
             })
         })
-        process.env.AP_FRONTEND_URL = `http://127.0.0.1:${port}`
-        process.env.AP_CONTAINER_TYPE = 'WORKER'
+        process.env.OP_FRONTEND_URL = `http://127.0.0.1:${port}`
+        process.env.OP_CONTAINER_TYPE = 'WORKER'
     })
 
     afterEach(async () => {
@@ -278,7 +278,7 @@ describe('worker integration', () => {
             execute: vi.fn().mockResolvedValue({
                 kind: JobResultKind.FIRE_AND_FORGET,
                 status: EngineResponseStatus.INTERNAL_ERROR,
-                logs: 'MODULE_NOT_FOUND: @activepieces/shared',
+                logs: 'MODULE_NOT_FOUND: @openpieces/shared',
             }),
         })
 
@@ -288,7 +288,7 @@ describe('worker integration', () => {
         expect(completeJobCalls.length).toBe(1)
         expect(completeJobCalls[0].jobId).toBe('job-internal-error')
         expect(completeJobCalls[0].status).toBe(EngineResponseStatus.INTERNAL_ERROR)
-        expect(completeJobCalls[0].logs).toBe('MODULE_NOT_FOUND: @activepieces/shared')
+        expect(completeJobCalls[0].logs).toBe('MODULE_NOT_FOUND: @openpieces/shared')
     }, 15_000)
 
     it('propagates TIMEOUT status from fire-and-forget result to completeJob', async () => {
@@ -476,11 +476,11 @@ describe('worker integration', () => {
 
         beforeEach(async () => {
             healthPort = await getFreePort()
-            process.env.AP_PORT = String(healthPort)
+            process.env.OP_PORT = String(healthPort)
         })
 
         afterEach(() => {
-            delete process.env.AP_PORT
+            delete process.env.OP_PORT
         })
 
         async function startWithHealthServer(): Promise<void> {

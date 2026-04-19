@@ -1,6 +1,6 @@
 import { wedofAuth } from '../../auth';
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
 import { wedofCommon } from '../../common/wedof';
 import dayjs from 'dayjs';
 

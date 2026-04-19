@@ -1,10 +1,10 @@
 
-import { createPiece} from "@activepieces/pieces-framework";
-import { PieceCategory } from "@activepieces/shared";
+import { createPiece} from "@openpieces/pieces-framework";
+import { PieceCategory } from "@openpieces/shared";
 import { getCallAction } from "./lib/actions/get-call";
 import { newCallCreatedTrigger } from "./lib/triggers/new-call-created";
 import { leexiAuth } from "./lib/common/auth";
-import { createCustomApiCallAction } from "@activepieces/pieces-common";
+import { createCustomApiCallAction } from "@openpieces/pieces-common";
 import { BASE_URL } from "./lib/common/constants";
 
 export const leexi = createPiece({
@@ -13,7 +13,7 @@ export const leexi = createPiece({
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE, PieceCategory.PRODUCTIVITY],
   auth: leexiAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/leexi.png",
+  logoUrl: "/cdn/pieces/leexi.png",
   authors: ['kishanprmr'],
   actions: [getCallAction,
     createCustomApiCallAction({

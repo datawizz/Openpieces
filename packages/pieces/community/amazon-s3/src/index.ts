@@ -2,8 +2,8 @@ import {
   PieceAuth,
   Property,
   createPiece,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { readFile } from './lib/actions/read-file';
 import { amazons3UploadFile } from './lib/actions/upload-file';
 import { createS3 } from './lib/common';
@@ -27,9 +27,9 @@ export const amazonS3 = createPiece({
   displayName: 'Amazon S3',
   description: 'Scalable storage in the cloud',
 
-  logoUrl: 'https://cdn.activepieces.com/pieces/amazon-s3.png',
+  logoUrl: '/cdn/pieces/amazon-s3.png',
   minimumSupportedRelease: '0.30.0',
-  authors: ["Willianwg","kishanprmr","MoShizzle","AbdulTheActivePiecer","khaledmashaly","abuaboud", "Kevinyu-alan"],
+  authors: ["Willianwg","kishanprmr","MoShizzle","Abdul","khaledmashaly","abuaboud", "Kevinyu-alan"],
   categories: [PieceCategory.DEVELOPER_TOOLS],
   auth: amazonS3Auth,
   actions: [amazons3UploadFile, readFile, generateSignedUrl, moveFile, deleteFile, listFiles, decryptPgpFile],

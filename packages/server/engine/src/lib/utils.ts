@@ -1,8 +1,8 @@
 import fs from 'fs/promises'
 import { inspect } from 'node:util'
 import path from 'path'
-import { ConnectionsManager, ContextVersion, RespondHookParams, StopHookParams } from '@activepieces/pieces-framework'
-import { ExecutionError, ExecutionErrorType, RespondResponse, Result, tryCatch } from '@activepieces/shared'
+import { ConnectionsManager, ContextVersion, RespondHookParams, StopHookParams } from '@openpieces/pieces-framework'
+import { ExecutionError, ExecutionErrorType, RespondResponse, Result, tryCatch } from '@openpieces/shared'
 import { createConnectionResolver } from './piece-context/connection-resolver'
 
 export type FileEntry = {

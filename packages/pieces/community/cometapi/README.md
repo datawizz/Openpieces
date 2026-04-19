@@ -1,5 +1,5 @@
-# Comet API Piece for Activepieces
+# Comet API Piece for OpenPieces
 
 ## Building
 
-Run `turbo run build --filter=@activepieces/piece-cometapi` to build the library.
+Run `turbo run build --filter=@openpieces/piece-cometapi` to build the library.

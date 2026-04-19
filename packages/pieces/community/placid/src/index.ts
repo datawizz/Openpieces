@@ -3,9 +3,9 @@ import {
 	HttpMethod,
 	createCustomApiCallAction,
 	httpClient,
-} from '@activepieces/pieces-common';
-import { PieceAuth, createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { PieceAuth, createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { createImage } from './lib/actions/create-image';
 import { createPdf } from './lib/actions/create-pdf';
 import { createVideo } from './lib/actions/create-video';
@@ -21,7 +21,7 @@ export const placid = createPiece({
 	description:
 		'Creative automation engine that generates dynamic images, PDFs, and videos from templates and data.',
 	minimumSupportedRelease: '0.30.0',
-	logoUrl: 'https://cdn.activepieces.com/pieces/placid.png',
+	logoUrl: '/cdn/pieces/placid.png',
 	categories: [PieceCategory.CONTENT_AND_FILES, PieceCategory.MARKETING],
 	auth: placidAuth,
 	actions: [

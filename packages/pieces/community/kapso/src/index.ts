@@ -1,6 +1,6 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { kapsoAuth, KAPSO_BASE_URL } from './lib/common';
 import { sendTextMessage } from './lib/actions/send-text-message';
 import { sendButtons } from './lib/actions/send-buttons';
@@ -24,7 +24,7 @@ export const kapso = createPiece({
   description: 'Send and receive WhatsApp messages, media, templates, and more using the Kapso WhatsApp API.',
   auth: kapsoAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/kapso.png',
+  logoUrl: '/cdn/pieces/kapso.png',
   categories: [PieceCategory.COMMUNICATION],
   authors: ['onyedikachi-david'],
   actions: [

@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import {
 	areSheetIdsValid,
 	googleSheetsCommon,
@@ -7,7 +7,7 @@ import {
 } from '../common/common';
 import { googleSheetsAuth } from '../common/common';
 import { z } from 'zod';
-import { propsValidation } from '@activepieces/pieces-common';
+import { propsValidation } from '@openpieces/pieces-common';
 import { columnNameProp, commonProps } from '../common/props';
 
 export const findRowsAction = createAction({

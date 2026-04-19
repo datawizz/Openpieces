@@ -1,11 +1,11 @@
-import { createAction, Property, ApFile, DynamicPropsValue } from '@activepieces/pieces-framework';
+import { createAction, Property, OpFile, DynamicPropsValue } from '@openpieces/pieces-framework';
 import { GoogleGenAI, PersonGeneration } from '@google/genai';
 import { vertexAiAuth, GoogleVertexAIAuthValue } from '../auth';
 import { getVertexAILocationOptions, getVertexAIImageModelOptions } from '../common';
 import mime from 'mime-types';
 
 interface FileItem {
-  image: ApFile;
+  image: OpFile;
 }
 
 export const generateImage = createAction({
@@ -185,7 +185,7 @@ export const generateImage = createAction({
       private_key: rawCredentials.private_key?.replace(/\\n/g, '\n'),
     };
 
-    const inputImage = modelOptions?.['inputImage'] as ApFile | undefined;
+    const inputImage = modelOptions?.['inputImage'] as OpFile | undefined;
     const numberOfImages = (modelOptions?.['numberOfImages'] as number) ?? 1; // Strictly defaults to 1
     const aspectRatio = modelOptions?.['aspectRatio'] as string | undefined;
     const negativePrompt = modelOptions?.['negativePrompt'] as string | undefined;

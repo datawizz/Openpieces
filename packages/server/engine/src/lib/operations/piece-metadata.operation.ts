@@ -1,9 +1,9 @@
-import { PieceMetadata } from '@activepieces/pieces-framework'
+import { PieceMetadata } from '@openpieces/pieces-framework'
 import {
     EngineResponse,
     EngineResponseStatus,
     ExecuteExtractPieceMetadataOperation,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { pieceHelper } from '../helper/piece-helper'
 
 

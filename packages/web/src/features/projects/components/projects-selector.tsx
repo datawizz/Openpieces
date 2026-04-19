@@ -1,4 +1,4 @@
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import { t } from 'i18next';
 import { Control } from 'react-hook-form';
 

@@ -3,9 +3,9 @@ import {
   createPiece,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
-import { AppConnectionType, PieceCategory } from '@activepieces/shared';
-import { propsValidation } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { AppConnectionType, PieceCategory } from '@openpieces/shared';
+import { propsValidation } from '@openpieces/pieces-common';
 import { z } from 'zod';
 
 import actions from './lib/actions';
@@ -92,7 +92,7 @@ export const mongodb = createPiece({
   auth: mongodbAuth,
   minimumSupportedRelease: '0.36.1',
   categories: [PieceCategory.DEVELOPER_TOOLS],
-  logoUrl: 'https://cdn.activepieces.com/pieces/mongodb.png',
+  logoUrl: '/cdn/pieces/mongodb.png',
   authors: ['denieler'],
   actions,
   triggers: [],

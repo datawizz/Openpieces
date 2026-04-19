@@ -1,5 +1,5 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { whatsscaleAuth } from '../auth';
 import { whatsscaleClient } from '../common/client';
 import { whatsscaleProps } from '../common/props';
@@ -39,7 +39,7 @@ export const watchSpecificGroupMessagesTrigger = createTrigger({
     await whatsscaleClient(auth, HttpMethod.POST, '/make/hooks/subscribe', {
       session: context.propsValue.session,
       webhook_url: context.webhookUrl,
-      platform: 'activepieces',
+      platform: 'openpieces',
       trigger_type: 'group',
       filter_id: context.propsValue.group, // includes @g.us — send as-is
     });

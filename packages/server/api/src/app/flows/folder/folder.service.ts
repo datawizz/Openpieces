@@ -1,5 +1,5 @@
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     apId,
     CreateFolderRequest,
     Cursor,
@@ -10,7 +10,7 @@ import {
     isNil, ProjectId,
     SeekPage,
     UpdateFolderRequest,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { repoFactory } from '../../core/db/repo-factory'
 import { buildPaginator } from '../../helper/pagination/build-paginator'
@@ -37,7 +37,7 @@ export const flowFolderService = (log: FastifyBaseLogger) => ({
             displayName: request.displayName,
         })
         if (folderWithDisplayName && folderWithDisplayName.id !== folderId) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.VALIDATION,
                 params: { message: 'Folder displayName is used' },
             })
@@ -106,7 +106,7 @@ export const flowFolderService = (log: FastifyBaseLogger) => ({
         const { projectId, folderId } = params
         const folder = await folderRepo().findOneBy({ projectId, id: folderId })
         if (!folder) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     message: `Folder ${folderId} is not found`,

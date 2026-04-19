@@ -1,8 +1,8 @@
-import { createAction, Property } from "@activepieces/pieces-framework";
+import { createAction, Property } from "@openpieces/pieces-framework";
 import { housecallProAuth, makeHousecallProRequest } from "../common";
-import { HttpMethod } from "@activepieces/pieces-common";
+import { HttpMethod } from "@openpieces/pieces-common";
 import { z } from "zod";
-import { propsValidation } from "@activepieces/pieces-common";
+import { propsValidation } from "@openpieces/pieces-common";
 
 export const updateCustomer = createAction({
   auth: housecallProAuth,

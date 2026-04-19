@@ -2,7 +2,7 @@ import {
   PlatformWithoutSensitiveData,
   ProjectWithLimits,
   ProjectType,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { ColumnDef } from '@tanstack/react-table';
 import { t } from 'i18next';
 import {

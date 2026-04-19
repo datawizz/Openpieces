@@ -1,4 +1,4 @@
-import { ApEnvironment, ExecutionMode, isNil, WorkerToApiContract } from '@activepieces/shared'
+import { OpEnvironment, ExecutionMode, isNil, WorkerToApiContract } from '@openpieces/shared'
 import { Logger } from 'pino'
 import { system, WorkerSystemProp } from '../config/configs'
 import { workerSettings } from '../config/worker-settings'
@@ -11,7 +11,7 @@ function canReuseSandbox(): boolean {
         return reuseSandbox === 'true'
     }
     const settings = workerSettings.getSettings()
-    if (settings.ENVIRONMENT === ApEnvironment.DEVELOPMENT) {
+    if (settings.ENVIRONMENT === OpEnvironment.DEVELOPMENT) {
         return true
     }
     const trustedModes = [ExecutionMode.SANDBOX_CODE_ONLY, ExecutionMode.UNSANDBOXED]

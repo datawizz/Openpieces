@@ -1,6 +1,6 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { kudosityAuth } from '../common/auth';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 
 export const linkHit = createTrigger({
   auth: kudosityAuth,
@@ -22,7 +22,7 @@ export const linkHit = createTrigger({
         'Content-Type': 'application/json',
       },
       body: {
-        name: 'ActivePieces Link Hit Webhook',
+        name: 'OpenPieces Link Hit Webhook',
         filter: {
           event_type: ['LINK_HIT'],
         },

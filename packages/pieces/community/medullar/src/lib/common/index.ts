@@ -1,5 +1,5 @@
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
-import { AppConnectionValueForAuthProperty, Property } from '@activepieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
+import { AppConnectionValueForAuthProperty, Property } from '@openpieces/pieces-framework';
 import { medullarAuth } from '../auth';
 
 export const medullarCommon = {

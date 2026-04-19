@@ -5,7 +5,7 @@ import {
     ExecuteTriggerOperation,
     ExecuteTriggerResponse,
     TriggerHookType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { EngineConstants } from '../handler/context/engine-constants'
 import { triggerHelper } from '../helper/trigger-helper'
 import { utils } from '../utils'

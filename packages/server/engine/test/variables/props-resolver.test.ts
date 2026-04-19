@@ -1,5 +1,5 @@
-import { ApFile, LATEST_CONTEXT_VERSION, PieceAuth, Property } from '@activepieces/pieces-framework'
-import { FlowActionType, FlowTriggerType, GenericStepOutput, PropertyExecutionType, PropertySettings, StepOutputStatus } from '@activepieces/shared'
+import { OpFile, LATEST_CONTEXT_VERSION, PieceAuth, Property } from '@openpieces/pieces-framework'
+import { FlowActionType, FlowTriggerType, GenericStepOutput, PropertyExecutionType, PropertySettings, StepOutputStatus } from '@openpieces/shared'
 import { FlowExecutorContext } from '../../src/lib/handler/context/flow-execution-context'
 import { StepExecutionPath } from '../../src/lib/handler/context/step-execution-path'
 import { propsProcessor } from '../../src/lib/variables/props-processor'
@@ -352,7 +352,7 @@ describe('Props resolver', () => {
         const { processedInput, errors } = await propsProcessor.applyProcessorsAndValidators(input, props, PieceAuth.None(), false, {})
         expect(processedInput).toEqual({
             base64: null,
-            base64WithMime: new ApFile('unknown.png', Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAiAAAAC4CAYAAADaI1cbAAA0h0lEQVR4AezdA5AlPx7A8Zxt27Z9r5PB2SidWTqbr26S9Hr/tm3btu3723eDJD3r15ec17vzXr+Z', 'base64'), 'png'),
+            base64WithMime: new OpFile('unknown.png', Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAiAAAAC4CAYAAADaI1cbAAA0h0lEQVR4AezdA5AlPx7A8Zxt27Z9r5PB2SidWTqbr26S9Hr/tm3btu3723eDJD3r15ec17vzXr+Z', 'base64'), 'png'),
         })
         expect(errors).toEqual({
             'base64': [
@@ -365,7 +365,7 @@ describe('Props resolver', () => {
         const input = {
             documents: [
                 {
-                    file: 'https://cdn.activepieces.com/brand/logo.svg?token=123',
+                    file: '/cdn/brand/logo.svg?token=123',
                 },
             ],
         }
@@ -426,7 +426,7 @@ describe('Props resolver', () => {
     })
     it('should return images for image url', async () => {
         const input = {
-            file: 'https://cdn.activepieces.com/brand/logo.svg?token=123',
+            file: '/cdn/brand/logo.svg?token=123',
         }
         const props = {
             file: Property.File({

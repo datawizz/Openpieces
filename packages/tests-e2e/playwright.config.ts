@@ -8,7 +8,7 @@ if (!process.env.CI) {
   dotenv.config({ path: path.resolve(__dirname, '.env.e2e') });
 }
 
-const AP_EDITION = process.env.AP_EDITION || 'ce';
+const AP_EDITION = process.env.OP_EDITION || 'ce';
 
 const editionConfigs = {
   ce: {
@@ -51,7 +51,7 @@ const config: PlaywrightTestConfig = {
   /* Configure projects for major browsers */
   projects: [
     {
-      name: `@activepieces/${AP_EDITION}`,
+      name: `@openpieces/${AP_EDITION}`,
       use: {
         ...devices['Desktop Chrome'],
         headless: true,

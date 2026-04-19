@@ -1,5 +1,5 @@
-import { Property } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { Property } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { typefullyApiCall } from './client';
 import { typefullyAuth } from '../auth';
 import {
@@ -7,7 +7,7 @@ import {
   TypefullySocialSet,
   TypefullyTag,
 } from './types';
-import { MarkdownVariant } from '@activepieces/shared';
+import { MarkdownVariant } from '@openpieces/shared';
 
 async function fetchAllPages<T>(
   apiKey: string,

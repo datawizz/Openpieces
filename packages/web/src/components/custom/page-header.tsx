@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 
-import { ApSidebarToggle } from '@/components/custom/ap-sidebar-toggle';
+import { OpSidebarToggle } from '@/components/custom/op-sidebar-toggle';
 import { cn } from '@/lib/utils';
 
 export const PageHeader = ({
@@ -19,7 +19,7 @@ export const PageHeader = ({
       )}
     >
       <div className="flex items-center gap-1 grow">
-        {showSidebarToggle && <ApSidebarToggle />}
+        {showSidebarToggle && <OpSidebarToggle />}
         <div className="grow">
           {typeof title === 'string' ? (
             <h1 className="text-base font-semibold">{title}</h1>

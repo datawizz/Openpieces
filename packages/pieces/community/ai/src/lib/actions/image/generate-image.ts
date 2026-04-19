@@ -1,11 +1,11 @@
 import {
-  ApFile,
+  OpFile,
   createAction,
   DynamicPropsValue,
   InputPropertyMap,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   GeneratedFile,
   generateText,
@@ -16,9 +16,9 @@ import {
 } from 'ai';
 import { generateImage } from 'ai';
 import mime from 'mime-types';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import { createAIModel } from '../../common/ai-sdk';
-import { AIProviderName } from '@activepieces/shared';
+import { AIProviderName } from '@openpieces/shared';
 import { aiProps } from '../../common/props';
 
 export const generateImageAction = createAction({
@@ -199,7 +199,7 @@ const getGeneratedImage = async ({
 
   switch (provider) {
     case AIProviderName.GOOGLE:
-    case AIProviderName.ACTIVEPIECES:
+    case AIProviderName.OPENPIECES:
     case AIProviderName.OPENROUTER:
     case AIProviderName.CLOUDFLARE_GATEWAY:
       return generateImageUsingGenerateText({
@@ -230,7 +230,7 @@ const generateImageUsingGenerateText = async ({
   advancedOptions?: DynamicPropsValue;
 }): Promise<GeneratedFile> => {
   const images =
-    (advancedOptions?.['image'] as Array<{ file: ApFile }> | undefined) ?? [];
+    (advancedOptions?.['image'] as Array<{ file: OpFile }> | undefined) ?? [];
 
   const imageFiles = images.map<ImagePart>((image) => {
     const fileType = image.file.extension

@@ -2,14 +2,14 @@ import {
     DedupeStrategy,
     Polling,
     pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
   AppConnectionValueForAuthProperty,
     createTrigger,
     PiecePropValueSchema,
     StaticPropsValue,
     TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import dayjs from 'dayjs';
 import { microsoft365PlannerAuth, microsoft365PlannerCommon } from '../common';
 import { PlanDropdown } from '../common/properties';

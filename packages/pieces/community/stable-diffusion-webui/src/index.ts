@@ -2,7 +2,7 @@ import {
   createPiece,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { textToImage } from './lib/actions/text-to-image';
 import { stableDiffusionAuth } from './lib/auth';
 
@@ -15,7 +15,7 @@ export const stableDiffusion = createPiece({
   description: 'A web interface for Stable Diffusion',
   auth: stableDiffusionAuth,
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/stable-diffusion-webui.png',
+  logoUrl: '/cdn/pieces/stable-diffusion-webui.png',
   authors: ['AdamSelene', 'abuaboud'],
   actions: [textToImage],
   triggers: [],

@@ -1,10 +1,10 @@
 ---
 title: "MCP Server"
 icon: "plug"
-description: "Connect AI assistants to Activepieces using the Model Context Protocol (MCP)"
+description: "Connect AI assistants to OpenPieces using the Model Context Protocol (MCP)"
 ---
 
-Activepieces includes a built-in [MCP](https://modelcontextprotocol.io/) server that lets AI assistants build flows, manage tables, test automations, and more — all through natural language.
+OpenPieces includes a built-in [MCP](https://modelcontextprotocol.io/) server that lets AI assistants build flows, manage tables, test automations, and more — all through natural language.
 
 ## Quick Start
 
@@ -21,7 +21,7 @@ Add the URL to your MCP client config. Authentication is handled via OAuth — y
 ```json
 {
   "mcpServers": {
-    "activepieces": {
+    "openpieces": {
       "url": "https://your-instance.com/mcp"
     }
   }
@@ -66,4 +66,4 @@ See the [Tools Reference](/mcp/tools) for the complete catalog with input schema
 - **OAuth authentication** — secure, token-based authentication handled automatically by your MCP client
 - **Credentials are never exposed** — connection secrets, API keys, and OAuth tokens are never returned by any tool
 - **Project-scoped** — all operations are scoped to the authenticated project
-- **Sensitive setup** — `ap_setup_guide` returns instructions for the user to configure connections in the UI, rather than handling secrets through MCP
+- **Sensitive setup** — `op_setup_guide` returns instructions for the user to configure connections in the UI, rather than handling secrets through MCP

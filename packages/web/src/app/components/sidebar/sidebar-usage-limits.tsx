@@ -1,4 +1,4 @@
-import { isNil, PlatformRole } from '@activepieces/shared';
+import { isNil, PlatformRole } from '@openpieces/shared';
 import { t } from 'i18next';
 import { ChevronRight, Info } from 'lucide-react';
 import React from 'react';
@@ -48,7 +48,7 @@ const SidebarUsageLimits = React.memo(() => {
           value={Math.round(platform.usage?.aiCreditsRemaining ?? 0)}
           suffix={t('remaining')}
           tooltip={t(
-            'Used when running AI pieces with Activepieces as the provider instead of your own API keys.',
+            'Used when running AI pieces with OpenPieces as the provider instead of your own API keys.',
           )}
         />
         <UsageRow

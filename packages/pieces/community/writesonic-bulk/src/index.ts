@@ -1,4 +1,4 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { blogIdeas } from './lib/actions/blog-ideas';
 import { blogIntros } from './lib/actions/blog-intros';
 import { blogOutlines } from './lib/actions/blog-outlines';
@@ -9,9 +9,9 @@ import { generateProductDescriptions } from './lib/actions/generate-product-desc
 import { googleAds } from './lib/actions/google-ads';
 import { landingPageHeadlines } from './lib/actions/landing-page-headlines';
 import { sentenceExpander } from './lib/actions/sentence-expander';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 import { writesonicBulkAuth } from './lib/common/auth';
 import { BASE_URL } from './lib/common/client';
 
@@ -19,7 +19,7 @@ export const writesonicBulk = createPiece({
   displayName: 'Writesonic',
   auth: writesonicBulkAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/writesonic-bulk.png',
+  logoUrl: '/cdn/pieces/writesonic-bulk.png',
   authors: ['sanket-a11y'],
   categories: [
     PieceCategory.ARTIFICIAL_INTELLIGENCE,

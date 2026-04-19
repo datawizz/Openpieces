@@ -1,4 +1,4 @@
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import { useDndMonitor, useDroppable, DragMoveEvent } from '@dnd-kit/core';
 import { Plus } from 'lucide-react';
 import React, { useState } from 'react';
@@ -9,9 +9,9 @@ import { cn } from '@/lib/utils';
 import { useBuilderStateContext } from '../../builder-hooks';
 import { flowCanvasConsts } from '../utils/consts';
 import { flowCanvasUtils } from '../utils/flow-canvas-utils';
-import { ApButtonData } from '../utils/types';
+import { OpButtonData } from '../utils/types';
 
-const ApAddButton = React.memo((props: ApButtonData) => {
+const OpAddButton = React.memo((props: OpButtonData) => {
   const [isStepInsideDropZone, setIsStepInsideDropzone] = useState(false);
   const [activeDraggingStep, readonly, isPieceSelectorOpen] =
     useBuilderStateContext((state) => [
@@ -44,8 +44,8 @@ const ApAddButton = React.memo((props: ApButtonData) => {
       {showDropIndicator && !readonly && (
         <div
           style={{
-            width: flowCanvasConsts.AP_NODE_SIZE.ADD_BUTTON.width + 'px',
-            height: flowCanvasConsts.AP_NODE_SIZE.ADD_BUTTON.height + 'px',
+            width: flowCanvasConsts.OP_NODE_SIZE.ADD_BUTTON.width + 'px',
+            height: flowCanvasConsts.OP_NODE_SIZE.ADD_BUTTON.height + 'px',
           }}
           className={cn('transition-all bg-primary/90  rounded-md', {
             'shadow-add-button': isStepInsideDropZone,
@@ -53,9 +53,9 @@ const ApAddButton = React.memo((props: ApButtonData) => {
         >
           <div
             style={{
-              width: flowCanvasConsts.AP_NODE_SIZE.STEP.width + 'px',
-              height: flowCanvasConsts.AP_NODE_SIZE.STEP.height + 'px',
-              left: `${-flowCanvasConsts.AP_NODE_SIZE.STEP.width / 2}px`,
+              width: flowCanvasConsts.OP_NODE_SIZE.STEP.width + 'px',
+              height: flowCanvasConsts.OP_NODE_SIZE.STEP.height + 'px',
+              left: `${-flowCanvasConsts.OP_NODE_SIZE.STEP.width / 2}px`,
               top: `${-flowCanvasConsts.VERTICAL_SPACE_BETWEEN_STEPS / 2}px`,
             }}
             className={cn(' absolute    rounded-md box-content ')}
@@ -70,14 +70,14 @@ const ApAddButton = React.memo((props: ApButtonData) => {
         >
           <div
             style={{
-              width: flowCanvasConsts.AP_NODE_SIZE.ADD_BUTTON.width + 'px',
-              height: flowCanvasConsts.AP_NODE_SIZE.ADD_BUTTON.height + 'px',
+              width: flowCanvasConsts.OP_NODE_SIZE.ADD_BUTTON.width + 'px',
+              height: flowCanvasConsts.OP_NODE_SIZE.ADD_BUTTON.height + 'px',
             }}
           >
             <div
               style={{
-                width: flowCanvasConsts.AP_NODE_SIZE.ADD_BUTTON.width + 'px',
-                height: flowCanvasConsts.AP_NODE_SIZE.ADD_BUTTON.height + 'px',
+                width: flowCanvasConsts.OP_NODE_SIZE.ADD_BUTTON.width + 'px',
+                height: flowCanvasConsts.OP_NODE_SIZE.ADD_BUTTON.height + 'px',
               }}
               className={cn('rounded-md cursor-pointer transition-all z-50', {
                 'shadow-add-button': isPieceSelectorOpen,
@@ -85,9 +85,9 @@ const ApAddButton = React.memo((props: ApButtonData) => {
             >
               <div
                 style={{
-                  width: flowCanvasConsts.AP_NODE_SIZE.ADD_BUTTON.width + 'px',
+                  width: flowCanvasConsts.OP_NODE_SIZE.ADD_BUTTON.width + 'px',
                   height:
-                    flowCanvasConsts.AP_NODE_SIZE.ADD_BUTTON.height + 'px',
+                    flowCanvasConsts.OP_NODE_SIZE.ADD_BUTTON.height + 'px',
                 }}
                 className={cn(
                   'bg-background  border border-border border-solid relative group overflow-visible rounded-md cursor-pointer  flex items-center justify-center  transition-all duration-300 ease-in-out',
@@ -109,5 +109,5 @@ const ApAddButton = React.memo((props: ApButtonData) => {
   );
 });
 
-ApAddButton.displayName = 'ApAddButton';
-export { ApAddButton };
+OpAddButton.displayName = 'OpAddButton';
+export { OpAddButton };

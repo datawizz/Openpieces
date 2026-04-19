@@ -1,5 +1,5 @@
 import path from 'path'
-import { ApEnvironment, EXACT_VERSION_REGEX, PiecePackage, PieceType, WorkerToApiContract } from '@activepieces/shared'
+import { OpEnvironment, EXACT_VERSION_REGEX, PiecePackage, PieceType, WorkerToApiContract } from '@openpieces/shared'
 import { trace } from '@opentelemetry/api'
 import { Logger } from 'pino'
 import { workerSettings } from '../../config/worker-settings'
@@ -23,7 +23,7 @@ export const pieceCache = (log: Logger, apiClient: WorkerToApiContract) => ({
             key: cacheKey,
             cacheMiss: (_: string) => {
                 const environment = workerSettings.getSettings().ENVIRONMENT
-                if (environment === ApEnvironment.TESTING) {
+                if (environment === OpEnvironment.TESTING) {
                     return true
                 }
                 const devPieces = workerSettings.getSettings().DEV_PIECES

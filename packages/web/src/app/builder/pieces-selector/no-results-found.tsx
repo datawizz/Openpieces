@@ -1,4 +1,4 @@
-import { ApFlagId, feedbackUrl } from '@activepieces/shared';
+import { OpFlagId, feedbackUrl } from '@openpieces/shared';
 import { t } from 'i18next';
 import { SearchX } from 'lucide-react';
 
@@ -7,7 +7,7 @@ import { flagsHooks } from '@/hooks/flags-hooks';
 
 const NoResultsFound = () => {
   const { data: showCommunityLinks } = flagsHooks.useFlag<boolean>(
-    ApFlagId.SHOW_COMMUNITY,
+    OpFlagId.SHOW_COMMUNITY,
   );
   const showRequestPieceButton = showCommunityLinks;
 

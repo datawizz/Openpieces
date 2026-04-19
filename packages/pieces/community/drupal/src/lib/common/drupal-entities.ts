@@ -1,11 +1,11 @@
 import {
   HttpMethod,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
   DynamicPropsValue,
   Property,
   AppConnectionValueForAuthProperty,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { drupalAuth } from '../auth';
 import { DrupalAuthType, makeJsonApiRequest } from './jsonapi';
 
@@ -400,16 +400,16 @@ export async function getEditableFieldsWithLabels(
 }
 
 /**
- * Builds Activepieces Property objects for dynamic form generation
+ * Builds OpenPieces Property objects for dynamic form generation
  *
  * This is the main function that combines all the field discovery and
  * configuration to create the actual form properties that users will
- * see in the Activepieces interface.
+ * see in the OpenPieces interface.
  *
  * @param auth - Drupal authentication credentials
  * @param entityType - Selected entity type from dropdown
  * @param isCreateAction - Whether this is for creating (true) or updating (false)
- * @returns Dynamic properties object for Activepieces form
+ * @returns Dynamic properties object for OpenPieces form
  */
 export async function buildFieldProperties(
   auth: DrupalAuthType,

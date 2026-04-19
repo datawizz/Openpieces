@@ -1,7 +1,7 @@
 
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { runWorkflowAction } from './lib/actions/run-workflow';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 
 export const mindStudioAuth = PieceAuth.SecretText({
   displayName: 'API Key',
@@ -14,7 +14,7 @@ export const mindStudio = createPiece({
   description: 'Run MindStudio workflows and get AI results.',
   auth: mindStudioAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/mind-studio.png',
+  logoUrl: '/cdn/pieces/mind-studio.png',
   authors: ['onyedikachi-david'],
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [runWorkflowAction],

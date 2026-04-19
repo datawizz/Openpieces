@@ -7,7 +7,7 @@ import {
   ProjectWithLimits,
   ProjectWithLimitsWithPlatform,
   SeekPage,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { queryCollectionOptions } from '@tanstack/query-db-collection';
 import {
   and,

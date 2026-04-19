@@ -2,8 +2,8 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
-import { MarkdownVariant } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { MarkdownVariant } from '@openpieces/shared';
 import { kapsoAuth } from '../common';
 import { parseWebhookPayload } from '../common/webhook';
 

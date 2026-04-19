@@ -1,7 +1,7 @@
 import {
-  ApFlagId,
+  OpFlagId,
   ThirdPartyAuthnProvidersToShowMap,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import React, { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -58,7 +58,7 @@ const AuthSeparator = ({
 }) => {
   const { data: thirdPartyAuthProviders } =
     flagsHooks.useFlag<ThirdPartyAuthnProvidersToShowMap>(
-      ApFlagId.THIRD_PARTY_AUTH_PROVIDERS_TO_SHOW_MAP,
+      OpFlagId.THIRD_PARTY_AUTH_PROVIDERS_TO_SHOW_MAP,
     );
 
   return (thirdPartyAuthProviders?.google || thirdPartyAuthProviders?.saml) &&
@@ -75,9 +75,9 @@ const AuthFormTemplate = React.memo(
     const token = authenticationSession.getToken();
     const redirectAfterLogin = useRedirectAfterLogin();
     const { data: isEmailAuthEnabled } = flagsHooks.useFlag<boolean>(
-      ApFlagId.EMAIL_AUTH_ENABLED,
+      OpFlagId.EMAIL_AUTH_ENABLED,
     );
-    const isCloud = window.location.hostname === 'cloud.activepieces.com';
+    const isCloud = window.location.hostname === '';
     const data = {
       signin: {
         title: t('Welcome Back!'),
@@ -104,7 +104,7 @@ const AuthFormTemplate = React.memo(
     return (
       <>
         {isCloud && (
-          <Link to="https://activepieces.com" target="_blank" rel="noreferrer">
+          <Link to="https://openpieces.com" target="_blank" rel="noreferrer">
             <FullLogo />
           </Link>
         )}

@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import snowflake from 'snowflake-sdk';
 import { snowflakeAuth } from '../auth';
 import {
@@ -9,7 +9,7 @@ import {
   SnowflakeAuthValue,
 } from '../common';
 
-const DEFAULT_APPLICATION_NAME = 'ActivePieces';
+const DEFAULT_APPLICATION_NAME = 'OpenPieces';
 const DEFAULT_QUERY_TIMEOUT = 30000;
 
 export const runQuery = createAction({

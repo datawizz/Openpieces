@@ -1,4 +1,4 @@
-import { FolderDto, PopulatedFlow, Table } from '@activepieces/shared';
+import { FolderDto, PopulatedFlow, Table } from '@openpieces/shared';
 import { t } from 'i18next';
 import {
   ArrowDown,
@@ -21,7 +21,7 @@ import {
 import { useState } from 'react';
 import { toast } from 'sonner';
 
-import { ApAvatar } from '@/components/custom/ap-avatar';
+import { OpAvatar } from '@/components/custom/op-avatar';
 import { ConfirmationDeleteDialog } from '@/components/custom/delete-dialog';
 import { FormattedDate } from '@/components/custom/formatted-date';
 import { LoadingSpinner } from '@/components/custom/spinner';
@@ -358,7 +358,7 @@ const RowItemOwner = ({ item }: { item: TreeItem }) => {
     const flow = item.data as PopulatedFlow;
     if (flow.ownerId) {
       return (
-        <ApAvatar
+        <OpAvatar
           id={flow.ownerId}
           includeAvatar={true}
           includeName={true}

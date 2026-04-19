@@ -1,12 +1,12 @@
-import { Property, OAuth2PropertyValue } from '@activepieces/pieces-framework';
+import { Property, OAuth2PropertyValue } from '@openpieces/pieces-framework';
 import {
 	httpClient,
 	HttpMethod,
 	AuthenticationType,
 	HttpRequest,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { getGraphBaseUrl } from './microsoft-cloud';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import { excelAuth } from '../auth';
 import { getDrivePath } from './helpers';
 

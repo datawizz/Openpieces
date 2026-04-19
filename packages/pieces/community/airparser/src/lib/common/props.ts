@@ -1,6 +1,6 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { Property } from '@activepieces/pieces-framework';
-import { isNil } from '@activepieces/shared';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { Property } from '@openpieces/pieces-framework';
+import { isNil } from '@openpieces/shared';
 import { airparserApiCall } from './index';
 import { airparserAuth } from '../auth';
 

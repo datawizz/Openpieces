@@ -1,5 +1,5 @@
 import { intercomAuth } from '../auth';
-import { createTrigger, Property, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, Property, TriggerStrategy } from '@openpieces/pieces-framework';
 import { intercomClient, TriggerPayload } from '../common';
 
 export const contactUpdatedTrigger = createTrigger({

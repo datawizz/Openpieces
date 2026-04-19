@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { chatGemini } from './lib/actions/chat-gemini.action';
 import { createVideoAction } from './lib/actions/create-video.action';
 import { generateContentFromImageAction } from './lib/actions/generate-content-from-image.action';
@@ -14,9 +14,9 @@ export const googleGemini = createPiece({
   auth: googleGeminiAuth,
   description: 'Use the new Gemini models from Google',
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-gemini.png',
+  logoUrl: '/cdn/pieces/google-gemini.png',
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
-  authors: ["pfernandez98","kishanprmr","MoShizzle","AbdulTheActivePiecer","abuaboud"],
+  authors: ["pfernandez98","kishanprmr","MoShizzle","Abdul","abuaboud"],
   actions: [
     generateContentAction,
     generateContentWithFileSearchAction,

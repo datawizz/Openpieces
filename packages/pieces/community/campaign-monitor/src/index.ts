@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { addSubscriberToListAction } from './lib/actions/add-subscriber-to-list';
 import { updateSubscriberDetailsAction } from './lib/actions/update-subscriber-details';
 import { unsubscribeSubscriberAction } from './lib/actions/unsubscribe-subscriber';
@@ -20,7 +20,7 @@ To use Campaign Monitor, you need to get an API key:
 export const campaignMonitor = createPiece({
     displayName: 'Campaign Monitor',
     description: 'Email marketing platform for delivering exceptional email campaigns.',
-    logoUrl: 'https://cdn.activepieces.com/pieces/campaign-monitor.png',
+    logoUrl: '/cdn/pieces/campaign-monitor.png',
     authors: ['AnkitSharmaOnGithub','kishanprmr'],
     auth: campaignMonitorAuth,
     actions: [

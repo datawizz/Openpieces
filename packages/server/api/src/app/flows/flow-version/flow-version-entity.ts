@@ -1,7 +1,7 @@
-import { Flow, FlowVersion, User } from '@activepieces/shared'
+import { Flow, FlowVersion, User } from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
 import {
-    ApIdSchema,
+    OpIdSchema,
     BaseColumnSchemaPart,
 } from '../../database/database-common'
 
@@ -14,7 +14,7 @@ export const FlowVersionEntity = new EntitySchema<FlowVersionSchema>({
     name: 'flow_version',
     columns: {
         ...BaseColumnSchemaPart,
-        flowId: ApIdSchema,
+        flowId: OpIdSchema,
         displayName: {
             type: String,
         },

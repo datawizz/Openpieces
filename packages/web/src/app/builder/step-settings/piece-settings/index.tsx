@@ -1,11 +1,11 @@
 import {
-  ApFlagId,
+  OpFlagId,
   isNil,
   PieceAction,
   PieceActionSettings,
   PieceTrigger,
   PieceTriggerSettings,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import React from 'react';
 
 import { Skeleton } from '@/components/ui/skeleton';
@@ -54,18 +54,18 @@ const PieceSettings = React.memo((props: PieceSettingsProps) => {
   );
 
   const { data: webhookPrefixUrl } = flagsHooks.useFlag<string>(
-    ApFlagId.WEBHOOK_URL_PREFIX,
+    OpFlagId.WEBHOOK_URL_PREFIX,
   );
 
   const { data: pausedFlowTimeoutDays } = flagsHooks.useFlag<number>(
-    ApFlagId.PAUSED_FLOW_TIMEOUT_DAYS,
+    OpFlagId.PAUSED_FLOW_TIMEOUT_DAYS,
   );
 
   const { data: webhookTimeoutSeconds } = flagsHooks.useFlag<number>(
-    ApFlagId.WEBHOOK_TIMEOUT_SECONDS,
+    OpFlagId.WEBHOOK_TIMEOUT_SECONDS,
   );
 
-  const { data: frontendUrl } = flagsHooks.useFlag<string>(ApFlagId.PUBLIC_URL);
+  const { data: frontendUrl } = flagsHooks.useFlag<string>(OpFlagId.PUBLIC_URL);
   const markdownVariables = {
     webhookUrl: `${webhookPrefixUrl}/${props.flowId}`,
     formUrl: `${frontendUrl}forms/${props.flowId}`,

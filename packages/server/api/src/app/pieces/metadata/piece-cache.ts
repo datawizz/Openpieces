@@ -1,5 +1,5 @@
-import { pieceTranslation } from '@activepieces/pieces-framework'
-import { isNil, LocalesEnum, PieceType } from '@activepieces/shared'
+import { pieceTranslation } from '@openpieces/pieces-framework'
+import { isNil, LocalesEnum, PieceType } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { apVersionUtil } from '../../helper/system/system-props'
 import { PieceMetadataSchema } from './piece-metadata-entity'

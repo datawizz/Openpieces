@@ -1,10 +1,10 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
 import { pollybotAuth } from '../auth';
 import { baseUrl, leadStatusOptions, formatError } from '../common/common';
 
 export const listLeads = createAction({
-  // auth: check https://www.activepieces.com/docs/developers/piece-reference/authentication,
+  // auth: check https://www.openpieces.com/docs/developers/piece-reference/authentication,
   name: 'list_leads',
   displayName: 'List Leads',
   description: 'Retrieves a list of leads with filtering.',

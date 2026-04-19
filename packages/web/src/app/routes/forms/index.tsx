@@ -1,9 +1,9 @@
-import { isNil, USE_DRAFT_QUERY_PARAM_NAME } from '@activepieces/shared';
+import { isNil, USE_DRAFT_QUERY_PARAM_NAME } from '@openpieces/shared';
 import { useParams } from 'react-router-dom';
 import { useSearchParam } from 'react-use';
 
 import { LoadingScreen } from '@/components/custom/loading-screen';
-import { ApForm, formsQueries } from '@/features/forms';
+import { OpForm, formsQueries } from '@/features/forms';
 
 import NotFoundPage from '../404-page';
 
@@ -27,7 +27,7 @@ export const FormPage = () => {
         />
       )}
 
-      {form && !isLoading && <ApForm form={form} useDraft={useDraft} />}
+      {form && !isLoading && <OpForm form={form} useDraft={useDraft} />}
     </>
   );
 };

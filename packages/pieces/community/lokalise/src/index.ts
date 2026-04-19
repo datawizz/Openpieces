@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { lokaliseAuth } from './lib/common/auth';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 import { createComment } from './lib/actions/create-comment';
 import { createProject } from './lib/actions/create-project';
 import { createKey } from './lib/actions/create-key';
@@ -16,13 +16,13 @@ import { retrieveAKey } from './lib/actions/retrieve-a-key';
 import { keyAdded } from './lib/triggers/key-added';
 import { keyUpdated } from './lib/triggers/key-updated';
 import { translationUpdated } from './lib/triggers/translation-updated';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 export const lokalise = createPiece({
   displayName: 'Lokalise',
   auth: lokaliseAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/lokalise.png',
+  logoUrl: '/cdn/pieces/lokalise.png',
   authors: ['sanket-a11y'],
   categories: [PieceCategory.DEVELOPER_TOOLS],
   description: 'Lokalise is a collaborative translation platform.',

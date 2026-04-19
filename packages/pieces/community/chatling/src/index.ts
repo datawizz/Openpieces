@@ -1,9 +1,9 @@
 import {
   createCustomApiCallAction,
   HttpMethod,
-} from '@activepieces/pieces-common';
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { makeRequest } from './lib/common';
 import { sendMessage } from './lib/actions/send-message';
 import { createChatbot } from './lib/actions/create-chatbot';
@@ -26,7 +26,7 @@ export const chatling = createPiece({
   description: 'Build AI chatbots trained on your data.',
   auth: chatlingAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/chatling.png',
+  logoUrl: '/cdn/pieces/chatling.png',
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['onyedikachi-david'],
   actions: [

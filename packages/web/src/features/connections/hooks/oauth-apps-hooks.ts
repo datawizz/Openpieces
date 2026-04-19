@@ -1,5 +1,5 @@
 // TODO: Custom OAuth2 app config (allows self-hosted OAuth credentials per piece)
-import { ApEdition, ApFlagId, AppConnectionType } from '@activepieces/shared';
+import { OpEdition, OpFlagId, AppConnectionType } from '@openpieces/shared';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { toast } from 'sonner';
@@ -67,13 +67,13 @@ export const oauthAppsQueries = {
   },
   usePiecesOAuth2AppsMap() {
     const { platform } = platformHooks.useCurrentPlatform();
-    const { data: edition } = flagsHooks.useFlag<ApEdition>(ApFlagId.EDITION);
+    const { data: edition } = flagsHooks.useFlag<OpEdition>(OpFlagId.EDITION);
 
     return useQuery<PiecesOAuth2AppsMap, Error>({
       queryKey: ['oauth-apps'],
       queryFn: async () => {
         const apps =
-          edition === ApEdition.COMMUNITY
+          edition === OpEdition.COMMUNITY
             ? {
                 data: [],
               }

@@ -2,7 +2,7 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { cognitoFormsAuth } from '../auth';
 
 export const newEntryTrigger = createTrigger({

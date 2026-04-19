@@ -2,7 +2,7 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { aidbaseAuth } from '../common/auth';
 import { emailInboxDropdown } from '../common/props';
 
@@ -58,7 +58,7 @@ export const emailStatusChanged = createTrigger({
     return;
   },
 
-  // onDisable is not needed because the webhook is managed outside of Activepieces.
+  // onDisable is not needed because the webhook is managed outside of OpenPieces.
   async onDisable(context) {
     return;
   },

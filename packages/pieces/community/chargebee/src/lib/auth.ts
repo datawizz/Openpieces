@@ -1,5 +1,5 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
 
 import { chargebeeRequest } from './common/client';
 

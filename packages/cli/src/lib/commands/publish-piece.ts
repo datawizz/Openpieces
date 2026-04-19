@@ -45,7 +45,7 @@ export const publishPieceCommand = new Command('publish')
                 type: 'input',
                 name: 'apiUrl',
                 message: 'Enter the API URL',
-                placeholder: 'https://cloud.activepieces.com/api',
+                placeholder: 'https://cloud.openpieces.com/api',
             },
             {
                 type: 'list',
@@ -65,7 +65,7 @@ export const publishPieceCommand = new Command('publish')
             }]);
             answers.apiKey = apiKeyAnswers.apiKey;
         }
-        const apiKey = answers.apiKeySource === 'Env Variable (AP_API_KEY)' ? process.env.AP_API_KEY : answers.apiKey;
+        const apiKey = answers.apiKeySource === 'Env Variable (AP_API_KEY)' ? process.env.OP_API_KEY : answers.apiKey;
         assertNullOrUndefinedOrEmpty(answers.name, 'Piece name is required');
         assertNullOrUndefinedOrEmpty(answers.apiUrl, 'API URL is required');
         assertNullOrUndefinedOrEmpty(apiKey, 'API Key is required');

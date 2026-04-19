@@ -1,4 +1,4 @@
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { whatsscaleClient } from './client';
 
 const POLL_INTERVAL_MS = 3000;

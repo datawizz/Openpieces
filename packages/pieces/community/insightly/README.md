@@ -2,4 +2,4 @@
 
 ## Building
 
-Run `turbo run build --filter=@activepieces/piece-insightly` to build the library.
+Run `turbo run build --filter=@openpieces/piece-insightly` to build the library.

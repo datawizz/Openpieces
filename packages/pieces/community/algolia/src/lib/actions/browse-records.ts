@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 
 import { algoliaAuth } from '../common/auth';
 import { browseAlgoliaRecords } from '../common/client';

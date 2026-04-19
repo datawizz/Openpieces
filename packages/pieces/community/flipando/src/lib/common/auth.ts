@@ -1,4 +1,4 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
+import { PieceAuth } from '@openpieces/pieces-framework';
 
 export const flipandoAuth = PieceAuth.SecretText({
   displayName: 'API Key',

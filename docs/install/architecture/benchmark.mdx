@@ -24,7 +24,7 @@ The benchmark tests end-to-end webhook flow execution: an HTTP request hits a **
 - **App container**: 2 CPU / 4 GB memory
 - **Worker container**: 0.5 CPU / 1 GB memory
 - **Execution mode**: `SANDBOX_CODE_ONLY`
-- **Rate limiter**: Disabled (`AP_PROJECT_RATE_LIMITER_ENABLED=false`)
+- **Rate limiter**: Disabled (`OP_PROJECT_RATE_LIMITER_ENABLED=false`)
 - **Total requests**: 500 per configuration
 
 ## How to Reproduce
@@ -46,5 +46,5 @@ gh workflow run benchmark.yml
 After the workflow completes, check the **summary** job for a combined comparison table.
 
 <Tip>
-  These benchmarks run in `SANDBOX_CODE_ONLY` mode. This does **not** represent the performance of Activepieces Cloud, which uses a different sandboxing mechanism to support multi-tenancy. For more information, see [Sandboxing](/install/architecture/workers#sandboxing).
+  These benchmarks run in `SANDBOX_CODE_ONLY` mode. This does **not** represent the performance of OpenPieces Cloud, which uses a different sandboxing mechanism to support multi-tenancy. For more information, see [Sandboxing](/install/architecture/workers#sandboxing).
 </Tip>

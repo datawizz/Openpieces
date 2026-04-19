@@ -1,6 +1,6 @@
-import { createAction } from '@activepieces/pieces-framework';
+import { createAction } from '@openpieces/pieces-framework';
 import { foreplayCoApiCall } from '../common';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { findAds as findAdsProperties } from '../properties';
 import { findAdsSchema } from '../schemas';
 import { foreplayCoAuth } from '../..';

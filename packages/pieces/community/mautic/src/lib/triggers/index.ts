@@ -1,6 +1,6 @@
-import { HttpMethod, HttpRequest, httpClient } from '@activepieces/pieces-common';
+import { HttpMethod, HttpRequest, httpClient } from '@openpieces/pieces-common';
 import { mauticAuth } from '../auth';
-import { Property, TriggerStrategy, createTrigger } from "@activepieces/pieces-framework";
+import { Property, TriggerStrategy, createTrigger } from "@openpieces/pieces-framework";
 
 const contactTestData = {
   "contact": {

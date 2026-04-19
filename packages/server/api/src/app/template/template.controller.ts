@@ -1,8 +1,8 @@
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     ALL_PRINCIPAL_TYPES,
-    ApEdition,
-    ApFlagId,
+    OpEdition,
+    OpFlagId,
     CreateTemplateRequestBody,
     ErrorCode,
     isNil,
@@ -13,7 +13,7 @@ import {
     Template,
     TemplateType,
     UpdateTemplateRequestBody,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { StatusCodes } from 'http-status-codes'
@@ -34,10 +34,10 @@ export const templateController: FastifyPluginAsyncZod = async (app) => {
         if (!isNil(template)) {
             return template
         }
-        if (edition !== ApEdition.CLOUD) {
+        if (edition !== OpEdition.CLOUD) {
             return communityTemplates.getOrThrow(request.params.id)
         }
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.ENTITY_NOT_FOUND,
             params: {
                 entityType: 'template',
@@ -48,8 +48,8 @@ export const templateController: FastifyPluginAsyncZod = async (app) => {
     })
 
     app.get('/categories', GetCategoriesParams, async (request) => {
-        if (edition === ApEdition.CLOUD) {
-            return flagService(request.log).getOne(ApFlagId.TEMPLATES_CATEGORIES)
+        if (edition === OpEdition.CLOUD) {
+            return flagService(request.log).getOne(OpFlagId.TEMPLATES_CATEGORIES)
         }
         return communityTemplates.getCategories()
     })
@@ -83,7 +83,7 @@ export const templateController: FastifyPluginAsyncZod = async (app) => {
             case TemplateType.SHARED:
                 break
             case TemplateType.OFFICIAL: {
-                throw new ActivepiecesError({
+                throw new OpenPiecesError({
                     code: ErrorCode.VALIDATION,
                     params: {
                         message: 'Official templates are not supported to being created',
@@ -106,7 +106,7 @@ export const templateController: FastifyPluginAsyncZod = async (app) => {
         switch (template.type) {
             case TemplateType.OFFICIAL:
             case TemplateType.SHARED:
-                throw new ActivepiecesError({
+                throw new OpenPiecesError({
                     code: ErrorCode.AUTHORIZATION,
                     params: { message: 'Cannot update official or shared templates' },
                 })
@@ -129,7 +129,7 @@ export const templateController: FastifyPluginAsyncZod = async (app) => {
         switch (template.type) {
             case TemplateType.OFFICIAL:
             case TemplateType.SHARED:
-                throw new ActivepiecesError({
+                throw new OpenPiecesError({
                     code: ErrorCode.AUTHORIZATION,
                     params: { message: 'Cannot delete official or shared templates' },
                 })
@@ -232,7 +232,7 @@ function assertTemplateBelongsToPlatform({ templatePlatformId, principalPlatform
     principalPlatformId: string
 }): void {
     if (templatePlatformId !== principalPlatformId) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.AUTHORIZATION,
             params: { message: 'Template does not belong to your platform' },
         })
@@ -246,7 +246,7 @@ async function loadOfficialTemplatesOrReturnEmpty(
     if (!isNil(query.type) && query.type !== TemplateType.OFFICIAL) {
         return []
     }
-    if (edition === ApEdition.CLOUD) {
+    if (edition === OpEdition.CLOUD) {
         const officialTemplatesFromCloud = await templateService(log).list({
             platformId: null,
             type: TemplateType.OFFICIAL,

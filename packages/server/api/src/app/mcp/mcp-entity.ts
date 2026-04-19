@@ -1,6 +1,6 @@
-import { McpServer, Project } from '@activepieces/shared'
+import { McpServer, Project } from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
-import { ApIdSchema, BaseColumnSchemaPart } from '../database/database-common'
+import { OpIdSchema, BaseColumnSchemaPart } from '../database/database-common'
 
 type McpServerWithSchema = McpServer & {  
     project: Project
@@ -10,7 +10,7 @@ export const McpServerEntity = new EntitySchema<McpServerWithSchema>({
     name: 'mcp_server',
     columns: {
         ...BaseColumnSchemaPart,
-        projectId: ApIdSchema,
+        projectId: OpIdSchema,
         status: {
             type: String,
             nullable: false,

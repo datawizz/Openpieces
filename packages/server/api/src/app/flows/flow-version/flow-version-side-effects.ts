@@ -6,7 +6,7 @@ import {
     FlowVersion,
     isNil,
     ProjectId,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { exceptionHandler } from '../../helper/exception-handler'
 import { triggerSourceService } from '../../trigger/trigger-source/trigger-source-service'

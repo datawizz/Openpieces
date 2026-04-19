@@ -1,9 +1,9 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import {
   createCustomApiCallAction,
   httpClient,
   HttpMethod,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 
 const markdown = `
 MySendingBox API keyis available under the developer portal.
@@ -42,7 +42,7 @@ export const mysendingbox = createPiece({
   displayName: 'Mysendingbox',
   auth: mySendingBoxPieceAuth,
   minimumSupportedRelease: '0.78.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/mysendingbox.png',
+  logoUrl: '/cdn/pieces/mysendingbox.png',
   authors: ['Blightwidow'],
   actions: [
     createCustomApiCallAction({

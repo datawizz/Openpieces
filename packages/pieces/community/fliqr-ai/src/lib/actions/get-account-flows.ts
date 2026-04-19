@@ -1,10 +1,10 @@
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
-import { createAction } from '@activepieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
+import { createAction } from '@openpieces/pieces-framework';
 import { fliqrConfig } from '../common/models';
 import { fliqrAuth } from '../auth';
 
 export const getFliqrAccountFlows = createAction({
-  // auth: check https://www.activepieces.com/docs/developers/piece-reference/authentication,
+  // auth: check https://www.openpieces.com/docs/developers/piece-reference/authentication,
   name: 'get_fliqr_account_flows',
   auth: fliqrAuth,
   displayName: 'Get Account Flows',

@@ -1,4 +1,4 @@
-import { Property, createAction } from '@activepieces/pieces-framework';
+import { Property, createAction } from '@openpieces/pieces-framework';
 import { vboutAuth } from '../auth';
 import { makeClient, vboutCommon } from '../common';
 

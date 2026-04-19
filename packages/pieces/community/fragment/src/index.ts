@@ -1,4 +1,4 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { fragmentAuth } from './lib/common';
 import { createTask } from './lib/actions/create-task';
 import { updateTask } from './lib/actions/update-task';
@@ -13,7 +13,7 @@ export const fragment = createPiece({
   displayName: 'Fragment',
   auth: fragmentAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/fragment.png',
+  logoUrl: '/cdn/pieces/fragment.png',
   authors: ["meenulekha-premakumar"],
   actions: [
     createTask,

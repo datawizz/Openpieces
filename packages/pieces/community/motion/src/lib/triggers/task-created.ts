@@ -3,7 +3,7 @@ import {
   createTrigger,
   PiecePropValueSchema,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { motionAuth } from '../auth';
 import {
   DedupeStrategy,
@@ -12,7 +12,7 @@ import {
   Polling,
   pollingHelper,
   QueryParams,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { BASE_URL, workspaceId } from '../common/props';
 import dayjs from 'dayjs';
 

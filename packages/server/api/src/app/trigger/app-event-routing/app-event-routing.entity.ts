@@ -1,6 +1,6 @@
-import { FlowId, ProjectId } from '@activepieces/shared'
+import { FlowId, ProjectId } from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
-import { ApIdSchema, BaseColumnSchemaPart } from '../../database/database-common'
+import { OpIdSchema, BaseColumnSchemaPart } from '../../database/database-common'
 
 export type AppEventRoutingId = string
 
@@ -22,8 +22,8 @@ export const AppEventRoutingEntity = new EntitySchema<AppEventRouting>({
         appName: {
             type: String,
         },
-        projectId: ApIdSchema,
-        flowId: ApIdSchema,
+        projectId: OpIdSchema,
+        flowId: OpIdSchema,
         identifierValue: {
             type: String,
         },

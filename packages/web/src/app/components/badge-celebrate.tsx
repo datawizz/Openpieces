@@ -1,9 +1,9 @@
 import {
   BadgeAwarded,
   BADGES,
-  ApFlagId,
+  OpFlagId,
   WebsocketClientEvent,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import confetti from 'canvas-confetti';
 import { Trophy } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -20,7 +20,7 @@ export const BadgeCelebrate = () => {
   const { refetch } = userHooks.useCurrentUser();
   const cleanupRef = useRef<() => void>(undefined);
   const { data: showBadges } = flagsHooks.useFlag<boolean>(
-    ApFlagId.SHOW_BADGES,
+    OpFlagId.SHOW_BADGES,
   );
   const isCelebrating = useRef(false);
   const celebrationTimeout = useRef<number | null>(null);

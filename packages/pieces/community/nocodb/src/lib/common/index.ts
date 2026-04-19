@@ -3,7 +3,7 @@ import {
   DynamicPropsValue,
   AppConnectionValueForAuthProperty,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { NocoDBClient } from './client';
 import {
   ColumnResponse,

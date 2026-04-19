@@ -1,12 +1,12 @@
 
-    import { createPiece } from "@activepieces/pieces-framework";
+    import { createPiece } from "@openpieces/pieces-framework";
     import { extractaAiAuth } from "./lib/common";
     import { extractFileData } from "./lib/actions/extract-file-data";
     import { uploadFile } from "./lib/actions/upload-file";
     import { getExtractionResults } from "./lib/actions/get-extraction-results";
     import { newDocumentProcessed } from "./lib/triggers/new-document-processed";
     import { extractionFailed } from "./lib/triggers/extraction-failed";
-    import { PieceCategory } from "@activepieces/shared";
+    import { PieceCategory } from "@openpieces/shared";
 
 
     export const extractaAi = createPiece({
@@ -15,7 +15,7 @@
       auth: extractaAiAuth,
       minimumSupportedRelease: '0.36.1',
       categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
-      logoUrl: "https://cdn.activepieces.com/pieces/extracta-ai.png",
+      logoUrl: "/cdn/pieces/extracta-ai.png",
       authors: ['fortunamide', 'onyedikachi-david'],
       actions: [extractFileData, uploadFile, getExtractionResults],
       triggers: [newDocumentProcessed, extractionFailed],

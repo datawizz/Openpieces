@@ -1,9 +1,9 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { oncehubAuth } from './lib/common/auth';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 import { findContact } from './lib/actions/find-contact';
 import { createContact } from './lib/actions/create-contact';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { bookingCanceled } from './lib/triggers/booking-canceled';
 import { bookingCanceledThenRescheduled } from './lib/triggers/booking-canceled-then-rescheduled';
 import { bookingCompleted } from './lib/triggers/booking-completed';
@@ -18,7 +18,7 @@ export const oncehub = createPiece({
   displayName: 'Oncehub',
   auth: oncehubAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/oncehub.png',
+  logoUrl: '/cdn/pieces/oncehub.png',
   categories: [PieceCategory.SALES_AND_CRM],
   description:
     'Build meaningful on-brand scheduling experiences with OnceHubs online appointment booking software',

@@ -2,7 +2,7 @@ import {
   PieceAuthProperty,
   PiecePropertyMap,
   piecePropertiesUtils,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   FlowAction,
   FlowActionType,
@@ -25,7 +25,7 @@ import {
   FlowOperationType,
   isManualPieceTrigger,
   AUTHENTICATION_PROPERTY_NAME,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useRef } from 'react';
 
 import {
@@ -344,12 +344,12 @@ export const PIECE_SELECTOR_ELEMENTS_HEIGHTS = {
 };
 
 const isMcpToolTrigger = (pieceName: string, triggerName: string) => {
-  return pieceName === '@activepieces/piece-mcp' && triggerName === 'mcp_tool';
+  return pieceName === '@openpieces/piece-mcp' && triggerName === 'mcp_tool';
 };
 
 const isChatTrigger = (pieceName: string, triggerName: string) => {
   return (
-    pieceName === '@activepieces/piece-forms' &&
+    pieceName === '@openpieces/piece-forms' &&
     triggerName === 'chat_submission'
   );
 };

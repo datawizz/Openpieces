@@ -1,6 +1,6 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { kudosityAuth } from '../common/auth';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 export const smsReceived = createTrigger({
   auth: kudosityAuth,
   name: 'smsReceived',
@@ -43,7 +43,7 @@ export const smsReceived = createTrigger({
         'Content-Type': 'application/json',
       },
       body: {
-        name: 'ActivePieces SMS Inbound Webhook',
+        name: 'OpenPieces SMS Inbound Webhook',
         filter: {
           event_type: ['SMS_INBOUND'],
         },

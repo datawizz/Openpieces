@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { ApEnvironment, ExecutionMode } from '@activepieces/shared'
+import { OpEnvironment, ExecutionMode } from '@openpieces/shared'
 
 const mockGetSettings = vi.fn()
 
@@ -71,7 +71,7 @@ describe('sandbox-manager canReuseSandbox', () => {
     it('SANDBOX_PROCESS mode → sandbox NOT reusable (release invalidates)', async () => {
         mockGetSettings.mockReturnValue(buildSettings({
             executionMode: ExecutionMode.SANDBOX_PROCESS,
-            environment: ApEnvironment.PRODUCTION,
+            environment: OpEnvironment.PRODUCTION,
         }))
 
         const manager = createSandboxManager(1)
@@ -92,7 +92,7 @@ describe('sandbox-manager canReuseSandbox', () => {
     it('SANDBOX_CODE_AND_PROCESS mode → sandbox NOT reusable (release invalidates)', async () => {
         mockGetSettings.mockReturnValue(buildSettings({
             executionMode: ExecutionMode.SANDBOX_CODE_AND_PROCESS,
-            environment: ApEnvironment.PRODUCTION,
+            environment: OpEnvironment.PRODUCTION,
         }))
 
         const manager = createSandboxManager(1)
@@ -108,7 +108,7 @@ describe('sandbox-manager canReuseSandbox', () => {
     it('SANDBOX_CODE_ONLY mode → sandbox reusable (release does NOT invalidate)', async () => {
         mockGetSettings.mockReturnValue(buildSettings({
             executionMode: ExecutionMode.SANDBOX_CODE_ONLY,
-            environment: ApEnvironment.PRODUCTION,
+            environment: OpEnvironment.PRODUCTION,
         }))
 
         const manager = createSandboxManager(1)
@@ -125,7 +125,7 @@ describe('sandbox-manager canReuseSandbox', () => {
     it('UNSANDBOXED mode → sandbox reusable (release does NOT invalidate)', async () => {
         mockGetSettings.mockReturnValue(buildSettings({
             executionMode: ExecutionMode.UNSANDBOXED,
-            environment: ApEnvironment.PRODUCTION,
+            environment: OpEnvironment.PRODUCTION,
         }))
 
         const manager = createSandboxManager(1)
@@ -141,7 +141,7 @@ describe('sandbox-manager canReuseSandbox', () => {
     it('DEVELOPMENT environment → sandbox reusable regardless of execution mode', async () => {
         mockGetSettings.mockReturnValue(buildSettings({
             executionMode: ExecutionMode.SANDBOX_PROCESS,
-            environment: ApEnvironment.DEVELOPMENT,
+            environment: OpEnvironment.DEVELOPMENT,
         }))
 
         const manager = createSandboxManager(1)

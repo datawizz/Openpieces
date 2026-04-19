@@ -1,7 +1,7 @@
 
-import { createPiece } from "@activepieces/pieces-framework";
-import { createCustomApiCallAction } from "@activepieces/pieces-common";
-import { PieceCategory } from "@activepieces/shared";
+import { createPiece } from "@openpieces/pieces-framework";
+import { createCustomApiCallAction } from "@openpieces/pieces-common";
+import { PieceCategory } from "@openpieces/shared";
 import { manusAuth } from "./lib/common/auth";
 import { createTask } from "./lib/actions/create-task";
 import { getTask } from "./lib/actions/get-task";
@@ -15,7 +15,7 @@ export const manus = createPiece({
   description: "AI-powered automation and task execution platform",
   auth: manusAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/manus.png",
+  logoUrl: "/cdn/pieces/manus.png",
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["onyedikachi-david"],
   actions: [

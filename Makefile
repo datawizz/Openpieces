@@ -2,7 +2,7 @@ COMPOSE          := docker compose -f docker/docker-compose.yml
 COMPOSE_DEV      := docker compose -f docker/docker-compose.dev.yml
 COMPOSE_TEST     := docker compose -f docker/docker-compose.test.yml
 COMPOSE_BENCH    := docker compose -f docker/docker-compose.benchmark.yml
-IMAGE            := activepieces:local
+IMAGE            := openpieces:local
 PNPM             := pnpm
 
 .DEFAULT_GOAL := help
@@ -113,7 +113,7 @@ check-migrations: ## Verify migration integrity
 
 .PHONY: bench
 bench: ## Build image and run benchmark stack
-	docker build -t activepieces-benchmark:local -f docker/Dockerfile .
+	docker build -t openpieces-benchmark:local -f docker/Dockerfile .
 	$(COMPOSE_BENCH) up -d
 
 .PHONY: bench-run

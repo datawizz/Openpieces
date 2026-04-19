@@ -2,10 +2,10 @@ import {
   createAction,
   Property,
   StoreScope,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   propsValidation,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { grokAuth } from '../common/auth';
 import { 
   createModelProperty, 

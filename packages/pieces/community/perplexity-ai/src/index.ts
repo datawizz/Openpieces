@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { createChatCompletionAction } from './lib/actions/create-chat-completion.action';
 import { perplexityAiAuth } from './lib/auth';
 
@@ -7,10 +7,10 @@ export const perplexityAi = createPiece({
   displayName: 'Perplexity AI',
   auth: perplexityAiAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/perplexity-ai.png',
+  logoUrl: '/cdn/pieces/perplexity-ai.png',
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   description: 'AI powered search engine',
-  authors: ['kishanprmr','AbdulTheActivePiecer'],
+  authors: ['kishanprmr','Abdul'],
   actions: [createChatCompletionAction],
   triggers: [],
 });

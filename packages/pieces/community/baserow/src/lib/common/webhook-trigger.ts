@@ -20,7 +20,7 @@ export function createWebhookTriggerHooks(
         context.propsValue.table_id,
         context.webhookUrl,
         [eventType],
-        `Activepieces – ${storeKey}`
+        `OpenPieces – ${storeKey}`
       );
       await context.store.put(storeKey, { webhookId: webhook.id });
     },

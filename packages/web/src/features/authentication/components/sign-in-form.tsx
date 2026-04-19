@@ -1,10 +1,10 @@
 import {
-  ApFlagId,
+  OpFlagId,
   AuthenticationResponse,
   ErrorCode,
   isNil,
   SignInRequest,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { t } from 'i18next';
@@ -40,7 +40,7 @@ const SignInForm: React.FC = () => {
     mode: 'onChange',
   });
 
-  const { data: userCreated } = flagsHooks.useFlag(ApFlagId.USER_CREATED);
+  const { data: userCreated } = flagsHooks.useFlag(OpFlagId.USER_CREATED);
   const redirectAfterLogin = useRedirectAfterLogin();
 
   const { mutate, isPending } = useMutation<

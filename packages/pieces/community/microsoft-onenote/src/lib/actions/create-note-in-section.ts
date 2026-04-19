@@ -1,4 +1,4 @@
-import { Property, createAction, OAuth2PropertyValue } from '@activepieces/pieces-framework';
+import { Property, createAction, OAuth2PropertyValue } from '@openpieces/pieces-framework';
 import { getGraphBaseUrl } from '../common/microsoft-cloud';
 import { getNotebooksDropdown, getSectionsByNotebookDropdown } from '../common';
 import { oneNoteAuth } from '../auth';
@@ -84,7 +84,7 @@ export const createNoteInSection = createAction({
 </head>
 <body>
 	<h1>${title}</h1>
-	${content || '<p>New note created via Activepieces</p>'}
+	${content || '<p>New note created via OpenPieces</p>'}
 </body>
 </html>`;
 

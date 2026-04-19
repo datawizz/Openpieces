@@ -3,7 +3,7 @@ import {
     DefaultProjectRole,
     PlatformRole,
     PrincipalType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyInstance } from 'fastify'
 import { StatusCodes } from 'http-status-codes'
 import { generateMockToken } from '../../../helpers/auth'
@@ -83,7 +83,7 @@ describe('Tags API', () => {
             const tagName = tagResponse?.json().name
 
             const response = await ctx.post('/v1/tags/pieces', {
-                piecesName: ['@activepieces/piece-test'],
+                piecesName: ['@openpieces/piece-test'],
                 tags: [tagName],
             })
 
@@ -111,7 +111,7 @@ describe('Tags API', () => {
                 url: '/api/v1/tags/pieces',
                 headers: { authorization: `Bearer ${memberToken}` },
                 body: {
-                    piecesName: ['@activepieces/piece-test'],
+                    piecesName: ['@openpieces/piece-test'],
                     tags: ['some-tag'],
                 },
             })

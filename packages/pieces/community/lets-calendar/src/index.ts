@@ -1,15 +1,15 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { letsCalendarAuth } from './lib/common/auth';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 import { addContactToCampaign } from './lib/actions/add-contact-to-campaign';
 import { newCampaign } from './lib/triggers/new-campaign';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 export const letsCalendar = createPiece({
   displayName: `Let's Calendar`,
   auth: letsCalendarAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/lets-calendar.png',
+  logoUrl: '/cdn/pieces/lets-calendar.png',
   description: `Let's Calendar is a powerful calendar management tool that helps you organize your schedule, set reminders, and share events with ease.`,
   categories: [PieceCategory.COMMUNICATION],
   authors: ['sanket-a11y'],

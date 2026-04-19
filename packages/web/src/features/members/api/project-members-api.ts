@@ -1,4 +1,4 @@
-import { SeekPage, UserStatus } from '@activepieces/shared';
+import { SeekPage, UserStatus } from '@openpieces/shared';
 
 import { api } from '@/lib/api';
 

@@ -1,5 +1,5 @@
 import { access, mkdir, unlink } from 'node:fs/promises'
-import { tryCatch } from '@activepieces/shared'
+import { tryCatch } from '@openpieces/shared'
 
 export const INFINITE_LOCK_TIMEOUT = 60 * 60 * 1000
 

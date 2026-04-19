@@ -2,12 +2,12 @@ import {
 	AppConnectionValueForAuthProperty,
 	PieceAuth,
 	Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { sendJiraRequest } from './lib/common';
-import { HttpError, HttpMethod } from '@activepieces/pieces-common';
+import { HttpError, HttpMethod } from '@openpieces/pieces-common';
 import { z } from 'zod';
-import { propsValidation } from '@activepieces/pieces-common';
-import { AppConnectionType } from '@activepieces/shared';
+import { propsValidation } from '@openpieces/pieces-common';
+import { AppConnectionType } from '@openpieces/shared';
 
 export const jiraDataCenterAuth = PieceAuth.CustomAuth({
 	description: `

@@ -5,9 +5,9 @@ import {
     HttpRequest,
     HttpResponse,
     HttpMessageBody, 
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { zendeskSellAuth } from './auth';
-import { AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
+import { AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
 
 
 export const ZENDESK_SELL_API_URL = 'https://api.getbase.com';

@@ -1,7 +1,7 @@
 import { typeformCommon, formsDropdown } from '../common';
 import { nanoid } from 'nanoid';
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
-import { getAccessTokenOrThrow } from '@activepieces/pieces-common';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
+import { getAccessTokenOrThrow } from '@openpieces/pieces-common';
 import { typeformAuth } from '../..';
 
 export const typeformNewSubmission = createTrigger({
@@ -57,7 +57,7 @@ export const typeformNewSubmission = createTrigger({
     thankyou_screen_ref: '01GQZMFYADET9MXFKPGFQG08T9',
   },
   async onEnable(context) {
-    const randomTag = `ap_new_submission_${nanoid()}`;
+    const randomTag = `op_new_submission_${nanoid()}`;
     await typeformCommon.subscribeWebhook(
       context.propsValue['form_id']!,
       randomTag,

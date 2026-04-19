@@ -2,7 +2,7 @@
  * Migration script: Hoist all piece external dependencies to workspace root.
  *
  * 1. Scans all piece package.json files
- * 2. Collects non-@activepieces dependencies (+ devDependencies)
+ * 2. Collects non-@openpieces dependencies (+ devDependencies)
  * 3. Merges them into root package.json
  * 4. Rewrites each piece package.json to minimal form (workspace:* refs only)
  *
@@ -19,7 +19,7 @@ const PIECES_DIRS = [
     join(ROOT, 'packages', 'pieces', 'community'),
 ]
 
-const INTERNAL_PREFIX = '@activepieces/'
+const INTERNAL_PREFIX = '@openpieces/'
 
 interface PiecePackageJson {
     name: string

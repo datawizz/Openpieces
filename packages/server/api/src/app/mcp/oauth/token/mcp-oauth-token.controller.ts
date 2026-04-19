@@ -1,4 +1,4 @@
-import { isNil, McpOAuthClient } from '@activepieces/shared'
+import { isNil, McpOAuthClient } from '@openpieces/shared'
 import { FastifyReply } from 'fastify'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { z } from 'zod'

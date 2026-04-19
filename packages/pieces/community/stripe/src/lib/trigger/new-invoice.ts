@@ -2,12 +2,12 @@ import {
   createTrigger,
   TriggerStrategy,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { stripeCommon } from '../common';
 import { StripeWebhookInformation } from '../common/types';
 import { stripeAuth } from '../..';
-import { isEmpty } from '@activepieces/shared';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { isEmpty } from '@openpieces/shared';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 
 type StripeWebhookPayload = {
   data: {

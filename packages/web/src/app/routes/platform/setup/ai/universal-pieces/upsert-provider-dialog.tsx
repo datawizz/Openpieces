@@ -16,7 +16,7 @@ import {
   OpenAIProviderAuthConfig,
   OpenAIProviderConfig,
   UpdateAIProviderRequest,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
@@ -53,7 +53,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { SUPPORTED_AI_PROVIDERS } from '@/features/agents';
 import { aiProviderApi } from '@/features/platform-admin';
 
-import { ApMarkdown } from '../../../../../../components/custom/markdown';
+import { OpMarkdown } from '../../../../../../components/custom/markdown';
 
 import { UpsertProviderConfigForm } from './upsert-provider-config-form';
 
@@ -235,9 +235,9 @@ export const UpsertAIProviderDialogContent = ({
 
                 {currentProviderDef.markdown && (
                   <div className="text-sm text-muted-foreground">
-                    <ApMarkdown
+                    <OpMarkdown
                       markdown={currentProviderDef.markdown}
-                    ></ApMarkdown>
+                    ></OpMarkdown>
                   </div>
                 )}
 

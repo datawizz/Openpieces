@@ -1,10 +1,10 @@
-import { ApFlagId } from '@activepieces/shared';
+import { OpFlagId } from '@openpieces/shared';
 
 import { flagsHooks } from '@/hooks/flags-hooks';
 
 type FlagGuardProps = {
   children: React.ReactNode;
-  flag: ApFlagId;
+  flag: OpFlagId;
 };
 const FlagGuard = ({ children, flag }: FlagGuardProps) => {
   const { data: flagValue } = flagsHooks.useFlag<boolean>(flag);

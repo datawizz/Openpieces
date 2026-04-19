@@ -1,7 +1,7 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { getGraphBaseUrl } from './lib/common/microsoft-cloud';
-import { createPiece, OAuth2PropertyValue } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, OAuth2PropertyValue } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { addLabelToEmailAction } from './lib/actions/add-label-to-email';
 import { createDraftEmailAction } from './lib/actions/create-draft-email';
 import { downloadAttachmentAction } from './lib/actions/download-email-attachment';
@@ -22,7 +22,7 @@ export const microsoftOutlook = createPiece({
 	displayName: 'Microsoft Outlook',
 	auth: microsoftOutlookAuth,
 	minimumSupportedRelease: '0.82.0',
-	logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-outlook.jpg',
+	logoUrl: '/cdn/pieces/microsoft-outlook.jpg',
 	categories: [PieceCategory.PRODUCTIVITY],
 	authors: ['lucaslimasouza', 'kishanprmr','sanket-a11y'],
 	actions: [

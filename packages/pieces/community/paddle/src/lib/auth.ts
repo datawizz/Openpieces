@@ -1,8 +1,8 @@
 import {
   AppConnectionValueForAuthProperty,
   PieceAuth,
-} from '@activepieces/pieces-framework';
-import { tryCatch } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { tryCatch } from '@openpieces/shared';
 
 import { paddleClient } from './common/client';
 

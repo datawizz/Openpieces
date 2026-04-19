@@ -2,25 +2,25 @@ import {
   AuthenticationResponse,
   isNil,
   UserPrincipal,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import dayjs from 'dayjs';
 import { jwtDecode } from 'jwt-decode';
 
 import { authenticationApi } from '@/api/authentication-api';
 
-import { ApStorage } from './ap-browser-storage';
+import { OpStorage } from './op-browser-storage';
 const tokenKey = 'token';
 const projectIdKey = 'projectId';
 export const authenticationSession = {
   setProjectId(projectId: string) {
-    ApStorage.getInstance().setItem(projectIdKey, projectId);
+    OpStorage.getInstance().setItem(projectIdKey, projectId);
   },
   saveResponse(response: AuthenticationResponse, isEmbedding: boolean) {
     if (isEmbedding) {
-      ApStorage.setInstanceToSessionStorage();
+      OpStorage.setInstanceToSessionStorage();
     }
-    ApStorage.getInstance().setItem(tokenKey, response.token);
-    ApStorage.getInstance().setItem(projectIdKey, response.projectId);
+    OpStorage.getInstance().setItem(tokenKey, response.token);
+    OpStorage.getInstance().setItem(projectIdKey, response.projectId);
     window.dispatchEvent(new Event('storage'));
   },
   isJwtExpired(token: string): boolean {
@@ -38,7 +38,7 @@ export const authenticationSession = {
     }
   },
   getToken(): string | null {
-    return ApStorage.getInstance().getItem(tokenKey) ?? null;
+    return OpStorage.getInstance().getItem(tokenKey) ?? null;
   },
 
   getProjectId(): string | null {
@@ -46,7 +46,7 @@ export const authenticationSession = {
     if (isNil(token)) {
       return null;
     }
-    const projectId = ApStorage.getInstance().getItem(projectIdKey);
+    const projectId = OpStorage.getInstance().getItem(projectIdKey);
     if (!isNil(projectId)) {
       return projectId;
     }
@@ -87,15 +87,15 @@ export const authenticationSession = {
     const result = await authenticationApi.switchPlatform({
       platformId,
     });
-    ApStorage.getInstance().setItem(tokenKey, result.token);
-    ApStorage.getInstance().setItem(projectIdKey, result.projectId);
+    OpStorage.getInstance().setItem(tokenKey, result.token);
+    OpStorage.getInstance().setItem(projectIdKey, result.projectId);
     window.location.href = '/';
   },
   switchToProject(projectId: string) {
     if (authenticationSession.getProjectId() === projectId) {
       return;
     }
-    ApStorage.getInstance().setItem(projectIdKey, projectId);
+    OpStorage.getInstance().setItem(projectIdKey, projectId);
     window.dispatchEvent(new Event('storage'));
   },
   isLoggedIn(): boolean {
@@ -106,8 +106,8 @@ export const authenticationSession = {
     return !this.isJwtExpired(token);
   },
   clearSession() {
-    ApStorage.getInstance().removeItem(projectIdKey);
-    ApStorage.getInstance().removeItem(tokenKey);
+    OpStorage.getInstance().removeItem(projectIdKey);
+    OpStorage.getInstance().removeItem(tokenKey);
   },
   logOut() {
     this.clearSession();

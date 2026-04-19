@@ -1,14 +1,14 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { smsmodeAuth } from './lib/common/auth';
 import { sendMessage } from './lib/actions/send-message';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 
 export const smsmode = createPiece({
   displayName: 'smsmode',
   auth: smsmodeAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/smsmode.png',
+  logoUrl: '/cdn/pieces/smsmode.png',
   authors: ['sanket-a11y'],
   categories: [PieceCategory.COMMUNICATION],
   description:

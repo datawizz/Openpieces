@@ -1,10 +1,10 @@
 import { z } from 'zod'
 import { BaseModelSchema } from '../../core/common/base-model'
-import { ApId } from '../../core/common/id-generator'
+import { OpId } from '../../core/common/id-generator'
 
 export const ConcurrencyPool = z.object({
     ...BaseModelSchema,
-    platformId: ApId,
+    platformId: OpId,
     key: z.string(),
     maxConcurrentJobs: z.number().int().positive(),
 })

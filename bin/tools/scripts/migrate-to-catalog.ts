@@ -23,7 +23,7 @@ const PIECES_DIRS = [
 const WORKSPACE_YAML_PATH = join(ROOT, 'pnpm-workspace.yaml')
 const ROOT_PKG_PATH = join(ROOT, 'package.json')
 const GIT_REF = 'ba7a667ffa'
-const INTERNAL_PREFIX = '@activepieces/'
+const INTERNAL_PREFIX = '@openpieces/'
 
 interface PiecePackageJson {
     name: string
@@ -258,7 +258,7 @@ function main() {
     console.log('\n=== Migration complete ===')
     console.log('\nNext steps:')
     console.log('  1. pnpm install')
-    console.log('  2. npx turbo run build --filter=\'@activepieces/piece-*\' --force')
+    console.log('  2. npx turbo run build --filter=\'@openpieces/piece-*\' --force')
 }
 
 main()

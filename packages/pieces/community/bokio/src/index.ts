@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { bokioAuth } from './lib/common/auth';
 import { createCustomer } from './lib/actions/create-customer';
 import { createInvoice } from './lib/actions/create-invoice';
@@ -10,14 +10,14 @@ import { findCustomer } from './lib/actions/find-customer';
 import { getDraftInvoiceByCustomerName } from './lib/actions/get-draft-invoice-by-customer-name';
 import { getAnInvoice } from './lib/actions/get-an-invoice';
 import { getAJournalEntry } from './lib/actions/get-a-journal-entry';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 
 export const bokio = createPiece({
   displayName: 'Bokio',
   auth: bokioAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/bokio.png',
+  logoUrl: '/cdn/pieces/bokio.png',
   authors: ['sanket-a11y'],
   categories: [PieceCategory.ACCOUNTING],
   description:

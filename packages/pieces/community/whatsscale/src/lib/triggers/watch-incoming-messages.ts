@@ -1,5 +1,5 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { whatsscaleAuth } from '../auth';
 import { whatsscaleClient } from '../common/client';
 import { whatsscaleProps } from '../common/props';
@@ -36,7 +36,7 @@ export const watchIncomingMessagesTrigger = createTrigger({
     await whatsscaleClient(auth, HttpMethod.POST, '/make/hooks/subscribe', {
       session: context.propsValue.session,
       webhook_url: context.webhookUrl,
-      platform: 'activepieces',
+      platform: 'openpieces',
       // No trigger_type — proxy defaults to '1on1' when absent
     });
   },

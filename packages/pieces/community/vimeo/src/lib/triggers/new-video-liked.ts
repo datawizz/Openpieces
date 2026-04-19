@@ -1,7 +1,7 @@
-import { PiecePropValueSchema, createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
+import { PiecePropValueSchema, createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
 import { vimeoAuth } from '../auth';
 import { apiRequest } from '../common';
-import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@activepieces/pieces-common';
+import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@openpieces/pieces-common';
 
 const polling: Polling<AppConnectionValueForAuthProperty<typeof vimeoAuth>, object> = {
   strategy: DedupeStrategy.LAST_ITEM,

@@ -1,5 +1,5 @@
-import { createAction, Property } from '@activepieces/pieces-framework'
-import { HttpMethod, AuthenticationType, httpClient } from '@activepieces/pieces-common'
+import { createAction, Property } from '@openpieces/pieces-framework'
+import { HttpMethod, AuthenticationType, httpClient } from '@openpieces/pieces-common'
 import { emailitAuth } from '../auth'
 
 export const sendEmailAction = createAction({

@@ -1,6 +1,6 @@
-import { DropdownOption, Property } from '@activepieces/pieces-framework';
+import { DropdownOption, Property } from '@openpieces/pieces-framework';
 import { ContentfulAuth, makeClient } from '../common';
-import { isEmpty } from '@activepieces/shared';
+import { isEmpty } from '@openpieces/shared';
 
 const Locale = Property.Dropdown({
   auth: ContentfulAuth,

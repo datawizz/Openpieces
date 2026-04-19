@@ -1,4 +1,4 @@
-import { ActivepiecesError,
+import { OpenPiecesError,
     AiCreditsAutoTopUpState,
     apId,
     ErrorCode,
@@ -13,7 +13,7 @@ import { ActivepiecesError,
     UpdatePlatformRequestBody,
     UserId,
     UserStatus,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { repoFactory } from '../core/db/repo-factory'
 import { defaultTheme } from '../flags/theme'
@@ -103,7 +103,7 @@ export const platformService = (log: FastifyBaseLogger) => ({
         })
 
         if (isNil(platform)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityId: id,

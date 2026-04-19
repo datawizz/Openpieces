@@ -1,4 +1,4 @@
-import { ActivepiecesError, apId, ErrorCode, isNil, KnowledgeBaseFile, spreadIfDefined } from '@activepieces/shared'
+import { OpenPiecesError, apId, ErrorCode, isNil, KnowledgeBaseFile, spreadIfDefined } from '@openpieces/shared'
 import { parse as parseCsv } from 'csv-parse/sync'
 import { FastifyBaseLogger } from 'fastify'
 import { IsNull, Not } from 'typeorm'
@@ -167,7 +167,7 @@ export const knowledgeBaseService = (log: FastifyBaseLogger) => ({
             projectId: params.projectId,
         })
         if (!file) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'KnowledgeBaseFile',
@@ -188,7 +188,7 @@ export const knowledgeBaseService = (log: FastifyBaseLogger) => ({
             projectId: params.projectId,
         })
         if (!kbFile) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'KnowledgeBaseFile',

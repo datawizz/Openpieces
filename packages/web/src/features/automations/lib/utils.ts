@@ -1,4 +1,4 @@
-import { FolderDto, PopulatedFlow, Table } from '@activepieces/shared';
+import { FolderDto, PopulatedFlow, Table } from '@openpieces/shared';
 
 import { AutomationsFilters, FolderContent, TreeItem } from './types';
 

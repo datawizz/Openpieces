@@ -1,7 +1,7 @@
 {
    "$schema": "https://mintlify.com/docs.json",
    "theme": "mint",
-   "name": "Activepieces",
+   "name": "OpenPieces",
    "colors": {
       "primary": "#9675FF",
       "light": "#9675FF",
@@ -11,17 +11,17 @@
       "links": [
          {
             "label": "GitHub",
-            "href": "https://github.com/activepieces/activepieces"
+            "href": "https://github.com/datawizz/openpieces"
          },
          {
             "label": "Pieces",
-            "href": "https://www.activepieces.com/pieces"
+            "href": "https://www.openpieces.com/pieces"
          }
       ],
       "primary": {
          "type": "button",
          "label": "Get Started",
-         "href": "https://www.activepieces.com/plans"
+         "href": "https://www.openpieces.com/plans"
       }
    },
    "redirects": [
@@ -206,7 +206,7 @@
          },
          {
             "tab": "Build Pieces",
-            "description": "Learn how to build, test, and publish your own custom pieces in Activepieces.",
+            "description": "Learn how to build, test, and publish your own custom pieces in OpenPieces.",
             "groups": [
                {
                   "group": "Build a Piece",
@@ -512,7 +512,7 @@
    "logo": {
       "light": "./resources/logo/light.svg",
       "dark": "./resources/logo/dark.svg",
-      "href": "https://www.activepieces.com"
+      "href": "https://www.openpieces.com"
    },
    "api": {
       "openapi": [
@@ -521,9 +521,9 @@
    },
    "footer": {
       "socials": {
-         "x": "https://x.com/activepieces",
-         "github": "https://github.com/activepieces/activepieces",
-         "linkedin": "https://linkedin.com/company/activepieces"
+         "x": "https://x.com/openpieces",
+         "github": "https://github.com/datawizz/openpieces",
+         "linkedin": "https://linkedin.com/company/openpieces"
       }
    }
 }

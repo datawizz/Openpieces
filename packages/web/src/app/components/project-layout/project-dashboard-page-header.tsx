@@ -1,10 +1,10 @@
 import {
-  ApFlagId,
+  OpFlagId,
   isNil,
   Permission,
   ProjectType,
   UserStatus,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { UsersRound, Lock } from 'lucide-react';
 import { useState } from 'react';
@@ -23,7 +23,7 @@ import {
 } from '@/components/ui/tooltip';
 import { InviteUserDialog, projectMembersHooks } from '@/features/members';
 import { getProjectName, projectCollectionUtils } from '@/features/projects';
-import { ApProjectDisplay } from '@/features/projects/components/ap-project-display';
+import { OpProjectDisplay } from '@/features/projects/components/op-project-display';
 import { useAuthorization } from '@/hooks/authorization-hooks';
 import { flagsHooks } from '@/hooks/flags-hooks';
 import { platformHooks } from '@/hooks/platform-hooks';
@@ -53,7 +53,7 @@ export const ProjectDashboardPageHeader = ({
   );
 
   const { data: showProjectMembersFlag } = flagsHooks.useFlag<boolean>(
-    ApFlagId.SHOW_PROJECT_MEMBERS,
+    OpFlagId.SHOW_PROJECT_MEMBERS,
   );
 
   const userHasPermissionToInviteUser = checkAccess(
@@ -86,7 +86,7 @@ export const ProjectDashboardPageHeader = ({
 
   const titleContent = (
     <div className="flex items-center gap-1">
-      <ApProjectDisplay
+      <OpProjectDisplay
         title={getProjectName(project)}
         maxLengthToNotShowTooltip={30}
         titleClassName="text-sm font-medium"

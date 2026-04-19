@@ -1,4 +1,4 @@
-import { createPiece, OAuth2PropertyValue } from '@activepieces/pieces-framework';
+import { createPiece, OAuth2PropertyValue } from '@openpieces/pieces-framework';
 import { createBucket } from './lib/actions/create-bucket';
 import { createPlan } from './lib/actions/create-plan';
 import { createTask } from './lib/actions/create-task';
@@ -14,7 +14,7 @@ import { microsoft365PlannerAuth } from './lib/common';
 import { newPlanCreated } from './lib/triggers/new-plan-created';
 import { newTaskAssignedToUser } from './lib/triggers/new-task-assigned-to-user';
 import { newTaskCreated } from './lib/triggers/new-task-created';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { getGraphBaseUrl, getMicrosoftCloudFromAuth } from './lib/common/microsoft-cloud';
 
 export const microsoft365Planner = createPiece({
@@ -23,7 +23,7 @@ export const microsoft365Planner = createPiece({
     'Microsoft 365 Planner is part of the Microsoft 365 suite, offering lightweight task and bucket-based planning for teams. This integration supports creating plans, buckets, tasks, fetching them, deleting them, and custom API calls.',
   auth: microsoft365PlannerAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-365-planner.png',
+  logoUrl: '/cdn/pieces/microsoft-365-planner.png',
   authors: ['LuizDMM','sanket-a11y'],
   actions: [
     // Write Actions

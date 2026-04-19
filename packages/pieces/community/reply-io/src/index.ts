@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 
 import { replyIoAuth } from './lib/auth';
 import { REPLY_IO_API_ROOT, buildReplyIoHeaders } from './lib/common/client';
@@ -20,7 +20,7 @@ export const replyIo = createPiece({
     'Sales engagement platform for contacts, campaigns, and outbound outreach workflows.',
   auth: replyIoAuth,
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/reply-io.png',
+  logoUrl: '/cdn/pieces/reply-io.png',
   authors: ['Harmatta', 'sanket-a11y'],
   categories: [PieceCategory.SALES_AND_CRM, PieceCategory.MARKETING],
   actions: [

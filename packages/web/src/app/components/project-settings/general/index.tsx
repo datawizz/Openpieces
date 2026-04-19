@@ -1,11 +1,11 @@
 import {
-  ApFlagId,
+  OpFlagId,
   ColorName,
   PlatformRole,
   PROJECT_COLOR_PALETTE,
   ProjectIcon,
   ProjectType,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
@@ -47,10 +47,10 @@ export const GeneralSettings = ({ form }: GeneralSettingsProps) => {
   const [colorPickerOpen, setColorPickerOpen] = useState(false);
   const { project } = projectCollectionUtils.useCurrentProject();
   const { data: isRateLimiterEnabled } = flagsHooks.useFlag<boolean>(
-    ApFlagId.PROJECT_RATE_LIMITER_ENABLED,
+    OpFlagId.PROJECT_RATE_LIMITER_ENABLED,
   );
   const { data: defaultConcurrentJobsLimit } = flagsHooks.useFlag<number>(
-    ApFlagId.DEFAULT_CONCURRENT_JOBS_LIMIT,
+    OpFlagId.DEFAULT_CONCURRENT_JOBS_LIMIT,
   );
   const showGeneralSettings = project.type === ProjectType.TEAM;
   const colorOptions = Object.values(ColorName);

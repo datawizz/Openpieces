@@ -1,5 +1,5 @@
-import { DropdownOption, OAuth2PropertyValue, Property } from '@activepieces/pieces-framework';
-import { HttpRequest, HttpMethod, httpClient } from '@activepieces/pieces-common';
+import { DropdownOption, OAuth2PropertyValue, Property } from '@openpieces/pieces-framework';
+import { HttpRequest, HttpMethod, httpClient } from '@openpieces/pieces-common';
 import {
 	FacebookForm,
 	FacebookLead,

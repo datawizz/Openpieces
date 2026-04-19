@@ -1,4 +1,4 @@
-import { Permission } from '@activepieces/shared';
+import { Permission } from '@openpieces/shared';
 
 import { authenticationSession } from './authentication-session';
 

@@ -1,19 +1,19 @@
 {
-  "name": "@activepieces/piece-google-gemini",
+  "name": "@openpieces/piece-google-gemini",
   "version": "0.1.6",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
   "dependencies": {
-    "@activepieces/pieces-common": "workspace:*",
-    "@activepieces/pieces-framework": "workspace:*",
-    "@activepieces/shared": "workspace:*",
     "@google/genai": "catalog:",
     "@google/generative-ai": "catalog:",
     "mime-types": "catalog:",
     "nanoid": "catalog:",
     "tslib": "catalog:",
     "wav": "catalog:",
-    "zod": "catalog:"
+    "zod": "catalog:",
+    "@openpieces/pieces-common": "workspace:*",
+    "@openpieces/pieces-framework": "workspace:*",
+    "@openpieces/shared": "workspace:*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.lib.json && cp package.json dist/",

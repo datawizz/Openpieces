@@ -1,6 +1,6 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { PieceAuth, createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { PieceAuth, createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { extractDataFromDocumentAction } from './lib/actions/extract-data-from-document';
 import { uploadDocumentAction } from './lib/actions/upload-document-for-parsing';
 import { airparserApiCall } from './lib/common';
@@ -11,7 +11,7 @@ export const airparser = createPiece({
 	displayName: 'Airparser',
 	description: 'Extract structured data from emails, PDFs, or documents with Airparser.',
 	auth: airparserAuth,
-	logoUrl: 'https://cdn.activepieces.com/pieces/airparser.png',
+	logoUrl: '/cdn/pieces/airparser.png',
 	authors: ['krushnarout','kishanprmr'],
 	categories: [PieceCategory.PRODUCTIVITY],
 	actions: [extractDataFromDocumentAction, uploadDocumentAction],

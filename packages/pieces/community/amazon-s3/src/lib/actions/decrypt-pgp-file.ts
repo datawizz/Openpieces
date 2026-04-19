@@ -1,4 +1,4 @@
-import { Property, createAction } from '@activepieces/pieces-framework';
+import { Property, createAction } from '@openpieces/pieces-framework';
 import { GetSecretValueCommand } from '@aws-sdk/client-secrets-manager';
 import * as openpgp from 'openpgp';
 import { amazonS3Auth } from '../auth';

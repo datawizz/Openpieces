@@ -1,5 +1,5 @@
-import { AuthenticationType, httpClient, HttpMethod } from "@activepieces/pieces-common";
-import { Property } from "@activepieces/pieces-framework";
+import { AuthenticationType, httpClient, HttpMethod } from "@openpieces/pieces-common";
+import { Property } from "@openpieces/pieces-framework";
 import { baseUrlv0 } from "./common";
 import { straicoAuth } from '../auth';
 

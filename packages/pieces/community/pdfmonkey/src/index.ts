@@ -1,10 +1,10 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { pdfmonkeyAuth } from './lib/common/auth';
 import { generateDocumentAction } from './lib/actions/generate-document';
 import { deleteDocumentAction } from './lib/actions/delete-document';
 import { findDocumentAction } from './lib/actions/find-document';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { BASE_URL } from './lib/common/client';
 import { documentGeneratedTrigger } from './lib/triggers/document-generated';
 
@@ -12,7 +12,7 @@ export const pdfmonkey = createPiece({
 	displayName: 'PDFMonkey',
 	auth: pdfmonkeyAuth,
 	minimumSupportedRelease: '0.36.1',
-	logoUrl: 'https://cdn.activepieces.com/pieces/pdfmonkey.png',
+	logoUrl: '/cdn/pieces/pdfmonkey.png',
 	authors: ['Sanket6652'],
 	categories: [PieceCategory.CONTENT_AND_FILES],
 	actions: [

@@ -1,7 +1,7 @@
-import { Flow, Folder as Folder, Project } from '@activepieces/shared'
+import { Flow, Folder as Folder, Project } from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
 import {
-    ApIdSchema,
+    OpIdSchema,
     BaseColumnSchemaPart,
 } from '../../database/database-common'
 
@@ -17,7 +17,7 @@ export const FolderEntity = new EntitySchema<FolderSchema>({
         displayName: {
             type: String,
         },
-        projectId: ApIdSchema,
+        projectId: OpIdSchema,
         displayOrder: {
             type: Number,
             default: 0,

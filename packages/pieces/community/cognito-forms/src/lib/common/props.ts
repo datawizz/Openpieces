@@ -2,9 +2,9 @@ import {
   Property,
   DropdownOption,
   DynamicPropsValue,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { makeRequest } from './index';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { cognitoFormsAuth } from '../auth';
 
 export const formIdDropdown = Property.Dropdown({

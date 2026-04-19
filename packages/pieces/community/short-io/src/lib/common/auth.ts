@@ -1,7 +1,7 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
+import { PieceAuth } from '@openpieces/pieces-framework';
 import { shortIoApiCall } from './client';
-import { HttpMethod } from '@activepieces/pieces-common';
-import { AppConnectionType } from '@activepieces/shared';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { AppConnectionType } from '@openpieces/shared';
 
 export const shortIoAuth = PieceAuth.CustomAuth({
   description: 'Enter your Short.io API Key',

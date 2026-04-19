@@ -2,13 +2,13 @@ import {
     Property,
     DropdownOption,
     AppConnectionValueForAuthProperty,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
     HttpRequest,
     HttpMethod,
     AuthenticationType,
     httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { opnformAuth } from '../auth';
 import { CreateIntegrationResponse } from './types';
 
@@ -170,7 +170,7 @@ export const opnformCommon = {
         });
         const integration = allIntegrations.body.find(
             (integration: any) =>
-                integration.integration_id === 'activepieces' &&
+                integration.integration_id === 'openpieces' &&
                 integration.data?.provider_url === flowUrl,
         );
         return integration || null;
@@ -188,7 +188,7 @@ export const opnformCommon = {
                 'Content-Type': 'application/json',
             },
             body: {
-                integration_id: 'activepieces',
+                integration_id: 'openpieces',
                 status: 'active',
                 data: {
                     webhook_url: webhookUrl,

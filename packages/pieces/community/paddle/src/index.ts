@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 
 import { cancelSubscriptionAction } from './lib/actions/cancel-subscription';
 import { createTransactionAction } from './lib/actions/create-transaction';
@@ -20,7 +20,7 @@ const paddle = createPiece({
   description:
     'Manage customers, subscriptions, and recurring billing with Paddle Billing.',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/paddle.png',
+  logoUrl: '/cdn/pieces/paddle.png',
   categories: [PieceCategory.COMMERCE, PieceCategory.PAYMENT_PROCESSING],
   authors: ['veri5ied'],
   auth: paddleAuth,

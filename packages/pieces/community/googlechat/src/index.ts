@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { googleChatApiAuth } from './lib/common/constants';
 import { newMessage } from './lib/triggers/new-message';
 import { newMention } from './lib/triggers/new-mention';
@@ -8,14 +8,14 @@ import { addASpaceMember } from './lib/actions/add-a-space-member';
 import { getMessageDetails } from './lib/actions/get-message';
 import { searchMessages } from './lib/actions/search-messages';
 import { findMember } from './lib/actions/find-member';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 
 export const googlechat = createPiece({
   displayName: 'Google Chat',
   auth: googleChatApiAuth,
   minimumSupportedRelease: '0.36.1',
   description: 'Google Chat is a messaging app that allows you to send and receive messages, create spaces, and more.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/googlechat.png',
+  logoUrl: '/cdn/pieces/googlechat.png',
   categories: [PieceCategory.COMMUNICATION],
   authors: ["gs03-dev", "onyedikachi-david"],
   actions: [

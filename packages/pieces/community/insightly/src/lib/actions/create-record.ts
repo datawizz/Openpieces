@@ -1,7 +1,7 @@
-import { createAction, Property, DynamicPropsValue } from '@activepieces/pieces-framework';
+import { createAction, Property, DynamicPropsValue } from '@openpieces/pieces-framework';
 import {
     HttpMethod,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { insightlyAuth, makeInsightlyRequest } from '../common/common';
 import { 
   contactFields, 

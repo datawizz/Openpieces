@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { createAgent } from './lib/actions/create-agent';
 import { createConversation } from './lib/actions/create-conversation';
 import { updateSettings } from './lib/actions/update-settings';
@@ -9,13 +9,13 @@ import { updateAgent } from './lib/actions/update-agent';
 import { exportConversation } from './lib/actions/export-conversation';
 import { customgptAuth } from './lib/common/auth';
 import { newConversation } from './lib/triggers/new-conversation';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 
 export const customgpt = createPiece({
   displayName: 'CustomGPT',
   auth: customgptAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/customgpt.png',
+  logoUrl: '/cdn/pieces/customgpt.png',
   authors: ['sanket-a11y'],
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   description:

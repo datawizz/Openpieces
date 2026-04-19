@@ -3,7 +3,7 @@ import {
 	createAction,
 	DynamicPropsValue,
 	Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { google } from 'googleapis';
 import { folderIdProp } from '../common/props';
 

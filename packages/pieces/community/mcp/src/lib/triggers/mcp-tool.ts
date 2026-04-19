@@ -2,8 +2,8 @@ import {
     createTrigger,
     Property,
     TriggerStrategy,
-  } from '@activepieces/pieces-framework';
-import { isNil, McpProperty, McpPropertyType } from '@activepieces/shared';
+  } from '@openpieces/pieces-framework';
+import { isNil, McpProperty, McpPropertyType } from '@openpieces/shared';
 
 
 export const mcpTool = createTrigger({

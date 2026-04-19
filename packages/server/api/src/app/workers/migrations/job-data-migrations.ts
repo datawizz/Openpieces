@@ -1,4 +1,4 @@
-import { apId, JobData, StreamStepProgress, UploadLogsBehavior, WorkerJobType } from '@activepieces/shared'
+import { apId, JobData, StreamStepProgress, UploadLogsBehavior, WorkerJobType } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { flowRunLogsService } from '../../flows/flow-run/logs/flow-run-logs-service'
 import { flowVersionService } from '../../flows/flow-version/flow-version.service'

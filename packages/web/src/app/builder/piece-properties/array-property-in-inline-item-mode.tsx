@@ -1,5 +1,5 @@
-import { ArraySubProps } from '@activepieces/pieces-framework';
-import { isNil } from '@activepieces/shared';
+import { ArraySubProps } from '@openpieces/pieces-framework';
+import { isNil } from '@openpieces/shared';
 import React, { useEffect, useRef } from 'react';
 import { useFormContext } from 'react-hook-form';
 

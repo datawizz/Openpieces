@@ -1,6 +1,6 @@
 import { randomBytes } from 'crypto'
-import { cryptoUtils } from '@activepieces/server-utils'
-import { apId, McpOAuthToken } from '@activepieces/shared'
+import { cryptoUtils } from '@openpieces/server-utils'
+import { apId, McpOAuthToken } from '@openpieces/shared'
 import { repoFactory } from '../../../core/db/repo-factory'
 import { jwtUtils } from '../../../helper/jwt-utils'
 import { system } from '../../../helper/system/system'

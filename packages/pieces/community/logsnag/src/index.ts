@@ -1,7 +1,7 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { createEvent } from './lib/actions/create-event';
 import { newEventCreated } from './lib/triggers/new-event-created';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 export const logsnagAuth = PieceAuth.SecretText({
   displayName: 'API Key',
@@ -13,7 +13,7 @@ export const logsnag = createPiece({
   displayName: 'LogSnag',
   auth: logsnagAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/logsnag.png',
+  logoUrl: '/cdn/pieces/logsnag.png',
   authors: [],
   actions: [
     createEvent,

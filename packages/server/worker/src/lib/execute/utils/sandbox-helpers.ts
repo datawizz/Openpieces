@@ -1,5 +1,5 @@
-import { ActivepiecesError, ErrorCode } from '@activepieces/shared'
+import { OpenPiecesError, ErrorCode } from '@openpieces/shared'
 
 export function isSandboxTimeout(e: unknown): boolean {
-    return e instanceof ActivepiecesError && e.error.code === ErrorCode.SANDBOX_EXECUTION_TIMEOUT
+    return e instanceof OpenPiecesError && e.error.code === ErrorCode.SANDBOX_EXECUTION_TIMEOUT
 }

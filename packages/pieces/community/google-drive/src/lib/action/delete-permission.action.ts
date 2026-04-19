@@ -1,4 +1,4 @@
-import { Property, createAction } from "@activepieces/pieces-framework";
+import { Property, createAction } from "@openpieces/pieces-framework";
 import { googleDriveAuth, createGoogleClient } from '../auth';
 import { google } from 'googleapis';
 

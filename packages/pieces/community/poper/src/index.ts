@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { newLead } from './lib/triggers/new-lead';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 
 export const poper = createPiece({
   displayName: 'Poper',
@@ -9,7 +9,7 @@ export const poper = createPiece({
   categories: [PieceCategory.MARKETING],
   description:
     'AI Driven Pop-up Builder that can convert visitors into customers,increase subscriber count, and skyrocket sales.',
-  logoUrl: 'https://cdn.activepieces.com/pieces/poper.png',
+  logoUrl: '/cdn/pieces/poper.png',
   authors: ['thirstycode'],
   actions: [],
   triggers: [newLead],

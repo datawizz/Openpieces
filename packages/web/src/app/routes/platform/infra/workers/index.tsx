@@ -1,7 +1,7 @@
 import {
   WorkerMachineStatus,
   WorkerMachineWithStatus,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { Server, Clock, Cpu, MemoryStick, HardDrive } from 'lucide-react';
 import prettyBytes from 'pretty-bytes';

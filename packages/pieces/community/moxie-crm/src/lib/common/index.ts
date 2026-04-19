@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, PiecePropValueSchema } from '@activepieces/pieces-framework';
+import { AppConnectionValueForAuthProperty, PiecePropValueSchema } from '@openpieces/pieces-framework';
 
 import { moxieCRMAuth } from '../auth';
 import { MoxieCRMClient } from './client';

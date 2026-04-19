@@ -1,5 +1,5 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { HttpMethod, httpClient, AuthenticationType, QueryParams } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { HttpMethod, httpClient, AuthenticationType, QueryParams } from '@openpieces/pieces-common';
 import { twilioAuth } from '../..';
 
 export const twilioDownloadRecordingMedia = createAction({

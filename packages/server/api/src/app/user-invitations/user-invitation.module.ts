@@ -1,5 +1,5 @@
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     assertNotNullOrUndefined,
     ErrorCode,
     InvitationStatus,
@@ -14,7 +14,7 @@ import {
     SERVICE_KEY_SECURITY_OPENAPI,
     UserInvitation,
     UserInvitationWithLink,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import dayjs from 'dayjs'
 import { FastifyBaseLogger, FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
@@ -140,7 +140,7 @@ async function assertPrincipalHasPermissionToProject<R extends Principal & { pla
     projectId: string, _permission: Permission): Promise<void> {
     const project = await projectService(request.log).getOneOrThrow(projectId)
     if (isNil(project) || project.platformId !== principal.platform.id) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.AUTHORIZATION,
             params: {
                 message: 'user does not have access to the project',

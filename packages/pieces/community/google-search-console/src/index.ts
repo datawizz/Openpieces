@@ -1,4 +1,4 @@
-import { createPiece, OAuth2PropertyValue, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, OAuth2PropertyValue, PieceAuth } from '@openpieces/pieces-framework';
 import { google } from 'googleapis';
 import { urlInspection } from './lib/actions/url-inspection';
 import { searchAnalytics } from './lib/actions/search-analytics';
@@ -7,7 +7,7 @@ import { submitSitemap } from './lib/actions/submit-a-sitemap';
 import { listSites } from './lib/actions/list-sites';
 import { addSite } from './lib/actions/add-a-site';
 import { deleteSite } from './lib/actions/delete-a-site';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { googleSearchConsoleAuth } from './lib/auth';
 
 export const createAuthClient = (accessToken: string) => {
@@ -20,7 +20,7 @@ export const googleSearchConsolePiece = createPiece({
   displayName: 'Google Search Console',
   minimumSupportedRelease: '0.30.0',
   auth: googleSearchConsoleAuth,
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-search-console.png',
+  logoUrl: '/cdn/pieces/google-search-console.png',
   authors: ['Gushkool','kishanprmr','itsishant','sanket-a11y'],
   triggers: [],
   actions: [

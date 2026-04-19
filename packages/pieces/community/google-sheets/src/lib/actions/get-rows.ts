@@ -4,7 +4,7 @@ import {
   Store,
   StoreScope,
   createAction,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { googleSheetsAuth } from '../common/common';
 import {
   areSheetIdsValid,
@@ -12,10 +12,10 @@ import {
   googleSheetsCommon,
   mapRowsToHeaderNames,
 } from '../common/common';
-import { isNil } from '@activepieces/shared';
-import { HttpError } from '@activepieces/pieces-common';
+import { isNil } from '@openpieces/shared';
+import { HttpError } from '@openpieces/pieces-common';
 import { z } from 'zod';
-import { propsValidation } from '@activepieces/pieces-common';
+import { propsValidation } from '@openpieces/pieces-common';
 import { getWorkSheetGridSize } from '../triggers/helpers';
 import { commonProps } from '../common/props';
 

@@ -1,4 +1,4 @@
-import { createAction, Property, ApFile } from '@activepieces/pieces-framework';
+import { createAction, Property, OpFile } from '@openpieces/pieces-framework';
 import {
   GenerateContentConfig,
   GoogleGenAI,
@@ -11,7 +11,7 @@ import { vertexAiAuth, GoogleVertexAIAuthValue } from '../auth';
 import { getVertexAIModelOptions, getVertexAILocationOptions } from '../common';
 
 interface FileItem {
-  file: ApFile;
+  file: OpFile;
 }
 
 export const generateContent = createAction({

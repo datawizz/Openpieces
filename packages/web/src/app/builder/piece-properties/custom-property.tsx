@@ -1,4 +1,4 @@
-import { CustomProperty as CustomPropertyType } from '@activepieces/pieces-framework';
+import { CustomProperty as CustomPropertyType } from '@openpieces/pieces-framework';
 import { useEffect, useId } from 'react';
 
 import { projectCollectionUtils } from '@/features/projects';

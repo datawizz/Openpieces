@@ -1,4 +1,4 @@
-import { isNil, PlatformId, PlatformWithoutSensitiveData, PrincipalType } from '@activepieces/shared'
+import { isNil, PlatformId, PlatformWithoutSensitiveData, PrincipalType } from '@openpieces/shared'
 import { FastifyRequest } from 'fastify'
 import { platformService } from './platform.service'
 

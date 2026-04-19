@@ -1,4 +1,4 @@
-import { ApEdition } from '@activepieces/shared'
+import { OpEdition } from '@openpieces/shared'
 import { EntitySchemaColumnOptions } from 'typeorm'
 import { system } from '../helper/system/system'
 import { AppSystemProp } from '../helper/system/system-props'
@@ -8,14 +8,14 @@ const databaseType = system.get(AppSystemProp.DB_TYPE)
 
 export const COLLATION = databaseType === DatabaseType.PGLITE ? undefined : 'en_natural'
 
-export const ApIdSchema = {
+export const OpIdSchema = {
     type: String,
     length: 21,
 } as EntitySchemaColumnOptions
 
 export const BaseColumnSchemaPart = {
     id: {
-        ...ApIdSchema,
+        ...OpIdSchema,
         primary: true,
     } as EntitySchemaColumnOptions,
     created: {
@@ -30,6 +30,6 @@ export const BaseColumnSchemaPart = {
     } as EntitySchemaColumnOptions,
 }
 
-export function isNotOneOfTheseEditions(editions: ApEdition[]): boolean {
+export function isNotOneOfTheseEditions(editions: OpEdition[]): boolean {
     return !editions.includes(system.getEdition())
 }

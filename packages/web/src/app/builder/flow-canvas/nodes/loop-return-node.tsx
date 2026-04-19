@@ -3,13 +3,13 @@ import { Handle, Position } from '@xyflow/react';
 import { flowCanvasConsts } from '../utils/consts';
 
 //used purely to help calculate the loop graph width
-const ApLoopReturnCanvasNode = () => {
+const OpLoopReturnCanvasNode = () => {
   return (
     <>
       <div
         className="h-px bg-transparent pointer-events-none "
         style={{
-          width: flowCanvasConsts.AP_NODE_SIZE.LOOP_RETURN_NODE.width,
+          width: flowCanvasConsts.OP_NODE_SIZE.LOOP_RETURN_NODE.width,
         }}
       ></div>
       <Handle
@@ -26,5 +26,5 @@ const ApLoopReturnCanvasNode = () => {
   );
 };
 
-ApLoopReturnCanvasNode.displayName = 'EmptyLoopReturnCanvasNode';
-export default ApLoopReturnCanvasNode;
+OpLoopReturnCanvasNode.displayName = 'EmptyLoopReturnCanvasNode';
+export default OpLoopReturnCanvasNode;

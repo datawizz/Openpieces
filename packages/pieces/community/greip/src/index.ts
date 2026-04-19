@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { greipAuth } from './lib/common/auth';
 import { asnLookup } from './lib/actions/asn-lookup';
 import { binLookup } from './lib/actions/bin-lookup';
@@ -18,7 +18,7 @@ export const greip = createPiece({
   description: 'Detect and prevent fraud in your website or app with Greip\'s Fraud Prevention API. Protect your business from financial losses and gain better insights into your users.',
   auth: greipAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/greip.png',
+  logoUrl: '/cdn/pieces/greip.png',
   categories: [PieceCategory.DEVELOPER_TOOLS],
   authors: ["onyedikachi-david"],
   actions: [asnLookup, binLookup, ipLookup, emailValidation, profanityDetection, phoneValidation],

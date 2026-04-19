@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from "@activepieces/pieces-framework";
+import { createPiece, PieceAuth } from "@openpieces/pieces-framework";
 import { createRecords } from "./lib/actions/create-records";
-import { PieceCategory } from "@activepieces/shared";
+import { PieceCategory } from "@openpieces/shared";
 import { deleteRecord } from "./lib/actions/delete-record";
 import { updateRecord } from "./lib/actions/update-record";
 import { getRecord } from "./lib/actions/get-record";
@@ -12,7 +12,7 @@ import { updatedRecordTrigger } from "./lib/triggers/updated-record";
 
 export const tables = createPiece({
   displayName: 'Tables',
-  logoUrl: 'https://cdn.activepieces.com/pieces/new-core/tables.svg',
+  logoUrl: '/cdn/pieces/new-core/tables.svg',
   categories: [PieceCategory.CORE],
   minimumSupportedRelease: '0.80.0',
   authors: ['amrdb'],

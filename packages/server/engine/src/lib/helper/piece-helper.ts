@@ -8,7 +8,7 @@ import {
     PieceMetadata,
     PiecePropertyMap,
     PropertyType,
-    StaticPropsValue } from '@activepieces/pieces-framework'
+    StaticPropsValue } from '@openpieces/pieces-framework'
 import {
     AppConnectionType,
     AppConnectionValue,
@@ -18,7 +18,7 @@ import {
     ExecuteValidateAuthOperation,
     ExecuteValidateAuthResponse,
     isNil,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { EngineConstants } from '../handler/context/engine-constants'
 import { testExecutionContext } from '../handler/context/test-execution-context'
 import { createFlowsContext } from '../piece-context/flows'

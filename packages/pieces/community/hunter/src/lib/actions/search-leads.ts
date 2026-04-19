@@ -1,5 +1,5 @@
-import { createAction } from '@activepieces/pieces-framework';
-import { HttpMethod, QueryParams } from '@activepieces/pieces-common';
+import { createAction } from '@openpieces/pieces-framework';
+import { HttpMethod, QueryParams } from '@openpieces/pieces-common';
 import { hunterApiCall } from '../common';
 import { hunterAuth } from '../auth';
 import {

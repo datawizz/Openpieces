@@ -1,9 +1,9 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import {
   createPiece,
   OAuth2PropertyValue,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { createRecordAction } from './lib/actions/create-record.action';
 import { deleteRecordAction } from './lib/actions/delete-record.action';
 import { getRecordAction } from './lib/actions/get-record.action';
@@ -19,7 +19,7 @@ export const microsoftDynamics365BusinessCentral = createPiece({
   categories: [PieceCategory.SALES_AND_CRM],
   minimumSupportedRelease: '0.27.1',
   logoUrl:
-    'https://cdn.activepieces.com/pieces/microsoft-dynamics-365-business-central.png',
+    '/cdn/pieces/microsoft-dynamics-365-business-central.png',
   authors: ['kishanprmr'],
   actions: [
     createRecordAction,

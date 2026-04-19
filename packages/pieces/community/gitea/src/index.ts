@@ -1,9 +1,9 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import {
   createPiece,
   OAuth2PropertyValue,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { giteaAuth } from './lib/auth';
 import { newCommit } from './lib/triggers/new-commit';
 import { newIssue } from './lib/triggers/new-issue';
@@ -18,7 +18,7 @@ export const gitea = createPiece({
   description: 'Self-hosted Git service',
   auth: giteaAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/gitea.png',
+  logoUrl: '/cdn/pieces/gitea.png',
   categories: [PieceCategory.DEVELOPER_TOOLS],
   authors: ['Anmol202005'],
   actions: [

@@ -1,6 +1,6 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { typefullyAuth } from './lib/auth';
 import { TYPEFULLY_API_URL } from './lib/common/client';
 import { createDraftAction } from './lib/actions/create-draft.action';
@@ -18,7 +18,7 @@ export const typefully = createPiece({
 	description: 'Write, schedule, and publish social media content.',
 	auth: typefullyAuth,
 	minimumSupportedRelease: '0.36.1',
-	logoUrl: 'https://cdn.activepieces.com/pieces/typefully.png',
+	logoUrl: '/cdn/pieces/typefully.png',
 	authors: ['bst1n', 'sanket-a11y'],
 	categories: [PieceCategory.MARKETING],
 	actions: [

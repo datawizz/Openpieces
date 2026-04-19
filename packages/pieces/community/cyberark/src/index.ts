@@ -2,8 +2,8 @@ import {
   createPiece,
   PieceAuth,
   Property
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { createUser } from './lib/actions/create-user';
 import { updateUser } from './lib/actions/update-user';
 import { deleteUser } from './lib/actions/delete-user';
@@ -28,7 +28,7 @@ export const cyberark = createPiece({
   description: 'Manage users, groups, and access controls in CyberArk Privileged Access Management',
   auth: cyberarkAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/cyberark.png',
+  logoUrl: '/cdn/pieces/cyberark.png',
   authors: ['fortunamide', 'onyedikachi-david'],
   categories: [PieceCategory.PRODUCTIVITY],
   actions: [

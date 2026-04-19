@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { ampecoAuth } from './lib/common/auth';
 
 // Import actions
@@ -392,7 +392,7 @@ export const ampeco = createPiece({
   displayName: 'AMPECO',
   description: 'AMPECO piece provides integrations of APIs and webhook notifications of the AMPECO platform for managing EV charging infrastructure and operations.',
   minimumSupportedRelease: '0.60.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/ampeco.png',
+  logoUrl: '/cdn/pieces/ampeco.png',
   authors: ["Ampeco"],
   auth: ampecoAuth,
   actions: [

@@ -1,4 +1,4 @@
-import { Property, createAction } from '@activepieces/pieces-framework';
+import { Property, createAction } from '@openpieces/pieces-framework';
 import { quickzuAuth } from '../../auth';
 import { makeClient } from '../../common';
 

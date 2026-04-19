@@ -1,4 +1,4 @@
-import { PieceAuth, createPiece } from '@activepieces/pieces-framework';
+import { PieceAuth, createPiece } from '@openpieces/pieces-framework';
 import {
 	searchAndReplaceText,
 	addTextToPdf,
@@ -9,14 +9,14 @@ import {
 	extractTablesFromPdf,
 	addBarcodeToPdf,
 } from './lib/actions';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 import { pdfCoAuth } from './lib/auth';
 
 export const pdfCo = createPiece({
 	displayName: 'PDF.co',
 	description: 'Automate PDF conversion, editing, extraction',
 	categories: [PieceCategory.PRODUCTIVITY, PieceCategory.CONTENT_AND_FILES],
-	logoUrl: 'https://cdn.activepieces.com/pieces/pdf-co.png',
+	logoUrl: '/cdn/pieces/pdf-co.png',
 	auth: pdfCoAuth,
 	authors: ['onyedikachi-david', 'kishanprmr'],
 	actions: [

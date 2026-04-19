@@ -1,5 +1,5 @@
-import { Property } from '@activepieces/pieces-framework'
-import { httpClient, HttpMethod } from '@activepieces/pieces-common'
+import { Property } from '@openpieces/pieces-framework'
+import { httpClient, HttpMethod } from '@openpieces/pieces-common'
 import { SURVEYTALE_BASE_URL, surveyTaleAuth } from '../auth'
 
 export const surveyIdProp = Property.MultiSelectDropdown({

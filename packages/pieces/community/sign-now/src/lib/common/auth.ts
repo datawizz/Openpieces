@@ -1,6 +1,6 @@
-import { PieceAuth, OAuth2AuthorizationMethod, AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
-import { AppConnectionType } from '@activepieces/shared';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { PieceAuth, OAuth2AuthorizationMethod, AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
+import { AppConnectionType } from '@openpieces/shared';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 
 export const signNowOAuth2Auth = PieceAuth.OAuth2({
   displayName: 'Sign in with SignNow',

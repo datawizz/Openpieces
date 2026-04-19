@@ -1,7 +1,7 @@
 import { githubAuth } from '../auth';
-import { createAction } from '@activepieces/pieces-framework';
+import { createAction } from '@openpieces/pieces-framework';
 import { githubApiCall, githubCommon } from '../common';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 
 export const githubAddLabelsToIssueAction = createAction({
   auth: githubAuth,

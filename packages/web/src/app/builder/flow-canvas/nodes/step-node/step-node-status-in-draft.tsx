@@ -4,7 +4,7 @@ import {
   StepOutputStatus,
   flowStructureUtil,
   isNil,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { TriangleAlert } from 'lucide-react';
 import React, { useMemo } from 'react';
@@ -28,7 +28,7 @@ type DraftStepStatus =
   | 'tested'
   | 'untested';
 
-const ApStepNodeStatusInDraft = ({ stepName }: { stepName: string }) => {
+const OpStepNodeStatusInDraft = ({ stepName }: { stepName: string }) => {
   const [
     run,
     isBeingTested,
@@ -177,5 +177,5 @@ const ApStepNodeStatusInDraft = ({ stepName }: { stepName: string }) => {
   );
 };
 
-ApStepNodeStatusInDraft.displayName = 'ApStepNodeStatusInDraft';
-export { ApStepNodeStatusInDraft };
+OpStepNodeStatusInDraft.displayName = 'OpStepNodeStatusInDraft';
+export { OpStepNodeStatusInDraft };

@@ -1,5 +1,5 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { DropdownOption, Property } from '@activepieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { DropdownOption, Property } from '@openpieces/pieces-framework';
 import { makeRequest } from './index';
 import { chatlingAuth } from '../auth';
 

@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import {
   bigQueryAuth,
   BigQueryAuthValue,
@@ -33,7 +33,7 @@ export const googleBigQuery = createPiece({
   description:
     'Query, analyze, and stream data into Google BigQuery — the fully managed, serverless data warehouse',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-bigquery.png',
+  logoUrl: '/cdn/pieces/google-bigquery.png',
   categories: [PieceCategory.BUSINESS_INTELLIGENCE],
   authors: ['AhmadTash'],
   auth: bigQueryAuth,

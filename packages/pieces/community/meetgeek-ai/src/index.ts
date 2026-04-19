@@ -1,4 +1,4 @@
-import { createPiece, Piece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, Piece, PieceAuth } from '@openpieces/pieces-framework';
 import { getHighlights } from './lib/actions/get-highlights';
 import { getMeetingDetails } from './lib/actions/get-meeting-details';
 import { getMeetingsSummaryInsights } from './lib/actions/get-meetings-summary-insights';
@@ -7,13 +7,13 @@ import { getTranscript } from './lib/actions/get-transcript';
 import { uploadRecording } from './lib/actions/upload-recording';
 import { newMeeting } from './lib/triggers/new-meeting';
 import { meetgeekaiAuth } from './lib/common/auth';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 
 export const meetgeekAi = createPiece({
   displayName: 'Meetgeek',
   auth: meetgeekaiAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/meetgeek-ai.png',
+  logoUrl: '/cdn/pieces/meetgeek-ai.png',
   categories: [
     PieceCategory.ARTIFICIAL_INTELLIGENCE,
     PieceCategory.COMMUNICATION,

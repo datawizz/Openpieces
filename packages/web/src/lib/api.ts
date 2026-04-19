@@ -1,4 +1,4 @@
-import { ApErrorParams, ErrorCode, isNil } from '@activepieces/shared';
+import { OpErrorParams, ErrorCode, isNil } from '@openpieces/shared';
 import axios, {
   AxiosError,
   AxiosRequestConfig,
@@ -12,7 +12,7 @@ import { authenticationSession } from '@/lib/authentication-session';
 export const isRunningCloudInDevMode = import.meta.env.MODE === 'cloud';
 
 export const API_BASE_URL = isRunningCloudInDevMode
-  ? 'https://cloud.activepieces.com'
+  ? 'https://'
   : window.location.origin;
 export const API_URL = `${API_BASE_URL}/api`;
 
@@ -110,7 +110,7 @@ export const api = {
     if (!isAxiosError(error)) {
       return false;
     }
-    const responseData = error.response?.data as ApErrorParams;
+    const responseData = error.response?.data as OpErrorParams;
     return responseData.code === errorCode;
   },
   isError(error: unknown): error is HttpError {

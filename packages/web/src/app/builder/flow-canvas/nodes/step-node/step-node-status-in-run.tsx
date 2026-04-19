@@ -6,7 +6,7 @@ import { StepStatusIcon, flowRunUtils } from '@/features/flow-runs';
 import { useBuilderStateContext } from '../../../builder-hooks';
 import { flowCanvasUtils } from '../../utils/flow-canvas-utils';
 
-const ApStepNodeStatusInRun = ({ stepName }: { stepName: string }) => {
+const OpStepNodeStatusInRun = ({ stepName }: { stepName: string }) => {
   const [run, loopIndexes] = useBuilderStateContext((state) => [
     state.run,
     state.loopsIndexes,
@@ -33,6 +33,6 @@ const ApStepNodeStatusInRun = ({ stepName }: { stepName: string }) => {
     </div>
   );
 };
-ApStepNodeStatusInRun.displayName = 'ApStepNodeStatus';
+OpStepNodeStatusInRun.displayName = 'OpStepNodeStatus';
 
-export { ApStepNodeStatusInRun };
+export { OpStepNodeStatusInRun };

@@ -1,7 +1,7 @@
 import { slidespeakAuth } from '../auth';
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
-import { isNil } from '@activepieces/shared';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
+import { isNil } from '@openpieces/shared';
 import { BASE_URL } from '../common/constants';
 
 export const newPresentationTrigger = createTrigger({
