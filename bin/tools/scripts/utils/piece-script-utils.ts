@@ -17,7 +17,7 @@ type SubPiece = {
     metadata(): Omit<PieceMetadata, 'name' | 'version'>;
 };
 
-export const AP_CLOUD_API_BASE = 'https:///api/v1';
+export const OP_CLOUD_API_BASE = '/api/v1';
 export const PIECES_FOLDER = 'packages/pieces'
 export const COMMUNITY_PIECE_FOLDER = 'packages/pieces/community'
 export const NON_PIECES_PACKAGES = ['@openpieces/pieces-framework', '@openpieces/pieces-common']
@@ -67,7 +67,7 @@ export const pieceMetadataExists = async (
     pieceVersion: string
 ): Promise<boolean> => {
     const cloudResponse = await fetch(
-        `${AP_CLOUD_API_BASE}/pieces/${pieceName}?version=${pieceVersion}`
+        `${OP_CLOUD_API_BASE}/pieces/${pieceName}?version=${pieceVersion}`
     );
 
     const pieceExist: Record<number, boolean> = {

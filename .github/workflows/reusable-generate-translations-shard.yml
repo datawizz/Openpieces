@@ -48,7 +48,7 @@ jobs:
       - name: Configure git
         run: |
           git config --local user.email "abdulyki+automatedcommits@openpieces.com"
-          git config --local user.name "automated-commits-ap"
+          git config --local user.name "automated-commits-op"
           git checkout -- bun.lock
 
       - name: Prepare branch
