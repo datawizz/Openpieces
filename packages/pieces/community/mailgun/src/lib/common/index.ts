@@ -6,9 +6,9 @@ import {
   HttpMessageBody,
   HttpResponse,
   HttpError,
-} from '@activepieces/pieces-common';
-import { Property } from '@activepieces/pieces-framework';
-import { tryCatch } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { Property } from '@openpieces/pieces-framework';
+import { tryCatch } from '@openpieces/shared';
 import { mailgunAuth } from '../..';
 
 export function verifyMailgunSignature(

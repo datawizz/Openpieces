@@ -1,6 +1,6 @@
 import { pipedriveAuth } from '../auth';
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
-import { AuthenticationType, httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
+import { AuthenticationType, httpClient, HttpMethod } from '@openpieces/pieces-common';
 import {
 	pipedriveApiCall,
 	pipedrivePaginatedV1ApiCall,
@@ -8,7 +8,7 @@ import {
     pipedriveTransformV1CustomFields,
 } from '../common';
 import { GetField } from '../common/types';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 
 interface PipedriveLeadV2 {
 	id: string;

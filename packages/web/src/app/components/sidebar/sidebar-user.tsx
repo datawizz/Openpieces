@@ -1,12 +1,10 @@
-import { isNil, Permission } from '@activepieces/shared';
+import { isNil, Permission } from '@openpieces/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { ChevronsUpDown, LogOut, UserCogIcon, UserPlus } from 'lucide-react';
 import { useState } from 'react';
 
 import { UserAvatar } from '@/components/custom/user-avatar';
-import { useEmbedding } from '@/components/providers/embed-provider';
-import { useTelemetry } from '@/components/providers/telemetry-provider';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -34,23 +32,20 @@ import { HelpAndFeedback } from '../help-and-feedback';
 export function SidebarUser() {
   const [accountSettingsOpen, setAccountSettingsOpen] = useState(false);
   const [inviteUserOpen, setInviteUserOpen] = useState(false);
-  const { embedState } = useEmbedding();
   const { state } = useSidebar();
   const { data: user } = userHooks.useCurrentUser();
   const queryClient = useQueryClient();
-  const { reset } = useTelemetry();
   const { checkAccess } = useAuthorization();
   const canInviteUsers = checkAccess(Permission.WRITE_INVITATION);
   const isCollapsed = state === 'collapsed';
 
-  if (!user || embedState.isEmbedded) {
+  if (!user) {
     return null;
   }
 
   const handleLogout = () => {
     userHooks.invalidateCurrentUser(queryClient);
     authenticationSession.logOut();
-    reset();
   };
 
   return (

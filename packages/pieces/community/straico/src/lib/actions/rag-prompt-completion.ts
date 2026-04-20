@@ -1,10 +1,10 @@
 import { straicoAuth } from '../auth';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import {
   AuthenticationType,
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { baseUrlv0, baseUrlv1 } from '../common/common';
 
 export const ragPromptCompletion = createAction({

@@ -1,11 +1,11 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 
 import { githubAuth } from '../auth';
 import {
   AuthenticationType,
   httpClient,
   HttpMethod,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 
 export const githubRawGraphqlQuery = createAction({
   name: 'rawGraphqlQuery',

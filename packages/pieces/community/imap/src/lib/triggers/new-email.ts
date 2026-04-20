@@ -2,7 +2,7 @@ import {
   DedupeStrategy,
   Polling,
   pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
   AppConnectionValueForAuthProperty,
   FilesService,
@@ -11,7 +11,7 @@ import {
   StaticPropsValue,
   TriggerStrategy,
   createTrigger,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 
 import {
   type Attachment,

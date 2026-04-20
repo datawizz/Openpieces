@@ -2,4 +2,4 @@
 
 ## Building
 
-Run `turbo run build --filter=@activepieces/cli` to build the library.
+Run `turbo run build --filter=@openpieces/cli` to build the library.

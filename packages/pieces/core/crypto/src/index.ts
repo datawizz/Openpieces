@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { generatePassword } from './lib/actions/generate-password';
 import { hashText } from './lib/actions/hash-text';
 import { hmacSignature } from './lib/actions/hmac-signature';
@@ -12,7 +12,7 @@ export const Crypto = createPiece({
   description: 'Generate random passwords and hash existing text',
   auth: PieceAuth.None(),
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/new-core/crypto.svg',
+  logoUrl: '/cdn/pieces/new-core/crypto.svg',
   categories: [PieceCategory.CORE],
   authors: ['AbdullahBitar', 'kishanprmr', 'abuaboud', 'matthieu-lombard', 'antonyvigouret', 'danielpoonwj', 'prasanna2000-max'],
   actions: [hashText, hmacSignature, generatePassword, base64Decode, base64Encode, openpgpEncrypt],

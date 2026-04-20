@@ -1,5 +1,5 @@
-import { Property } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { Property } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { hunterApiCall } from './index';
 import { hunterAuth } from '../auth';
 

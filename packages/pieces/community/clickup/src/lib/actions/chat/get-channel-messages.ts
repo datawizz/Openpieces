@@ -1,13 +1,13 @@
-import { Property } from '@activepieces/pieces-framework';
+import { Property } from '@openpieces/pieces-framework';
 import {
   HttpMethod,
   getAccessTokenOrThrow,
   propsValidation,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { callClickUpApi3, clickupCommon } from '../../common';
 import { clickupAuth } from '../../auth';
 import { z } from 'zod';
-import { createAction } from '@activepieces/pieces-framework';
+import { createAction } from '@openpieces/pieces-framework';
 
 export const getClickupChannelMessages = createAction({
   auth: clickupAuth,

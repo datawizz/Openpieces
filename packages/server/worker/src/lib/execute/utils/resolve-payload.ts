@@ -1,4 +1,4 @@
-import { JobPayload, WorkerToApiContract } from '@activepieces/shared'
+import { JobPayload, WorkerToApiContract } from '@openpieces/shared'
 
 export async function resolvePayload(payload: JobPayload, projectId: string, apiClient: WorkerToApiContract): Promise<unknown> {
     if (payload.type === 'inline') {

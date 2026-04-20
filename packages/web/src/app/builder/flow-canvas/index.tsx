@@ -6,7 +6,7 @@ import {
   isNil,
   Note,
   Step,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import {
   ReactFlow,
   Background,

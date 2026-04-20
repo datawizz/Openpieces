@@ -1,5 +1,5 @@
-import { createPiece } from "@activepieces/pieces-framework";
-import { PieceCategory } from "@activepieces/shared";
+import { createPiece } from "@openpieces/pieces-framework";
+import { PieceCategory } from "@openpieces/shared";
 import { featheryAuth } from "./lib/common/auth";
 import { createFormAction } from "./lib/actions/create-form";
 import { updateFormAction } from "./lib/actions/update-form";
@@ -15,7 +15,7 @@ export const feathery = createPiece({
   description: "Build powerful forms, workflows, and document automation.",
   auth: featheryAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/feathery.png",
+  logoUrl: "/cdn/pieces/feathery.png",
   categories: [PieceCategory.FORMS_AND_SURVEYS],
   authors: ["onyedikachi-david"],
   actions: [

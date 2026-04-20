@@ -1,6 +1,6 @@
-import { Property } from "@activepieces/pieces-framework";
+import { Property } from "@openpieces/pieces-framework";
 import { makeRequest } from "./client";
-import { HttpMethod } from "@activepieces/pieces-common";
+import { HttpMethod } from "@openpieces/pieces-common";
 import { cloudinaryAuth } from "./auth";
 
 export const resourceTypeDropdown = Property.Dropdown({

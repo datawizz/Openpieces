@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { createCustomApiCallAction, HttpMethod, AuthenticationType, httpClient } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { createCustomApiCallAction, HttpMethod, AuthenticationType, httpClient } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 
 import { getCurrentUserAction } from './lib/actions/get-current-user';
 import { listEventsAction } from './lib/actions/list-events';
@@ -48,7 +48,7 @@ export const savvyCal = createPiece({
   displayName: 'SavvyCal',
   description: 'Scheduling tool that lets invitees overlay their calendar when picking a time.',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/savvycal.png',
+  logoUrl: '/cdn/pieces/savvycal.png',
   categories: [PieceCategory.PRODUCTIVITY],
   auth: savvyCalAuth,
   authors: ['bst1n','sanket-a11y'],

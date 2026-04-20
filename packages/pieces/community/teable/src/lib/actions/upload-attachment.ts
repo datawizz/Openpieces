@@ -1,4 +1,4 @@
-import { ApFile, createAction, Property } from '@activepieces/pieces-framework';
+import { OpFile, createAction, Property } from '@openpieces/pieces-framework';
 import { TeableAuth, TeableAuthValue } from '../auth';
 import { makeClient, TeableCommon } from '../common';
 
@@ -39,13 +39,13 @@ export const uploadAttachmentAction = createAction({
   async run(context) {
     const { table_id, record_id, field_id } = context.propsValue;
     const client = makeClient(context.auth as TeableAuthValue);
-    const file = context.propsValue.file as ApFile | string;
+    const file = context.propsValue.file as OpFile | string;
 
     const form = new FormData();
     if (typeof file === 'string' && /^https?:\/\//i.test(file)) {
       form.append('fileUrl', file);
     } else {
-      const apFile = file as ApFile;
+      const apFile = file as OpFile;
       const mimeType = apFile.extension
         ? `application/${apFile.extension.replace(/^\./, '')}`
         : 'application/octet-stream';

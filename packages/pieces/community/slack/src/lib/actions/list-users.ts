@@ -1,11 +1,11 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { UsersListResponse, WebClient } from '@slack/web-api';
 import { slackAuth } from '../auth';
 import { Member } from '@slack/web-api/dist/types/response/UsersListResponse';
 import { getBotToken, SlackAuthValue } from '../common/auth-helpers';
 
 export const listUsers = createAction({
-  // auth: check https://www.activepieces.com/docs/developers/piece-reference/authentication,
+  // auth: check https://www.openpieces.com/docs/developers/piece-reference/authentication,
   name: 'listUsers',
   displayName: 'List users',
   description: 'List all users of the workspace',

@@ -3,7 +3,7 @@ import {
   TriggerStrategy,
   FilesService,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { GmailProps } from '../common/props';
 import { gmailAuth, createGoogleClient } from '../auth';
 import { google } from 'googleapis';

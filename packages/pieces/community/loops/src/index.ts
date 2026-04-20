@@ -1,6 +1,6 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 import { loopsAuth, LOOPS_BASE_URL } from './lib/auth';
 import { createContact } from './lib/actions/create-contact';
@@ -14,7 +14,7 @@ export const loops = createPiece({
   description:
     'Loops is an email platform for sending beautiful transactional and marketing emails. Manage contacts, trigger automations with events, and send transactional emails from your workflows.',
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/loops.png',
+  logoUrl: '/cdn/pieces/loops.png',
   authors: ['Harmatta'],
   categories: [PieceCategory.COMMUNICATION, PieceCategory.MARKETING],
   auth: loopsAuth,

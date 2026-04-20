@@ -1,6 +1,6 @@
 import {
   FilesService,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { extension } from 'mime-types';
 import { GoogleDriveAuthValue, getAccessToken } from '../auth';
 

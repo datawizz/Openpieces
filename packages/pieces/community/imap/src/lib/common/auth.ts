@@ -3,9 +3,9 @@ import {
   Property,
   PiecePropValueSchema,
   AppConnectionValueForAuthProperty,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { performImapOperation } from './imap';
-import { AppConnectionType } from '@activepieces/shared';
+import { AppConnectionType } from '@openpieces/shared';
 
 const description = `
 **Gmail Users:**

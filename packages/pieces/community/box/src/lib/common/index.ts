@@ -3,8 +3,8 @@ import {
   HttpMethod,
   HttpRequest,
   httpClient,
-} from '@activepieces/pieces-common';
-import { OAuth2PropertyValue } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { OAuth2PropertyValue } from '@openpieces/pieces-framework';
 
 export interface WebhookInformation {
   id: string;

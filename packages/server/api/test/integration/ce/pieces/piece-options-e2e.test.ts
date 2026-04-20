@@ -6,7 +6,7 @@
  *
  * Prerequisites:
  *   - Engine must be built (cache/v8/common/main.js)
- *   - bun must be available for piece installation
+ *   - pnpm must be available for piece installation
  *   - Redis (in-memory via AP_REDIS_TYPE=MEMORY) is started automatically
  */
 import {
@@ -15,7 +15,7 @@ import {
     PackageType,
     PieceType,
     PrincipalType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyInstance } from 'fastify'
 import { StatusCodes } from 'http-status-codes'
 import { databaseConnection } from '../../../../src/app/database/database-connection'
@@ -29,7 +29,7 @@ import {
     mockAndSaveBasicSetup,
 } from '../../../helpers/mocks'
 import { worker } from '../../../../../worker/src/lib/worker'
-import { apDayjs } from '@activepieces/server-utils'
+import { apDayjs } from '@openpieces/server-utils'
 
 let app: FastifyInstance
 let apiUrl: string
@@ -69,7 +69,7 @@ describe('Piece Options E2E', () => {
                 name: 'trigger',
                 displayName: 'Catch Webhook',
                 settings: {
-                    pieceName: '@activepieces/piece-webhook',
+                    pieceName: '@openpieces/piece-webhook',
                     pieceVersion: '~0.1.29',
                     triggerName: 'catch_webhook',
                     input: { authType: 'basic' },
@@ -82,7 +82,7 @@ describe('Piece Options E2E', () => {
         await db.save('flow_version', mockFlowVersion)
 
         const mockPiece = createMockPieceMetadata({
-            name: '@activepieces/piece-webhook',
+            name: '@openpieces/piece-webhook',
             version: '0.1.29',
             platformId: undefined,
             packageType: PackageType.REGISTRY,
@@ -106,7 +106,7 @@ describe('Piece Options E2E', () => {
                 projectId: mockProject.id,
                 flowId: mockFlow.id,
                 flowVersionId: mockFlowVersion.id,
-                pieceName: '@activepieces/piece-webhook',
+                pieceName: '@openpieces/piece-webhook',
                 pieceVersion: '~0.1.29',
                 actionOrTriggerName: 'catch_webhook',
                 propertyName: 'authFields',

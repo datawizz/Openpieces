@@ -1,7 +1,6 @@
 import {
-    ActivepiecesError,
-    ApEdition,
-    ApEnvironment,
+    OpenPiecesError,
+    OpEnvironment,
     apId,
     AppConnection,
     AppConnectionId,
@@ -11,7 +10,6 @@ import {
     AppConnectionType,
     AppConnectionValue,
     AppConnectionWithoutSensitiveData,
-    ConnectionState,
     Cursor,
     EngineResponse,
     EngineResponseStatus,
@@ -31,13 +29,17 @@ import {
     UserIdentity,
     UserWithMetaInformation,
     WorkerJobType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
+
+type ConnectionState = {
+    externalId: string
+    pieceName: string
+    displayName: string
+}
 import semver from 'semver'
 import { ArrayContains, Equal, FindOperator, FindOptionsWhere, ILike, In } from 'typeorm'
 import { repoFactory } from '../../core/db/repo-factory'
-import { projectMemberService } from '../../ee/projects/project-members/project-member.service'
-import { containsSecretManagerReference, secretManagersService } from '../../ee/secret-managers/secret-managers.service'
 import { flowService } from '../../flows/flow/flow.service'
 import { encryptUtils } from '../../helper/encryption'
 import { buildPaginator } from '../../helper/pagination/build-paginator'
@@ -70,7 +72,7 @@ export const appConnectionService = (log: FastifyBaseLogger) => ({
         validatePieceVersion(pieceVersion)
         await assertProjectIds(projectIds, platformId)
         const validatedConnectionValue = await validateConnectionValue({
-            value: await secretManagersService(log).resolveObject({ value, platformId, projectIds }),
+            value,
             pieceName,
             projectId: projectIds[0],
             platformId,
@@ -179,7 +181,7 @@ export const appConnectionService = (log: FastifyBaseLogger) => ({
             ...(params.projectId ? { projectIds: ArrayContains([params.projectId]) } : {}),
         })
         if (isNil(connectionById)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'AppConnection',
@@ -218,7 +220,7 @@ export const appConnectionService = (log: FastifyBaseLogger) => ({
         })
         
         if (sourceAppConnection.pieceName !== targetAppConnection.pieceName) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.VALIDATION,
                 params: {
                     message: 'Connections must be from the same app',
@@ -330,10 +332,10 @@ export const appConnectionService = (log: FastifyBaseLogger) => ({
     removeSensitiveData: (
         appConnection: AppConnection | AppConnectionSchema,
     ): AppConnectionWithoutSensitiveData => {
-        const { value, ...appConnectionWithoutSensitiveData } = appConnection
+        const { value: _value, ...appConnectionWithoutSensitiveData } = appConnection
         return {
             ...appConnectionWithoutSensitiveData,
-            usingSecretManager: containsSecretManagerReference(value),
+            usingSecretManager: false,
         }
     },
 
@@ -360,29 +362,12 @@ export const appConnectionService = (log: FastifyBaseLogger) => ({
         })
     },
 
-    async getOwners({ projectId, platformId }: { projectId: ProjectId, platformId: PlatformId }): Promise<AppConnectionOwners[]> {
-        const platformAdmins = (await userService(log).getByPlatformRole(platformId, PlatformRole.ADMIN)).map(user => ({
+    async getOwners({ projectId: _projectId, platformId }: { projectId: ProjectId, platformId: PlatformId }): Promise<AppConnectionOwners[]> {
+        return (await userService(log).getByPlatformRole(platformId, PlatformRole.ADMIN)).map(user => ({
             firstName: user.identity.firstName,
             lastName: user.identity.lastName,
             email: user.identity.email,
         }))
-        const edition = system.getOrThrow(AppSystemProp.EDITION)
-        if (edition === ApEdition.COMMUNITY) {
-            return platformAdmins
-        }
-        const projectMembers = await projectMemberService(log).list({
-            platformId,
-            projectId,
-            cursorRequest: null,
-            limit: 1000,
-            projectRoleId: undefined,
-        })
-        const projectMembersDetails = projectMembers.data.map(pm => ({
-            firstName: pm.user.firstName,
-            lastName: pm.user.lastName,
-            email: pm.user.email,
-        }))
-        return [...platformAdmins, ...projectMembersDetails]
     },
 
 })
@@ -393,7 +378,7 @@ async function assertProjectIds(projectIds: ProjectId[], platformId: string): Pr
         platformId,
     })
     if (filteredProjects !== projectIds.length) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.ENTITY_NOT_FOUND,
             params: {
                 entityType: 'Project',
@@ -504,7 +489,7 @@ const engineValidateAuth = async (
     log: FastifyBaseLogger,
 ): Promise<void> => {
     const environment = system.getOrThrow(AppSystemProp.ENVIRONMENT)
-    if (environment === ApEnvironment.TESTING) {
+    if (environment === OpEnvironment.TESTING) {
         return
     }
     const { pieceName, auth, projectId, platformId } = params
@@ -531,7 +516,7 @@ const engineValidateAuth = async (
             { engineResponse },
             'Engine validate auth failed',
         )
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.ENGINE_OPERATION_FAILURE,
             params: {
                 message: 'Failed to run engine validate auth',
@@ -543,7 +528,7 @@ const engineValidateAuth = async (
     const validateAuthResult = engineResponse.response
 
     if (!validateAuthResult.valid) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.INVALID_APP_CONNECTION,
             params: {
                 error: validateAuthResult.error,
@@ -616,7 +601,7 @@ function mapToUserWithMetaInformation(owner: (User & { identity?: UserIdentity }
 
 function validatePieceVersion(pieceVersion: string): void {
     if (!semver.valid(pieceVersion)) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.VALIDATION,
             params: {
                 message: 'Invalid piece version',

@@ -3,8 +3,8 @@ import {
   HttpMethod,
   AuthenticationType,
   httpClient,
-} from '@activepieces/pieces-common';
-import { isNotUndefined, pickBy } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { isNotUndefined, pickBy } from '@openpieces/shared';
 import {
   TodoistCompletedTask,
   TodoistCreateTaskRequest,

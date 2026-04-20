@@ -2,16 +2,16 @@ import {
   PiecePropValueSchema,
   TriggerStrategy,
   createTrigger,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { wooAuth } from '../auth';
 import { WebhookInformation, wooCommon } from '../common';
-import { isEmpty, WebhookHandshakeStrategy } from '@activepieces/shared';
+import { isEmpty, WebhookHandshakeStrategy } from '@openpieces/shared';
 import {
   AuthenticationType,
   httpClient,
   HttpMethod,
   HttpRequest,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 export const woocommerceRegisterTrigger = ({
   name,
   topic,

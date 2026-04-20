@@ -1,5 +1,5 @@
-import { FlowsContext, ListFlowsContextParams } from '@activepieces/pieces-framework'
-import { FetchError, PopulatedFlow, SeekPage } from '@activepieces/shared'
+import { FlowsContext, ListFlowsContextParams } from '@openpieces/pieces-framework'
+import { FetchError, PopulatedFlow, SeekPage } from '@openpieces/shared'
 
 export const createFlowsContext = ({ engineToken, internalApiUrl, flowId, flowVersionId }: CreateFlowsServiceParams): FlowsContext => {
     return {

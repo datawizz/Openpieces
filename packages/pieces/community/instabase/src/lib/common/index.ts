@@ -1,6 +1,6 @@
 import { instabaseAuth } from '../auth';
-import { AuthenticationType, httpClient, HttpMethod } from '@activepieces/pieces-common';
-import { AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
+import { AuthenticationType, httpClient, HttpMethod } from '@openpieces/pieces-common';
+import { AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
 
 
 

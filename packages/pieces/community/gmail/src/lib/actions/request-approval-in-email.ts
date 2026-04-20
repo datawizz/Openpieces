@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import {
   gmailAuth,
   createGoogleClient,
@@ -8,7 +8,7 @@ import {
 import { google } from 'googleapis';
 import MailComposer from 'nodemailer/lib/mail-composer';
 import Mail from 'nodemailer/lib/mailer';
-import { assertNotNullOrUndefined, ExecutionType } from '@activepieces/shared';
+import { assertNotNullOrUndefined, ExecutionType } from '@openpieces/shared';
 
 export const requestApprovalInEmail = createAction({
   auth: gmailAuth,

@@ -1,4 +1,4 @@
-import { ApFlagId, SharedTemplate, TableTemplate } from '@activepieces/shared';
+import { OpFlagId, SharedTemplate, TableTemplate } from '@openpieces/shared';
 import { useMutation } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { Import } from 'lucide-react';
@@ -8,7 +8,7 @@ import { FieldErrors, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
 import { CopyButton } from '@/components/custom/clipboard/copy-button';
-import { ApMarkdown } from '@/components/custom/markdown';
+import { OpMarkdown } from '@/components/custom/markdown';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -37,7 +37,7 @@ import { recordsApi } from '../api/records-api';
 import { tableHooks } from '../hooks/table-hooks';
 import { FieldsMapping, fileUtils, SupportedFileType } from '../utils/utils';
 
-import { useOptionalTableStore } from './ap-table-state-provider';
+import { useOptionalTableStore } from './op-table-state-provider';
 import { FieldsMappingControl } from './fields-mapping';
 
 type ImportTableDialogProps = {
@@ -64,10 +64,10 @@ const ImportTableDialog = ({
   const [csvRecords, setCsvRecords] = useState<string[][]>([]);
   const [fileType, setFileType] = useState<SupportedFileType | null>(null);
   const { data: maxFileSize } = flagsHooks.useFlag<number>(
-    ApFlagId.MAX_FILE_SIZE_MB,
+    OpFlagId.MAX_FILE_SIZE_MB,
   );
   const { data: maxRecords } = flagsHooks.useFlag<number>(
-    ApFlagId.MAX_RECORDS_PER_TABLE,
+    OpFlagId.MAX_RECORDS_PER_TABLE,
   );
 
   const tableStore = useOptionalTableStore();
@@ -249,7 +249,7 @@ const ImportTableDialog = ({
             onSubmit={form.handleSubmit((data) => importFile(data))}
             className="space-y-4"
           >
-            <ApMarkdown
+            <OpMarkdown
               className="text-left"
               markdown={(() => {
                 if (fileType === 'csv') {

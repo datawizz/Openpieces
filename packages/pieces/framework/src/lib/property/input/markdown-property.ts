@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { BasePropertySchema, TPropertyValue } from './common';
 import { PropertyType } from './property-type';
-import { MarkdownVariant } from '@activepieces/shared';
+import { MarkdownVariant } from '@openpieces/shared';
 
 export const MarkDownProperty = z.object({
   ...BasePropertySchema.shape,

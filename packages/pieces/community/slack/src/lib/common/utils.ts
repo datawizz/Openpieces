@@ -1,4 +1,4 @@
-import { ApFile } from '@activepieces/pieces-framework';
+import { OpFile } from '@openpieces/pieces-framework';
 import { Block, KnownBlock, WebClient } from '@slack/web-api';
 
 const SLACK_SECTION_TEXT_MAX_LENGTH = 3000;
@@ -106,7 +106,7 @@ type SlackSendMessageParams = {
   iconEmoji?: string;
   blocks?: unknown[] | Record<string, any>;
   text?: string;
-  file?: ApFile;
+  file?: OpFile;
   threadTs?: string;
   replyBroadcast?: boolean;
   unfurlLinks?: boolean;

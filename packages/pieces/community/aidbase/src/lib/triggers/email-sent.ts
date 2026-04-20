@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { aidbaseAuth } from '../common/auth';
 import { emailInboxDropdown } from '../common/props';
 
@@ -45,7 +45,7 @@ export const emailSent = createTrigger({
     return;
   },
 
-  // onDisable is not needed as Activepieces does not manage the webhook lifecycle.
+  // onDisable is not needed as OpenPieces does not manage the webhook lifecycle.
   async onDisable(context) {
     return;
   },

@@ -1,7 +1,7 @@
 import { ApiClient } from 'docusign-esign';
 import { docusignAuth } from './auth';
 import { DocusignAuthType } from '../index';
-import { AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
+import { AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
 
 export async function createApiClient(
   auth: AppConnectionValueForAuthProperty<typeof docusignAuth>

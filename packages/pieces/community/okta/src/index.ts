@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { oktaAuth } from './lib/common/common';
 import { createUserAction } from './lib/actions/create-user';
 import { activateUserAction } from './lib/actions/activate-user';
@@ -11,13 +11,13 @@ import { updateUserAction } from './lib/actions/update-user';
 import { findUserByEmailAction } from './lib/actions/find-user-by-email';
 import { findGroupByNameAction } from './lib/actions/find-group-by-name';
 import { newEventTrigger } from './lib/triggers/new-event';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 export const okta = createPiece({
   displayName: 'Okta',
   auth: oktaAuth,
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/okta.png',
+  logoUrl: '/cdn/pieces/okta.png',
   authors: ['Ani-4x', 'sanket-a11y'],
   categories: [PieceCategory.PRODUCTIVITY],
   actions: [

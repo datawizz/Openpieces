@@ -1,5 +1,5 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
-import { tryCatch } from '@activepieces/shared';
+import { PieceAuth } from '@openpieces/pieces-framework';
+import { tryCatch } from '@openpieces/shared';
 
 import { tallyApiClient } from './common/client';
 

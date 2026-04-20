@@ -1,5 +1,5 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { googleGeminiAuth } from '../auth';
 import { GoogleGenAI } from '@google/genai';
 import mime from 'mime-types';

@@ -2,8 +2,8 @@ import {
     AppConnectionValueForAuthProperty,
     Property,
     createTrigger,
-} from '@activepieces/pieces-framework';
-import { TriggerStrategy } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
+import { TriggerStrategy } from '@openpieces/pieces-framework';
 import { excelCommon } from '../common/common';
 import { commonProps } from '../common/props';
 import { getDrivePath } from '../common/helpers';
@@ -12,14 +12,14 @@ import {
     DedupeStrategy,
     Polling,
     pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { createHmac } from 'node:crypto';
 
 const triggerName = 'updated_row';
 
 function createRowHash(rowData: unknown[]): string {
     const rowString = JSON.stringify(rowData);
-    return createHmac('sha1', 'activepieces').update(rowString).digest('hex');
+    return createHmac('sha1', 'openpieces').update(rowString).digest('hex');
 }
 
 // Helper function to get all worksheet rows with error handling

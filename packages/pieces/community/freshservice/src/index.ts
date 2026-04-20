@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth, Property } from '@activepieces/pieces-framework';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth, Property } from '@openpieces/pieces-framework';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 import { Buffer } from 'buffer';
 import { createTicket } from './lib/actions/create-ticket';
 import { addNoteToTicket } from './lib/actions/add-note-to-ticket';
@@ -10,7 +10,7 @@ import { newTicket } from './lib/triggers/new-ticket';
 import { updatedTicket } from './lib/triggers/updated-ticket';
 import { newRequester } from './lib/triggers/new-requester';
 import { updatedRequester } from './lib/triggers/updated-requester';
-import { HttpMethod, httpClient, AuthenticationType } from '@activepieces/pieces-common';
+import { HttpMethod, httpClient, AuthenticationType } from '@openpieces/pieces-common';
 
 export const freshserviceAuth = PieceAuth.CustomAuth({
   description: `
@@ -61,7 +61,7 @@ export const freshservice = createPiece({
   displayName: 'Freshservice',
   description: 'IT service management software for ticketing, asset management, and IT operations.',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/freshservice.png',
+  logoUrl: '/cdn/pieces/freshservice.png',
   categories: [PieceCategory.CUSTOMER_SUPPORT],
   authors: ['AhmadTash'],
   auth: freshserviceAuth,

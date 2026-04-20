@@ -1,8 +1,4 @@
 import {
-  CreateOtpRequestBody,
-  GetCurrentProjectMemberRoleQuery,
-  ResetPasswordRequestBody,
-  VerifyEmailRequestBody,
   AuthenticationResponse,
   ClaimTokenRequest,
   FederatedAuthnLoginResponse,
@@ -11,8 +7,7 @@ import {
   SignUpRequest,
   SwitchPlatformRequest,
   ThirdPartyAuthnProviderEnum,
-  UserIdentity,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 
 import { api } from '@/lib/api';
 
@@ -43,19 +38,14 @@ export const authenticationApi = {
       request,
     );
   },
-  sendOtpEmail(request: CreateOtpRequestBody) {
-    return api.post<void>('/v1/otp', request);
-  },
-  resetPassword(request: ResetPasswordRequestBody) {
-    return api.post<void>('/v1/authn/local/reset-password', request);
-  },
-  verifyEmail(request: VerifyEmailRequestBody) {
-    return api.post<UserIdentity>('/v1/authn/local/verify-email', request);
-  },
   switchPlatform(request: SwitchPlatformRequest) {
     return api.post<AuthenticationResponse>(
       `/v1/authentication/switch-platform`,
       request,
     );
   },
+};
+
+type GetCurrentProjectMemberRoleQuery = {
+  projectId: string;
 };

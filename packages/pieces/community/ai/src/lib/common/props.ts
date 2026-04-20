@@ -1,11 +1,11 @@
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import {
   isNil,
   AIProviderModel,
   AIProviderName,
   AIProviderWithoutSensitiveData,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 
 type AIModelType = 'text' | 'image';
 

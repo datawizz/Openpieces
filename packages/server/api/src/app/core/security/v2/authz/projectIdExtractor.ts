@@ -1,4 +1,4 @@
-import { ActivepiecesError, assertNotNullOrUndefined, ErrorCode, isNil, isObject } from '@activepieces/shared'
+import { OpenPiecesError, assertNotNullOrUndefined, ErrorCode, isNil, isObject } from '@openpieces/shared'
 import { FastifyRequest } from 'fastify'
 import { databaseConnection } from '../../../../database/database-connection'
 import { EntitySourceType, ProjectBodyResource, ProjectParamResource, ProjectQueryResource, ProjectTableResource } from '../../authorization/common'
@@ -32,7 +32,7 @@ export const projectIdExtractor = {
             [entityField]: entityValue,
         })
         if (isNil(entity)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityId: entityValue,

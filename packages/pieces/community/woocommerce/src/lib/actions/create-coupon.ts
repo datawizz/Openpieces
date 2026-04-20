@@ -1,14 +1,14 @@
 import {
   createAction,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   HttpRequest,
   HttpMethod,
   httpClient,
   AuthenticationType,
   propsValidation,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { z } from 'zod';
 
 import { wooAuth } from '../auth';

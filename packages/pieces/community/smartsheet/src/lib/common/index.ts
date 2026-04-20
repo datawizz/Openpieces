@@ -1,5 +1,5 @@
-import { DynamicPropsValue, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpRequest, HttpMethod } from '@activepieces/pieces-common';
+import { DynamicPropsValue, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpRequest, HttpMethod } from '@openpieces/pieces-common';
 import crypto from 'crypto';
 import { smartsheetAuth } from '../auth';
 

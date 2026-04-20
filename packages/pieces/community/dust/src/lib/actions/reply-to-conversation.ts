@@ -1,9 +1,9 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import {
   httpClient,
   HttpMethod,
   HttpRequest,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { dustAuth } from '../..';
 import { DustAuthType } from '../..';
 import {
@@ -16,7 +16,7 @@ import {
 } from '../common';
 
 export const replyToConversation = createAction({
-  // auth: check https://www.activepieces.com/docs/developers/piece-reference/authentication,
+  // auth: check https://www.openpieces.com/docs/developers/piece-reference/authentication,
   name: 'replyToConversation',
   displayName: 'Reply to conversation',
   description: 'Send reply to existing conversation',

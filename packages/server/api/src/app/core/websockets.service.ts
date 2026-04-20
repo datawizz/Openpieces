@@ -1,9 +1,9 @@
-import { ActivepiecesError, ErrorCode, isNil, Principal, PrincipalForType, PrincipalType, WebsocketServerEvent } from '@activepieces/shared'
+import { OpenPiecesError, ErrorCode, isNil, Principal, PrincipalForType, PrincipalType, WebsocketServerEvent } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { Socket } from 'socket.io'
 import { accessTokenManager } from '../authentication/lib/access-token-manager'
-import { projectMemberService } from '../ee/projects/project-members/project-member.service'
 import { rejectedPromiseHandler } from '../helper/promise-handler'
+import { projectService } from '../project/project-service'
 import { app } from '../server'
 
 export type WebsocketListener<T, PR extends PrincipalType.USER | PrincipalType.WORKER> = (socket: Socket) => (data: T, principal: PrincipalForType<PR>, projectId: PR extends PrincipalType.USER ? string : null, callback?: (data: unknown) => void) => Promise<void>
@@ -29,7 +29,7 @@ export const websocketService = {
         const projectId = socket.handshake.auth.projectId
         switch (type) {
             case PrincipalType.USER: {
-                await validateProjectId({ userId: principal.id, projectId, log })
+                await validateProjectId({ projectId, log })
                 log.info({
                     message: 'User connected',
                     userId: principal.id,
@@ -49,7 +49,7 @@ export const websocketService = {
                 break
             }
             default: {
-                throw new ActivepiecesError({
+                throw new OpenPiecesError({
                     code: ErrorCode.AUTHENTICATION,
                     params: {
                         message: 'Invalid principal type',
@@ -93,32 +93,19 @@ export const websocketService = {
     },
 }
 
-const validateProjectId = async ({ userId, projectId, log }: ValidateProjectIdArgs): Promise<void> => {
+const validateProjectId = async ({ projectId, log }: ValidateProjectIdArgs): Promise<void> => {
     if (isNil(projectId)) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.AUTHENTICATION,
             params: {
                 message: 'Project ID is required',
             },
         })
     }
-    const role = await projectMemberService(log).getRole({
-        projectId,
-        userId,
-    })
-
-    if (isNil(role)) {
-        throw new ActivepiecesError({
-            code: ErrorCode.AUTHORIZATION,
-            params: {
-                message: 'User not allowed to access this project',
-            },
-        })
-    }
+    await projectService(log).getOneOrThrow(projectId)
 }
 
 type ValidateProjectIdArgs = {
-    userId: string
     projectId?: string
     log: FastifyBaseLogger
 }

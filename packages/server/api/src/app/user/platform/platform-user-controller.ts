@@ -1,5 +1,5 @@
 import {
-    ApId,
+    OpId,
     assertNotNullOrUndefined,
     ListUsersRequestBody,
     PrincipalType,
@@ -7,7 +7,7 @@ import {
     SERVICE_KEY_SECURITY_OPENAPI,
     UpdateUserRequestBody,
     UserWithMetaInformation,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { StatusCodes } from 'http-status-codes'
 import { z } from 'zod'
@@ -75,7 +75,7 @@ const ListUsersRequest = {
 const UpdateUserRequest = {
     schema: {
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         body: UpdateUserRequestBody,
         response: {
@@ -93,7 +93,7 @@ const UpdateUserRequest = {
 const DeleteUserRequest = {
     schema: {
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         tags: ['users'],
         description: 'Delete user',

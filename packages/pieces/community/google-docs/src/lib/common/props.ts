@@ -1,5 +1,5 @@
 import { googleDocsAuth, createGoogleClient, GoogleDocsAuthValue } from '../auth';
-import { DropdownOption, Property } from '@activepieces/pieces-framework';
+import { DropdownOption, Property } from '@openpieces/pieces-framework';
 import { google, drive_v3 } from 'googleapis';
 
 export const folderIdProp = Property.Dropdown({

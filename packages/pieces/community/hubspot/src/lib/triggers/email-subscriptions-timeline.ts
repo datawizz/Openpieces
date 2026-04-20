@@ -6,14 +6,14 @@ import {
 	Polling,
 	pollingHelper,
 	QueryParams,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { hubspotAuth } from '../auth';
 import {
 	AppConnectionValueForAuthProperty,
 	createTrigger,
 	PiecePropValueSchema,
 	TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 
 type SubscriptionTimeLineResponse = {
 	hasMore: boolean;

@@ -1,9 +1,9 @@
 import { productboardAuth } from '../common/auth';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 import {
     TriggerStrategy,
     createTrigger,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { productboardCommon } from '../common/client';
 
 export const newNote = createTrigger({
@@ -30,7 +30,7 @@ export const newNote = createTrigger({
             resourceUri: '/webhooks',
             body: {
                 data: {
-                    name: 'Activepieces - New Note',
+                    name: 'OpenPieces - New Note',
                     events: [
                         {
                             eventType: 'note.created',

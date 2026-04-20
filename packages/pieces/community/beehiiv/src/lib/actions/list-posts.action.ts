@@ -1,8 +1,8 @@
-import { Property, createAction } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { Property, createAction } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { beehiivAuth } from '../common/auth';
 import { publicationId } from '../common/props';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import { beehiivApiCall, BeehiivPaginatedApiCall } from '../common/client';
 
 export const listPostsAction = createAction({

@@ -1,6 +1,6 @@
-import { Property } from '@activepieces/pieces-framework';
+import { Property } from '@openpieces/pieces-framework';
 import { makeRequest } from './client';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { aircallAuth } from './auth';
 
 export const callIdDropdown = Property.Dropdown<number,true,typeof aircallAuth>({

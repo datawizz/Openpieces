@@ -3,7 +3,7 @@ import {
     HttpMessageBody,
     HttpMethod,
     HttpRequest
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { ContactStatus, CreateAudienceGroupResponse, CreateContactNoteResponse, CreateContactResponse, CreateGroupContactResponse, CreateSuppressionFilterResponse, CreateWebhookResponse, DeleteGroupContactResponse, ListAudienceDataFieldsResponse, ListAudienceFormsResponse, ListAudienceGroupAdvResponse, ListAudienceGroupResponse, ListAudiencesAdvResponse, ListAudiencesResponse, ListCampaignLinksResponse, ListCampaignsAdvResponse, ListCampaignsResponse, ListContactResponse, ListCustomEventsAdvResponse, ListCustomEventsResponse, ListJourneysAdvResponse, ListJourneysResponse, ListLandingPagesResponse, ListSurveysResponse, ListTagsResponse, ListTemplatesResponse, ListTxGroupNamesResponse } from './types';
 
 export class TarventClient {
@@ -833,7 +833,7 @@ export class TarventClient {
 
     // #region Utilities
     getWebhookName(): string {
-        return `ActivePieces-${Date.now()}`;
+        return `OpenPieces-${Date.now()}`;
     }
 
     getWebhookEvent(type: string, parameters: any): Array<{ entityType: unknown; eventType: string }> {

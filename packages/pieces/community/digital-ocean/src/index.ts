@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { digitalOceanAuth, DigitalOceanAuthValue } from './lib/common/auth';
 import {
   listDomains,
@@ -19,7 +19,7 @@ export const digitalOcean = createPiece({
   displayName: 'DigitalOcean',
   auth: digitalOceanAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/digital-ocean.png',
+  logoUrl: '/cdn/pieces/digital-ocean.png',
   description: 'Cloud infrastructure provider for developers.',
   categories: [PieceCategory.DEVELOPER_TOOLS],
   authors: ['onyedikachi-david'],

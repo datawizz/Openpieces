@@ -1,6 +1,6 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 import { twentyAuth } from './lib/auth';
 import { createContact } from './lib/actions/create-contact';
 import { createCompany } from './lib/actions/create-company';
@@ -19,7 +19,7 @@ export const twenty = createPiece({
   description: 'Open-source CRM platform.',
   auth: twentyAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/twenty.png',
+  logoUrl: '/cdn/pieces/twenty.png',
   categories: [PieceCategory.SALES_AND_CRM],
   authors: ['Akash5908'],
   actions: [

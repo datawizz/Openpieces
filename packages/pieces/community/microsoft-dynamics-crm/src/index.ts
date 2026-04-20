@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { createRecordAction } from './lib/actions/create-record';
 import { deleteRecordAction } from './lib/actions/delete-record';
 import { getRecordAction } from './lib/actions/get-record';
@@ -20,7 +20,7 @@ export const microsoftDynamicsCrm = createPiece({
   description:
     'Customer relationship management software package developed by Microsoft.',
   minimumSupportedRelease: '0.27.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-dynamics-crm.png',
+  logoUrl: '/cdn/pieces/microsoft-dynamics-crm.png',
   authors: ['kishanprmr'],
   categories: [PieceCategory.SALES_AND_CRM],
   actions: [

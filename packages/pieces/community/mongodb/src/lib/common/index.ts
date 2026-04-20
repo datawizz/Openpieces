@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, PiecePropValueSchema, Property } from '@activepieces/pieces-framework';
+import { AppConnectionValueForAuthProperty, PiecePropValueSchema, Property } from '@openpieces/pieces-framework';
 import { MongoClient, Db, ServerApiVersion } from 'mongodb';
 import { mongodbAuth } from '../..';
 

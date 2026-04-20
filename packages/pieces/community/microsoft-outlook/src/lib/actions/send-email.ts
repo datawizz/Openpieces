@@ -1,4 +1,4 @@
-import { ApFile, createAction, Property } from '@activepieces/pieces-framework';
+import { OpFile, createAction, Property } from '@openpieces/pieces-framework';
 import { getGraphBaseUrl } from '../common/microsoft-cloud';
 import { Client } from '@microsoft/microsoft-graph-client';
 import { BodyType, Message } from '@microsoft/microsoft-graph-types';
@@ -65,7 +65,7 @@ export const sendEmailAction = createAction({
 		const recipients = context.propsValue.recipients as string[];
 		const ccRecipients = context.propsValue.ccRecipients as string[];
 		const bccRecipients = context.propsValue.bccRecipients as string[];
-		const attachments = context.propsValue.attachments as Array<{ file: ApFile; fileName: string }>;
+		const attachments = context.propsValue.attachments as Array<{ file: OpFile; fileName: string }>;
 
 		const { subject, body, bodyFormat } = context.propsValue;
 

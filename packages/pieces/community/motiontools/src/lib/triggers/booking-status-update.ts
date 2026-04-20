@@ -2,7 +2,7 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { motiontoolsAuth } from '../common/auth';
 export const bookingStatusUpdate = createTrigger({
   auth: motiontoolsAuth,
@@ -16,8 +16,8 @@ export const bookingStatusUpdate = createTrigger({
 
 1. Open Motiontools → Settings → Advanced → Webhooks
 2. Click **Create webhook**
-3. Name: e.g., Activepieces Booking Status Update
-4. Endpoint URL: paste the Activepieces webhook URL below:
+3. Name: e.g., OpenPieces Booking Status Update
+4. Endpoint URL: paste the OpenPieces webhook URL below:
 
 \`\`\`text
             {{webhookUrl}}

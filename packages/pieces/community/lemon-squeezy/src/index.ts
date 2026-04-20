@@ -1,5 +1,5 @@
-import { createPiece } from "@activepieces/pieces-framework";
-import { createCustomApiCallAction } from "@activepieces/pieces-common";
+import { createPiece } from "@openpieces/pieces-framework";
+import { createCustomApiCallAction } from "@openpieces/pieces-common";
 import { lemonSqueezyAuth } from "./lib/common/auth";
 import { LEMON_SQUEEZY_API_BASE } from "./lib/common/api";
 import { orderCreatedTrigger } from "./lib/triggers/order-created";
@@ -30,7 +30,7 @@ export const lemonSqueezy = createPiece({
   auth: lemonSqueezyAuth,
   description: "Lemon Squeezy is a payment gateway for e-commerce and subscription-based businesses.",
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/lemon-squeezy.png",
+  logoUrl: "/cdn/pieces/lemon-squeezy.png",
   authors: ["onyedikachi-david", "Harmatta"],
   actions: [
     listProducts,

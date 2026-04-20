@@ -1,5 +1,5 @@
-import { createPiece } from "@activepieces/pieces-framework";
-import { PieceCategory } from "@activepieces/shared";
+import { createPiece } from "@openpieces/pieces-framework";
+import { PieceCategory } from "@openpieces/shared";
 import { tenzoAuth } from "./lib/common/auth";
 import { newDailyForecastTrigger } from "./lib/triggers/new-daily-forecast.trigger";
 import { newSummaryPaymentsTrigger } from "./lib/triggers/new-summary-payments.trigger";
@@ -12,7 +12,7 @@ export const tenzo = createPiece({
   description: "Extract data and insights from the Tenzo platform for sales, forecasting, and analytics.",
   auth: tenzoAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/tenzo.png",
+  logoUrl: "/cdn/pieces/tenzo.png",
   categories: [PieceCategory.BUSINESS_INTELLIGENCE],
   authors: ["onyedikachi-david"],
   actions: [],

@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from "@activepieces/pieces-framework";
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from "@openpieces/pieces-framework";
+import { PieceCategory } from '@openpieces/shared';
 import { makePhoneCall } from "./lib/actions/make-phone-call";
 import { phoneCallEnded } from "./lib/triggers/phone-call-ended";
 import { conversationEnded } from "./lib/triggers/conversation-ended";
@@ -7,7 +7,7 @@ import { addLead } from "./lib/actions/add-lead";
 import { sendSms } from "./lib/actions/send-sms";
 import { inboundCall } from "./lib/triggers/inbound-call";
 import { getAssistants } from "./lib/triggers/get-assistants";
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { baseApiUrl } from './lib/common';
 import { campaignControl } from "./lib/actions/campaign-control";
 import { createCampaign } from "./lib/actions/create-campaign";
@@ -72,7 +72,7 @@ export const famulor = createPiece({
   displayName: "Famulor AI - Voice Agent",
   auth:famulorAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/famulor.png",
+  logoUrl: "/cdn/pieces/famulor.png",
   description: "AI-powered calling and SMS platform. Automate outbound campaigns, manage leads, and get real-time call analytics.",
   authors: ['bekservice', 'onyedikachi-david'],
   categories: [PieceCategory.SALES_AND_CRM],

@@ -11,7 +11,7 @@ import {
   SharedTemplate,
   SeekPage,
   CountFlowsRequest,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { toast } from 'sonner';
 
 import { UNSAVED_CHANGES_TOAST } from '@/components/ui/sonner';

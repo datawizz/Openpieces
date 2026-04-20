@@ -2,8 +2,8 @@ import {
   AuthenticationType,
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
-import { PieceAuth } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { PieceAuth } from '@openpieces/pieces-framework';
 
 export const grokAuth = PieceAuth.SecretText({
   description: `

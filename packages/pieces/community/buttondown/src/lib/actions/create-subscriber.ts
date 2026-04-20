@@ -1,5 +1,5 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { buttondownAuth } from '../common/auth';
 import { buttondownRequest } from '../common/client';
 import { subscriberTypeOptions } from '../common/options';

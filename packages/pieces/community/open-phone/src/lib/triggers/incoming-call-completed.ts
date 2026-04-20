@@ -1,5 +1,5 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { openPhoneAuth } from '../auth';
 import {
   openPhoneCommon,
@@ -45,7 +45,7 @@ export const incomingCallCompleted = createTrigger({
       url: context.webhookUrl,
       events: ['call.completed'],
       resourceIds: phoneNumbers ? [phoneNumbers as string] : ['*'],
-      label: 'Activepieces Incoming Call Completed Trigger',
+      label: 'OpenPieces Incoming Call Completed Trigger',
       status: 'enabled',
     };
 

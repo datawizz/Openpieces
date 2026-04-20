@@ -7,7 +7,7 @@ import {
   isNil,
   StepOutput,
   StepOutputStatus,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import {
   CircleAlert,

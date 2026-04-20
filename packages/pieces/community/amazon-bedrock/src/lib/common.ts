@@ -13,7 +13,7 @@ import {
   ImageFormat,
   VideoFormat,
 } from '@aws-sdk/client-bedrock-runtime';
-import { ApFile } from '@activepieces/pieces-framework';
+import { OpFile } from '@openpieces/pieces-framework';
 
 export interface BedrockAuth {
   accessKeyId: string;
@@ -220,7 +220,7 @@ export function buildS3ContentBlock(s3Bucket: string, s3Key: string): ContentBlo
   );
 }
 
-export function buildFileContentBlock(file: ApFile): ContentBlock {
+export function buildFileContentBlock(file: OpFile): ContentBlock {
   const ext = (file.extension ?? '').toLowerCase();
   const bytes = new Uint8Array(file.data);
 

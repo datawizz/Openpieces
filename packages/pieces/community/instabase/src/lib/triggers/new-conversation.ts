@@ -1,5 +1,5 @@
-import { createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
-import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@activepieces/pieces-common';
+import { createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
+import { DedupeStrategy, Polling, pollingHelper, HttpMethod } from '@openpieces/pieces-common';
 import { instabaseAuth } from '../auth';
 import { makeInstabaseApiCall } from '../common';
 

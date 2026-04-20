@@ -5,8 +5,8 @@ import {
     httpClient,
     HttpRequest,
     HttpHeaders,
-} from '@activepieces/pieces-common';
-import { PiecePropValueSchema } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { PiecePropValueSchema } from '@openpieces/pieces-framework';
 import { oracleFusionCloudErpAuth } from '../auth';
 
 type OracleAuthValue = PiecePropValueSchema<typeof oracleFusionCloudErpAuth>;

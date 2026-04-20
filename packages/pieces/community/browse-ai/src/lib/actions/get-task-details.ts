@@ -1,5 +1,5 @@
-import { createAction } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { createAction } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { browseAiApiCall } from '../common/client';
 import { browseAiAuth } from '../common/auth';
 import { robotIdDropdown, taskIdDropdown } from '../common/props';

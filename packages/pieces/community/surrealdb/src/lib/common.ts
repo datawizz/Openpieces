@@ -2,8 +2,8 @@ import {
   HttpMethod,
   HttpRequest,
   httpClient,
-} from '@activepieces/pieces-common';
-import { PiecePropValueSchema } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { PiecePropValueSchema } from '@openpieces/pieces-framework';
 import { surrealdbAuth } from '..';
 
 const query = async (

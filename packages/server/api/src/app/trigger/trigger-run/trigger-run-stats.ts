@@ -1,5 +1,5 @@
-import { apDayjs, apDayjsDuration } from '@activepieces/server-utils'
-import { PlatformId, ProjectId, TriggerRunStatus, TriggerStatusReport } from '@activepieces/shared'
+import { apDayjs, apDayjsDuration } from '@openpieces/server-utils'
+import { PlatformId, ProjectId, TriggerRunStatus, TriggerStatusReport } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import Redis from 'ioredis'
 import { redisHelper } from '../../database/redis'

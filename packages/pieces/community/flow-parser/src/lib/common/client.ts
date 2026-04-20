@@ -1,5 +1,5 @@
-import { HttpMethod, httpClient, HttpMessageBody, QueryParams } from '@activepieces/pieces-common';
-import { PiecePropValueSchema } from '@activepieces/pieces-framework';
+import { HttpMethod, httpClient, HttpMessageBody, QueryParams } from '@openpieces/pieces-common';
+import { PiecePropValueSchema } from '@openpieces/pieces-framework';
 import { flowParserAuth } from './auth';
 
 const BASE_URL = 'https://api.flowparser.one/v1';

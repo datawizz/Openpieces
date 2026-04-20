@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth, Property } from "@activepieces/pieces-framework";
-import { PieceCategory } from "@activepieces/shared";
+import { createPiece, PieceAuth, Property } from "@openpieces/pieces-framework";
+import { PieceCategory } from "@openpieces/shared";
 import { createEntity } from "./lib/actions/create-entity";
 import { findOrCreateEntity } from "./lib/actions/find-or-create-entity";
 import { findEntity } from "./lib/actions/find-entity";
@@ -33,7 +33,7 @@ export const base44 = createPiece({
   description: "Build and manage custom apps with databases and entities",
   auth: base44Auth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/base44.png",
+  logoUrl: "/cdn/pieces/base44.png",
   categories: [PieceCategory.DEVELOPER_TOOLS, PieceCategory.PRODUCTIVITY],
   authors: ["onyedikachi-david"],
   actions: [

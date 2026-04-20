@@ -1,13 +1,13 @@
 ---
 title: "HashiCorp Vault"
-description: "Connect HashiCorp Vault to Activepieces for enterprise-grade secret management"
+description: "Connect HashiCorp Vault to OpenPieces for enterprise-grade secret management"
 ---
 
 HashiCorp Vault is an enterprise-grade secrets management system that provides secure storage and access to secrets, API keys, passwords, and other sensitive data.
 
 ## Prerequisites
 
-Before connecting HashiCorp Vault to Activepieces, ensure you have:
+Before connecting HashiCorp Vault to OpenPieces, ensure you have:
 
 - **HashiCorp Vault Key-value (KV) secrets engine** version 2
 - **AppRole auth method** [enabled](https://developer.hashicorp.com/vault/docs/auth/approle)
@@ -37,7 +37,7 @@ path "<secret_engine_name>/data/*" {
 }
 ```
 
-## Connecting to Activepieces
+## Connecting to OpenPieces
 
 1. Go to **Platform Admin → Security → Secret Managers**
 2. Click **New Connection** and select **HashiCorp Vault**

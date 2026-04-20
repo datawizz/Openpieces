@@ -1,4 +1,3 @@
-import path from 'path'
 import {
     DropdownProperty,
     DynamicProperties,
@@ -8,9 +7,8 @@ import {
     PieceAuthProperty,
     PieceMetadata,
     PiecePropertyMap,
-    pieceTranslation,
     PropertyType,
-    StaticPropsValue } from '@activepieces/pieces-framework'
+    StaticPropsValue } from '@openpieces/pieces-framework'
 import {
     AppConnectionType,
     AppConnectionValue,
@@ -20,7 +18,7 @@ import {
     ExecuteValidateAuthOperation,
     ExecuteValidateAuthResponse,
     isNil,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { EngineConstants } from '../handler/context/engine-constants'
 import { testExecutionContext } from '../handler/context/test-execution-context'
 import { createFlowsContext } from '../piece-context/flows'
@@ -39,7 +37,7 @@ export const pieceHelper = {
             sampleData: operation.sampleData,
             engineConstants: constants,
         })
-        const { property, piece } = await pieceLoader.getPropOrThrow({ pieceName: operation.pieceName, pieceVersion: operation.pieceVersion, actionOrTriggerName: operation.actionOrTriggerName, propertyName: operation.propertyName, devPieces: EngineConstants.DEV_PIECES })
+        const { property, piece } = await pieceLoader.getPropOrThrow({ pieceName: operation.pieceName, pieceVersion: operation.pieceVersion, actionOrTriggerName: operation.actionOrTriggerName, propertyName: operation.propertyName })
     
         if (property.type !== PropertyType.DROPDOWN && property.type !== PropertyType.MULTI_SELECT_DROPDOWN && property.type !== PropertyType.DYNAMIC) {
             throw new EngineGenericError('PropertyTypeNotExecutableError', `Property type is not executable: ${property.type} for ${property.displayName}`)
@@ -131,11 +129,11 @@ export const pieceHelper = {
     },
 
     async executeValidateAuth(
-        { params, devPieces }: { params: ExecuteValidateAuthOperation, devPieces: string[] },
+        { params }: { params: ExecuteValidateAuthOperation },
     ): Promise<ExecuteValidateAuthResponse> {
         const { piece: piecePackage } = params
 
-        const piece = await pieceLoader.loadPieceOrThrow({ pieceName: piecePackage.pieceName, pieceVersion: piecePackage.pieceVersion, devPieces })
+        const piece = await pieceLoader.loadPieceOrThrow({ pieceName: piecePackage.pieceName, pieceVersion: piecePackage.pieceVersion })
         const server = {
             apiUrl: params.internalApiUrl.endsWith('/') ? params.internalApiUrl : params.internalApiUrl + '/',
             publicUrl: params.publicApiUrl,
@@ -148,20 +146,15 @@ export const pieceHelper = {
 
     },
 
-    async extractPieceMetadata({ devPieces, params }: { devPieces: string[], params: ExecuteExtractPieceMetadata }): Promise<PieceMetadata> {
+    async extractPieceMetadata({ params }: { params: ExecuteExtractPieceMetadata }): Promise<PieceMetadata> {
         const { pieceName, pieceVersion } = params
-        const piece = await pieceLoader.loadPieceOrThrow({ pieceName, pieceVersion, devPieces })
-        const pieceAlias = pieceLoader.getPackageAlias({ pieceName, pieceVersion, devPieces })
-        const pieceIndexPath = await pieceLoader.getPiecePath({ packageName: pieceAlias, devPieces })
-        const pieceDistRoot = path.dirname(path.dirname(pieceIndexPath))
-        const i18n = await pieceTranslation.initializeI18n(pieceDistRoot)
+        const piece = await pieceLoader.loadPieceOrThrow({ pieceName, pieceVersion })
         const fullMetadata = piece.metadata()
         return {
             ...fullMetadata,
             name: pieceName,
             version: pieceVersion,
             authors: piece.authors,
-            i18n,
         }
     },
 }

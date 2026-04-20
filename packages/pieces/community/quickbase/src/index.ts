@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth, Property } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction, httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createPiece, PieceAuth, Property } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction, httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { createRecord } from './lib/actions/create-record';
 import { updateRecord } from './lib/actions/update-record';
 import { deleteRecord } from './lib/actions/delete-record';
@@ -15,7 +15,7 @@ export const quickbase = createPiece({
   displayName: 'Quickbase',
   auth: quickbaseAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/quickbase.png',
+  logoUrl: '/cdn/pieces/quickbase.png',
   categories: [PieceCategory.PRODUCTIVITY],
   authors: ['sparkybug','sanket-a11y'],
   actions: [

@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { sardisAuth } from './lib/auth';
 import { sendPaymentAction } from './lib/actions/send-payment';
 import { checkBalanceAction } from './lib/actions/check-balance';
@@ -12,7 +12,7 @@ export const sardis = createPiece({
   displayName: 'Sardis',
   description: 'Policy-controlled payments for AI agents.',
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/sardis.png',
+  logoUrl: '/cdn/pieces/sardis.png',
   authors: ['EfeDurmaz16', 'onyedikachi-david'],
   categories: [PieceCategory.PAYMENT_PROCESSING],
   auth: sardisAuth,

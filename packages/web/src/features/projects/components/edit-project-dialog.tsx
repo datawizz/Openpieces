@@ -2,8 +2,7 @@ import {
   AppConnectionWithoutSensitiveData,
   Permission,
   UpdateProjectPlatformRequest,
-  PlatformRole,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { useForm } from 'react-hook-form';
@@ -24,7 +23,6 @@ import {
   FormField,
   FormItem,
   FormMessage,
-  FormDescription,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -34,7 +32,6 @@ import { globalConnectionsQueries } from '@/features/connections/hooks/global-co
 import { projectCollectionUtils } from '@/features/projects/stores/project-collection';
 import { useAuthorization } from '@/hooks/authorization-hooks';
 import { platformHooks } from '@/hooks/platform-hooks';
-import { userHooks } from '@/hooks/user-hooks';
 
 interface EditProjectDialogProps {
   open: boolean;
@@ -42,7 +39,6 @@ interface EditProjectDialogProps {
   projectId: string;
   initialValues?: {
     projectName?: string;
-    externalId?: string;
   };
 }
 
@@ -103,8 +99,6 @@ const EditProjectForm = ({
   globalConnectionsEnabled: boolean;
 }) => {
   const { checkAccess } = useAuthorization();
-  const { platform } = platformHooks.useCurrentPlatform();
-  const platformRole = userHooks.getCurrentUserPlatformRole();
   const queryClient = useQueryClient();
 
   const currentConnectionExternalIds = globalConnections
@@ -130,7 +124,6 @@ const EditProjectForm = ({
   const form = useForm<UpdateProjectPlatformRequest>({
     defaultValues: {
       displayName: initialValues?.projectName,
-      externalId: initialValues?.externalId,
       globalConnectionExternalIds: currentConnectionExternalIds,
     },
     disabled: checkAccess(Permission.WRITE_PROJECT) === false,
@@ -145,7 +138,6 @@ const EditProjectForm = ({
             projectId,
             request: {
               displayName: values.displayName,
-              externalId: values.externalId,
               globalConnectionExternalIds: values.globalConnectionExternalIds,
             },
           });
@@ -167,28 +159,6 @@ const EditProjectForm = ({
             </FormItem>
           )}
         />
-
-        {platform.plan.embeddingEnabled &&
-          platformRole === PlatformRole.ADMIN && (
-            <FormField
-              name="externalId"
-              render={({ field }) => (
-                <FormItem>
-                  <Label htmlFor="externalId">{t('External ID')}</Label>
-                  <FormDescription>
-                    {t('Used to identify the project based on your SaaS ID')}
-                  </FormDescription>
-                  <Input
-                    {...field}
-                    id="externalId"
-                    placeholder={t('org-3412321')}
-                    className="rounded-sm"
-                  />
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          )}
 
         {globalConnectionsEnabled && (
           <FormField

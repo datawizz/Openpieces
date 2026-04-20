@@ -1,4 +1,4 @@
-import { Property, createAction } from '@activepieces/pieces-framework';
+import { Property, createAction } from '@openpieces/pieces-framework';
 import { shopifyAuth } from '../..';
 import { getTransactions } from '../common';
 

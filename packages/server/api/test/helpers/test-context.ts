@@ -8,7 +8,7 @@ import {
     ProjectRole,
     User,
     UserIdentity,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyInstance, InjectOptions } from 'fastify'
 import { generateMockToken } from './auth'
 import { db } from './db'

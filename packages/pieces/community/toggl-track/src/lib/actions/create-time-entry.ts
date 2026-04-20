@@ -1,5 +1,5 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
 import { togglTrackAuth } from '../..';
 import { togglCommon } from '../common';
 
@@ -76,7 +76,7 @@ export const createTimeEntry = createAction({
         description,
         start: new Date(start).toISOString(),
         duration,
-        created_with: 'Activepieces',
+        created_with: 'OpenPieces',
         billable,
         ...(stop && { stop: new Date(stop).toISOString() }),
         ...(project_id && { project_id }),

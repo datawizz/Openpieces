@@ -2,13 +2,13 @@ import {
   createPiece,
   PieceAuth,
   Property
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   HttpMethod,
   httpClient,
   createCustomApiCallAction
-} from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 import { CognosClient } from './lib/common/cognos-client';
 import { createDataSourceAction } from './lib/actions/create-data-source';
 import { updateDataSourceAction } from './lib/actions/update-data-source';
@@ -26,7 +26,7 @@ export const ibmCognose = createPiece({
     'Business intelligence and performance management suite for data analysis and reporting',
   auth: ibmCognoseAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/ibm-cognose.png',
+  logoUrl: '/cdn/pieces/ibm-cognose.png',
   categories: [PieceCategory.BUSINESS_INTELLIGENCE],
   authors: ['fortunamide', 'onyedikachi-david'],
   actions: [

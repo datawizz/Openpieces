@@ -2,12 +2,12 @@ import {
   PiecePropValueSchema,
   Property,
   createAction,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   httpClient,
   HttpMethod,
   HttpRequest,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { drupalAuth } from '../auth';
 type DrupalAuthType = PiecePropValueSchema<typeof drupalAuth>;
 

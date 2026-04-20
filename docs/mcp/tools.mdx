@@ -1,14 +1,14 @@
 ---
 title: "Tools Reference"
 icon: "wrench"
-description: "Complete catalog of all MCP tools available in Activepieces"
+description: "Complete catalog of all MCP tools available in OpenPieces"
 ---
 
 ## Discovery
 
 These tools are always available (locked) and read-only. They help AI agents understand what's in the project before making changes.
 
-### ap_list_flows
+### op_list_flows
 
 List all flows in the current project.
 
@@ -16,7 +16,7 @@ List all flows in the current project.
 |-------|------|----------|-------------|
 | — | — | — | No inputs required |
 
-### ap_flow_structure
+### op_flow_structure
 
 Get the structure of a flow: step tree, configuration status, and valid insert locations.
 
@@ -24,7 +24,7 @@ Get the structure of a flow: step tree, configuration status, and valid insert l
 |-------|------|----------|-------------|
 | `flowId` | string | Yes | The flow ID |
 
-### ap_validate_flow
+### op_validate_flow
 
 Validate a flow for structural issues without publishing. Checks step validity, template references, and empty branches.
 
@@ -32,7 +32,7 @@ Validate a flow for structural issues without publishing. Checks step validity, 
 |-------|------|----------|-------------|
 | `flowId` | string | Yes | The flow ID |
 
-### ap_list_pieces
+### op_list_pieces
 
 List available pieces with their actions and triggers. Required before adding or updating steps.
 
@@ -42,20 +42,20 @@ List available pieces with their actions and triggers. Required before adding or
 | `includeActions` | boolean | No | Include action details |
 | `includeTriggers` | boolean | No | Include trigger details |
 
-### ap_get_piece_props
+### op_get_piece_props
 
-Get the detailed input property schema for a specific piece action or trigger. Returns field names, types, required/optional, descriptions, default values, and dropdown options. When auth is required but not provided, automatically lists available connections. Use this before `ap_update_step` or `ap_update_trigger` to know exactly which fields to set.
+Get the detailed input property schema for a specific piece action or trigger. Returns field names, types, required/optional, descriptions, default values, and dropdown options. When auth is required but not provided, automatically lists available connections. Use this before `op_update_step` or `op_update_trigger` to know exactly which fields to set.
 
 | Input | Type | Required | Description |
 |-------|------|----------|-------------|
-| `pieceName` | string | Yes | Piece name (e.g., `@activepieces/piece-slack`) |
+| `pieceName` | string | Yes | Piece name (e.g., `@openpieces/piece-slack`) |
 | `actionOrTriggerName` | string | Yes | Action or trigger name (e.g., `send_channel_message`) |
 | `type` | string | Yes | `action` or `trigger` |
 | `auth` | string | No | Connection externalId. When provided, dynamic dropdowns and DYNAMIC sub-fields are resolved. |
 | `flowId` | string | No | Flow ID for resolving dependent dropdowns that need step context. |
 | `input` | object | No | Known input values for resolving dependent DYNAMIC properties (e.g., `{"body_type": "json"}`). |
 
-### ap_validate_step_config
+### op_validate_step_config
 
 Validate a step configuration before applying it. Returns field-level errors without modifying any flow.
 
@@ -72,7 +72,7 @@ Validate a step configuration before applying it. Returns field-level errors wit
 | `loopItems` | string | No | For LOOP_ON_ITEMS: items expression |
 | `settings` | object | No | For ROUTER: raw router settings |
 
-### ap_list_connections
+### op_list_connections
 
 List OAuth/app connections in the project. Required before adding steps that need authentication.
 
@@ -82,15 +82,15 @@ List OAuth/app connections in the project. Required before adding steps that nee
 | `displayName` | string | No | Filter by connection display name (partial match) |
 | `status` | array | No | Filter by status: `ACTIVE`, `MISSING`, or `ERROR` |
 
-### ap_list_ai_models
+### op_list_ai_models
 
 List configured AI providers and their available models. Use this to discover valid `aiProviderModel` values for configuring Run Agent steps.
 
 | Input | Type | Required | Description |
 |-------|------|----------|-------------|
-| `provider` | string | No | Filter by provider (`openai`, `anthropic`, `google`, `azure`, `openrouter`, `activepieces`, `cloudflare-gateway`, `custom`) |
+| `provider` | string | No | Filter by provider (`openai`, `anthropic`, `google`, `azure`, `openrouter`, `openpieces`, `cloudflare-gateway`, `custom`) |
 
-### ap_list_tables
+### op_list_tables
 
 List all tables in the project with their fields (name, type, id) and row counts.
 
@@ -98,7 +98,7 @@ List all tables in the project with their fields (name, type, id) and row counts
 |-------|------|----------|-------------|
 | — | — | — | No inputs required |
 
-### ap_find_records
+### op_find_records
 
 Query records from a table with optional filtering.
 
@@ -110,7 +110,7 @@ Query records from a table with optional filtering.
 
 **Filter operators:** `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `co` (contains), `exists`, `not_exists`
 
-### ap_list_runs
+### op_list_runs
 
 List recent flow runs with optional filters.
 
@@ -120,7 +120,7 @@ List recent flow runs with optional filters.
 | `status` | string | No | Filter by status (SUCCEEDED, FAILED, RUNNING, etc.) |
 | `limit` | number | No | Max runs (default 10, max 50) |
 
-### ap_get_run
+### op_get_run
 
 Get detailed results of a flow run including step-by-step outputs, errors, and durations.
 
@@ -128,7 +128,7 @@ Get detailed results of a flow run including step-by-step outputs, errors, and d
 |-------|------|----------|-------------|
 | `flowRunId` | string | Yes | The run ID |
 
-### ap_setup_guide
+### op_setup_guide
 
 Get step-by-step instructions for setting up connections or AI providers. Returns instructions for the user to follow in the UI — credentials are never handled through MCP.
 
@@ -143,7 +143,7 @@ Get step-by-step instructions for setting up connections or AI providers. Return
 
 Create and manage flows.
 
-### ap_create_flow
+### op_create_flow
 
 Create a new empty flow.
 
@@ -151,7 +151,7 @@ Create a new empty flow.
 |-------|------|----------|-------------|
 | `flowName` | string | Yes | Display name for the flow |
 
-### ap_rename_flow
+### op_rename_flow
 
 Rename an existing flow.
 
@@ -160,7 +160,7 @@ Rename an existing flow.
 | `flowId` | string | Yes | The flow ID |
 | `displayName` | string | Yes | New name |
 
-### ap_change_flow_status
+### op_change_flow_status
 
 Enable or disable a flow.
 
@@ -169,7 +169,7 @@ Enable or disable a flow.
 | `flowId` | string | Yes | The flow ID |
 | `status` | string | Yes | `ENABLED` or `DISABLED` |
 
-### ap_lock_and_publish
+### op_lock_and_publish
 
 Publish the current draft of a flow. Validates all steps are configured.
 
@@ -183,9 +183,9 @@ Publish the current draft of a flow. Validates all steps are configured.
 
 Add, configure, and remove steps in a flow.
 
-### ap_build_flow
+### op_build_flow
 
-Create a complete flow in one call — trigger plus any number of steps. Steps are added sequentially (trigger → step_1 → step_2 → ...). All steps are validated on creation. Use granular tools (`ap_add_step`, `ap_update_step`) to modify existing flows or add nested structures (loop contents, router branches).
+Create a complete flow in one call — trigger plus any number of steps. Steps are added sequentially (trigger → step_1 → step_2 → ...). All steps are validated on creation. Use granular tools (`op_add_step`, `op_update_step`) to modify existing flows or add nested structures (loop contents, router branches).
 
 | Input | Type | Required | Description |
 |-------|------|----------|-------------|
@@ -199,21 +199,21 @@ Create a complete flow in one call — trigger plus any number of steps. Steps a
 - **LOOP_ON_ITEMS**: `loopItems`
 - **ROUTER**: creates a router with Branch 1 + Otherwise
 
-### ap_update_trigger
+### op_update_trigger
 
 Set or update the trigger for a flow.
 
 | Input | Type | Required | Description |
 |-------|------|----------|-------------|
 | `flowId` | string | Yes | The flow ID |
-| `pieceName` | string | Yes | Piece name (e.g., `@activepieces/piece-gmail`) |
+| `pieceName` | string | Yes | Piece name (e.g., `@openpieces/piece-gmail`) |
 | `pieceVersion` | string | Yes | Piece version (e.g., `~0.11.6`) |
 | `triggerName` | string | Yes | Trigger name from the piece |
 | `input` | object | No | Trigger configuration |
 | `auth` | string | No | Connection externalId |
 | `displayName` | string | No | Display name for the trigger step |
 
-### ap_add_step
+### op_add_step
 
 Add a new step to a flow. Optionally configure it in the same call by providing `input`, `auth`, `sourceCode`, or `loopItems`.
 
@@ -234,7 +234,7 @@ Add a new step to a flow. Optionally configure it in the same call by providing 
 | `packageJson` | string | No | For CODE steps: npm dependencies |
 | `loopItems` | string | No | For LOOP steps: items expression |
 
-### ap_update_step
+### op_update_step
 
 Update an existing step's settings. Auto-fills default values for optional properties.
 
@@ -255,7 +255,7 @@ Update an existing step's settings. Auto-fills default values for optional prope
 Use `{{stepName.field}}` syntax in input values to reference data from previous steps (e.g., `{{trigger.body.email}}`, `{{step_1.id}}`). Do NOT include `.output.` in the path.
 </Tip>
 
-### ap_delete_step
+### op_delete_step
 
 Delete a step from a flow.
 
@@ -270,7 +270,7 @@ Delete a step from a flow.
 
 Manage conditional branches in router steps.
 
-### ap_add_branch
+### op_add_branch
 
 Add a conditional branch to a router step.
 
@@ -279,7 +279,7 @@ Add a conditional branch to a router step.
 | `flowId` | string | Yes | The flow ID |
 | `stepName` | string | Yes | The router step name |
 
-### ap_delete_branch
+### op_delete_branch
 
 Delete a branch from a router step.
 
@@ -293,7 +293,7 @@ Delete a branch from a router step.
 
 ## Annotations
 
-### ap_manage_notes
+### op_manage_notes
 
 Add, update, or delete canvas notes on a flow.
 
@@ -313,7 +313,7 @@ Add, update, or delete canvas notes on a flow.
 
 Full CRUD operations for the built-in Tables feature. Use field names (not IDs) when inserting or updating records.
 
-### ap_create_table
+### op_create_table
 
 Create a new table with an initial set of fields.
 
@@ -324,7 +324,7 @@ Create a new table with an initial set of fields.
 
 **Field types:** `TEXT`, `NUMBER`, `DATE`, `STATIC_DROPDOWN` (requires `options` array)
 
-### ap_delete_table
+### op_delete_table
 
 Permanently delete a table and all its data.
 
@@ -332,7 +332,7 @@ Permanently delete a table and all its data.
 |-------|------|----------|-------------|
 | `tableId` | string | Yes | The table ID |
 
-### ap_manage_fields
+### op_manage_fields
 
 Add, rename, or delete fields on a table.
 
@@ -345,7 +345,7 @@ Add, rename, or delete fields on a table.
 | `type` | string | No | Required for ADD |
 | `options` | array | No | For STATIC_DROPDOWN |
 
-### ap_insert_records
+### op_insert_records
 
 Insert one or more records into a table.
 
@@ -354,7 +354,7 @@ Insert one or more records into a table.
 | `tableId` | string | Yes | The table ID |
 | `records` | array | Yes | 1-50 records, each mapping field names to values |
 
-### ap_update_record
+### op_update_record
 
 Update specific cells in a record. Only specified fields are changed.
 
@@ -364,7 +364,7 @@ Update specific cells in a record. Only specified fields are changed.
 | `recordId` | string | Yes | The record ID |
 | `fields` | object | Yes | Field names to new values |
 
-### ap_delete_records
+### op_delete_records
 
 Permanently delete one or more records.
 
@@ -378,7 +378,7 @@ Permanently delete one or more records.
 
 Test flows, inspect results, and retry failures. Test tools poll for up to 120 seconds and return step-by-step results.
 
-### ap_test_flow
+### op_test_flow
 
 Test a flow end-to-end in the test environment. Pass `triggerTestData` to provide mock trigger output when no sample data exists (e.g., for webhook triggers).
 
@@ -391,7 +391,7 @@ Test a flow end-to-end in the test environment. Pass `triggerTestData` to provid
 The flow must have a configured trigger. The tool validates this before running and returns a clear error if not.
 </Warning>
 
-### ap_test_step
+### op_test_step
 
 Test a single step within a flow. Runs all steps up to and including the target step. Pass `triggerTestData` when no sample data exists.
 
@@ -401,7 +401,7 @@ Test a single step within a flow. Runs all steps up to and including the target 
 | `stepName` | string | Yes | Step to test |
 | `triggerTestData` | object | No | Mock trigger output data. |
 
-### ap_retry_run
+### op_retry_run
 
 Retry a failed flow run.
 

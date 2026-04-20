@@ -1,10 +1,10 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import {
   OAuth2PropertyValue,
   PieceAuth,
   createPiece,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { googleContactsAddContactAction } from './lib/action/create-contact';
 import { googleContactsUpdateContactAction } from './lib/action/update-contact';
 import { googleContactsSearchContactsAction } from './lib/action/search-contact';
@@ -14,7 +14,7 @@ import { googleContactsAuth } from './lib/auth';
 
 export const googleContacts = createPiece({
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-contacts.png',
+  logoUrl: '/cdn/pieces/google-contacts.png',
   categories: [PieceCategory.SALES_AND_CRM],
   actions: [
     googleContactsAddContactAction,

@@ -1,11 +1,11 @@
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     ErrorCode,
     File,
     FileLocation,
     FileType,
     StepFileUpsertRequest,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { StatusCodes } from 'http-status-codes'
@@ -76,7 +76,7 @@ async function getFileByToken(token: string, log: FastifyBaseLogger): Promise<Om
         })
     }
     catch (e) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.INVALID_BEARER_TOKEN,
             params: {
                 message: 'invalid token or expired for the step file',
@@ -98,7 +98,7 @@ function extractBufferOrUndefined(value: unknown): Buffer | undefined {
     if (value instanceof Uint8Array) {
         return Buffer.from(value)
     }
-    throw new ActivepiecesError({
+    throw new OpenPiecesError({
         code: ErrorCode.VALIDATION,
         params: { message: 'File data must be a Buffer' },
     })

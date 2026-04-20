@@ -1,5 +1,5 @@
-import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@activepieces/pieces-framework';
-import { AppConnectionType } from '@activepieces/shared';
+import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@openpieces/pieces-framework';
+import { AppConnectionType } from '@openpieces/shared';
 
 export const sendgridCommon = {
   baseUrl: (residency = 'US'): string => {

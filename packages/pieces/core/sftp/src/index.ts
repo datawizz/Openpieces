@@ -1,7 +1,7 @@
 import {
   createPiece,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { createFile } from './lib/actions/create-file';
 import { uploadFileAction } from './lib/actions/upload-file';
 import { readFileContent } from './lib/actions/read-file';
@@ -18,12 +18,12 @@ export const ftpSftp = createPiece({
   displayName: 'FTP/SFTP',
   description: 'Connect to FTP, FTPS or SFTP servers',
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/new-core/sftp.svg',
+  logoUrl: '/cdn/pieces/new-core/sftp.svg',
   categories: [PieceCategory.CORE, PieceCategory.DEVELOPER_TOOLS],
   authors: [
     'Abdallah-Alwarawreh',
     'kishanprmr',
-    'AbdulTheActivePiecer',
+    'Abdul',
     'khaledmashaly',
     'abuaboud',
     'prasanna2000-max',

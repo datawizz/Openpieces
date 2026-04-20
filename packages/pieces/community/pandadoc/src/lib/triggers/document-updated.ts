@@ -1,6 +1,6 @@
-import { createTrigger, TriggerStrategy, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
-import { WebhookHandshakeStrategy } from '@activepieces/shared';
+import { createTrigger, TriggerStrategy, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
+import { WebhookHandshakeStrategy } from '@openpieces/shared';
 import { pandadocAuth, pandadocClient } from '../common';
 
 export const documentUpdated = createTrigger({
@@ -144,7 +144,7 @@ export const documentUpdated = createTrigger({
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        name: `Activepieces Document Updated`,
+        name: `OpenPieces Document Updated`,
         url: context.webhookUrl,
         active: true,
         triggers: ['document_updated'],

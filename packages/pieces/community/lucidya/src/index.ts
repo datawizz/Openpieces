@@ -1,8 +1,8 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { makeRequest } from './lib/common';
 import { newAlertTrigger } from './lib/triggers';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 import { lucidyaAuth } from './lib/auth';
 
 export const lucidya = createPiece({
@@ -10,7 +10,7 @@ export const lucidya = createPiece({
   description: 'AI-powered social media analytics and customer experience management',
   auth: lucidyaAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/lucidya.png',
+  logoUrl: '/cdn/pieces/lucidya.png',
   categories: [PieceCategory.MARKETING],
   authors: ["onyedikachi-david"],
   actions: [],

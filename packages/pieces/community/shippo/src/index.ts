@@ -1,4 +1,4 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 
 import { shippoAuth } from './lib/auth';
 import { createOrder } from './lib/actions/create-order';
@@ -13,7 +13,7 @@ export const shippo = createPiece({
     'Multi-carrier shipping platform for real-time rates, labels, and tracking',
   auth: shippoAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/shippo.png',
+  logoUrl: '/cdn/pieces/shippo.png',
   authors: ['SinghaAnirban005', 'sanket-a11y'],
   actions: [createOrder, findOrder, findShippingLabel],
   triggers: [newShippingLabel, newOrder],

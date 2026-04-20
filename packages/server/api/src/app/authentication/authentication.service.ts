@@ -1,7 +1,6 @@
-import { cryptoUtils } from '@activepieces/server-utils'
-import { ActivepiecesError, ApEdition, ApFlagId, assertNotNullOrUndefined, AuthenticationResponse, ErrorCode, isNil, OtpType, PlatformRole, PlatformWithoutSensitiveData, ProjectType, User, UserIdentity, UserIdentityProvider } from '@activepieces/shared'
+import { cryptoUtils } from '@openpieces/server-utils'
+import { OpenPiecesError, OpEdition, OpFlagId, assertNotNullOrUndefined, AuthenticationResponse, ErrorCode, isNil, PlatformRole, PlatformWithoutSensitiveData, ProjectType, User, UserIdentity, UserIdentityProvider } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
-import { otpService } from '../ee/authentication/otp/otp-service'
 import { flagService } from '../flags/flag.service'
 import { system } from '../helper/system/system'
 import { platformService } from '../platform/platform.service'
@@ -78,7 +77,7 @@ export const authenticationService = (log: FastifyBaseLogger) => ({
         const identity = await userIdentityService(log).verifyIdentityPassword(params)
         const platformId = isNil(params.predefinedPlatformId) ? await getPreferredPlatformId(identity.id, log) : params.predefinedPlatformId
         if (isNil(platformId)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.AUTHENTICATION,
                 params: {
                     message: 'No platform found for identity',
@@ -169,7 +168,7 @@ export const authenticationService = (log: FastifyBaseLogger) => ({
 
 async function assertUserCanSwitchToPlatform(currentPlatformId: string | null, platform: PlatformWithoutSensitiveData | undefined): Promise<void> {
     if (isNil(platform)) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.AUTHORIZATION,
             params: {
                 message: 'The user is not a member of the platform',
@@ -179,7 +178,7 @@ async function assertUserCanSwitchToPlatform(currentPlatformId: string | null, p
     const samePlatform = currentPlatformId === platform.id
     const allowToSwitch = !platformUtils.isCustomerOnDedicatedDomain(platform) || samePlatform
     if (!allowToSwitch) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.AUTHENTICATION,
             params: {
                 message: 'The user is not a member of the platform',
@@ -194,7 +193,7 @@ async function getUserForPlatform(identityId: string, platform: PlatformWithoutS
         platformId: platform.id,
     })
     if (isNil(user)) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.AUTHORIZATION,
             params: {
                 message: 'User is not member of the platform',
@@ -225,32 +224,11 @@ async function createUserAndPlatform(userIdentity: UserIdentity, log: FastifyBas
         type: ProjectType.PERSONAL,
     })
 
-    const cloudEdition = system.getEdition()
-
-    switch (cloudEdition) {
-        case ApEdition.CLOUD:
-            if (!userIdentity.verified) {
-                await otpService(log).createAndSend({
-                    platformId: platform.id,
-                    email: userIdentity.email,
-                    type: OtpType.EMAIL_VERIFICATION,
-                })
-            }
-            break
-        case ApEdition.COMMUNITY:
-        case ApEdition.ENTERPRISE:
-            await userIdentityService(log).verify(userIdentity.id)
-            break
-    }
+    await userIdentityService(log).verify(userIdentity.id)
 
     await flagService(log).save({
-        id: ApFlagId.USER_CREATED,
+        id: OpFlagId.USER_CREATED,
         value: true,
-    })
-    await authenticationUtils(log).sendTelemetry({
-        identity: userIdentity,
-        user,
-        project: defaultProject,
     })
     await authenticationUtils(log).saveNewsLetterSubscriber(user, platform.id, userIdentity)
 
@@ -271,7 +249,7 @@ async function getPreferredPlatformIdForFederatedAuthn(email: string, log: Fasti
 
 async function getPreferredPlatformId(identityId: string, log: FastifyBaseLogger): Promise<string | null> {
     const edition = system.getEdition()
-    if (edition === ApEdition.CLOUD) {
+    if (edition === OpEdition.CLOUD) {
         const platforms = await platformService(log).listPlatformsForIdentityWithAtleastProject({ identityId })
         const nonDedicated = platforms.filter((p) => !platformUtils.isCustomerOnDedicatedDomain(p))
         const licensed = nonDedicated.find((p) => !isNil(p.plan.licenseKey))

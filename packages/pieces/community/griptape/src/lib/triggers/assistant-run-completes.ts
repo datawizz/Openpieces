@@ -3,13 +3,13 @@ import {
   TriggerStrategy,
   StaticPropsValue,
   AppConnectionValueForAuthProperty,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   DedupeStrategy,
   Polling,
   pollingHelper,
   HttpMethod,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import dayjs from 'dayjs';
 import { griptapeAuth } from '../common/auth';
 import { makeRequest } from '../common/client';

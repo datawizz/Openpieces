@@ -1,20 +1,42 @@
 import fs from 'fs/promises'
 import path from 'path'
-import { Action, Piece, PiecePropertyMap, Trigger } from '@activepieces/pieces-framework'
-import { ActivepiecesError, EngineGenericError, ErrorCode, extractPieceFromModule, getPackageAliasForPiece, getPieceNameFromAlias, isNil, trimVersionFromAlias } from '@activepieces/shared'
+import { Action, Piece, PiecePropertyMap, Trigger } from '@openpieces/pieces-framework'
+import { OpenPiecesError, EngineGenericError, ErrorCode, extractPieceFromModule, isNil } from '@openpieces/shared'
 import { utils } from '../utils'
+
+let piecePathIndex: Map<string, string> | null = null
+
+async function buildPiecePathIndex(): Promise<Map<string, string>> {
+    if (piecePathIndex) return piecePathIndex
+    const sourcePiecesPath = path.resolve('packages/pieces')
+    if (!await utils.folderExists(sourcePiecesPath)) {
+        piecePathIndex = new Map()
+        return piecePathIndex
+    }
+    const distPackageJsonPaths = await findDistPackageJsonFiles(sourcePiecesPath)
+    const index = new Map<string, string>()
+    for (const pkgJsonPath of distPackageJsonPaths) {
+        try {
+            const content = await fs.readFile(pkgJsonPath, 'utf-8')
+            const { name } = JSON.parse(content)
+            if (name) {
+                index.set(name, path.join(path.dirname(pkgJsonPath), 'src', 'index.js'))
+            }
+        }
+        catch {
+            // skip malformed package.json
+        }
+    }
+    piecePathIndex = index
+    return piecePathIndex
+}
 
 export const pieceLoader = {
     loadPieceOrThrow: async (
-        { pieceName, pieceVersion, devPieces }: LoadPieceParams,
+        { pieceName, pieceVersion }: LoadPieceParams,
     ): Promise<Piece> => {
         const { data: piece, error: pieceError } = await utils.tryCatchAndThrowOnEngineError(async () => {
-            const packageName = pieceLoader.getPackageAlias({
-                pieceName,
-                pieceVersion,
-                devPieces,
-            })
-            const piecePath = await pieceLoader.getPiecePath({ packageName, devPieces })
+            const piecePath = await pieceLoader.getPiecePath({ pieceName })
             const module = await import(piecePath)
 
             const piece = extractPieceFromModule<Piece>({
@@ -35,8 +57,8 @@ export const pieceLoader = {
     },
 
     getPieceAndTriggerOrThrow: async (params: GetPieceAndTriggerParams): Promise<{ piece: Piece, pieceTrigger: Trigger }> => {
-        const { pieceName, pieceVersion, triggerName, devPieces } = params
-        const piece = await pieceLoader.loadPieceOrThrow({ pieceName, pieceVersion, devPieces })
+        const { pieceName, pieceVersion, triggerName } = params
+        const piece = await pieceLoader.loadPieceOrThrow({ pieceName, pieceVersion })
         const trigger = piece.getTrigger(triggerName)
 
         if (trigger === undefined) {
@@ -50,13 +72,13 @@ export const pieceLoader = {
     },
 
     getPieceAndActionOrThrow: async (params: GetPieceAndActionParams): Promise<{ piece: Piece, pieceAction: Action }> => {
-        const { pieceName, pieceVersion, actionName, devPieces } = params
+        const { pieceName, pieceVersion, actionName } = params
 
-        const piece = await pieceLoader.loadPieceOrThrow({ pieceName, pieceVersion, devPieces })
+        const piece = await pieceLoader.loadPieceOrThrow({ pieceName, pieceVersion })
         const pieceAction = piece.getAction(actionName)
 
         if (isNil(pieceAction)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'step',
@@ -73,13 +95,13 @@ export const pieceLoader = {
         }
     },
 
-    getPropOrThrow: async ({ pieceName, pieceVersion, actionOrTriggerName, propertyName, devPieces }: GetPropParams) => {
-        const piece = await pieceLoader.loadPieceOrThrow({ pieceName, pieceVersion, devPieces })
+    getPropOrThrow: async ({ pieceName, pieceVersion, actionOrTriggerName, propertyName }: GetPropParams) => {
+        const piece = await pieceLoader.loadPieceOrThrow({ pieceName, pieceVersion })
 
         const actionOrTrigger = piece.getAction(actionOrTriggerName) ?? piece.getTrigger(actionOrTriggerName)
 
         if (isNil(actionOrTrigger)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'step',
@@ -93,7 +115,7 @@ export const pieceLoader = {
         const property = (actionOrTrigger.props as PiecePropertyMap)[propertyName]
 
         if (isNil(property)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'config',
@@ -107,48 +129,15 @@ export const pieceLoader = {
         return { property, piece }
     },
 
-    getPackageAlias: ({ pieceName, pieceVersion, devPieces }: GetPackageAliasParams) => {
-        if (devPieces.includes(getPieceNameFromAlias(pieceName))) {
-            return pieceName
+    getPiecePath: async ({ pieceName }: GetPiecePathParams): Promise<string> => {
+        const index = await buildPiecePathIndex()
+        const distPath = index.get(pieceName)
+        if (distPath) {
+            return distPath
         }
 
-        return getPackageAliasForPiece({
-            pieceName,
-            pieceVersion,
-        })
+        throw new EngineGenericError('PieceNotFoundError', `Piece not found for package: ${pieceName}`)
     },
-
-    getPiecePath: async ({ packageName, devPieces }: GetPiecePathParams): Promise<string> => {
-        const piecePath = devPieces.includes(getPieceNameFromAlias(packageName))
-            ? await findInDistFolder(packageName)
-            : await traverseAllParentFoldersToFindPiece(packageName)
-        if (isNil(piecePath)) {
-            throw new EngineGenericError('PieceNotFoundError', `Piece not found for package: ${packageName}`)
-        }
-        return piecePath
-    },
-}
-
-async function findInDistFolder(packageName: string): Promise<string | null> {
-    const sourcePiecesPath = path.resolve('packages/pieces')
-    if (!await utils.folderExists(sourcePiecesPath)) {
-        return null
-    }
-    const distPackageJsonPaths = await findDistPackageJsonFiles(sourcePiecesPath)
-    for (const packageJsonPath of distPackageJsonPaths) {
-        const { data: result } = await utils.tryCatchAndThrowOnEngineError(async () => {
-            const content = await fs.readFile(packageJsonPath, 'utf-8')
-            const packageJson = JSON.parse(content)
-            if (packageJson.name === packageName) {
-                return path.join(path.dirname(packageJsonPath), 'src', 'index.js')
-            }
-            return null
-        })
-        if (result) {
-            return result
-        }
-    }
-    return null
 }
 
 async function findDistPackageJsonFiles(dirPath: string): Promise<string[]> {
@@ -178,58 +167,25 @@ async function findDistPackageJsonFiles(dirPath: string): Promise<string[]> {
     return results
 }
 
-
-async function traverseAllParentFoldersToFindPiece(packageName: string): Promise<string | null> {
-    const customPaths = (process.env.AP_CUSTOM_PIECES_PATHS ?? '').split(':').filter(Boolean)
-    for (const customPath of customPaths) {
-        const piecePath = path.resolve(customPath, 'pieces', packageName, 'node_modules', trimVersionFromAlias(packageName))
-        if (await utils.folderExists(piecePath)) {
-            return path.join(piecePath, 'src', 'index.js')
-        }
-    }
-
-    const rootDir = path.parse(__dirname).root
-    let currentDir = __dirname
-    const maxIterations = currentDir.split(path.sep).length
-    for (let i = 0; i < maxIterations; i++) {
-        const piecePath = path.resolve(currentDir, 'pieces', packageName, 'node_modules', trimVersionFromAlias(packageName))
-
-        if (await utils.folderExists(piecePath)) {
-            return path.join(piecePath, 'src', 'index.js')
-        }
-
-        const parentDir = path.dirname(currentDir)
-        if (parentDir === currentDir || currentDir === rootDir) {
-            break
-        }
-        currentDir = parentDir
-    }
-    return null
-}
-
 type GetPiecePathParams = {
-    packageName: string
-    devPieces: string[]
+    pieceName: string
 }
 
 type LoadPieceParams = {
     pieceName: string
     pieceVersion: string
-    devPieces: string[]
 }
 
 type GetPieceAndTriggerParams = {
     pieceName: string
     pieceVersion: string
     triggerName: string
-    devPieces: string[]
 }
 
 type GetPieceAndActionParams = {
     pieceName: string
     pieceVersion: string
     actionName: string
-    devPieces: string[]
 }
 
 type GetPropParams = {
@@ -237,12 +193,4 @@ type GetPropParams = {
     pieceVersion: string
     actionOrTriggerName: string
     propertyName: string
-    devPieces: string[]
 }
-
-type GetPackageAliasParams = {
-    pieceName: string
-    devPieces: string[]
-    pieceVersion: string
-}
-

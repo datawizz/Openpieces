@@ -4,7 +4,7 @@ import {
 	TriggerStrategy,
 	WebhookRenewStrategy,
 	createTrigger,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 
 import {
 	createFileNotification,

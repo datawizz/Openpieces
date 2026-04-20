@@ -1,10 +1,10 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import {
   PieceAuth,
   Property,
   createPiece,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { createBrand } from './lib/actions/Brand/create-brand';
 import { deleteBrand } from './lib/actions/Brand/delete-brand';
 import { getBrandById } from './lib/actions/Brand/get-brand-by-id';
@@ -56,9 +56,9 @@ export const vtex = createPiece({
   displayName: 'VTEX',
   description: 'Unified commerce platform',
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/vtex.png',
+  logoUrl: '/cdn/pieces/vtex.png',
   categories: [PieceCategory.COMMERCE],
-  authors: ["Willianwg","kishanprmr","MoShizzle","AbdulTheActivePiecer","khaledmashaly","abuaboud"],
+  authors: ["Willianwg","kishanprmr","MoShizzle","Abdul","khaledmashaly","abuaboud"],
   auth: vtexAuth,
   actions: [
     getProductById,

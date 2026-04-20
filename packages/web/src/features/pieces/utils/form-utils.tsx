@@ -7,7 +7,7 @@ import {
   PieceProperty,
   PiecePropertyMap,
   PropertyType,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   AppConnectionScope,
   AppConnectionType,
@@ -38,7 +38,7 @@ import {
   PieceTriggerSettings,
   AUTHENTICATION_PROPERTY_NAME,
   OAuth2GrantType,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { z, ZodObject, ZodType } from 'zod';
 

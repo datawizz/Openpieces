@@ -1,0 +1,55 @@
+version: '3.8'
+
+networks:
+  openpieces:
+    driver: bridge
+
+services:
+  app:
+    privileged: true
+    build:
+      context: ../..
+      dockerfile: docker/devcontainer/Dockerfile
+
+    volumes:
+      - ../..:/workspace:cached
+      - ~/.claude:/root/.claude:cached
+
+    networks:
+      - openpieces
+
+    command: sleep infinity
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  postgres:
+    image: pgvector/pgvector:pg14
+    env_file: ../../.env
+    entrypoint:
+      - sh
+      - -c
+      - |
+        export POSTGRES_DB="$$OP_POSTGRES_DATABASE"
+        export POSTGRES_USER="$$OP_POSTGRES_USERNAME"
+        export POSTGRES_PASSWORD="$$OP_POSTGRES_PASSWORD"
+        exec docker-entrypoint.sh postgres
+    networks:
+      - openpieces
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7.0.7
+    networks:
+      - openpieces
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:
+  redis_data:

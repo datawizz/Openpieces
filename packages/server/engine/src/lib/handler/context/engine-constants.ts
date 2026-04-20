@@ -1,5 +1,5 @@
-import { ContextVersion } from '@activepieces/pieces-framework'
-import { DEFAULT_MCP_DATA, EngineGenericError, ExecuteFlowOperation, ExecutePropsOptions, ExecuteToolOperation, ExecuteTriggerOperation, ExecutionType, flowStructureUtil, FlowVersionState, PlatformId, Project, ProjectId, ResumePayload, RunEnvironment, StreamStepProgress, TriggerHookType } from '@activepieces/shared'
+import { ContextVersion } from '@openpieces/pieces-framework'
+import { DEFAULT_MCP_DATA, EngineGenericError, ExecuteFlowOperation, ExecutePropsOptions, ExecuteToolOperation, ExecuteTriggerOperation, ExecutionType, flowStructureUtil, FlowVersionState, PlatformId, Project, ProjectId, ResumePayload, RunEnvironment, StreamStepProgress, TriggerHookType } from '@openpieces/shared'
 import { createPropsResolver, PropsResolver } from '../../variables/props-resolver'
 
 type RetryConstants = {
@@ -42,11 +42,11 @@ const DEFAULT_TRIGGER_EXECUTION = 'execute-trigger'
 const DEFAULT_EXECUTE_PROPERTY = 'execute-property'
 
 export class EngineConstants {
-    public static readonly BASE_CODE_DIRECTORY = process.env.AP_BASE_CODE_DIRECTORY ?? './codes'
+    public static readonly BASE_CODE_DIRECTORY = process.env.OP_BASE_CODE_DIRECTORY ?? './codes'
     public static readonly INPUT_FILE = './input.json'
     public static readonly OUTPUT_FILE = './output.json'
-    public static readonly DEV_PIECES = process.env.AP_DEV_PIECES?.split(',') ?? []
-    public static readonly TEST_MODE = process.env.AP_TEST_MODE === 'true'
+    public static readonly DEV_PIECES = process.env.OP_DEV_PIECES?.split(',') ?? []
+    public static readonly TEST_MODE = process.env.OP_TEST_MODE === 'true'
 
     public readonly platformId: string
     public readonly timeoutInSeconds: number

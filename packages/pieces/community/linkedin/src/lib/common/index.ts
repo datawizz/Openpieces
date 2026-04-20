@@ -1,9 +1,9 @@
-import { ApFile, Property } from '@activepieces/pieces-framework';
+import { OpFile, Property } from '@openpieces/pieces-framework';
 import {
   HttpMethod,
   httpClient,
   AuthenticationType,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 
 import FormData from 'form-data';
 import { linkedinAuth } from '../..';
@@ -178,7 +178,7 @@ export const linkedinCommon = {
   uploadImage: async (
     accessToken: string,
     urn: string,
-    image: ApFile
+    image: OpFile
   ): Promise<Image> => {
     const uploadData = (
       await httpClient.sendRequest({

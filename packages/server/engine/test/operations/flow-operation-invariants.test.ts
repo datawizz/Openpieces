@@ -7,8 +7,8 @@ import {
     StreamStepProgress,
     RunEnvironment,
     StepOutputStatus,
-} from '@activepieces/shared'
-import type { BeginExecuteFlowOperation, FlowVersion } from '@activepieces/shared'
+} from '@openpieces/shared'
+import type { BeginExecuteFlowOperation, FlowVersion } from '@openpieces/shared'
 
 vi.mock('../../src/lib/handler/run-progress', () => ({
     runProgressService: {

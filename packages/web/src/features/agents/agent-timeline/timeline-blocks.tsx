@@ -7,7 +7,7 @@ import {
   ExecutionToolStatus,
   normalizeToolOutputToExecuteResponse,
   type ToolCallContentBlock,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import {
   CircleX,
@@ -24,7 +24,7 @@ import { useMemo, useState } from 'react';
 
 import { DataList } from '@/components/custom/data-list';
 import { JsonViewer } from '@/components/custom/json-viewer';
-import { ApMarkdown } from '@/components/custom/markdown';
+import { OpMarkdown } from '@/components/custom/markdown';
 import { SimpleJsonViewer } from '@/components/custom/simple-json-viewer';
 import {
   Accordion,
@@ -146,7 +146,7 @@ export const AgentToolBlock = ({ block, index }: AgentToolBlockProps) => {
           <AccordionContent>
             <div className="space-y-3 w-full my-2">
               {hasInstructions && (
-                <ApMarkdown
+                <OpMarkdown
                   variant={MarkdownVariant.BORDERLESS}
                   markdown={block.input?.instruction as string}
                 />
@@ -192,7 +192,7 @@ export const AgentToolBlock = ({ block, index }: AgentToolBlockProps) => {
                         maxHeight={300}
                       />
                     ) : !isNil(errorMessage) ? (
-                      <ApMarkdown
+                      <OpMarkdown
                         variant={MarkdownVariant.BORDERLESS}
                         markdown={errorMessage}
                       />
@@ -225,7 +225,7 @@ export const MarkdownBlock = ({
       icon={<MessageSquareText className="h-4 w-4 text-muted-foreground" />}
     >
       <div className="bg-accent/20 rounded-md p-3 text-sm text-foreground border border-border">
-        <ApMarkdown
+        <OpMarkdown
           markdown={step.markdown}
           variant={MarkdownVariant.BORDERLESS}
         />
@@ -268,7 +268,7 @@ export const PromptBlock = ({ prompt }: { prompt: string }) => {
   return (
     <TimelineItem icon={<SquareTerminal className="h-4 w-4 text-primary" />}>
       <div className="bg-primary/5 rounded-md p-3 text-sm text-foreground border border-border space-y-2">
-        <ApMarkdown
+        <OpMarkdown
           markdown={displayedPrompt}
           variant={MarkdownVariant.BORDERLESS}
         />

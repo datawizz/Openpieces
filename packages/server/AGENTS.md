@@ -1,6 +1,6 @@
 # Server Backend
 
-You are working in the Activepieces server API (`packages/server/api`).
+You are working in the OpenPieces server API (`packages/server/api`).
 
 ## Tech Stack
 

@@ -7,7 +7,7 @@ import {
   ProjectWithLimits,
   ProjectWithLimitsWithPlatform,
   SeekPage,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { queryCollectionOptions } from '@tanstack/query-db-collection';
 import {
   and,
@@ -21,7 +21,6 @@ import { QueryClient, useMutation, useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-import { useEmbedding } from '@/components/providers/embed-provider';
 import { api } from '@/lib/api';
 import { authenticationSession } from '@/lib/authentication-session';
 
@@ -237,7 +236,6 @@ export const projectHooks = {
     });
   },
   useReloadPageIfProjectIdChanged: (projectId: string) => {
-    const { embedState } = useEmbedding();
     const location = useLocation();
     useEffect(() => {
       const handleVisibilityChange = () => {
@@ -246,7 +244,6 @@ export const projectHooks = {
         if (
           currentProjectId !== projectId &&
           document.visibilityState === 'visible' &&
-          !embedState.isEmbedded &&
           !isTemplateRoute
         ) {
           window.location.reload();
@@ -259,6 +256,6 @@ export const projectHooks = {
           handleVisibilityChange,
         );
       };
-    }, [projectId, embedState.isEmbedded, location.pathname]);
+    }, [projectId, location.pathname]);
   },
 };

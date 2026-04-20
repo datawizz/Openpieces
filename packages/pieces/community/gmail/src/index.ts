@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { gmailSendEmailAction } from './lib/actions/send-email-action';
 import { gmailReplyToEmailAction } from './lib/actions/reply-to-email-action';
 import { gmailCreateDraftReplyAction } from './lib/actions/create-draft-reply-action';
@@ -22,7 +22,7 @@ export {
 
 export const gmail = createPiece({
   minimumSupportedRelease: '0.82.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/gmail.png',
+  logoUrl: '/cdn/pieces/gmail.png',
   categories: [
     PieceCategory.COMMUNICATION,
     PieceCategory.BUSINESS_INTELLIGENCE,
@@ -52,7 +52,7 @@ export const gmail = createPiece({
     'Salem-Alaa',
     'kishanprmr',
     'MoShizzle',
-    'AbdulTheActivePiecer',
+    'Abdul',
     'khaledmashaly',
     'abuaboud',
     'AdamSelene',

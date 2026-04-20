@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { outsetaAuth } from './auth';
 
 // Actions
@@ -48,7 +48,7 @@ export const outseta = createPiece({
   description: 'Triggers and actions for Outseta CRM and Billing',
   auth: outsetaAuth,
   minimumSupportedRelease: '0.20.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/outseta.png',
+  logoUrl: '/cdn/pieces/outseta.png',
   authors: ['bst1n', 'sanket-a11y'],
   categories: [PieceCategory.SALES_AND_CRM],
   triggers: [

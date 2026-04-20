@@ -1,5 +1,5 @@
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from "@activepieces/pieces-common";
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from "@openpieces/pieces-common";
 
 export const fellowAuth = PieceAuth.CustomAuth({
     required: true,

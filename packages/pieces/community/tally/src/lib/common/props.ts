@@ -1,5 +1,5 @@
-import { DropdownOption, Property } from '@activepieces/pieces-framework';
-import { tryCatch } from '@activepieces/shared';
+import { DropdownOption, Property } from '@openpieces/pieces-framework';
+import { tryCatch } from '@openpieces/shared';
 
 import { tallyAuth } from '../auth';
 import { tallyApiClient } from './client';

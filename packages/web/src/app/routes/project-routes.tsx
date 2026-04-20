@@ -1,10 +1,10 @@
-import { Permission } from '@activepieces/shared';
+import { Permission } from '@openpieces/shared';
 import React, { Suspense } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 
 import { PageTitle } from '@/app/components/page-title';
 import { RouteLoadingBar } from '@/components/custom/route-loading-bar';
-import { ApTableStateProvider } from '@/features/tables';
+import { OpTableStateProvider } from '@/features/tables';
 import { routesThatRequireProjectId } from '@/lib/route-utils';
 
 import { BuilderLayout } from '../components/builder-layout';
@@ -18,14 +18,6 @@ import { AutomationsPage } from './automations';
 const FlowBuilderPage = React.lazy(() =>
   import('./flows/id').then((m) => ({ default: m.FlowBuilderPage })),
 );
-const AnalyticsPage = React.lazy(() => import('./impact'));
-const LeaderboardPage = React.lazy(() => import('./leaderboard'));
-const ProjectReleasesPage = React.lazy(() =>
-  import('./project-release').then((m) => ({
-    default: m.ProjectReleasesPage,
-  })),
-);
-const ViewRelease = React.lazy(() => import('./project-release/view-release'));
 const RunsPage = React.lazy(() =>
   import('./runs').then((m) => ({ default: m.RunsPage })),
 );
@@ -35,8 +27,8 @@ const FlowRunPage = React.lazy(() =>
 const AppConnectionsPage = React.lazy(() =>
   import('./connections').then((m) => ({ default: m.AppConnectionsPage })),
 );
-const ApTableEditorPage = React.lazy(() =>
-  import('./tables/id').then((m) => ({ default: m.ApTableEditorPage })),
+const OpTableEditorPage = React.lazy(() =>
+  import('./tables/id').then((m) => ({ default: m.OpTableEditorPage })),
 );
 
 const SettingsRerouter = () => {
@@ -125,18 +117,6 @@ export const projectRoutes = [
     ),
   }),
   ...ProjectRouterWrapper({
-    path: routesThatRequireProjectId.singleRelease,
-    element: (
-      <ProjectDashboardLayout>
-        <PageTitle title="Releases">
-          <SuspenseWrapper>
-            <ViewRelease />
-          </SuspenseWrapper>
-        </PageTitle>
-      </ProjectDashboardLayout>
-    ),
-  }),
-  ...ProjectRouterWrapper({
     path: routesThatRequireProjectId.tables,
     element: <Navigate to={routesThatRequireProjectId.automations} replace />,
   }),
@@ -146,11 +126,11 @@ export const projectRoutes = [
       <RoutePermissionGuard requiredPermissions={Permission.READ_TABLE}>
         <PageTitle title="Table">
           <BuilderLayout>
-            <ApTableStateProvider>
+            <OpTableStateProvider>
               <SuspenseWrapper>
-                <ApTableEditorPage />
+                <OpTableEditorPage />
               </SuspenseWrapper>
-            </ApTableStateProvider>
+            </OpTableStateProvider>
           </BuilderLayout>
         </PageTitle>
       </RoutePermissionGuard>
@@ -173,18 +153,6 @@ export const projectRoutes = [
     ),
   }),
   ...ProjectRouterWrapper({
-    path: routesThatRequireProjectId.releases,
-    element: (
-      <ProjectDashboardLayout>
-        <PageTitle title="Releases">
-          <SuspenseWrapper>
-            <ProjectReleasesPage />
-          </SuspenseWrapper>
-        </PageTitle>
-      </ProjectDashboardLayout>
-    ),
-  }),
-  ...ProjectRouterWrapper({
     path: routesThatRequireProjectId.settings,
     element: (
       <ProjectDashboardLayout>
@@ -192,28 +160,4 @@ export const projectRoutes = [
       </ProjectDashboardLayout>
     ),
   }),
-  {
-    path: '/impact',
-    element: (
-      <ProjectDashboardLayout>
-        <PageTitle title="Impact">
-          <SuspenseWrapper>
-            <AnalyticsPage />
-          </SuspenseWrapper>
-        </PageTitle>
-      </ProjectDashboardLayout>
-    ),
-  },
-  {
-    path: '/leaderboard',
-    element: (
-      <ProjectDashboardLayout>
-        <PageTitle title="Leaderboard">
-          <SuspenseWrapper>
-            <LeaderboardPage />
-          </SuspenseWrapper>
-        </PageTitle>
-      </ProjectDashboardLayout>
-    ),
-  },
 ];

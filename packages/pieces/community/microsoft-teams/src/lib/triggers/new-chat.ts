@@ -1,11 +1,11 @@
 import { microsoftTeamsAuth } from '../auth';
-import { DedupeStrategy, Polling, pollingHelper } from '@activepieces/pieces-common';
+import { DedupeStrategy, Polling, pollingHelper } from '@openpieces/pieces-common';
 import {
 	createTrigger,
 	AppConnectionValueForAuthProperty,
 	TriggerStrategy,
-} from '@activepieces/pieces-framework';
-import { isNil } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { isNil } from '@openpieces/shared';
 import { createGraphClient } from '../common/graph';
 import { PageCollection } from '@microsoft/microsoft-graph-client';
 import { Chat, ChatType } from '@microsoft/microsoft-graph-types';

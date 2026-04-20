@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from "@activepieces/pieces-framework";
-import { PieceCategory } from "@activepieces/shared";
+import { createPiece, PieceAuth } from "@openpieces/pieces-framework";
+import { PieceCategory } from "@openpieces/shared";
 import { chartlyAuth } from "./lib/common/auth";
 import { createChartAction } from "./lib/actions/create-chart";
 import { getChartAction } from "./lib/actions/get-chart";
@@ -10,7 +10,7 @@ export const chartly = createPiece({
   auth: chartlyAuth,
   minimumSupportedRelease: '0.36.1',
   categories: [PieceCategory.DEVELOPER_TOOLS, PieceCategory.CONTENT_AND_FILES],
-  logoUrl: "https://cdn.activepieces.com/pieces/chartly.png",
+  logoUrl: "/cdn/pieces/chartly.png",
   authors: ['onyedikachi-david'],
   actions: [createChartAction, getChartAction],
   triggers: [],

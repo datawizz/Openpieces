@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 
 import { runWorkflowAction } from './lib/actions/run-workflow';
 import { getWorkflowRunStatusAction } from './lib/actions/get-workflow-run-status';
@@ -19,7 +19,7 @@ To use Copy AI, you need to get an API key:
 export const copyAi = createPiece({
 	displayName: 'Copy.ai',
 	description: 'AI-powered content generation and copywriting platform',
-	logoUrl: 'https://cdn.activepieces.com/pieces/copy-ai.png',
+	logoUrl: '/cdn/pieces/copy-ai.png',
 	authors: ['AnkitSharmaOnGithub'],
 	auth: copyAiAuth,
 	actions: [runWorkflowAction, getWorkflowRunStatusAction, getWorkflowRunOutputsAction],

@@ -1,11 +1,11 @@
-import { ApFile, createAction, Property } from '@activepieces/pieces-framework';
+import { OpFile, createAction, Property } from '@openpieces/pieces-framework';
 import { ChatAidAuth } from '../common/auth';
-import { HttpMethod, HttpRequest, httpClient } from '@activepieces/pieces-common';
+import { HttpMethod, HttpRequest, httpClient } from '@openpieces/pieces-common';
 import { BASE_URL } from '../common/client';
 import FormData from 'form-data';
 
 interface FileObject {
-  file: ApFile;
+  file: OpFile;
 }
 
 export const addCustomSources = createAction({

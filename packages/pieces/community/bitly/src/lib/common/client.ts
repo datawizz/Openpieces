@@ -4,7 +4,7 @@ import {
   HttpRequest,
   HttpMessageBody,
   QueryParams,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 
 export type BitlyAuthProps = {
   accessToken: string;

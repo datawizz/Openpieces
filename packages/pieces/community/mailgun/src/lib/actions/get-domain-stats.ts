@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { mailgunAuth } from '../..';
 import { mailgunCommon, mailgunApiCallAbsoluteUrl } from '../common';
 

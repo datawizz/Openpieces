@@ -1,5 +1,5 @@
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
-import { createAction, OAuth2PropertyValue } from '@activepieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
+import { createAction, OAuth2PropertyValue } from '@openpieces/pieces-framework';
 import { trueLayerCommon } from '../../common';
 
 export const listOperatingAccounts = createAction({

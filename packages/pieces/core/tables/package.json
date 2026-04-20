@@ -1,21 +1,21 @@
 {
-  "name": "@activepieces/piece-tables",
+  "name": "@openpieces/piece-tables",
   "version": "0.3.0",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
+  "dependencies": {
+    "qs": "catalog:",
+    "tslib": "catalog:",
+    "zod": "catalog:",
+    "@openpieces/pieces-common": "workspace:*",
+    "@openpieces/pieces-framework": "workspace:*",
+    "@openpieces/shared": "workspace:*"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
     "lint": "eslint 'src/**/*.ts'"
   },
-  "dependencies": {
-    "@activepieces/pieces-common": "workspace:*",
-    "@activepieces/pieces-framework": "workspace:*",
-    "@activepieces/shared": "workspace:*",
-    "qs": "6.14.2",
-    "zod": "4.3.6",
-    "tslib": "2.6.2"
-  },
   "devDependencies": {
-    "@types/qs": "6.14.0"
+    "@types/qs": "catalog:"
   }
 }

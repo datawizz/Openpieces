@@ -1,7 +1,7 @@
 import {
   ActionContext,
   SecretTextProperty,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { AssemblyAI } from 'assemblyai';
 import packageJson from '../../package.json';
 
@@ -17,7 +17,7 @@ export const getAssemblyAIClient = (
     apiKey: context.auth.secret_text,
     userAgent: {
       integration: {
-        name: 'Activepieces',
+        name: 'OpenPieces',
         version: packageJson.version,
       },
     },

@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { createRecordAction } from './lib/actions/create-record';
 import { findRecordsAction } from './lib/actions/find-records';
 import { findRecordAction } from './lib/actions/find-record';
@@ -19,7 +19,7 @@ export const teable = createPiece({
   auth: TeableAuth,
   description: 'No-code database built on PostgreSQL',
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/teable.png',
+  logoUrl: '/cdn/pieces/teable.png',
   categories: [PieceCategory.PRODUCTIVITY],
   authors: ['codegino', 'onyedikachi-david'],
   actions: [

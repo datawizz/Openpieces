@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceAuth, createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceAuth, createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { discordAddRoleToMember } from './lib/actions/add-role-to-member';
 import { discordFindChannel } from './lib/actions/find-channel';
 import { discordFindGuildMemberByUsername } from './lib/actions/find-guild-member';
@@ -32,7 +32,7 @@ export const discord = createPiece({
   displayName: 'Discord',
   description: 'Instant messaging and VoIP social platform',
   minimumSupportedRelease: '0.82.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/discord.png',
+  logoUrl: '/cdn/pieces/discord.png',
   categories: [PieceCategory.COMMUNICATION],
   auth: discordAuth,
   actions: [
@@ -70,7 +70,7 @@ export const discord = createPiece({
     'Abdallah-Alwarawreh',
     'kishanprmr',
     'MoShizzle',
-    'AbdulTheActivePiecer',
+    'Abdul',
     'khaledmashaly',
     'abuaboud',
     'tintinthedev',

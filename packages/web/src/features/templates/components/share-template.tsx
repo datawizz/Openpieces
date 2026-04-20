@@ -1,9 +1,9 @@
 import {
-  ApErrorParams,
+  OpErrorParams,
   ErrorCode,
   isNil,
   Template,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useMutation } from '@tanstack/react-query';
 import { t } from 'i18next';
 import React from 'react';
@@ -39,7 +39,7 @@ const TemplateViewer = ({ template }: { template: Template }) => {
     },
     onError: (error) => {
       if (api.isError(error)) {
-        const apError = error.response?.data as ApErrorParams;
+        const apError = error.response?.data as OpErrorParams;
         if (apError.code === ErrorCode.PERMISSION_DENIED) {
           toast.error(t('Import Failed'), {
             description: t("You don't have permission to import this template"),

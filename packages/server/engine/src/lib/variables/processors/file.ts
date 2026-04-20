@@ -1,5 +1,5 @@
-import { ApFile } from '@activepieces/pieces-framework'
-import { isBase64, isNil, isString } from '@activepieces/shared'
+import { OpFile } from '@openpieces/pieces-framework'
+import { isBase64, isNil, isString } from '@openpieces/shared'
 import mime from 'mime-types'
 import { ProcessorFn } from './types'
 
@@ -20,7 +20,7 @@ export const fileProcessor: ProcessorFn = async (_property, urlOrBase64) => {
     }
 }
 
-function handleBase64File(propertyValue: string): ApFile | null {
+function handleBase64File(propertyValue: string): OpFile | null {
     if (!isBase64(propertyValue, { allowMime: true })) {
         return null
     }
@@ -30,20 +30,20 @@ function handleBase64File(propertyValue: string): ApFile | null {
     }
     const base64 = matches[2]
     const extension = mime.extension(matches[1]) || 'bin'
-    return new ApFile(
+    return new OpFile(
         `unknown.${extension}`,
         Buffer.from(base64, 'base64'),
         extension,
     )
 }
 
-async function handleUrlFile(path: string): Promise<ApFile | null> {
+async function handleUrlFile(path: string): Promise<OpFile | null> {
     const fileResponse = await fetch(path)
 
     const filename = getFileName(path, fileResponse.headers.get('content-disposition'), fileResponse.headers.get('content-type') ?? undefined) ?? 'unknown'
     const extension = filename.split('.').length > 1 ? filename.split('.').pop() : undefined
 
-    return new ApFile(
+    return new OpFile(
         filename,
         Buffer.from(await fileResponse.arrayBuffer()),
         extension,

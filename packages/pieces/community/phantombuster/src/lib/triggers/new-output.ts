@@ -2,10 +2,10 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { phantombusterAuth } from '../common/auth';
 import { agentIdDropdown } from '../common/props';
-import { MarkdownVariant } from '@activepieces/shared';
+import { MarkdownVariant } from '@openpieces/shared';
 
 export const newOutput = createTrigger({
   auth: phantombusterAuth,

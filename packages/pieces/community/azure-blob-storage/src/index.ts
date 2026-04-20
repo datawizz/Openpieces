@@ -2,7 +2,7 @@ import {
   createPiece,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { listContainers } from './lib/actions/list-containers';
 import { listBlobs } from './lib/actions/list-blobs';
 import { createBlob } from './lib/actions/create-blob';
@@ -19,7 +19,7 @@ export const azureBlobStorage = createPiece({
   displayName: 'Azure Blob Storage',
   auth: azureBlobStorageAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/azure-blob-storage.png',
+  logoUrl: '/cdn/pieces/azure-blob-storage.png',
   authors: ['Daniel-Klippa'],
   actions: [
     // Container actions

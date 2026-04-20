@@ -2,7 +2,7 @@ import {
   Property,
   TriggerStrategy,
   createTrigger,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { getGraphBaseUrl, getMicrosoftCloudFromAuth } from '../common/microsoft-cloud';
 import { microsoft365CopilotAuth } from '../common/auth';
 import { Client } from '@microsoft/microsoft-graph-client';
@@ -70,7 +70,7 @@ export const copilotInteractionWebhook = createTrigger({
   sampleData: {
     subscriptionId: '10493aa0-4d29-4df5-bc0c-ef742cc6cd7f',
     changeType: 'created',
-    clientState: 'activepieces-copilot-trigger',
+    clientState: 'openpieces-copilot-trigger',
     subscriptionExpirationDateTime: new Date().toISOString(),
     resource: "copilot/interactionHistory/interactions('1731701801008')",
     resourceData: {
@@ -120,7 +120,7 @@ export const copilotInteractionWebhook = createTrigger({
       resource: resourcePath,
       includeResourceData: true,
       expirationDateTime: expirationDateTime.toISOString(),
-      clientState: 'activepieces-copilot-trigger',
+      clientState: 'openpieces-copilot-trigger',
     };
 
     const subscription = await client

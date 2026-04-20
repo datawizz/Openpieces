@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
 import { bigCommerceApiService } from './requests';
 
 export const bigcommerceAuth = PieceAuth.CustomAuth({

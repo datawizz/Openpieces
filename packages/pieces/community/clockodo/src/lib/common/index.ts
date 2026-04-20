@@ -1,7 +1,7 @@
-import { PiecePropValueSchema, Property } from '@activepieces/pieces-framework';
+import { PiecePropValueSchema, Property } from '@openpieces/pieces-framework';
 import { ClockodoClient } from './client';
 import { clockodoAuth } from '../auth';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 
 type ClockodoAuthValue = PiecePropValueSchema<typeof clockodoAuth>;
 

@@ -1,4 +1,3 @@
-import { ProjectMemberWithUser } from '@activepieces/shared';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { Pencil } from 'lucide-react';
@@ -24,7 +23,10 @@ import {
 import { internalErrorToast } from '@/components/ui/sonner';
 import { projectRoleApi } from '@/features/platform-admin/api/project-role-api';
 
-import { projectMembersApi } from '../api/project-members-api';
+import {
+  ProjectMemberWithUser,
+  projectMembersApi,
+} from '../api/project-members-api';
 
 interface EditRoleDialogProps {
   member: ProjectMemberWithUser;

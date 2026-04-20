@@ -1,6 +1,6 @@
-import { Property, createAction } from '@activepieces/pieces-framework';
+import { Property, createAction } from '@openpieces/pieces-framework';
 import { quickbooksAuth } from '../lib/auth'; // Correct path relative to actions/find-payment.ts
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
 import { quickbooksCommon, QuickbooksEntityResponse } from '../lib/common';
 
 interface QuickbooksPayment {

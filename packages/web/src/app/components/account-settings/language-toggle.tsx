@@ -1,4 +1,4 @@
-import { ApFlagId } from '@activepieces/shared';
+import { OpFlagId } from '@openpieces/shared';
 import { useMutation } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { Check, ChevronsUpDown, Globe } from 'lucide-react';
@@ -31,7 +31,7 @@ export const LanguageToggle = () => {
   const { i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const { data: showCommunity } = flagsHooks.useFlag<boolean>(
-    ApFlagId.SHOW_COMMUNITY,
+    OpFlagId.SHOW_COMMUNITY,
   );
   const [selectedLanguage, setSelectedLanguage] = useState<string | undefined>(
     i18n.language ?? 'en',
@@ -116,9 +116,9 @@ export const LanguageToggle = () => {
             className="text-xs text-primary hover:underline font-medium"
             rel="noopener noreferrer"
             target="_blank"
-            to="https://www.activepieces.com/docs/about/i18n"
+            to="https://www.openpieces.com/docs/about/i18n"
           >
-            {t('Help translate Activepieces →')}
+            {t('Help translate OpenPieces →')}
           </Link>
         </div>
       )}

@@ -1,4 +1,4 @@
-import { Property, ApFile } from '@activepieces/pieces-framework';
+import { Property, OpFile } from '@openpieces/pieces-framework';
 import { grpc } from 'clarifai-nodejs-grpc';
 import {
   Model,
@@ -119,7 +119,7 @@ export function callPostInputs({
   return postInputs(req, metadata);
 }
 
-export function fileToInput(file: ApFile) {
+export function fileToInput(file: OpFile) {
   const input = new Input();
   const inputData = new Data();
 

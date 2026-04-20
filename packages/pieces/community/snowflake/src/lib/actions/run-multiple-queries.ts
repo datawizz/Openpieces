@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import snowflake, { RowStatement, SnowflakeError } from 'snowflake-sdk';
 import { snowflakeAuth } from '../auth';
 import { configureConnection, SnowflakeAuthValue } from '../common';
@@ -6,7 +6,7 @@ import { configureConnection, SnowflakeAuthValue } from '../common';
 type QueryResult = unknown[] | undefined;
 type QueryResults = { query: string; result: QueryResult }[];
 
-const DEFAULT_APPLICATION_NAME = 'ActivePieces';
+const DEFAULT_APPLICATION_NAME = 'OpenPieces';
 const DEFAULT_QUERY_TIMEOUT = 30000;
 
 export const runMultipleQueries = createAction({

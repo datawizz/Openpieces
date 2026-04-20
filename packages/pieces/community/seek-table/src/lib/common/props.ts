@@ -1,6 +1,6 @@
-import { Property } from '@activepieces/pieces-framework';
+import { Property } from '@openpieces/pieces-framework';
 import { seekTableApiCall } from './client';
-import { HttpMethod, AuthenticationType } from '@activepieces/pieces-common';
+import { HttpMethod, AuthenticationType } from '@openpieces/pieces-common';
 import { seekTableAuth } from './auth';
 
 interface Cube {

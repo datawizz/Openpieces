@@ -1,5 +1,5 @@
-import { PieceAuth, OAuth2AuthorizationMethod } from '@activepieces/pieces-framework';
-import { OAuth2GrantType } from '@activepieces/shared';
+import { PieceAuth, OAuth2AuthorizationMethod } from '@openpieces/pieces-framework';
+import { OAuth2GrantType } from '@openpieces/shared';
 
 const markdown = `
 To obtain your Reddit API credentials:

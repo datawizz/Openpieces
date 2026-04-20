@@ -2,9 +2,9 @@ import {
   DropdownOption,
   Property,
   OAuth2PropertyValue,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { makeRequest } from '.';
-import { HttpMethod, getAccessTokenOrThrow } from '@activepieces/pieces-common';
+import { HttpMethod, getAccessTokenOrThrow } from '@openpieces/pieces-common';
 import { pinterestAuth } from './auth';
 
 export const boardIdDropdown = Property.Dropdown({

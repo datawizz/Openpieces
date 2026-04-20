@@ -7,20 +7,20 @@ import {
   FLOW_CANVAS_STEP_WIDTH,
   FLOW_CANVAS_VSPACE,
   NoteColorVariant,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 
-import { ApLoopReturnLineCanvasEdge as ApLoopReturnCanvasEdge } from '../edges/loop-return-edge';
-import { ApLoopStartLineCanvasEdge as ApLoopStartCanvasEdge } from '../edges/loop-start-edge';
-import { ApRouterEndCanvasEdge } from '../edges/router-end-edge';
-import { ApRouterStartCanvasEdge } from '../edges/router-start-edge';
-import { ApStraightLineCanvasEdge } from '../edges/straight-line-edge';
-import { ApBigAddButtonCanvasNode } from '../nodes/big-add-button-node';
-import ApGraphEndWidgetNode from '../nodes/flow-end-widget-node';
-import ApLoopReturnCanvasNode from '../nodes/loop-return-node';
-import { ApNoteCanvasNode } from '../nodes/note-node';
-import { ApStepCanvasNode } from '../nodes/step-node';
+import { OpLoopReturnLineCanvasEdge as OpLoopReturnCanvasEdge } from '../edges/loop-return-edge';
+import { OpLoopStartLineCanvasEdge as OpLoopStartCanvasEdge } from '../edges/loop-start-edge';
+import { OpRouterEndCanvasEdge } from '../edges/router-end-edge';
+import { OpRouterStartCanvasEdge } from '../edges/router-start-edge';
+import { OpStraightLineCanvasEdge } from '../edges/straight-line-edge';
+import { OpBigAddButtonCanvasNode } from '../nodes/big-add-button-node';
+import OpGraphEndWidgetNode from '../nodes/flow-end-widget-node';
+import OpLoopReturnCanvasNode from '../nodes/loop-return-node';
+import { OpNoteCanvasNode } from '../nodes/note-node';
+import { OpStepCanvasNode } from '../nodes/step-node';
 
-import { ApEdgeType, ApNodeType } from './types';
+import { OpEdgeType, OpNodeType } from './types';
 
 const ARC_LENGTH = FLOW_CANVAS_ARC;
 const ARC_LEFT = `a${ARC_LENGTH},${ARC_LENGTH} 0 0,0 -${ARC_LENGTH},${ARC_LENGTH}`;
@@ -44,41 +44,41 @@ const LINE_WIDTH = 1.5;
 const DRAGGED_STEP_TAG = 'dragged-step';
 const DRAGGED_NOTE_TAG = 'dragged-note';
 const HORIZONTAL_SPACE_BETWEEN_NODES = FLOW_CANVAS_HSPACE;
-const AP_NODE_SIZE: Record<
-  Exclude<ApNodeType, ApNodeType.GRAPH_START_WIDGET | ApNodeType.NOTE>,
+const OP_NODE_SIZE: Record<
+  Exclude<OpNodeType, OpNodeType.GRAPH_START_WIDGET | OpNodeType.NOTE>,
   { height: number; width: number }
 > = {
-  [ApNodeType.BIG_ADD_BUTTON]: {
+  [OpNodeType.BIG_ADD_BUTTON]: {
     height: 50,
     width: 50,
   },
-  [ApNodeType.ADD_BUTTON]: {
+  [OpNodeType.ADD_BUTTON]: {
     height: 20,
     width: 20,
   },
-  [ApNodeType.STEP]: {
+  [OpNodeType.STEP]: {
     height: FLOW_CANVAS_STEP_HEIGHT,
     width: FLOW_CANVAS_STEP_WIDTH,
   },
-  [ApNodeType.LOOP_RETURN_NODE]: {
+  [OpNodeType.LOOP_RETURN_NODE]: {
     height: FLOW_CANVAS_STEP_HEIGHT,
     width: FLOW_CANVAS_STEP_WIDTH,
   },
-  [ApNodeType.GRAPH_END_WIDGET]: {
+  [OpNodeType.GRAPH_END_WIDGET]: {
     height: 0,
     width: 0,
   },
 };
 
 const doesNodeAffectBoundingBoxWidth: (
-  type: ApNodeType,
+  type: OpNodeType,
 ) => type is
-  | ApNodeType.BIG_ADD_BUTTON
-  | ApNodeType.STEP
-  | ApNodeType.LOOP_RETURN_NODE = (type) =>
-  type === ApNodeType.BIG_ADD_BUTTON ||
-  type === ApNodeType.STEP ||
-  type === ApNodeType.LOOP_RETURN_NODE;
+  | OpNodeType.BIG_ADD_BUTTON
+  | OpNodeType.STEP
+  | OpNodeType.LOOP_RETURN_NODE = (type) =>
+  type === OpNodeType.BIG_ADD_BUTTON ||
+  type === OpNodeType.STEP ||
+  type === OpNodeType.LOOP_RETURN_NODE;
 export const flowCanvasConsts = {
   ARC_LENGTH,
   ARC_LEFT,
@@ -86,7 +86,7 @@ export const flowCanvasConsts = {
   ARC_LEFT_DOWN,
   ARC_RIGHT_DOWN,
   VERTICAL_OFFSET_BETWEEN_LOOP_AND_CHILD,
-  AP_NODE_SIZE,
+  OP_NODE_SIZE,
   VERTICAL_SPACE_BETWEEN_STEP_AND_LINE,
   ARROW_DOWN,
   VERTICAL_SPACE_BETWEEN_STEPS,
@@ -98,18 +98,18 @@ export const flowCanvasConsts = {
 
   doesNodeAffectBoundingBox: doesNodeAffectBoundingBoxWidth,
   edgeTypes: {
-    [ApEdgeType.STRAIGHT_LINE]: ApStraightLineCanvasEdge,
-    [ApEdgeType.LOOP_START_EDGE]: ApLoopStartCanvasEdge,
-    [ApEdgeType.LOOP_RETURN_EDGE]: ApLoopReturnCanvasEdge,
-    [ApEdgeType.ROUTER_START_EDGE]: ApRouterStartCanvasEdge,
-    [ApEdgeType.ROUTER_END_EDGE]: ApRouterEndCanvasEdge,
+    [OpEdgeType.STRAIGHT_LINE]: OpStraightLineCanvasEdge,
+    [OpEdgeType.LOOP_START_EDGE]: OpLoopStartCanvasEdge,
+    [OpEdgeType.LOOP_RETURN_EDGE]: OpLoopReturnCanvasEdge,
+    [OpEdgeType.ROUTER_START_EDGE]: OpRouterStartCanvasEdge,
+    [OpEdgeType.ROUTER_END_EDGE]: OpRouterEndCanvasEdge,
   },
   nodeTypes: {
-    [ApNodeType.STEP]: ApStepCanvasNode,
-    [ApNodeType.LOOP_RETURN_NODE]: ApLoopReturnCanvasNode,
-    [ApNodeType.BIG_ADD_BUTTON]: ApBigAddButtonCanvasNode,
-    [ApNodeType.GRAPH_END_WIDGET]: ApGraphEndWidgetNode,
-    [ApNodeType.NOTE]: ApNoteCanvasNode,
+    [OpNodeType.STEP]: OpStepCanvasNode,
+    [OpNodeType.LOOP_RETURN_NODE]: OpLoopReturnCanvasNode,
+    [OpNodeType.BIG_ADD_BUTTON]: OpBigAddButtonCanvasNode,
+    [OpNodeType.GRAPH_END_WIDGET]: OpGraphEndWidgetNode,
+    [OpNodeType.NOTE]: OpNoteCanvasNode,
   },
   DRAGGED_STEP_TAG,
   DRAGGED_NOTE_TAG,

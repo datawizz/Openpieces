@@ -38,7 +38,7 @@ class FilteringSpanProcessor implements SpanProcessor {
 
 function getServiceName(): string {
     const isApp = system.isApp()
-    const serviceName = isApp ? 'activepieces-api' : 'activepieces-worker'
+    const serviceName = isApp ? 'openpieces-api' : 'openpieces-worker'
 
     return serviceName
 }

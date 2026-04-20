@@ -1,4 +1,4 @@
-import { UpdateMeResponse, UserWithBadges } from '@activepieces/shared';
+import { UpdateMeResponse, UserWithBadges } from '@openpieces/shared';
 
 import { api } from '@/lib/api';
 

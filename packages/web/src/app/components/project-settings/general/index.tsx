@@ -1,11 +1,11 @@
 import {
-  ApFlagId,
+  OpFlagId,
   ColorName,
   PlatformRole,
   PROJECT_COLOR_PALETTE,
   ProjectIcon,
   ProjectType,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
@@ -29,14 +29,12 @@ import {
 } from '@/components/ui/popover';
 import { projectCollectionUtils } from '@/features/projects';
 import { flagsHooks } from '@/hooks/flags-hooks';
-import { platformHooks } from '@/hooks/platform-hooks';
 import { userHooks } from '@/hooks/user-hooks';
 import { cn } from '@/lib/utils';
 
 export type FormValues = {
   projectName: string;
   icon: ProjectIcon;
-  externalId?: string;
   maxConcurrentJobs?: number | null;
 };
 
@@ -45,19 +43,16 @@ type GeneralSettingsProps = {
 };
 
 export const GeneralSettings = ({ form }: GeneralSettingsProps) => {
-  const { platform } = platformHooks.useCurrentPlatform();
   const platformRole = userHooks.getCurrentUserPlatformRole();
   const [colorPickerOpen, setColorPickerOpen] = useState(false);
   const { project } = projectCollectionUtils.useCurrentProject();
   const { data: isRateLimiterEnabled } = flagsHooks.useFlag<boolean>(
-    ApFlagId.PROJECT_RATE_LIMITER_ENABLED,
+    OpFlagId.PROJECT_RATE_LIMITER_ENABLED,
   );
   const { data: defaultConcurrentJobsLimit } = flagsHooks.useFlag<number>(
-    ApFlagId.DEFAULT_CONCURRENT_JOBS_LIMIT,
+    OpFlagId.DEFAULT_CONCURRENT_JOBS_LIMIT,
   );
   const showGeneralSettings = project.type === ProjectType.TEAM;
-  const showExternalIdSettings =
-    platform.plan.embeddingEnabled && platformRole === PlatformRole.ADMIN;
   const colorOptions = Object.values(ColorName);
 
   return (
@@ -145,30 +140,6 @@ export const GeneralSettings = ({ form }: GeneralSettingsProps) => {
               />
             </div>
           </div>
-        )}
-        {showExternalIdSettings && (
-          <FormField
-            name="externalId"
-            render={({ field }) => (
-              <FormItem>
-                <Label htmlFor="externalId" className="text-sm font-medium">
-                  {t('External ID')}
-                </Label>
-
-                <Input
-                  {...field}
-                  id="externalId"
-                  placeholder={t('org-3412321')}
-                  className="h-10 font-mono"
-                  disabled={form.formState.disabled}
-                />
-                <FormDescription className="text-xs text-muted-foreground">
-                  {t('Used to identify the project based on your SaaS ID')}
-                </FormDescription>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
         )}
         {platformRole === PlatformRole.ADMIN && (
           <FormField

@@ -1,6 +1,6 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { detectingAiAuth, BASE_URL } from './lib/common';
 import { detectAiContent } from './lib/actions/detect-ai-content';
 import { checkPlagiarism } from './lib/actions/check-plagiarism';
@@ -10,7 +10,7 @@ export const detectingAi = createPiece({
   displayName: 'DETECTING-AI.COM',
   auth: detectingAiAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/detecting-ai.png',
+  logoUrl: '/cdn/pieces/detecting-ai.png',
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['onyedikachi-david'],
   actions: [

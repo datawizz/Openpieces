@@ -4,7 +4,7 @@ import {
     ExecuteTriggerHookJobData,
     tryCatch,
     WorkerJobType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { flowCache } from '../../cache/flow/flow-cache'
 import { workerSettings } from '../../config/worker-settings'
 import { JobContext, JobHandler, JobResultKind, SynchronousJobResult } from '../types'

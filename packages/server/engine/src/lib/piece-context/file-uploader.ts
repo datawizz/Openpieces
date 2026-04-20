@@ -1,5 +1,5 @@
-import { FilesService } from '@activepieces/pieces-framework'
-import { FileLocation, FileSizeError, FileStoreError, isNil, StepFileUpsertResponse } from '@activepieces/shared'
+import { FilesService } from '@openpieces/pieces-framework'
+import { FileLocation, FileSizeError, FileStoreError, isNil, StepFileUpsertResponse } from '@openpieces/shared'
 import fetchRetry from 'fetch-retry'
 
 const RETRY_CONFIG = {
@@ -8,9 +8,9 @@ const RETRY_CONFIG = {
 } as const
 
 export function createFileUploader({ stepName, flowId, engineToken, apiUrl }: CreateFileUploaderParams): FilesService {
-    const maxFileSizeMb = Number(process.env.AP_MAX_FILE_SIZE_MB)
-    const fileStorageLocation = process.env.AP_FILE_STORAGE_LOCATION as FileLocation
-    const useSignedUrl = (process.env.AP_S3_USE_SIGNED_URLS === 'true') && fileStorageLocation === FileLocation.S3
+    const maxFileSizeMb = Number(process.env.OP_MAX_FILE_SIZE_MB)
+    const fileStorageLocation = process.env.OP_FILE_STORAGE_LOCATION as FileLocation
+    const useSignedUrl = (process.env.OP_S3_USE_SIGNED_URLS === 'true') && fileStorageLocation === FileLocation.S3
 
     return {
         write: async ({ fileName, data }: { fileName: string, data: Buffer }): Promise<string> => {

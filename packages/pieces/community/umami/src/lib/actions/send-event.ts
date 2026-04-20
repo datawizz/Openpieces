@@ -1,8 +1,8 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { umamiAuth, UmamiAuthValue } from '../auth';
 import { umamiCommon } from '../common';
-import { AppConnectionType } from '@activepieces/shared';
+import { AppConnectionType } from '@openpieces/shared';
 
 export const sendEvent = createAction({
   auth: umamiAuth,
@@ -65,7 +65,7 @@ export const sendEvent = createAction({
       url: sendUrl,
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'Mozilla/5.0 (compatible; Activepieces/1.0)',
+        'User-Agent': 'Mozilla/5.0 (compatible; OpenPieces/1.0)',
       },
       body: {
         type: 'event',

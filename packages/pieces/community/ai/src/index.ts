@@ -1,6 +1,6 @@
 
-import { createPiece, PieceAuth } from "@activepieces/pieces-framework";
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from "@openpieces/pieces-framework";
+import { PieceCategory } from '@openpieces/shared';
 import { askAI } from './lib/actions/text/ask-ai';
 import { summarizeText } from './lib/actions/text/summarize-text';
 import { generateImageAction } from "./lib/actions/image/generate-image";
@@ -17,7 +17,7 @@ export const ai = createPiece({
     PieceCategory.ARTIFICIAL_INTELLIGENCE,
     PieceCategory.UNIVERSAL_AI,
   ],
-  logoUrl: "https://cdn.activepieces.com/pieces/new-core/text-ai.svg",
+  logoUrl: "/cdn/pieces/new-core/text-ai.svg",
   authors: ['anasbarg', 'amrdb', 'Louai-Zokerburg'],
   actions: [askAI, summarizeText, generateImageAction, classifyText, extractStructuredData, runAgent],
   triggers: [],

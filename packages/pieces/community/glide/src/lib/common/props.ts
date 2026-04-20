@@ -1,5 +1,5 @@
-import { Property } from '@activepieces/pieces-framework';
-import { tryCatch } from '@activepieces/shared';
+import { Property } from '@openpieces/pieces-framework';
+import { tryCatch } from '@openpieces/shared';
 
 import { glideAuth } from '../auth';
 import { listGlideTables } from './client';

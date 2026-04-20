@@ -1,10 +1,8 @@
 import { z } from 'zod'
 import { SAFE_STRING_PATTERN } from '../../core/common'
-import { OptionalArrayFromQuery, OptionalBooleanFromQuery } from '../../core/common/base-model'
-import { ApId } from '../../core/common/id-generator'
-import { ApMultipartFile } from '../../core/common/multipart-file'
-import { FederatedAuthnProviderConfig } from '../../core/federated-authn'
-import { FilteredPieceBehavior } from './platform.model'
+import { OptionalBooleanFromQuery } from '../../core/common/base-model'
+import { OpId } from '../../core/common/id-generator'
+import { OpMultipartFile } from '../../core/common/multipart-file'
 
 export const Base64EncodedFile = z.object({
     base64: z.string(),
@@ -16,23 +14,16 @@ export type Base64EncodedFile = z.infer<typeof Base64EncodedFile>
 export const UpdatePlatformRequestBody = z.object({
     name: z.string().regex(new RegExp(SAFE_STRING_PATTERN)).optional(),
     primaryColor: z.string().optional(),
-    logoIcon: ApMultipartFile.optional(),
-    fullLogo: ApMultipartFile.optional(),
-    favIcon: ApMultipartFile.optional(),
-    filteredPieceNames: OptionalArrayFromQuery(z.string()),
-    filteredPieceBehavior: z.nativeEnum(FilteredPieceBehavior).optional(),
-    federatedAuthProviders: FederatedAuthnProviderConfig.optional(),
-    cloudAuthEnabled: OptionalBooleanFromQuery,
+    logoIcon: OpMultipartFile.optional(),
+    fullLogo: OpMultipartFile.optional(),
+    favIcon: OpMultipartFile.optional(),
     emailAuthEnabled: OptionalBooleanFromQuery,
-    allowedAuthDomains: OptionalArrayFromQuery(z.string()),
-    enforceAllowedAuthDomains: OptionalBooleanFromQuery,
-    pinnedPieces: OptionalArrayFromQuery(z.string()),
 })
 
 export type UpdatePlatformRequestBody = z.infer<typeof UpdatePlatformRequestBody>
 
 export const AdminRetryRunsRequestBody = z.object({
-    runIds: z.array(ApId).optional(),
+    runIds: z.array(OpId).optional(),
     createdAfter: z.string(),
     createdBefore: z.string(),
 })

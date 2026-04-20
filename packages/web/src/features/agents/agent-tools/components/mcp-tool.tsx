@@ -1,4 +1,4 @@
-import { AgentMcpTool } from '@activepieces/shared';
+import { AgentMcpTool } from '@openpieces/shared';
 import { t } from 'i18next';
 import { Plus, X } from 'lucide-react';
 

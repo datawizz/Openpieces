@@ -11,8 +11,8 @@ import customHtmlPlugin from './vite-plugins/html-plugin';
 export default defineConfig(({ command, mode }) => {
   const isDev = command === 'serve' || mode === 'development';
 
-  const AP_TITLE = 'Activepieces';
-  const AP_FAVICON = 'https://activepieces.com/favicon.ico';
+  const OP_TITLE = 'OpenPieces';
+  const OP_FAVICON = '/cdn/brand/logo.svg';
 
   return {
     root: __dirname,
@@ -78,17 +78,17 @@ export default defineConfig(({ command, mode }) => {
       ],
       alias: {
         '@': path.resolve(__dirname, './src'),
-        '@activepieces/shared': path.resolve(
+        '@openpieces/shared': path.resolve(
           __dirname,
           '../../packages/shared/src',
         ),
-        'ee-embed-sdk': path.resolve(
-          __dirname,
-          '../../packages/ee/embed-sdk/src',
-        ),
-        '@activepieces/pieces-framework': path.resolve(
+'@openpieces/pieces-framework': path.resolve(
           __dirname,
           '../../packages/pieces/framework/src',
+        ),
+        '@openpieces/pieces-common': path.resolve(
+          __dirname,
+          '../../packages/pieces/common/src',
         ),
         // request-filtering-agent extends Node.js http.Agent and cannot run in the browser.
         // SSRF protection is server-side only, so we stub it out for the browser bundle.
@@ -103,8 +103,8 @@ export default defineConfig(({ command, mode }) => {
       tailwindcss(),
       tsconfigPaths(),
       customHtmlPlugin({
-        title: AP_TITLE,
-        icon: AP_FAVICON,
+        title: OP_TITLE,
+        icon: OP_FAVICON,
       }),
       ...(isDev
         ? [

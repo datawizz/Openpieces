@@ -1,13 +1,13 @@
 import {
-    ApFile,
+    OpFile,
     Property,
     createAction,
-  } from '@activepieces/pieces-framework';
+  } from '@openpieces/pieces-framework';
 import { TwitterApi } from 'twitter-api-v2';
 import { twitterAuth } from '../..';
 import { twitterCommon } from '../common';
 import { z } from 'zod';
-import { propsValidation } from '@activepieces/pieces-common';
+import { propsValidation } from '@openpieces/pieces-common';
 
 export const createReply = createAction({
     auth: twitterAuth,
@@ -41,11 +41,11 @@ export const createReply = createAction({
       });
   
       try {
-        const media: ApFile[] = [
+        const media: OpFile[] = [
           context.propsValue.image_1,
           context.propsValue.image_2,
           context.propsValue.image_3,
-        ].filter((m): m is ApFile => !!m);
+        ].filter((m): m is OpFile => !!m);
         const uploadedMedia: Promise<string>[] = [];
         media.forEach((m) => {
           uploadedMedia.push(

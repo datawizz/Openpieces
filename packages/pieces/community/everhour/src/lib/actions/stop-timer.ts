@@ -1,5 +1,5 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { createAction } from '@activepieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { createAction } from '@openpieces/pieces-framework';
 import { everhourAuth } from '../auth';
 import { everhourApiCall } from '../common/client';
 

@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { placidAuth } from '../auth';
 import { PlacidClient } from '../common/client';
 import {
@@ -8,7 +8,7 @@ import {
 	passthroughProperty,
 	templateLayersProperty,
 } from '../common/props';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import { PlacidCreatePdfRequest } from '../common';
 
 export const createPdf = createAction({

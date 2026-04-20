@@ -1,19 +1,19 @@
-import { StepLocationRelativeToParent } from '@activepieces/shared';
+import { StepLocationRelativeToParent } from '@openpieces/shared';
 import { BaseEdge, EdgeProps } from '@xyflow/react';
 
 import { flowCanvasConsts } from '../utils/consts';
-import { ApLoopStartEdge } from '../utils/types';
+import { OpLoopStartEdge } from '../utils/types';
 
-import { ApAddButton } from './add-button';
+import { OpAddButton } from './add-button';
 
-export const ApLoopStartLineCanvasEdge = ({
+export const OpLoopStartLineCanvasEdge = ({
   sourceX,
   sourceY,
   targetX,
   data,
   source,
   id,
-}: EdgeProps & ApLoopStartEdge) => {
+}: EdgeProps & OpLoopStartEdge) => {
   const startY =
     sourceY + flowCanvasConsts.VERTICAL_SPACE_BETWEEN_STEP_AND_LINE;
   const verticalLineLength =
@@ -31,7 +31,7 @@ export const ApLoopStartLineCanvasEdge = ({
   const buttonPosition = {
     x:
       sourceX -
-      flowCanvasConsts.AP_NODE_SIZE.ADD_BUTTON.width / 2 +
+      flowCanvasConsts.OP_NODE_SIZE.ADD_BUTTON.width / 2 +
       horizontalLineLength +
       flowCanvasConsts.ARC_LENGTH * 2,
     y: startY + verticalLineLength + flowCanvasConsts.ARC_LENGTH,
@@ -48,17 +48,17 @@ export const ApLoopStartLineCanvasEdge = ({
         <foreignObject
           x={buttonPosition.x}
           y={buttonPosition.y}
-          width={flowCanvasConsts.AP_NODE_SIZE.ADD_BUTTON.width}
-          height={flowCanvasConsts.AP_NODE_SIZE.ADD_BUTTON.height}
+          width={flowCanvasConsts.OP_NODE_SIZE.ADD_BUTTON.width}
+          height={flowCanvasConsts.OP_NODE_SIZE.ADD_BUTTON.height}
           className="overflow-visible cursor-default"
         >
-          <ApAddButton
+          <OpAddButton
             edgeId={id}
             stepLocationRelativeToParent={
               StepLocationRelativeToParent.INSIDE_LOOP
             }
             parentStepName={source}
-          ></ApAddButton>
+          ></OpAddButton>
         </foreignObject>
       )}
 

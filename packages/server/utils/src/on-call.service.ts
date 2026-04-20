@@ -1,4 +1,4 @@
-import { tryCatch } from '@activepieces/shared'
+import { tryCatch } from '@openpieces/shared'
 
 export const onCallService = (log: OnCallLogger, webhookUrl: string | undefined) => ({
     async page(error: OnCallPagePayload): Promise<void> {

@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { braveWebSearchAction } from './lib/actions/web-search';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { braveSearchAuth } from './lib/auth';
 
 export const braveSearch = createPiece({
@@ -8,7 +8,7 @@ export const braveSearch = createPiece({
   description: 'Privacy-preserving search engine',
   auth: braveSearchAuth,
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/brave-search.png',
+  logoUrl: '/cdn/pieces/brave-search.png',
   authors: ['ErisMorn', 'sanket-a11y'],
   actions: [
     braveWebSearchAction,

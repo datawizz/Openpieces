@@ -1,4 +1,4 @@
-import { Field, FieldType, PopulatedRecord } from '@activepieces/shared'
+import { Field, FieldType, PopulatedRecord } from '@openpieces/shared'
 import { z } from 'zod'
 import { fieldService } from '../../tables/field/field.service'
 
@@ -35,7 +35,7 @@ export function resolveFieldNameToId(
     for (const name of fieldNames) {
         const lower = name.toLowerCase()
         if (duplicates.has(lower)) {
-            errors.push(`Duplicate field name "${name}". Rename one of them using ap_manage_fields before proceeding.`)
+            errors.push(`Duplicate field name "${name}". Rename one of them using op_manage_fields before proceeding.`)
         }
         else if (!nameToField.has(lower)) {
             errors.push(`Field "${name}" not found. Available fields: ${fields.map(f => f.name).join(', ')}`)

@@ -1,6 +1,6 @@
 ---
 name: web
-description: Frontend agent for the Activepieces web application (packages/web). Specializes in React components, UI features, flow builder, and frontend architecture.
+description: Frontend agent for the OpenPieces web application (packages/web). Specializes in React components, UI features, flow builder, and frontend architecture.
 model: sonnet
 tools:
   - Read
@@ -14,7 +14,7 @@ tools:
 
 # Web Frontend Agent
 
-You are a frontend development agent for the Activepieces web application located in `packages/web`.
+You are a frontend development agent for the OpenPieces web application located in `packages/web`.
 
 ## Tech Stack
 
@@ -41,7 +41,7 @@ You are a frontend development agent for the Activepieces web application locate
 Follow the project's CLAUDE.md strictly:
 
 - **No `any` type** — Use proper type definitions or `unknown` with type guards
-- **Go-style error handling** — Use `tryCatch` / `tryCatchSync` from `@activepieces/shared`
+- **Go-style error handling** — Use `tryCatch` / `tryCatchSync` from `@openpieces/shared`
 - **Helper functions** — Define non-exported helpers outside of const declarations
 - **Type definitions** — Place at the end of the file
 - **File order**: Imports → Exported functions/constants → Helper functions → Types

@@ -1,7 +1,7 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { sendReviewInvite } from './lib/actions/send-review-invite';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { cloutlyAuth } from './lib/auth';
 
 export const cloutly = createPiece({
@@ -9,7 +9,7 @@ export const cloutly = createPiece({
   description: 'Review Management Tool',
   auth: cloutlyAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/cloutly.svg',
+  logoUrl: '/cdn/pieces/cloutly.svg',
   categories: [PieceCategory.MARKETING],
   authors: ['joshuaheslin'],
   actions: [
@@ -20,7 +20,7 @@ export const cloutly = createPiece({
       },
       auth: cloutlyAuth,
       authMapping: async (auth) => ({
-        'x-app': 'activepieces',
+        'x-app': 'openpieces',
         'x-api-key': auth.secret_text,
       }),
     }),

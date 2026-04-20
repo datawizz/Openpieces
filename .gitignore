@@ -5,6 +5,9 @@
 
 pieces-cache-db-*.sqlite
 
+# downloaded CDN assets
+assets/cdn/
+
 # compiled output
 dist
 tmp
@@ -53,11 +56,14 @@ Thumbs.db
 
 
 .angular
-activepieces-engine.js
+openpieces-engine.js
 .history/
 
 # produced by unsandboxed engine execution
 .pnpm-store
+
+# nix/direnv
+.direnv/
 
 # produced by backend tests
 .npm-cache

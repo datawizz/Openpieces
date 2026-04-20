@@ -1,5 +1,5 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
-import { OAuth2GrantType } from '@activepieces/shared';
+import { PieceAuth } from '@openpieces/pieces-framework';
+import { OAuth2GrantType } from '@openpieces/shared';
 
 const WOOTRIC_API_URL = 'https://api.wootric.com';
 

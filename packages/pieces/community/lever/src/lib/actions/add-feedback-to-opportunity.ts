@@ -2,14 +2,14 @@ import {
   createAction,
   DynamicPropsValue,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { LeverAuth, leverAuth } from '../..';
 import { LEVER_BASE_URL } from '../..';
 import {
   AuthenticationType,
   httpClient,
   HttpMethod,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { LeverFieldMapping } from '../common';
 
 export const addFeedbackToOpportunity = createAction({
@@ -263,7 +263,7 @@ export const addFeedbackToOpportunity = createAction({
             }) => {
               const mappedField =
                 LeverFieldMapping[field.type] || LeverFieldMapping['default'];
-              mappedField.buildActivepieceType(fields, field);
+              mappedField.buildOpenpieceType(fields, field);
             }
           );
         } catch (e) {

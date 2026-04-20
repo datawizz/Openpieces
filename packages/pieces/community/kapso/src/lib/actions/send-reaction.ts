@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { kapsoAuth } from '../common';
 import { makeClient } from '../common';
 import { phoneNumberIdDropdown } from '../common/props';

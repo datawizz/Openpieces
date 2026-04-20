@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth, Property } from '@activepieces/pieces-framework';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { AppConnectionType, PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth, Property } from '@openpieces/pieces-framework';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { AppConnectionType, PieceCategory } from '@openpieces/shared';
 import { textToSpeech } from './lib/actions/text-to-speech-action';
 import {
   createClient,
@@ -69,7 +69,7 @@ export const elevenlabs = createPiece({
   displayName: 'ElevenLabs',
   auth: elevenlabsAuth,
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/elevenlabs.png',
+  logoUrl: '/cdn/pieces/elevenlabs.png',
   authors: ['pfernandez98'],
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   description: 'AI Voice Generator & Text to Speech',

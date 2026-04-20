@@ -3,8 +3,8 @@ import {
   PieceAuth,
   Property,
   createAction,
-} from '@activepieces/pieces-framework';
-import { StopResponse } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { StopResponse } from '@openpieces/shared';
 import { StatusCodes } from 'http-status-codes';
 
 enum ResponseType {

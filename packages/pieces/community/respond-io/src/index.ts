@@ -1,5 +1,5 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
 import { respondIoAuth } from './lib/common/auth';
 import { addCommentToConversation } from './lib/actions/add-comment-to-conversation';
 import { addTagToContact } from './lib/actions/add-tag-to-contact';
@@ -21,7 +21,7 @@ export const respondIo = createPiece({
   displayName: 'Respond.io',
   auth: respondIoAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/respond-io.png',
+  logoUrl: '/cdn/pieces/respond-io.png',
   authors: ['aryel780'],
   actions: [
     addCommentToConversation,

@@ -1,12 +1,12 @@
-import { ExecutionMode } from '@activepieces/shared'
+import { ExecutionMode } from '@openpieces/shared'
 import { DatabaseType } from './database-type'
 import { RedisType } from './redis-type'
 
 const ENV_VAR_NAMES = {
-    EXECUTION_MODE: 'AP_EXECUTION_MODE',
-    REDIS_TYPE: 'AP_REDIS_TYPE',
-    DB_TYPE: 'AP_DB_TYPE',
-    QUEUE_MODE: 'AP_QUEUE_MODE',
+    EXECUTION_MODE: 'OP_EXECUTION_MODE',
+    REDIS_TYPE: 'OP_REDIS_TYPE',
+    DB_TYPE: 'OP_DB_TYPE',
+    QUEUE_MODE: 'OP_QUEUE_MODE',
 }
 
 export const environmentMigrations = {
@@ -36,8 +36,5 @@ function migrateExecutionMode(currentExecutionMode: string | undefined): string 
 }
 
 function migrateDbType(currentDbType: string | undefined): string | undefined {
-    if (currentDbType === 'SQLITE3') {
-        return DatabaseType.PGLITE
-    }
     return currentDbType
 }

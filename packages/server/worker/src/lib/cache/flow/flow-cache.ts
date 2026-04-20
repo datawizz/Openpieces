@@ -1,5 +1,5 @@
 import path from 'path'
-import { FlowVersion, FlowVersionId, FlowVersionState, isNil, LATEST_FLOW_SCHEMA_VERSION, WorkerToApiContract } from '@activepieces/shared'
+import { FlowVersion, FlowVersionId, FlowVersionState, isNil, LATEST_FLOW_SCHEMA_VERSION, WorkerToApiContract } from '@openpieces/shared'
 import { trace } from '@opentelemetry/api'
 import { Logger } from 'pino'
 import { getGlobalCacheFlowsPath } from '../cache-paths'

@@ -2,8 +2,8 @@ import {
   HttpRequest,
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
-import { TriggerStrategy, createTrigger } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { TriggerStrategy, createTrigger } from '@openpieces/pieces-framework';
 import { dripCommon } from '../common';
 import { dripAuth } from '../auth';
 

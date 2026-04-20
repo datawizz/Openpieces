@@ -3,7 +3,7 @@ import {
   AIProviderModelType,
   CreateAIProviderRequest,
   ProviderModelConfig,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import {
   Plus,

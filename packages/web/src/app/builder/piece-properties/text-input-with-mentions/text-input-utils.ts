@@ -3,7 +3,7 @@ import {
   FlowTrigger,
   assertNotNullOrUndefined,
   isNil,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { MentionNodeAttrs } from '@tiptap/extension-mention';
 import { JSONContent } from '@tiptap/react';
 
@@ -34,7 +34,7 @@ const keysWithinPath = (path: string) => {
     .map(removeQuotes);
 };
 
-type ApMentionNodeAttrs = {
+type OpMentionNodeAttrs = {
   logoUrl?: string;
   displayText: string;
   serverValue: string;
@@ -229,7 +229,7 @@ function convertTiptapJsonToText(nodes: JSONContent[]): string {
 
 const generateMentionHtmlElement = (mentionAttrs: MentionNodeAttrs) => {
   const mentionElement = document.createElement('span');
-  const apMentionNodeAttrs: ApMentionNodeAttrs = JSON.parse(
+  const apMentionNodeAttrs: OpMentionNodeAttrs = JSON.parse(
     mentionAttrs.label || '{}',
   );
   mentionElement.className =

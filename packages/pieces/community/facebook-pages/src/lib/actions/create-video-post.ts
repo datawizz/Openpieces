@@ -1,4 +1,4 @@
-import { createAction } from '@activepieces/pieces-framework';
+import { createAction } from '@openpieces/pieces-framework';
 import { FacebookPageDropdown, facebookPagesCommon } from '../common/common';
 import { facebookPagesAuth } from '../..';
 

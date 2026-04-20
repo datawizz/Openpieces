@@ -1,5 +1,5 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { HttpMethod, httpClient, HttpRequest } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { HttpMethod, httpClient, HttpRequest } from '@openpieces/pieces-common';
 import { awsBedrockAuth } from '../auth';
 import { SignatureV4 } from '@smithy/signature-v4';
 import { HttpRequest as AwsHttpRequest } from '@smithy/protocol-http';

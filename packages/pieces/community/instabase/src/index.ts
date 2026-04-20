@@ -1,8 +1,8 @@
 
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceAuth, createPiece, Property } from "@activepieces/pieces-framework";
-import { PieceCategory } from '@activepieces/shared';
-import { HttpMethod, httpClient, AuthenticationType } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceAuth, createPiece, Property } from "@openpieces/pieces-framework";
+import { PieceCategory } from '@openpieces/shared';
+import { HttpMethod, httpClient, AuthenticationType } from '@openpieces/pieces-common';
 import { converseWithDocumentAction } from './lib/actions/converse-with-document';
 import { createConversationAction } from './lib/actions/create-conversation';
 import { newConversationTrigger } from './lib/triggers/new-conversation';
@@ -34,7 +34,7 @@ export const instabase = createPiece({
   description: "Integrate with Instabase AI Hub to automate document processing and AI workflows",
   auth: instabaseAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/instabase.png",
+  logoUrl: "/cdn/pieces/instabase.png",
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["onyedikachi-david"],
   actions: [

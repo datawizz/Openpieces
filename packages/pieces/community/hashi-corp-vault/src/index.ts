@@ -2,9 +2,9 @@ import {
   createPiece,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
-import { httpClient, HttpMethod, createCustomApiCallAction } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
+import { httpClient, HttpMethod, createCustomApiCallAction } from '@openpieces/pieces-common';
 import { readSecret } from './lib/actions/read-secret';
 import { writeSecret } from './lib/actions/write-secret';
 import { deleteSecret } from './lib/actions/delete-secret';
@@ -24,7 +24,7 @@ export const hashiCorpVault = createPiece({
   description: 'Securely manage secrets and sensitive data with HashiCorp Vault',
   auth: hashiCorpVaultAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/hashi-corp-vault.png',
+  logoUrl: '/cdn/pieces/hashi-corp-vault.png',
   authors: ['onyedikachi-david'],
   categories: [PieceCategory.DEVELOPER_TOOLS],
   actions: [

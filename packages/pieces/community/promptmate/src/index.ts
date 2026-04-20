@@ -4,9 +4,9 @@
       createCustomApiCallAction,
       httpClient,
       HttpMethod,
-    } from '@activepieces/pieces-common';
-    import { PieceAuth, createPiece } from "@activepieces/pieces-framework";
-    import { PieceCategory } from '@activepieces/shared';
+    } from '@openpieces/pieces-common';
+    import { PieceAuth, createPiece } from "@openpieces/pieces-framework";
+    import { PieceCategory } from '@openpieces/shared';
     import { listApps } from './lib/actions/list-apps';
     import { runApp } from './lib/actions/run-app';
     import { getJobStatus } from './lib/actions/get-job-status';
@@ -47,7 +47,7 @@
       description: "AI-powered automation platform",
       auth: promptmateAuth,
       minimumSupportedRelease: '0.36.1',
-      logoUrl: "https://cdn.activepieces.com/pieces/promptmate.png",
+      logoUrl: "/cdn/pieces/promptmate.png",
       categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
       authors: ["onyedikachi-david"],
       actions: [

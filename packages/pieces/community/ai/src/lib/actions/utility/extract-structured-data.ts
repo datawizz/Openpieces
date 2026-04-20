@@ -1,10 +1,10 @@
-import { ApFile, createAction, PieceAuth, Property } from '@activepieces/pieces-framework';
+import { OpFile, createAction, PieceAuth, Property } from '@openpieces/pieces-framework';
 import { createAIModel } from '../../common/ai-sdk';
 import { generateText, tool, jsonSchema, ModelMessage, UserModelMessage } from 'ai';
 import mime from 'mime-types';
 import Ajv from 'ajv';
 import { aiProps } from '../../common/props';
-import { AIProviderName } from '@activepieces/shared';
+import { AIProviderName } from '@openpieces/shared';
 
 export const extractStructuredData = createAction({
 	name: 'extractStructuredData',
@@ -128,7 +128,7 @@ export const extractStructuredData = createAction({
 		const provider = context.propsValue.provider;
 		const modelId = context.propsValue.model;
 		const text = context.propsValue.text;
-		const files = (context.propsValue.files as Array<{ file: ApFile }>) ?? [];
+		const files = (context.propsValue.files as Array<{ file: OpFile }>) ?? [];
 		const prompt = context.propsValue.prompt;
 		const schema = context.propsValue.schema;
 		const maxOutputTokens = context.propsValue.maxOutputTokens;

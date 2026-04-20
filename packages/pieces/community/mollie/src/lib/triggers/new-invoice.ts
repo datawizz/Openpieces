@@ -1,5 +1,5 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { mollieCommon } from '../common';
 import { mollieAuth } from '../auth';
 
@@ -52,7 +52,7 @@ export const mollieNewInvoice = createTrigger({
     const webhookUrl = context.webhookUrl;
 
     const webhookData = {
-      name: 'Activepieces Invoice Webhook',
+      name: 'OpenPieces Invoice Webhook',
       url: webhookUrl,
       eventTypes: 'sales-invoice.created',
     };

@@ -2,4 +2,4 @@
 
 ## Building
 
-Run `turbo run build --filter=@activepieces/piece-bannerbear` to build the library.
+Run `turbo run build --filter=@openpieces/piece-bannerbear` to build the library.

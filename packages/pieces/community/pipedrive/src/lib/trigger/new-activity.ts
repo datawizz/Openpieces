@@ -1,10 +1,10 @@
-import { createTrigger } from '@activepieces/pieces-framework';
-import { TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger } from '@openpieces/pieces-framework';
+import { TriggerStrategy } from '@openpieces/pieces-framework';
 import { pipedriveApiCall, pipedriveCommon } from '../common';
 import { pipedriveAuth } from '../auth';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { LeadListResponse } from '../common/types';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 
 interface PipedriveActivityV2 {
 	id: number;

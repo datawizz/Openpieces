@@ -2,4 +2,4 @@
 
 ## Building
 
-Run `turbo run build --filter=@activepieces/piece-airparser` to build the library.
+Run `turbo run build --filter=@openpieces/piece-airparser` to build the library.

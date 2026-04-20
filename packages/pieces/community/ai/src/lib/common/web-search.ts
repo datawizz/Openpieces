@@ -2,17 +2,17 @@ import {
   InputPropertyMap,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { ToolSet } from 'ai';
 import { ProviderOptions } from '@ai-sdk/provider-utils';
-import { spreadIfDefined, AIProviderName } from '@activepieces/shared';
+import { spreadIfDefined, AIProviderName } from '@openpieces/shared';
 import { anthropicSearchTool, openaiSearchTool, googleSearchTool } from './ai-sdk';
 
 function buildWebSearchOptionsProps(provider: string, params?: { showIncludeSources?: boolean }): InputPropertyMap {
   const showIncludeSources = params?.showIncludeSources ?? true;
   const isOpenRouterProvider =
     provider === AIProviderName.OPENROUTER ||
-    provider === AIProviderName.ACTIVEPIECES;
+    provider === AIProviderName.OPENPIECES;
   const supportsToolBasedWebSearch =
     provider === AIProviderName.OPENAI ||
     provider === AIProviderName.ANTHROPIC ||
@@ -24,7 +24,7 @@ function buildWebSearchOptionsProps(provider: string, params?: { showIncludeSour
       required: false,
       defaultValue: 5,
       description: isOpenRouterProvider
-        ? 'For OpenRouter/Activepieces, this maps to OpenRouter web plugin max_results (1-10). Default is 5.'
+        ? 'For OpenRouter/OpenPieces, this maps to OpenRouter web plugin max_results (1-10). Default is 5.'
         : 'Maximum number of searches to use. Default is 5.',
     }),
   };
@@ -253,7 +253,7 @@ export function buildWebSearchConfig(params: {
 
   const isOpenRouter =
     provider === AIProviderName.OPENROUTER ||
-    provider === AIProviderName.ACTIVEPIECES;
+    provider === AIProviderName.OPENPIECES;
 
   if (isOpenRouter) {
     return {

@@ -6,8 +6,8 @@ import { createAzure } from '@ai-sdk/azure'
 import { createOpenRouter } from '@openrouter/ai-sdk-provider'
 import { EmbeddingModel, ImageModel, LanguageModel } from 'ai'
 import { ProviderOptions } from '@ai-sdk/provider-utils'
-import { httpClient, HttpMethod } from '@activepieces/pieces-common'
-import { AIProviderName, AzureProviderConfig, CloudflareGatewayProviderConfig, GetProviderConfigResponse, OpenAICompatibleProviderConfig, splitCloudflareGatewayModelId } from '@activepieces/shared'
+import { httpClient, HttpMethod } from '@openpieces/pieces-common'
+import { AIProviderName, AzureProviderConfig, CloudflareGatewayProviderConfig, GetProviderConfigResponse, OpenAICompatibleProviderConfig, splitCloudflareGatewayModelId } from '@openpieces/shared'
 import { createAiGateway } from 'ai-gateway-provider';
 import { createAnthropic as createAnthropicGateway } from 'ai-gateway-provider/providers/anthropic';
 import { createGoogleGenerativeAI as createGoogleGateway } from 'ai-gateway-provider/providers/google';
@@ -170,7 +170,7 @@ export async function createAIModel({
             }
             return provider.chatModel(modelId)
         }
-        case AIProviderName.ACTIVEPIECES:
+        case AIProviderName.OPENPIECES:
         case AIProviderName.OPENROUTER: {
             const openRouterProvider = createOpenRouter({ apiKey: auth.apiKey })
             return openRouterProvider.chat(modelId) as LanguageModel
@@ -192,7 +192,7 @@ const DEFAULT_EMBEDDING_MODELS: Partial<Record<AIProviderName, string>> = {
     [AIProviderName.OPENAI]: 'text-embedding-3-small',
     [AIProviderName.GOOGLE]: 'text-embedding-004',
     [AIProviderName.AZURE]: 'text-embedding-3-small',
-    [AIProviderName.ACTIVEPIECES]: 'text-embedding-3-small',
+    [AIProviderName.OPENPIECES]: 'text-embedding-3-small',
     [AIProviderName.OPENROUTER]: 'openai/text-embedding-3-small',
 }
 
@@ -232,7 +232,7 @@ export async function createEmbeddingModel({
             const p = createAzure({ resourceName, apiKey: auth.apiKey })
             return { model: p.embeddingModel(embeddingModelId), embeddingModelId, providerOptions: OPENAI_EMBEDDING_PROVIDER_OPTIONS }
         }
-        case AIProviderName.ACTIVEPIECES:
+        case AIProviderName.OPENPIECES:
         case AIProviderName.OPENROUTER: {
             const openRouterProvider = createOpenRouter({ apiKey: auth.apiKey })
             return { model: openRouterProvider.textEmbeddingModel(embeddingModelId), embeddingModelId, providerOptions: OPENAI_EMBEDDING_PROVIDER_OPTIONS }

@@ -1,7 +1,7 @@
-import { PieceAuth } from "@activepieces/pieces-framework";
+import { PieceAuth } from "@openpieces/pieces-framework";
 import { makeRequest } from "./client";
-import { HttpMethod } from "@activepieces/pieces-common";
-import { AppConnectionType } from "@activepieces/shared";
+import { HttpMethod } from "@openpieces/pieces-common";
+import { AppConnectionType } from "@openpieces/shared";
 
 export const magicalApiAuth = PieceAuth.SecretText({
   displayName: "Magical API Key",
@@ -21,7 +21,7 @@ export const magicalApiAuth = PieceAuth.SecretText({
         {type: AppConnectionType.SECRET_TEXT, secret_text: auth},
         HttpMethod.POST,
         "/profile-data",
-        { profile_name: "activepieces_validation" }
+        { profile_name: "openpieces_validation" }
       );
 
       if (response && response.data?.request_id) {

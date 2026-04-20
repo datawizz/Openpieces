@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
 
 const authDescription = `
 To generate your API credentials, follow the steps below:

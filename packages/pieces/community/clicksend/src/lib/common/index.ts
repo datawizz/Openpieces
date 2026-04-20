@@ -2,14 +2,14 @@ import {
   Property,
   PiecePropValueSchema,
   DropdownOption,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   HttpMethod,
   HttpMessageBody,
   httpClient,
   AuthenticationType,
   QueryParams,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { clicksendAuth } from '../..';
 
 export const clicksendCommon = {

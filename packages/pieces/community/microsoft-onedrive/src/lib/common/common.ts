@@ -2,10 +2,10 @@ import {
   httpClient,
   HttpMethod,
   AuthenticationType,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { getGraphBaseUrl } from './microsoft-cloud';
-import { OAuth2PropertyValue, Property } from '@activepieces/pieces-framework';
-import { MarkdownVariant } from '@activepieces/shared';
+import { OAuth2PropertyValue, Property } from '@openpieces/pieces-framework';
+import { MarkdownVariant } from '@openpieces/shared';
 import dayjs from 'dayjs';
 import { oneDriveAuth } from '../auth';
 

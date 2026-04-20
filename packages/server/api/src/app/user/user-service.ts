@@ -1,6 +1,5 @@
 import {
-    ActivepiecesError,
-    ApEdition,
+    OpenPiecesError,
     apId,
     assertNotNullOrUndefined,
     Cursor,
@@ -18,17 +17,14 @@ import {
     UserStatus,
     UserWithBadges,
     UserWithMetaInformation,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import dayjs from 'dayjs'
 import { FastifyBaseLogger } from 'fastify'
 import { In } from 'typeorm'
 import { userIdentityService } from '../authentication/user-identity/user-identity-service'
 import { repoFactory } from '../core/db/repo-factory'
-import { platformProjectService } from '../ee/projects/platform-project-service'
-import { projectMemberRepo } from '../ee/projects/project-role/project-role.service'
 import { buildPaginator } from '../helper/pagination/build-paginator'
 import { paginationHelper } from '../helper/pagination/pagination-utils'
-import { system } from '../helper/system/system'
 import { platformService } from '../platform/platform.service'
 import { projectService } from '../project/project-service'
 import { UserEntity, UserSchema } from './user-entity'
@@ -79,7 +75,7 @@ export const userService = (log: FastifyBaseLogger) => ({
         assertNotNullOrUndefined(user.platformId, 'platformId')
 
         if (user.platformId !== platformId) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'user',
@@ -90,7 +86,7 @@ export const userService = (log: FastifyBaseLogger) => ({
 
         const platform = await platformService(log).getOneOrThrow(user.platformId)
         if (platform.ownerId === user.id && status === UserStatus.INACTIVE) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.VALIDATION,
                 params: {
                     message: 'Admin cannot be deactivated',
@@ -145,7 +141,7 @@ export const userService = (log: FastifyBaseLogger) => ({
     async getOrThrow({ id }: IdParams): Promise<User> {
         const user = await userRepo().findOneBy({ id })
         if (isNil(user)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: { entityType: 'user', entityId: id },
             })
@@ -156,9 +152,9 @@ export const userService = (log: FastifyBaseLogger) => ({
         return userRepo().findOneOrFail({ where: { id } })
     },
     async getOneByIdAndPlatformIdOrThrow({ id, platformId }: GetOneByIdAndPlatformIdParams): Promise<UserWithBadges> {
-        const user = await userRepo().findOne({ where: { id, platformId }, relations: { badges: true } })
+        const user = await userRepo().findOne({ where: { id, platformId } })
         if (isNil(user)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: { entityType: 'user', entityId: id },
             })
@@ -166,16 +162,13 @@ export const userService = (log: FastifyBaseLogger) => ({
         const meta = await this.getMetaInformation({ id })
         return {
             ...meta,
-            badges: user.badges.map((badge) => ({
-                name: badge.name,
-                created: badge.created,
-            })),
+            badges: [],
         }
     },
     async delete({ id, platformId }: DeleteParams): Promise<void> {
         const platform = await platformService(log).getOneOrThrow(platformId)
         if (platform.ownerId === id) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.VALIDATION,
                 params: {
                     message: 'Platform owner cannot be deleted',
@@ -183,10 +176,6 @@ export const userService = (log: FastifyBaseLogger) => ({
             })
         }
 
-        await platformProjectService(log).deletePersonalProjectForUser({
-            userId: id,
-            platformId,
-        })
         await userRepo().delete({
             id,
             platformId,
@@ -246,14 +235,8 @@ export const userService = (log: FastifyBaseLogger) => ({
 })
 
 
-async function getUsersForProject(platformId: PlatformId, projectId: string): Promise<UserId[]> {
-    const platformAdmins = await userRepo().find({ where: { platformId, platformRole: PlatformRole.ADMIN } }).then((users) => users.map((user) => user.id))
-    const edition = system.getEdition()
-    if (edition === ApEdition.COMMUNITY) {
-        return platformAdmins
-    }
-    const projectMembers = await projectMemberRepo().find({ where: { projectId, platformId } }).then((members) => members.map((member) => member.userId))
-    return [...platformAdmins, ...projectMembers]
+async function getUsersForProject(platformId: PlatformId, _projectId: string): Promise<UserId[]> {
+    return userRepo().find({ where: { platformId, platformRole: PlatformRole.ADMIN } }).then((users) => users.map((user) => user.id))
 }
 
 type UpdateLastActiveDateParams = {

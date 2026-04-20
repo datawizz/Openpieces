@@ -1,12 +1,12 @@
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 
 export const twentyAuth = PieceAuth.CustomAuth({
   description:
     'Connect to your Twenty CRM instance.\n\n' +
     '1. Log in to your Twenty workspace.\n' +
     '2. Go to **Settings** → **APIs & Webhooks**.\n' +
-    '3. Click **+ Create API key**, give it a name (e.g. "Activepieces"), and copy the generated key.',
+    '3. Click **+ Create API key**, give it a name (e.g. "OpenPieces"), and copy the generated key.',
   required: true,
   props: {
     base_url: Property.ShortText({

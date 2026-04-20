@@ -39,7 +39,7 @@
         "!src/**/*.test.ts"
       ]
     },
-    "@activepieces/engine#build": {
+    "@openpieces/engine#build": {
       "dependsOn": [],
       "outputs": ["../../../dist/packages/engine/**"],
       "cache": false,
@@ -52,13 +52,13 @@
         "!src/**/*.test.ts"
       ]
     },
-    "@activepieces/engine#test": {
+    "@openpieces/engine#test": {
       "dependsOn": [
         "build",
-        "@activepieces/piece-http#build",
-        "@activepieces/piece-data-mapper#build",
-        "@activepieces/piece-approval#build",
-        "@activepieces/piece-webhook#build"
+        "@openpieces/piece-http#build",
+        "@openpieces/piece-data-mapper#build",
+        "@openpieces/piece-approval#build",
+        "@openpieces/piece-webhook#build"
       ],
       "inputs": ["src/**", "test/**", "tsconfig*.json", "vitest.config.*"],
       "outputs": ["coverage/**"]

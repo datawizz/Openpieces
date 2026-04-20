@@ -5,7 +5,7 @@ import {
     RenewWebhookJobData,
     TriggerHookType,
     WorkerJobType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { flowCache } from '../../cache/flow/flow-cache'
 import { workerSettings } from '../../config/worker-settings'
 import { FireAndForgetJobResult, JobContext, JobHandler, JobResultKind } from '../types'

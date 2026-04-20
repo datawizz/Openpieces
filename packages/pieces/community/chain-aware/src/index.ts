@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { auditWalletAddress } from './lib/actions/audit-wallet-address';
 import { creditScore } from './lib/actions/credit-score';
 import { fraudCheck } from './lib/actions/fraud-check';
@@ -14,7 +14,7 @@ export const chainAware = createPiece({
   description: 'Detect risky wallet behavior',
   auth: chainAwareAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/chain-aware.png',
+  logoUrl: '/cdn/pieces/chain-aware.png',
   authors: ['onyedikachi-david'],
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   actions: [

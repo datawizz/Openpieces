@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { generateImagesFromExistingImage } from './lib/actions/generate-images-from-existing-image';
 import { generateImagesFromText } from './lib/actions/generate-images-from-text';
 import { generateVideoFromText } from './lib/actions/generate-video-from-text';
@@ -12,7 +12,7 @@ export const runware = createPiece({
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   auth: runwareAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/runware.png',
+  logoUrl: '/cdn/pieces/runware.png',
   authors: ['LuizDMM','sanket-a11y'],
   actions: [ 
     generateImagesFromText,

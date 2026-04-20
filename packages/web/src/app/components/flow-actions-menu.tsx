@@ -1,11 +1,9 @@
 import {
   FlowOperationType,
   FlowVersion,
-  FlowVersionState,
-  GitBranchType,
   Permission,
   PopulatedFlow,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useMutation } from '@tanstack/react-query';
 import { t } from 'i18next';
 import {
@@ -17,7 +15,6 @@ import {
   Pencil,
   Share2,
   Trash2,
-  UploadCloud,
   User,
 } from 'lucide-react';
 import React, { useState } from 'react';
@@ -27,7 +24,6 @@ import { toast } from 'sonner';
 import { ConfirmationDeleteDialog } from '@/components/custom/delete-dialog';
 import { PermissionNeededTooltip } from '@/components/custom/permission-needed-tooltip';
 import { LoadingSpinner } from '@/components/custom/spinner';
-import { useEmbedding } from '@/components/providers/embed-provider';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -41,11 +37,7 @@ import { ChangeOwnerDialog } from '@/features/flows/components/change-owner-dial
 import { ImportFlowDialog } from '@/features/flows/components/import-flow-dialog';
 import { foldersHooks } from '@/features/folders';
 import { projectMembersHooks } from '@/features/members';
-import { gitSyncHooks } from '@/features/project-releases';
-import { PublishedNeededTooltip } from '@/features/project-releases/components/published-tooltip';
-import { PushToGitDialog } from '@/features/project-releases/components/push-to-git-dialog';
 import { useAuthorization } from '@/hooks/authorization-hooks';
-import { platformHooks } from '@/hooks/platform-hooks';
 import { authenticationSession } from '@/lib/authentication-session';
 import { useNewWindow } from '@/lib/navigation-utils';
 
@@ -80,28 +72,15 @@ const FlowActionMenu: React.FC<FlowActionMenuProps> = ({
   insideBuilder,
 }) => {
   const isRunsPage = useLocation().pathname.includes('/runs');
-  const { platform } = platformHooks.useCurrentPlatform();
   const openNewWindow = useNewWindow();
-  const { gitSync } = gitSyncHooks.useGitSync(
-    authenticationSession.getProjectId()!,
-    platform.plan.environmentsEnabled,
-  );
   const { checkAccess } = useAuthorization();
   const userHasPermissionToWriteFolder = checkAccess(Permission.WRITE_FOLDER);
   const userHasPermissionToUpdateFlow = checkAccess(Permission.WRITE_FLOW);
-  const userHasPermissionToPushToGit = checkAccess(
-    Permission.WRITE_PROJECT_RELEASE,
-  );
 
-  const { embedState } = useEmbedding();
-  const isDevelopmentBranch =
-    gitSync && gitSync.branchType === GitBranchType.DEVELOPMENT;
-  const [open, setOpen] = useState(false);
-  const allowPush =
-    flow.publishedVersionId !== null &&
-    flow.version.state === FlowVersionState.LOCKED;
   const { projectMembers } = projectMembersHooks.useProjectMembers();
   const hasProjectMembers = projectMembers && projectMembers.length > 0;
+
+  const [open, setOpen] = useState(false);
 
   const [isRenameOpen, setIsRenameOpen] = useState(false);
   const [renameValue, setRenameValue] = useState(flowVersion.displayName);
@@ -216,49 +195,30 @@ const FlowActionMenu: React.FC<FlowActionMenuProps> = ({
             </>
           )}
 
-          <PermissionNeededTooltip hasPermission={userHasPermissionToPushToGit}>
-            <PublishedNeededTooltip allowPush={allowPush}>
-              <PushToGitDialog type="flow" flows={[flow]}>
-                <DropdownMenuItem
-                  disabled={!userHasPermissionToPushToGit || !allowPush}
-                  onSelect={(e) => e.preventDefault()}
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <div className="flex cursor-pointer  flex-row gap-2 items-center">
-                    <UploadCloud className="h-4 w-4" />
-                    <span>{t('Push to Git')}</span>
-                  </div>
-                </DropdownMenuItem>
-              </PushToGitDialog>
-            </PublishedNeededTooltip>
-          </PermissionNeededTooltip>
-
-          {!embedState.hideFolders && (
-            <PermissionNeededTooltip
-              hasPermission={
-                userHasPermissionToUpdateFlow || userHasPermissionToWriteFolder
+          <PermissionNeededTooltip
+            hasPermission={
+              userHasPermissionToUpdateFlow || userHasPermissionToWriteFolder
+            }
+          >
+            <DropdownMenuItem
+              disabled={
+                !userHasPermissionToUpdateFlow ||
+                !userHasPermissionToWriteFolder
               }
+              onSelect={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setOpen(false);
+                setIsMoveOpen(true);
+              }}
             >
-              <DropdownMenuItem
-                disabled={
-                  !userHasPermissionToUpdateFlow ||
-                  !userHasPermissionToWriteFolder
-                }
-                onSelect={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setOpen(false);
-                  setIsMoveOpen(true);
-                }}
-              >
-                <div className="flex cursor-pointer  flex-row gap-2 items-center">
-                  <CornerUpLeft className="h-4 w-4" />
-                  <span>{t('Move To')}</span>
-                </div>
-              </DropdownMenuItem>
-            </PermissionNeededTooltip>
-          )}
-          {!readonly && hasProjectMembers && !embedState.isEmbedded && (
+              <div className="flex cursor-pointer  flex-row gap-2 items-center">
+                <CornerUpLeft className="h-4 w-4" />
+                <span>{t('Move To')}</span>
+              </div>
+            </DropdownMenuItem>
+          </PermissionNeededTooltip>
+          {!readonly && hasProjectMembers && (
             <PermissionNeededTooltip
               hasPermission={userHasPermissionToUpdateFlow}
             >
@@ -279,27 +239,25 @@ const FlowActionMenu: React.FC<FlowActionMenuProps> = ({
               </ChangeOwnerDialog>
             </PermissionNeededTooltip>
           )}
-          {!embedState.hideDuplicateFlow && (
-            <PermissionNeededTooltip
-              hasPermission={userHasPermissionToUpdateFlow}
+          <PermissionNeededTooltip
+            hasPermission={userHasPermissionToUpdateFlow}
+          >
+            <DropdownMenuItem
+              disabled={!userHasPermissionToUpdateFlow}
+              onClick={() => duplicateFlow()}
             >
-              <DropdownMenuItem
-                disabled={!userHasPermissionToUpdateFlow}
-                onClick={() => duplicateFlow()}
-              >
-                <div className="flex cursor-pointer  flex-row gap-2 items-center">
-                  {isDuplicatePending ? (
-                    <LoadingSpinner />
-                  ) : (
-                    <Copy className="h-4 w-4" />
-                  )}
-                  <span>
-                    {isDuplicatePending ? t('Duplicating') : t('Duplicate')}
-                  </span>
-                </div>
-              </DropdownMenuItem>
-            </PermissionNeededTooltip>
-          )}
+              <div className="flex cursor-pointer  flex-row gap-2 items-center">
+                {isDuplicatePending ? (
+                  <LoadingSpinner />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
+                <span>
+                  {isDuplicatePending ? t('Duplicating') : t('Duplicate')}
+                </span>
+              </div>
+            </DropdownMenuItem>
+          </PermissionNeededTooltip>
 
           {insideBuilder && !isRunsPage && (
             <DropdownMenuItem onClick={onVersionsListClick}>
@@ -309,75 +267,57 @@ const FlowActionMenu: React.FC<FlowActionMenuProps> = ({
               </div>
             </DropdownMenuItem>
           )}
-          {!readonly &&
-            insideBuilder &&
-            !embedState.hideExportAndImportFlow && (
-              <PermissionNeededTooltip
-                hasPermission={userHasPermissionToUpdateFlow}
-              >
-                <ImportFlowDialog insideBuilder={true} flowId={flow.id}>
-                  <DropdownMenuItem
-                    disabled={!userHasPermissionToUpdateFlow}
-                    onSelect={(e) => e.preventDefault()}
-                  >
-                    <div className="flex cursor-pointer flex-row gap-2 items-center">
-                      <Import className="w-4 h-4" />
-                      {t('Import')}
-                    </div>
-                  </DropdownMenuItem>
-                </ImportFlowDialog>
-              </PermissionNeededTooltip>
-            )}
+          {!readonly && insideBuilder && (
+            <PermissionNeededTooltip
+              hasPermission={userHasPermissionToUpdateFlow}
+            >
+              <ImportFlowDialog insideBuilder={true} flowId={flow.id}>
+                <DropdownMenuItem
+                  disabled={!userHasPermissionToUpdateFlow}
+                  onSelect={(e) => e.preventDefault()}
+                >
+                  <div className="flex cursor-pointer flex-row gap-2 items-center">
+                    <Import className="w-4 h-4" />
+                    {t('Import')}
+                  </div>
+                </DropdownMenuItem>
+              </ImportFlowDialog>
+            </PermissionNeededTooltip>
+          )}
 
-          {!embedState.hideExportAndImportFlow && (
-            <DropdownMenuItem onClick={() => exportFlow([flow])}>
+          <DropdownMenuItem onClick={() => exportFlow([flow])}>
+            <div className="flex cursor-pointer  flex-row gap-2 items-center">
+              {isExportPending ? (
+                <LoadingSpinner />
+              ) : (
+                <Download className="h-4 w-4" />
+              )}
+              <span>{isExportPending ? t('Exporting') : t('Export')}</span>
+            </div>
+          </DropdownMenuItem>
+          <ShareTemplateDialog
+            flowId={flow.id}
+            flowVersionId={flowVersion.id}
+          >
+            <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
               <div className="flex cursor-pointer  flex-row gap-2 items-center">
-                {isExportPending ? (
-                  <LoadingSpinner />
-                ) : (
-                  <Download className="h-4 w-4" />
-                )}
-                <span>{isExportPending ? t('Exporting') : t('Export')}</span>
+                <Share2 className="h-4 w-4" />
+                <span>{t('Share')}</span>
               </div>
             </DropdownMenuItem>
-          )}
-          {!embedState.isEmbedded && (
-            <ShareTemplateDialog
-              flowId={flow.id}
-              flowVersionId={flowVersion.id}
-            >
-              <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                <div className="flex cursor-pointer  flex-row gap-2 items-center">
-                  <Share2 className="h-4 w-4" />
-                  <span>{t('Share')}</span>
-                </div>
-              </DropdownMenuItem>
-            </ShareTemplateDialog>
-          )}
-          {!readonly &&
-            (!embedState.isEmbedded ||
-              !embedState.disableNavigationInBuilder ||
-              !insideBuilder) && (
+          </ShareTemplateDialog>
+          {!readonly && (
               <PermissionNeededTooltip
                 hasPermission={userHasPermissionToUpdateFlow}
               >
                 <ConfirmationDeleteDialog
                   title={t('Delete Flow')}
                   message={
-                    <>
-                      <div>
-                        {t(
-                          'This will permanently delete the flow, all its data, and any background runs.',
-                        )}
-                      </div>
-                      {isDevelopmentBranch && (
-                        <div className="font-bold mt-2">
-                          {t(
-                            'You are on a development branch, this will also delete the flow from the remote repository.',
-                          )}
-                        </div>
+                    <div>
+                      {t(
+                        'This will permanently delete the flow, all its data, and any background runs.',
                       )}
-                    </>
+                    </div>
                   }
                   mutationFn={async () => {
                     await flowsApi.delete(flow.id);

@@ -2,7 +2,7 @@ import {
   PieceAuth,
   Property,
   StaticPropsValue,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import oracledb from 'oracledb';
 import { ensureOracleClient } from './thick-mode';
 

@@ -1,4 +1,4 @@
-import { FieldType, isNil } from '@activepieces/shared';
+import { FieldType, isNil } from '@openpieces/shared';
 import { t } from 'i18next';
 import { nanoid } from 'nanoid';
 import { useState } from 'react';
@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/popover';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { useTableState } from '@/features/tables/components/ap-table-state-provider';
+import { useTableState } from '@/features/tables/components/op-table-state-provider';
 import { tablesUtils } from '@/features/tables/utils/utils';
 import { cn } from '@/lib/utils';
 

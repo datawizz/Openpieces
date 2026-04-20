@@ -1,4 +1,4 @@
-import { AIProviderAuthConfig, AIProviderConfig, AIProviderName } from '@activepieces/shared'
+import { AIProviderAuthConfig, AIProviderConfig, AIProviderName } from '@openpieces/shared'
 import { AIProviderStrategy } from './ai-provider'
 import { anthropicProvider } from './anthropic-provider'
 import { azureProvider } from './azure-provider'
@@ -16,11 +16,11 @@ export const aiProviders: Record<AIProviderName, AIProviderStrategy<AIProviderAu
     [AIProviderName.GOOGLE]: googleProvider,
     [AIProviderName.CLOUDFLARE_GATEWAY]: cloudflareGatewayProvider,
     [AIProviderName.CUSTOM]: openAICompatibleProvider,
-    [AIProviderName.ACTIVEPIECES]: {
+    [AIProviderName.OPENPIECES]: {
         ...openRouterProvider,
-        name: 'Activepieces',
+        name: 'OpenPieces',
         async validateConnection(_authConfig, _config, _log): Promise<void> {
-            // Activepieces provider is managed internally, no external validation needed
+            // OpenPieces provider is managed internally, no external validation needed
         },
     },
 }

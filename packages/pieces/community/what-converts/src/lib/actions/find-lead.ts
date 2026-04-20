@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { whatConvertsAuth } from '../common/auth';
 import { whatConvertsProps } from '../common/props';
 import { whatConvertsClient } from '../common/client';

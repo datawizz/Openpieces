@@ -1,6 +1,6 @@
-import { Cell, Field, Project, Record } from '@activepieces/shared'
+import { Cell, Field, Project, Record } from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
-import { ApIdSchema, BaseColumnSchemaPart } from '../../database/database-common'
+import { OpIdSchema, BaseColumnSchemaPart } from '../../database/database-common'
 
 type CellSchema = Cell & {
     record: Record
@@ -13,15 +13,15 @@ export const CellEntity = new EntitySchema<CellSchema>({
     columns: {
         ...BaseColumnSchemaPart,
         recordId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: false,
         },
         fieldId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: false,
         },
         projectId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: false,
         },
         value: {

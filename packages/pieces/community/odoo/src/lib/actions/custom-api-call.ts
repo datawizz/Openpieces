@@ -1,7 +1,7 @@
 import {
   createAction,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { odooAuth } from '../auth';
 import Odoo from '../../commom/index';
 

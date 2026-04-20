@@ -1,17 +1,17 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { cryptolensAuth } from './lib/common/auth';
 import { addCustomer } from './lib/actions/add-customer';
 import { blockKey } from './lib/actions/block-key';
 import { createKey } from './lib/actions/create-key';
 import { newApiEvent } from './lib/triggers/new-api-event';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 
 export const cryptolens = createPiece({
   displayName: 'Cryptolens',
   auth: cryptolensAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/cryptolens.png',
+  logoUrl: '/cdn/pieces/cryptolens.png',
   authors: ['sanket-a11y'],
   categories: [PieceCategory.DEVELOPER_TOOLS],
   description:

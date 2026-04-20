@@ -1,5 +1,5 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { AuthenticationType, httpClient, HttpMethod, HttpRequest } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { AuthenticationType, httpClient, HttpMethod, HttpRequest } from '@openpieces/pieces-common';
 import { mailjetAuth } from '../auth';
 
 export const sendEmail = createAction({

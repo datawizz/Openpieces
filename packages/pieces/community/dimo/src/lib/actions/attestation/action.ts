@@ -1,7 +1,7 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { dimoAuth } from '../../auth';
 import { DimoClient } from '../../common/helpers';
-import { HttpError } from '@activepieces/pieces-common';
+import { HttpError } from '@openpieces/pieces-common';
 
 const createVinVcAction = createAction({
 	auth: dimoAuth,

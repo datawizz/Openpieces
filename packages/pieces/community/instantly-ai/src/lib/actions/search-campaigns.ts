@@ -1,5 +1,5 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { HttpMethod, QueryParams } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { HttpMethod, QueryParams } from '@openpieces/pieces-common';
 import { makeRequest } from '../common/client';
 import { instantlyAiAuth } from '../auth';
 

@@ -1,8 +1,7 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { bokioAuth } from '../common/auth';
 import { makeRequest } from '../common/client';
-import { HttpMethod } from '@activepieces/pieces-common';
-import { t } from 'i18next';
+import { HttpMethod } from '@openpieces/pieces-common';
 
 export const createCustomer = createAction({
   auth: bokioAuth,

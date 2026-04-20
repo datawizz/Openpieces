@@ -1,7 +1,7 @@
-import { createAction } from '@activepieces/pieces-framework';
-import { propsValidation, httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createAction } from '@openpieces/pieces-framework';
+import { propsValidation, httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { cloudconvertAuth, CloudConvertClient, archiveFileSchema } from '../common';
-import { Property } from '@activepieces/pieces-framework';
+import { Property } from '@openpieces/pieces-framework';
 
 const archiveFileProps = () => ({
   import_method: Property.StaticDropdown({
@@ -34,7 +34,7 @@ const archiveFileProps = () => ({
       }),
       stored_file_id: Property.ShortText({
         displayName: 'Stored File ID',
-        description: 'ID of a previously stored file in Activepieces to archive',
+        description: 'ID of a previously stored file in OpenPieces to archive',
         required: false,
       }),
       filename: Property.ShortText({
@@ -95,7 +95,7 @@ const archiveFileProps = () => ({
   }),
   store_file: Property.Checkbox({
     displayName: 'Store File',
-    description: 'Download and store the created archive in Activepieces',
+    description: 'Download and store the created archive in OpenPieces',
     required: false,
     defaultValue: true,
   }),
@@ -138,7 +138,7 @@ export const archiveFile = createAction({
                         throw new Error(`Stored File ID is required for file ${index + 1} when using stored file import method`);
                     }
                     if (!context.server?.apiUrl) {
-                        throw new Error('Server API URL is not available. Please check your Activepieces server configuration.');
+                        throw new Error('Server API URL is not available. Please check your OpenPieces server configuration.');
                     }
                     const baseUrl = context.server.apiUrl.replace(/\/$/, '');
                     const fileUrl = `${baseUrl}/v1/step-files/${file.stored_file_id}`;

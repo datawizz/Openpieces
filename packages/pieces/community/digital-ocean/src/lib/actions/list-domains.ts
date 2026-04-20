@@ -1,7 +1,7 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { digitalOceanAuth, DigitalOceanAuthValue } from '../common/auth';
 import { digitalOceanApiCall, getAuthFromValue } from '../common/client';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 
 export const listDomains = createAction({
   auth: digitalOceanAuth,

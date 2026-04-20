@@ -1,6 +1,6 @@
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
 import { opnformCommon } from './common';
-import { AppConnectionType } from '@activepieces/shared';
+import { AppConnectionType } from '@openpieces/shared';
 
 export const opnformAuth = PieceAuth.CustomAuth({
     description:

@@ -1,9 +1,9 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { fellowAuth, getBaseUrl } from './lib/common/auth';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 import { getNoteAction } from './lib/actions/get-note';
 import { newRecordingTrigger } from './lib/triggers/new-recording';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 export const fellow = createPiece({
   displayName: 'Fellow.ai',
@@ -11,7 +11,7 @@ export const fellow = createPiece({
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE, PieceCategory.PRODUCTIVITY],
   auth: fellowAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/fellow.png',
+  logoUrl: '/cdn/pieces/fellow.png',
   authors: ['kishanprmr'],
   actions: [getNoteAction,
     createCustomApiCallAction({

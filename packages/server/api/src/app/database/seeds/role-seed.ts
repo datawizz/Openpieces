@@ -1,7 +1,7 @@
-import { DefaultProjectRole, rolePermissions, RoleType } from '@activepieces/shared'
+import { DefaultProjectRole, rolePermissions, RoleType } from '@openpieces/shared'
 import { repoFactory } from '../../core/db/repo-factory'
-import { ProjectRoleEntity } from '../../ee/projects/project-role/project-role.entity'
 import { system } from '../../helper/system/system'
+import { ProjectRoleEntity } from '../entity/project-role.entity'
 import { DataSeed } from './data-seed'
 
 const projectMemberRoleRepo = repoFactory(ProjectRoleEntity)

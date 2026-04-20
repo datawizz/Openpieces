@@ -1,5 +1,5 @@
 import path from 'path'
-import { ApEnvironment, apId, ApMultipartFile, spreadIfDefined } from '@activepieces/shared'
+import { OpEnvironment, apId, OpMultipartFile, spreadIfDefined } from '@openpieces/shared'
 import cors from '@fastify/cors'
 import formBody from '@fastify/formbody'
 import fastifyMultipart, { MultipartFile } from '@fastify/multipart'
@@ -14,7 +14,6 @@ import { getAdapter, setupApp } from './app'
 import { websocketService } from './core/websockets.service'
 import { healthModule } from './health/health.module'
 import { errorHandler } from './helper/error-handler'
-import { exceptionHandler } from './helper/exception-handler'
 import { rejectedPromiseHandler } from './helper/promise-handler'
 import { system } from './helper/system/system'
 import { AppSystemProp } from './helper/system/system-props'
@@ -59,7 +58,7 @@ export const setupServer = async (): Promise<FastifyInstance> => {
     }
 
     const environment = system.get(AppSystemProp.ENVIRONMENT)
-    if (system.isApp() && environment !== ApEnvironment.DEVELOPMENT) {
+    if (system.isApp() && environment !== OpEnvironment.DEVELOPMENT) {
         const frontendPath = path.resolve(process.cwd(), 'dist/packages/web')
         await app.register(fastifyStatic, {
             root: frontendPath,
@@ -78,7 +77,7 @@ export const setupServer = async (): Promise<FastifyInstance> => {
         if (request.url.startsWith('/api/')) {
             return reply.code(404).send({ statusCode: 404, error: 'Not Found', message: 'Route not found' })
         }
-        if (system.isApp() && environment !== ApEnvironment.DEVELOPMENT) {
+        if (system.isApp() && environment !== OpEnvironment.DEVELOPMENT) {
             if (hasStaticFileExtension(request.url)) {
                 return reply.code(404).send({ statusCode: 404, error: 'Not Found', message: 'Asset not found' })
             }
@@ -128,7 +127,7 @@ async function setupBaseApp(): Promise<FastifyInstance> {
     await app.register(fastifyMultipart, {
         attachFieldsToBody: 'keyValues',
         async onFile(part: MultipartFile) {
-            const apFile: ApMultipartFile = {
+            const apFile: OpMultipartFile = {
                 filename: part.filename,
                 data: await part.toBuffer(),
                 type: 'file',
@@ -138,9 +137,6 @@ async function setupBaseApp(): Promise<FastifyInstance> {
             (part as any).value = apFile
         },
     })
-    exceptionHandler.initializeSentry(system.get(AppSystemProp.SENTRY_DSN))
-
-
     await app.register(fastifyRawBody, {
         field: 'rawBody',
         global: false,

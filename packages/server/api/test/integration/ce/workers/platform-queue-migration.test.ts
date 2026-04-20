@@ -1,4 +1,4 @@
-import { apId, FlowTriggerType, LATEST_JOB_DATA_SCHEMA_VERSION, WorkerJobType } from '@activepieces/shared'
+import { apId, FlowTriggerType, LATEST_JOB_DATA_SCHEMA_VERSION, WorkerJobType } from '@openpieces/shared'
 import { FastifyInstance } from 'fastify'
 import { setupTestEnvironment, teardownTestEnvironment } from '../../../helpers/test-setup'
 import { getWorkerGroupQueueName } from '../../../../src/app/workers/job'

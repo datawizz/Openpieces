@@ -1,5 +1,5 @@
 import { activeCampaignAuth } from '../auth';
-import { TriggerStrategy, createTrigger } from '@activepieces/pieces-framework';
+import { TriggerStrategy, createTrigger } from '@openpieces/pieces-framework';
 import { makeClient } from '../common';
 import { CreateWebhookResponse } from '../common/types';
 import { WEBHOOK_SOURCES } from '../common/constants';
@@ -14,7 +14,7 @@ export const newOrUpdatedAccountTrigger = createTrigger({
 	async onEnable(context) {
 		const client = makeClient(context.auth.props);
 		const res = await client.subscribeWebhook({
-			name: `Activepieces New Account Hook`,
+			name: `OpenPieces New Account Hook`,
 			url: context.webhookUrl,
 			events: ['account_add', 'account_update'],
 			sources: WEBHOOK_SOURCES,

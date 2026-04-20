@@ -1,10 +1,9 @@
-import { ApId, CountTablesRequest, CreateTableRequest, CreateTableWebhookRequest, ExportTableResponse, GitPushOperationType, ListTablesRequest, Permission, PrincipalType, SeekPage, SERVICE_KEY_SECURITY_OPENAPI, SharedTemplate, Table, UpdateTableRequest } from '@activepieces/shared'
+import { OpId, CountTablesRequest, CreateTableRequest, CreateTableWebhookRequest, ExportTableResponse, ListTablesRequest, Permission, PrincipalType, SeekPage, SERVICE_KEY_SECURITY_OPENAPI, SharedTemplate, Table, UpdateTableRequest } from '@openpieces/shared'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { StatusCodes } from 'http-status-codes'
 import { z } from 'zod'
 import { ProjectResourceType } from '../../core/security/authorization/common'
 import { securityAccess } from '../../core/security/authorization/fastify-security'
-import { gitRepoService } from '../../ee/projects/project-release/git-sync/git-sync.service'
 import { userService } from '../../user/user-service'
 import { recordSideEffects } from '../record/record-side-effects'
 import { recordService } from '../record/record.service'
@@ -53,18 +52,6 @@ export const tablesController: FastifyPluginAsyncZod = async (fastify) => {
     })
 
     fastify.delete('/:id', DeleteRequest, async (request, reply) => {
-        const table = await tableService.getOneOrThrow({
-            projectId: request.projectId,
-            id: request.params.id,
-        })
-        await gitRepoService(request.log).onDeleted({
-            type: GitPushOperationType.DELETE_TABLE,
-            externalId: table.externalId,
-            userId: request.principal.id,
-            projectId: request.projectId,
-            platformId: request.principal.platform.id,
-            log: request.log,
-        })
         await tableService.delete({
             projectId: request.projectId,
             id: request.params.id,
@@ -186,7 +173,7 @@ const DeleteRequest = {
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         description: 'Delete a table',
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         response: {
             [StatusCodes.NO_CONTENT]: z.never(),
@@ -206,7 +193,7 @@ const GetTableByIdRequest = {
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         description: 'Get a table by id',
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         response: {
             [StatusCodes.OK]: Table,
@@ -300,7 +287,7 @@ const ClearTableRequest = {
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         description: 'Clear all records from a table',
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         response: {
             [StatusCodes.NO_CONTENT]: z.never(),
@@ -322,7 +309,7 @@ const GetTableTemplateRequestOptions = {
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         description: 'Export table as template',
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         response: {
             [StatusCodes.OK]: SharedTemplate,

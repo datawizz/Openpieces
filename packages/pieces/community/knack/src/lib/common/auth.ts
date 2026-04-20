@@ -1,7 +1,7 @@
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
 import { knackApiCall } from './client';
-import { HttpMethod } from '@activepieces/pieces-common';
-import { AppConnectionType } from '@activepieces/shared';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { AppConnectionType } from '@openpieces/shared';
 
 export const knackAuth = PieceAuth.CustomAuth({
   props: {

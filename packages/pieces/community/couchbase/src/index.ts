@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth, Property } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth, Property } from '@openpieces/pieces-framework';
 import { createCouchbaseClient, closeCluster, CouchbaseAuthValue } from './lib/common';
 import actions from './lib/actions';
 
@@ -54,7 +54,7 @@ export const couchbasePiece = createPiece({
   description: 'NoSQL document database for modern applications',
   auth: couchbaseAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/couchbase.png',
+  logoUrl: '/cdn/pieces/couchbase.png',
   authors: ['chedim', 'onyedikachi-david'],
   actions,
   triggers: [],

@@ -5,15 +5,15 @@ import {
   HttpRequest,
   QueryParams,
   AuthenticationType,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
-  ApFile,
+  OpFile,
   createAction,
   DynamicPropsValue,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
-import { assertNotNullOrUndefined, isEmpty } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { assertNotNullOrUndefined, isEmpty } from '@openpieces/shared';
 import FormData from 'form-data';
 import { httpMethodDropdown } from '../common/props';
 import { HttpsProxyAgent } from 'https-proxy-agent';
@@ -325,7 +325,7 @@ export const httpSendRequestAction = createAction({
           fieldName: string;
           fieldType: 'text' | 'file';
           textFieldValue?: string;
-          fileFieldValue?: ApFile;
+          fileFieldValue?: OpFile;
         }>;
 
         const formData = new FormData();

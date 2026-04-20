@@ -8,7 +8,7 @@ import {
     ERROR_MESSAGES_TO_REDACT,
     WorkerContract,
     WorkerNotifyContract,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { io, type Socket } from 'socket.io-client'
 import { runProgressService } from './handler/run-progress'
 import { execute } from './operations'
@@ -19,7 +19,7 @@ let notifyClient: WorkerNotifyContract | undefined
 
 export const workerSocket = {
     init: (sandboxId: string): void => {
-        const wsUrl = `ws://127.0.0.1:${process.env.AP_SANDBOX_WS_PORT ?? '12345'}`
+        const wsUrl = `ws://127.0.0.1:${process.env.OP_SANDBOX_WS_PORT ?? '12345'}`
         socket = io(wsUrl, {
             path: '/worker/ws',
             auth: { sandboxId },

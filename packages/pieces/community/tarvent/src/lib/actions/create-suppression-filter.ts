@@ -1,5 +1,5 @@
-import { propsValidation } from '@activepieces/pieces-common';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { propsValidation } from '@openpieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { z } from 'zod';
 import { tarventAuth } from '../auth';
 import { makeClient } from '../common';

@@ -1,5 +1,5 @@
-import { createPiece } from "@activepieces/pieces-framework";
-import { PieceCategory } from "@activepieces/shared";
+import { createPiece } from "@openpieces/pieces-framework";
+import { PieceCategory } from "@openpieces/shared";
 import { tldvAuth } from "./lib/common/auth";
 import { uploadRecording } from "./lib/actions/upload-recording";
 import { listMeetings } from "./lib/actions/list-meetings";
@@ -16,7 +16,7 @@ export const tlDv = createPiece({
   description: "Record meetings, get transcripts, and access meeting notes automatically.",
   auth: tldvAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/tl-dv.png",
+  logoUrl: "/cdn/pieces/tl-dv.png",
   categories: [PieceCategory.PRODUCTIVITY],
   authors: ["onyedikachi-david"],
   actions: [

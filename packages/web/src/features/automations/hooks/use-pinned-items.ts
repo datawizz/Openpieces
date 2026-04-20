@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 
 import { authenticationSession } from '@/lib/authentication-session';
 
-const STORAGE_KEY_PREFIX = 'ap_pinned_items_';
+const STORAGE_KEY_PREFIX = 'op_pinned_items_';
 
 function getStorageKey(projectId: string, userId: string): string {
   return `${STORAGE_KEY_PREFIX}${projectId}_${userId}`;

@@ -1,6 +1,6 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { katanaAuth } from './lib/common/auth';
 import { BASE_URL } from './lib/common/constants';
 import { createCustomer } from './lib/actions/create-customer';
@@ -11,7 +11,7 @@ export const katana = createPiece({
   displayName: 'Katana',
   auth: katanaAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/katana.png',
+  logoUrl: '/cdn/pieces/katana.png',
   description:
     'Katana is a cloud-based manufacturing ERP software for inventory, production, and order management.',
   categories: [PieceCategory.PRODUCTIVITY],

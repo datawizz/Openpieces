@@ -1,8 +1,8 @@
-import { createPiece, PieceAuth, Property ,PiecePropValueSchema, Piece} from "@activepieces/pieces-framework";
+import { createPiece, PieceAuth, Property ,PiecePropValueSchema, Piece} from "@openpieces/pieces-framework";
 import { getPageContent } from "./lib/actions/get-page-content";
 import { newPageTrigger } from "./lib/triggers/new-page";
-import { PieceCategory } from "@activepieces/shared";
-import { createCustomApiCallAction } from "@activepieces/pieces-common";
+import { PieceCategory } from "@openpieces/shared";
+import { createCustomApiCallAction } from "@openpieces/pieces-common";
 import { createPageFromTemplateAction } from "./lib/actions/create-page-from-template";
 import { confluenceAuth } from './lib/auth';
 
@@ -10,7 +10,7 @@ export const confluence = createPiece({
   displayName: "Confluence",
   auth: confluenceAuth,
   minimumSupportedRelease: '0.30.0',
-  logoUrl: "https://cdn.activepieces.com/pieces/confluence.png",
+  logoUrl: "/cdn/pieces/confluence.png",
   authors: ["geekyme"],
   actions: [getPageContent,createPageFromTemplateAction,
     createCustomApiCallAction({

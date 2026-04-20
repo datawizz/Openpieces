@@ -1,5 +1,5 @@
 import { randomBytes } from 'crypto'
-import { apId, McpOAuthAuthorizationCode } from '@activepieces/shared'
+import { apId, McpOAuthAuthorizationCode } from '@openpieces/shared'
 import { repoFactory } from '../../../core/db/repo-factory'
 import { McpOAuthAuthorizationCodeEntity } from './mcp-oauth-code.entity'
 

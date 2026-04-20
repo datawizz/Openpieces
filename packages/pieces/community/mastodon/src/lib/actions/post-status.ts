@@ -1,13 +1,13 @@
 import FormData from 'form-data';
-import { Property, createAction, ApFile } from '@activepieces/pieces-framework';
+import { Property, createAction, OpFile } from '@openpieces/pieces-framework';
 import {
   AuthenticationType,
   httpClient,
   HttpMethod,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { mastodonAuth } from '../..';
 
-const uploadMedia = async (media: ApFile, baseUrl: string, token: string) => {
+const uploadMedia = async (media: OpFile, baseUrl: string, token: string) => {
   const formData = new FormData();
   formData.append('file', Buffer.from(media.base64, 'base64'), media.filename);
 

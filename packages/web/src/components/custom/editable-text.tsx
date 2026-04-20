@@ -1,4 +1,4 @@
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import { useState, useRef, useCallback } from 'react';
 
 import {

@@ -3,8 +3,8 @@ import {
     PieceAuth,
     Property,
     createAction,
-  } from '@activepieces/pieces-framework';
-  import { ExecutionType, StopResponse } from '@activepieces/shared';
+  } from '@openpieces/pieces-framework';
+  import { ExecutionType, StopResponse } from '@openpieces/shared';
   import { StatusCodes } from 'http-status-codes';
   
   enum ResponseType {
@@ -14,7 +14,7 @@ import {
   }
   
 
-  const RESUME_WEBHOOK_HEADER = 'x-activepieces-resume-webhook-url';
+  const RESUME_WEBHOOK_HEADER = 'x-openpieces-resume-webhook-url';
   export const returnResponseAndWaitForNextWebhook = createAction({
     name: 'return_response_and_wait_for_next_webhook',
     displayName: 'Respond and Wait for Next Webhook',

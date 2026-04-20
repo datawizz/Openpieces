@@ -1,10 +1,10 @@
-import { getAccessTokenOrThrow } from '@activepieces/pieces-common';
+import { getAccessTokenOrThrow } from '@openpieces/pieces-common';
 import {
   AppConnectionValueForAuthProperty,
   Property,
   DynamicPropsValue,
-} from '@activepieces/pieces-framework';
-import { AppConnectionType } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { AppConnectionType } from '@openpieces/shared';
 import { Client } from '@notionhq/client';
 import { NotionFieldMapping } from './models';
 import { notionAuth } from '../auth';
@@ -216,7 +216,7 @@ export const notionCommon = {
               });
             } else {
               fields[property.name] =
-                NotionFieldMapping[property.type].buildActivepieceType(
+                NotionFieldMapping[property.type].buildOpenpieceType(
                   property
                 );
             }
@@ -295,7 +295,7 @@ export const notionCommon = {
               });
             } else {
               fields[property.name] =
-                NotionFieldMapping[property.type].buildActivepieceType(
+                NotionFieldMapping[property.type].buildOpenpieceType(
                   property
                 );
             }

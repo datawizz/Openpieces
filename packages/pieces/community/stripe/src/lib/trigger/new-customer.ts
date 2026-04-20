@@ -1,9 +1,9 @@
-import { createTrigger } from '@activepieces/pieces-framework';
-import { TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger } from '@openpieces/pieces-framework';
+import { TriggerStrategy } from '@openpieces/pieces-framework';
 import { stripeCommon } from '../common';
 import { stripeAuth } from '../..';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
-import { isEmpty } from '@activepieces/shared';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
+import { isEmpty } from '@openpieces/shared';
 
 export const stripeNewCustomer = createTrigger({
   auth: stripeAuth,

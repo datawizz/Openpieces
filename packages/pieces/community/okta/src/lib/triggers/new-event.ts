@@ -2,10 +2,10 @@ import {
   createTrigger,
   TriggerStrategy,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { oktaAuth, makeOktaRequest } from '../common/common';
-import { HttpMethod } from '@activepieces/pieces-common';
-import { WebhookHandshakeStrategy } from '@activepieces/shared';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { WebhookHandshakeStrategy } from '@openpieces/shared';
 
 export const newEventTrigger = createTrigger({
   auth: oktaAuth,
@@ -42,7 +42,7 @@ export const newEventTrigger = createTrigger({
       displayName: 'Hook Name',
       description: 'Name for the Okta Event Hook (optional)',
       required: false,
-      defaultValue: 'Activepieces Webhook',
+      defaultValue: 'OpenPieces Webhook',
     }),
   },
   handshakeConfiguration: {

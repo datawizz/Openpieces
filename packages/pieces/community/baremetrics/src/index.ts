@@ -1,5 +1,5 @@
-import { createPiece } from "@activepieces/pieces-framework";
-import { PieceCategory } from "@activepieces/shared";
+import { createPiece } from "@openpieces/pieces-framework";
+import { PieceCategory } from "@openpieces/shared";
 import { baremetricsAuth } from "./lib/common/auth";
 import { createCustomer } from "./lib/actions/create-customer";
 import { createPlan } from "./lib/actions/create-plan";
@@ -12,7 +12,7 @@ export const baremetrics = createPiece({
   categories: [PieceCategory.COMMERCE],
   auth: baremetricsAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/baremetrics.png",
+  logoUrl: "/cdn/pieces/baremetrics.png",
   authors: ['onyedikachi-david'],
   actions: [createCustomer, createPlan, createSubscription, updateCustomer],
   triggers: [],

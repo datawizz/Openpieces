@@ -1,5 +1,5 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
-import { WebhookHandshakeStrategy } from '@activepieces/shared';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
+import { WebhookHandshakeStrategy } from '@openpieces/shared';
 
 import { cannyAuth } from '../auth';
 

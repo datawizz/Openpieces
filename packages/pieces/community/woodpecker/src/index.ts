@@ -1,7 +1,7 @@
 
-import { PieceAuth, createPiece } from '@activepieces/pieces-framework';
-import { createCustomApiCallAction, httpClient, HttpMethod } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceAuth, createPiece } from '@openpieces/pieces-framework';
+import { createCustomApiCallAction, httpClient, HttpMethod } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 import { addProspectToCampaign } from './lib/actions/add-prospect-to-campaign';
 import { addProspectToList } from './lib/actions/add-prospect-to-list';
 import { blacklistDomain } from './lib/actions/blacklist-domain';
@@ -64,7 +64,7 @@ export const woodpecker = createPiece({
   description: 'Cold email automation tool for sales teams to send personalized outreach campaigns',
   auth: woodpeckerAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/woodpecker.png',
+  logoUrl: '/cdn/pieces/woodpecker.png',
   authors: ['onyedikachi-david'],
   categories: [PieceCategory.SALES_AND_CRM],
   actions: [

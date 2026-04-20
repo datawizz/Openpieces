@@ -1,8 +1,8 @@
 import { googleGeminiAuth } from '../auth';
-import { ApFile, DynamicPropsValue, Property, createAction } from '@activepieces/pieces-framework';
+import { OpFile, DynamicPropsValue, Property, createAction } from '@openpieces/pieces-framework';
 import { defaultLLM, getGeminiModelOptions } from '../common/common';
 import { GenerateContentParameters, GoogleGenAI } from '@google/genai';
-import { isEmpty, MarkdownVariant } from '@activepieces/shared';
+import { isEmpty, MarkdownVariant } from '@openpieces/shared';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { nanoid } from 'nanoid';
@@ -127,7 +127,7 @@ export const generateContentAction = createAction({
 
 		switch (toolType) {
 			case 'file-search': {
-				const { file, fileStoreName } = toolProperties as { file: ApFile; fileStoreName: string };
+				const { file, fileStoreName } = toolProperties as { file: OpFile; fileStoreName: string };
 
 				const tempFilePath = join(tmpdir(), `gemini-file-${nanoid()}.${file.extension}`);
 

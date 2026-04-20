@@ -1,9 +1,9 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { queryAgentAction } from './lib/actions/query-agent';
 import { queryDatastoretAction } from './lib/actions/query-datastore';
 import { uploadFileAction } from './lib/actions/upload-file';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { chaindeskAuth } from './lib/common/auth';
 import { BASE_URL } from './lib/common/constants';
 
@@ -12,7 +12,7 @@ export const chaindesk = createPiece({
   auth: chaindeskAuth,
   minimumSupportedRelease: '0.36.1',
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
-  logoUrl: 'https://cdn.activepieces.com/pieces/chaindesk.png',
+  logoUrl: '/cdn/pieces/chaindesk.png',
   authors: ['kishanprmr'],
   actions: [
     queryAgentAction,

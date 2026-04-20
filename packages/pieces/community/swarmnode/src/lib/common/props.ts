@@ -1,6 +1,6 @@
-import { Property } from "@activepieces/pieces-framework";
+import { Property } from "@openpieces/pieces-framework";
 import { swarmnodeAuth } from "./auth";
-import { AuthenticationType, httpClient, HttpMethod } from "@activepieces/pieces-common";
+import { AuthenticationType, httpClient, HttpMethod } from "@openpieces/pieces-common";
 import { BASE_URL } from "./constants";
 import { ListAgentResponse } from "./types";
 

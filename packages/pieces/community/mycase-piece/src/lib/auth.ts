@@ -1,4 +1,4 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
+import { PieceAuth } from '@openpieces/pieces-framework';
 
 const mycaseAuthDescription = `
 ## MyCase OAuth 2.0 Setup

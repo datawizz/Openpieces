@@ -1,13 +1,13 @@
 import {
   createPiece,
   OAuth2PropertyValue,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { bushbulletAuth } from './lib/common/auth';
 import { sendALink } from './lib/actions/send-a-link';
 import { sendANote } from './lib/actions/send-a-note';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { BASE_URL } from './lib/common/client';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 
 export const pushbullet = createPiece({
   displayName: 'Pushbullet',
@@ -15,7 +15,7 @@ export const pushbullet = createPiece({
   categories: [PieceCategory.COMMUNICATION],
   auth: bushbulletAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/pushbullet.png',
+  logoUrl: '/cdn/pieces/pushbullet.png',
   authors: ['sanket-a11y'],
   actions: [
     sendALink,

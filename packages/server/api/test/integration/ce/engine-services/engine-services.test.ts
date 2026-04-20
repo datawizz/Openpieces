@@ -1,5 +1,5 @@
 import { AddressInfo } from 'net'
-import { ContextVersion } from '@activepieces/pieces-framework'
+import { ContextVersion } from '@openpieces/pieces-framework'
 import {
     apId,
     AppConnectionStatus,
@@ -10,7 +10,7 @@ import {
     FlowStatus,
     FlowVersionState,
     PrincipalType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyInstance } from 'fastify'
 import { setupTestEnvironment, teardownTestEnvironment } from '../../../helpers/test-setup'
 import { generateMockToken } from '../../../helpers/auth'
@@ -26,7 +26,7 @@ import { createFlowsContext } from '../../../../../engine/src/lib/piece-context/
 import { createConnectionResolver } from '../../../../../engine/src/lib/piece-context/connection-resolver'
 import { createContextStore } from '../../../../../engine/src/lib/piece-context/store'
 import { createFileUploader } from '../../../../../engine/src/lib/piece-context/file-uploader'
-import { StoreScope } from '@activepieces/pieces-framework'
+import { StoreScope } from '@openpieces/pieces-framework'
 
 let app: FastifyInstance | null = null
 let apiUrl: string
@@ -332,8 +332,8 @@ describe('Engine Services Integration', () => {
 
     describe('step-files.service — createFileUploader().write()', () => {
         it('should upload a file and return a URL', async () => {
-            const originalMaxFileSize = process.env.AP_MAX_FILE_SIZE_MB
-            process.env.AP_MAX_FILE_SIZE_MB = '10'
+            const originalMaxFileSize = process.env.OP_MAX_FILE_SIZE_MB
+            process.env.OP_MAX_FILE_SIZE_MB = '10'
 
             try {
                 const filesService = createFileUploader({
@@ -353,17 +353,17 @@ describe('Engine Services Integration', () => {
             }
             finally {
                 if (originalMaxFileSize === undefined) {
-                    delete process.env.AP_MAX_FILE_SIZE_MB
+                    delete process.env.OP_MAX_FILE_SIZE_MB
                 }
                 else {
-                    process.env.AP_MAX_FILE_SIZE_MB = originalMaxFileSize
+                    process.env.OP_MAX_FILE_SIZE_MB = originalMaxFileSize
                 }
             }
         })
 
         it('should throw FileSizeError when data exceeds max size', async () => {
-            const originalMaxFileSize = process.env.AP_MAX_FILE_SIZE_MB
-            process.env.AP_MAX_FILE_SIZE_MB = '0.000001'
+            const originalMaxFileSize = process.env.OP_MAX_FILE_SIZE_MB
+            process.env.OP_MAX_FILE_SIZE_MB = '0.000001'
 
             try {
                 const filesService = createFileUploader({
@@ -382,10 +382,10 @@ describe('Engine Services Integration', () => {
             }
             finally {
                 if (originalMaxFileSize === undefined) {
-                    delete process.env.AP_MAX_FILE_SIZE_MB
+                    delete process.env.OP_MAX_FILE_SIZE_MB
                 }
                 else {
-                    process.env.AP_MAX_FILE_SIZE_MB = originalMaxFileSize
+                    process.env.OP_MAX_FILE_SIZE_MB = originalMaxFileSize
                 }
             }
         })

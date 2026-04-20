@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 
 import { cannyAuth } from './lib/auth';
 import { createPostAction } from './lib/actions/create-post';
@@ -18,7 +18,7 @@ export const canny = createPiece({
     'Product feedback management platform. Collect, organize, and prioritize feature requests from your users.',
   auth: cannyAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/canny.png',
+  logoUrl: '/cdn/pieces/canny.png',
   authors: ['Harmatta', 'sanket-a11y'],
   categories: [PieceCategory.PRODUCTIVITY],
   actions: [

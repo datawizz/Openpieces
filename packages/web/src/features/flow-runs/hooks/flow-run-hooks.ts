@@ -1,5 +1,5 @@
 import {
-  ApErrorParams,
+  OpErrorParams,
   BulkActionOnRunsRequestBody,
   BulkArchiveActionOnRunsRequestBody,
   BulkCancelFlowRequestBody,
@@ -8,7 +8,7 @@ import {
   FlowRun,
   FlowRunWithRetryError,
   PopulatedFlow,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { toast } from 'sonner';
@@ -61,15 +61,10 @@ export const flowRunMutations = {
       onSuccess,
       onError: (error: unknown) => {
         if (api.isError(error)) {
-          const apError = error.response?.data as ApErrorParams;
+          const apError = error.response?.data as OpErrorParams;
           if (apError.code === ErrorCode.FLOW_RUN_RETRY_OUTSIDE_RETENTION) {
             toast.error(t('Retry failed'), {
-              description: t(
-                'Retry is only available for {failedJobRetentionDays} after a run fails.',
-                {
-                  failedJobRetentionDays: apError.params.failedJobRetentionDays,
-                },
-              ),
+              description: `Retry is only available for ${apError.params.failedJobRetentionDays === 1 ? '1 day' : `${apError.params.failedJobRetentionDays} days`} after a run fails.`,
               duration: 5000,
               closeButton: true,
               dismissible: true,

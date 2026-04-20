@@ -1,6 +1,6 @@
-import { httpClient, HttpMethod, HttpRequest } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod, HttpRequest } from '@openpieces/pieces-common';
 import { hashiCorpVaultAuth } from '../auth';
-import { AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
+import { AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
 
 export interface VaultAuthResult {
   token: string;

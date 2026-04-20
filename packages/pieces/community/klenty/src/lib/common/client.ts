@@ -2,8 +2,8 @@ import {
   HttpMethod,
   QueryParams,
   httpClient,
-} from '@activepieces/pieces-common';
-import { AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
 
 import { klentyAuth } from '../auth';
 import { DEFAULT_PAGE_SIZE, KLENTY_API_BASE } from './constants';

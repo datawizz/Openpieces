@@ -2,7 +2,7 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { documergeAuth } from '../common/auth';
 
 export const newMergedDocument = createTrigger({
@@ -48,7 +48,7 @@ The webhook will trigger whenever a document is merged.
     merged_at: '2024-01-15T10:30:00Z',
   },
   async onEnable(context) {
-    // Webhook URL is automatically provided by Activepieces
+    // Webhook URL is automatically provided by OpenPieces
     // User needs to manually configure the webhook URL in DocuMerge dashboard
   },
   async onDisable(context) {

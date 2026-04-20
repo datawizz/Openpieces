@@ -1,14 +1,14 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { esignaturesAuth } from './lib/common/auth';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 import { createContract } from './lib/actions/create-contract';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 export const esignatures = createPiece({
   displayName: 'eSignatures',
   auth: esignaturesAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/esignatures.png',
+  logoUrl: '/cdn/pieces/esignatures.png',
   authors: ['sanket-a11y'],
   categories: [PieceCategory.SALES_AND_CRM],
   actions: [

@@ -13,7 +13,7 @@ import {
     ExecutionErrorType,
     TriggerHookType,
     tryCatch,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { authValidationOperation } from './auth-validation.operation'
 import { flowOperation } from './flow.operation'
 import { pieceMetadataOperation } from './piece-metadata.operation'

@@ -5,9 +5,9 @@ import {
 	HttpRequest,
 	QueryParams,
 	httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { JiraDataCenterAuth } from '../../auth';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 
 export async function sendJiraRequest(request: HttpRequest & { auth: JiraDataCenterAuth }) {
 	return httpClient.sendRequest({

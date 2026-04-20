@@ -1,4 +1,4 @@
-import { AIProviderName } from '@activepieces/shared';
+import { AIProviderName } from '@openpieces/shared';
 import { t } from 'i18next';
 import { Check, ChevronsUpDown, Loader2 } from 'lucide-react';
 import * as React from 'react';
@@ -27,7 +27,7 @@ export const PROVIDER_EMBEDDING_MODELS: Partial<
   [AIProviderName.OPENAI]: 'text-embedding-3-small',
   [AIProviderName.GOOGLE]: 'text-embedding-004',
   [AIProviderName.AZURE]: 'text-embedding-3-small',
-  [AIProviderName.ACTIVEPIECES]: 'text-embedding-3-small',
+  [AIProviderName.OPENPIECES]: 'text-embedding-3-small',
   [AIProviderName.OPENROUTER]: 'openai/text-embedding-3-small',
 };
 
@@ -38,14 +38,14 @@ type AIModelSelectorProps = {
   onChange: (value: { provider?: string; model?: string }) => void;
 };
 
-const ACTIVEPIECES_PROVIDER_CONFIG = {
-  provider: AIProviderName.ACTIVEPIECES,
-  name: 'Activepieces',
+const OPENPIECES_PROVIDER_CONFIG = {
+  provider: AIProviderName.OPENPIECES,
+  name: 'OpenPieces',
   markdown: '',
-  logoUrl: 'https://cdn.activepieces.com/pieces/activepieces.png',
+  logoUrl: 'https://cdn.openpieces.com/pieces/openpieces.png',
 };
 
-const ALL_PROVIDERS = [...SUPPORTED_AI_PROVIDERS, ACTIVEPIECES_PROVIDER_CONFIG];
+const ALL_PROVIDERS = [...SUPPORTED_AI_PROVIDERS, OPENPIECES_PROVIDER_CONFIG];
 
 export function AIModelSelector({
   defaultProvider,
@@ -80,15 +80,15 @@ export function AIModelSelector({
     [providers],
   );
 
-  const activepiecesProvider = React.useMemo(
-    () => providers.find((p) => p.provider === AIProviderName.ACTIVEPIECES),
+  const openpiecesProvider = React.useMemo(
+    () => providers.find((p) => p.provider === AIProviderName.OPENPIECES),
     [providers],
   );
 
   const sortedProviders = React.useMemo(() => {
     return [...providers].sort((a, b) => {
-      if (a.provider === AIProviderName.ACTIVEPIECES) return -1;
-      if (b.provider === AIProviderName.ACTIVEPIECES) return 1;
+      if (a.provider === AIProviderName.OPENPIECES) return -1;
+      if (b.provider === AIProviderName.OPENPIECES) return 1;
       return 0;
     });
   }, [providers]);
@@ -96,12 +96,12 @@ export function AIModelSelector({
   React.useEffect(() => {
     if (!selectedProvider && !providersLoading && providers.length > 0) {
       const preferred =
-        activepiecesProvider?.provider || providers[0]?.provider;
+        openpiecesProvider?.provider || providers[0]?.provider;
       if (preferred) {
         setSelectedProvider(preferred as AIProviderName);
       }
     }
-  }, [providers, providersLoading, selectedProvider, activepiecesProvider]);
+  }, [providers, providersLoading, selectedProvider, openpiecesProvider]);
 
   React.useEffect(() => {
     if (

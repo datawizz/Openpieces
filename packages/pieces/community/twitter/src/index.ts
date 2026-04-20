@@ -2,8 +2,8 @@ import {
   PieceAuth,
   Property,
   createPiece,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { TwitterApi } from 'twitter-api-v2';
 import { createTweet } from './lib/actions/create-tweet';
 import { createReply } from './lib/actions/create-reply';
@@ -85,9 +85,9 @@ export const twitter = createPiece({
   displayName: 'Twitter',
   description: 'Social media platform with over 500 million user',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/twitter.png',
+  logoUrl: '/cdn/pieces/twitter.png',
   categories: [PieceCategory.COMMUNICATION],
-  authors: ["Abdallah-Alwarawreh","Salem-Alaa","kishanprmr","AbdulTheActivePiecer","khaledmashaly","abuaboud"],
+  authors: ["Abdallah-Alwarawreh","Salem-Alaa","kishanprmr","Abdul","khaledmashaly","abuaboud"],
   auth: twitterAuth,
   actions: [createTweet, createReply],
   triggers: [],

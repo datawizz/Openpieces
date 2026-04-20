@@ -1,14 +1,14 @@
 import {
   createAction,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   HttpMethod,
   AuthenticationType,
   httpClient,
   HttpRequest,
   propsValidation,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { z } from 'zod';
 import { saasticCommon } from '../common';
 import { saasticAuth } from '../..';

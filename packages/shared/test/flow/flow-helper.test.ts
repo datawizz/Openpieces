@@ -369,8 +369,8 @@ test('Duplicate Flow With Loops using Import', () => {
             settings: {
                 input: {
                     repository: {
-                        repo: 'activepieces',
-                        owner: 'activepieces',
+                        repo: 'openpieces',
+                        owner: 'openpieces',
                     },
                     authentication: '{{connections.github}}',
                 },

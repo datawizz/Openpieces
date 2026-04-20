@@ -1,11 +1,11 @@
 import {
   createAction,
   Property,
-} from '@activepieces/pieces-framework';
-import { ExecutionType } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { ExecutionType } from '@openpieces/shared';
 import { markdownDescription } from '../common';
 import { z } from 'zod';
-import { propsValidation } from '@activepieces/pieces-common';
+import { propsValidation } from '@openpieces/pieces-common';
 
 enum TimeUnit {
   SECONDS = 'seconds',

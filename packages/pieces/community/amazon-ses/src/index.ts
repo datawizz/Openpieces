@@ -2,7 +2,7 @@ import {
   createPiece,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { SES, GetSendQuotaCommand } from '@aws-sdk/client-ses';
 import { sendEmail } from './lib/actions/send-email';
 import { createEmailTemplate } from './lib/actions/create-email-template';
@@ -17,7 +17,7 @@ export const amazonSes = createPiece({
   displayName: 'Amazon SES',
   auth: amazonSesAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/amazon-ses.png',
+  logoUrl: '/cdn/pieces/amazon-ses.png',
   authors: ["fortunamide"],
   actions: [
     sendEmail,

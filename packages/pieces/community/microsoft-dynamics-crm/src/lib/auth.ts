@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
 import { microsoftCloudProperty } from './common/microsoft-cloud';
 
 const authDesc = `

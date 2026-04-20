@@ -1,5 +1,4 @@
 export { piecesApi } from './api/pieces-api';
-export { InstallPieceDialog } from './components/install-piece-dialog';
 export { PieceDisplayName } from './components/piece-display-name';
 export { PieceIcon } from './components/piece-icon';
 export { PieceIconWithPieceName } from './components/piece-icon-from-name';

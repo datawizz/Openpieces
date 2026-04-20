@@ -1,9 +1,9 @@
 import { deepseekAuth } from '../auth';
-import { createAction, Property, StoreScope } from "@activepieces/pieces-framework";
+import { createAction, Property, StoreScope } from "@openpieces/pieces-framework";
 import OpenAI from 'openai';
 import { baseUrl } from '../common/common';
 import { z } from 'zod';
-import { propsValidation } from '@activepieces/pieces-common';
+import { propsValidation } from '@openpieces/pieces-common';
 
 export const askDeepseek = createAction({
   auth: deepseekAuth,

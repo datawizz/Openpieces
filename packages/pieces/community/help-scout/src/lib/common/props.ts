@@ -2,9 +2,9 @@ import {
   DynamicPropsValue,
   OAuth2PropertyValue,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { helpScoutApiRequest } from './api';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { helpScoutAuth } from './auth';
 
 export const customerIdDropdown = Property.Dropdown({

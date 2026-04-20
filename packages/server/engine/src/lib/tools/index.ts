@@ -1,5 +1,5 @@
-import { Action, DropdownOption, ExecutePropsResult, PieceProperty, PropertyType } from '@activepieces/pieces-framework'
-import { AgentPieceTool, ExecuteToolOperation, ExecuteToolResponse, ExecutionToolStatus, FieldControlMode, FlowActionType, isNil, PieceAction, PropertyExecutionType, StepOutputStatus } from '@activepieces/shared'
+import { Action, DropdownOption, ExecutePropsResult, PieceProperty, PropertyType } from '@openpieces/pieces-framework'
+import { AgentPieceTool, ExecuteToolOperation, ExecuteToolResponse, ExecutionToolStatus, FieldControlMode, FlowActionType, isNil, PieceAction, PropertyExecutionType, StepOutputStatus } from '@openpieces/shared'
 import { generateText, JSONParseError, LanguageModel, NoObjectGeneratedError, Output, Tool, zodSchema } from 'ai'
 import dayjs from 'dayjs'
 import { z } from 'zod'
@@ -17,7 +17,6 @@ export const agentTools = {
                 pieceName: tool.pieceMetadata.pieceName,
                 pieceVersion: tool.pieceMetadata.pieceVersion,
                 actionName: tool.pieceMetadata.actionName,
-                devPieces: EngineConstants.DEV_PIECES,
             })
             return {
                 name: tool.toolName,
@@ -148,7 +147,6 @@ async function execute(operation: ExecuteToolOperationWithModel): Promise<Execut
             pieceName: operation.pieceName,
             pieceVersion: operation.pieceVersion,
             actionName: operation.actionName,
-            devPieces: EngineConstants.DEV_PIECES,
         })
         const depthToPropertyMap = tsort.sortPropertiesByDependencies(pieceAction.props)
         const resolvedInput = await resolveProperties(depthToPropertyMap, operation.instruction, pieceAction, operation.model, operation)

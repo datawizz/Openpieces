@@ -1,4 +1,4 @@
-import { GetSystemHealthChecksResponse } from '@activepieces/shared';
+import { GetSystemHealthChecksResponse } from '@openpieces/shared';
 
 import { api } from '@/lib/api';
 

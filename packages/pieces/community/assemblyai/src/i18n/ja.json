@@ -1,6 +1,6 @@
 {
   "Transcribe and extract data from audio using AssemblyAI's Speech AI.": "AssemblyAIのSpeech AIを使用してオーディオからデータを書き換えて抽出します。",
-  "You can retrieve your AssemblyAI API key within your AssemblyAI [Account Settings](https://www.assemblyai.com/app/account?utm_source=activepieces).": "AssemblyAI [Account Settings](https://www.assemblyai.com/app/account?utm_source=activepieces)からAssemblyAI APIキーを取得できます。",
+  "You can retrieve your AssemblyAI API key within your AssemblyAI [Account Settings](https://www.assemblyai.com/app/account?utm_source=openpieces).": "AssemblyAI [Account Settings](https://www.assemblyai.com/app/account?utm_source=openpieces)からAssemblyAI APIキーを取得できます。",
   "Upload File": "ファイルをアップロード",
   "Transcribe": "変換する",
   "Get Transcript": "Get Transcript",
@@ -141,7 +141,7 @@
   "Wait until the transcript status is \"completed\" or \"error\" before moving on to the next step.": "次のステップに進む前に、トランスクリプトの状態が「完了」または「エラー」になるまで待ちます。",
   "If the transcript status is \"error\", throw an error.": "トランスクリプトの状態が \"error\" の場合は、エラーをスローします。",
   "The maximum number of characters per caption": "キャプションあたりの最大文字数",
-  "The desired file name for storing in ActivePieces. Make sure the file extension is correct.": "ActivePiecesに保存するためのファイル名です。ファイル拡張子が正しいことを確認してください。",
+  "The desired file name for storing in OpenPieces. Make sure the file extension is correct.": "OpenPiecesに保存するためのファイル名です。ファイル拡張子が正しいことを確認してください。",
   "Keywords to search for": "検索するキーワード",
   "Maximum amount of transcripts to retrieve": "取得するトランスクリプトの最大量",
   "Filter by transcript status": "トランスクリプトの状態でフィルター",

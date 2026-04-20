@@ -4,7 +4,7 @@ import {
     ExecutePropertyJobData,
     tryCatch,
     WorkerJobType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { provisioner } from '../../cache/provisioner'
 import { workerSettings } from '../../config/worker-settings'
 import { JobContext, JobHandler, JobResultKind, SynchronousJobResult } from '../types'
@@ -15,7 +15,7 @@ export const executePropertyJob: JobHandler<ExecutePropertyJobData, SynchronousJ
     async execute(ctx: JobContext, data: ExecutePropertyJobData): Promise<SynchronousJobResult> {
         const timeoutInSeconds = workerSettings.getSettings().TRIGGER_TIMEOUT_SECONDS
 
-        await provisioner(ctx.log, ctx.apiClient).provision({
+        await provisioner(ctx.log).provision({
             pieces: [data.piece],
             codeSteps: [],
         })

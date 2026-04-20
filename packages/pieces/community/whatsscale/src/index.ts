@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { whatsscaleAuth } from './lib/auth';
 
 //  Text actions
@@ -47,13 +47,13 @@ import { watchGroupMessagesTrigger } from './lib/triggers/watch-group-messages';
 import { watchChannelMessagesTrigger } from './lib/triggers/watch-channel-messages';
 import { watchSpecificGroupMessagesTrigger } from './lib/triggers/watch-specific-group-messages';
 import { watchSpecificChannelMessagesTrigger } from './lib/triggers/watch-specific-channel-messages';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 export const whatsscale = createPiece({
   displayName: 'WhatsScale',
   auth: whatsscaleAuth,
   minimumSupportedRelease: '0.36.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/whatsscale.png',
+  logoUrl: '/cdn/pieces/whatsscale.png',
   authors: ['whatsscale'],
   description:
     'Send WhatsApp messages, manage contacts, and automate conversations via WAHA',

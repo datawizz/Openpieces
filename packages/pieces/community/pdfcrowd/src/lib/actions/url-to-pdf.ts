@@ -1,7 +1,7 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { pdfcrowdAuth } from '../common/auth';
 import { getAuthHeader, getConvertUrl } from '../common/client';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import FormData from 'form-data';
 
 export const urlToPdfAction = createAction({
@@ -832,7 +832,7 @@ export const urlToPdfAction = createAction({
       url: getConvertUrl(converterVersion),
       headers: {
         Authorization: getAuthHeader(auth),
-        'User-Agent': 'pdfcrowd-activepieces/1.1.0',
+        'User-Agent': 'pdfcrowd-openpieces/1.1.0',
         ...formData.getHeaders(),
       },
       body: formBuffer,

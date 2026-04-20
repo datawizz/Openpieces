@@ -1,6 +1,6 @@
-import { createPiece } from "@activepieces/pieces-framework";
-import { PieceCategory } from "@activepieces/shared";
-import { createCustomApiCallAction } from "@activepieces/pieces-common";
+import { createPiece } from "@openpieces/pieces-framework";
+import { PieceCategory } from "@openpieces/shared";
+import { createCustomApiCallAction } from "@openpieces/pieces-common";
 import {
   housecallProAuth,
   baseUrl,
@@ -60,9 +60,9 @@ export const housecallPro = createPiece({
   description: "Manage your home service business with Housecall Pro CRM integration",
   auth: housecallProAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/housecall-pro.png",
+  logoUrl: "/cdn/pieces/housecall-pro.png",
   categories: [PieceCategory.SALES_AND_CRM],
-  authors: ["Activepieces"],
+  authors: ["OpenPieces"],
   actions: [
     // Customer actions
     createCustomer,

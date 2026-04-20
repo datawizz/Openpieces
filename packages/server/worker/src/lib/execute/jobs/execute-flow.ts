@@ -1,7 +1,7 @@
 import { inspect } from 'node:util'
-import { onCallService } from '@activepieces/server-utils'
+import { onCallService } from '@openpieces/server-utils'
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     BeginExecuteFlowOperation,
     EngineOperationType,
     EngineResponseStatus,
@@ -17,7 +17,7 @@ import {
     tryCatch,
     WorkerJobType,
     WorkerToApiContract,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { flowCache } from '../../cache/flow/flow-cache'
 import { system, WorkerSystemProp } from '../../config/configs'
 import { workerSettings } from '../../config/worker-settings'
@@ -77,7 +77,7 @@ export const executeFlowJob: JobHandler<ExecuteFlowJobData, FireAndForgetJobResu
         }
         catch (e) {
             await ctx.sandboxManager.invalidate(ctx.log)
-            if (e instanceof ActivepiecesError) {
+            if (e instanceof OpenPiecesError) {
                 if (e.error.code === ErrorCode.SANDBOX_EXECUTION_TIMEOUT) {
                     await reportFlowStatus(ctx, data, FlowRunStatus.TIMEOUT)
                     return { kind: JobResultKind.FIRE_AND_FORGET, status: EngineResponseStatus.TIMEOUT }
@@ -129,7 +129,7 @@ async function buildFlowOperation(
         const executionState = await fetchExecutionState({ apiClient: ctx.apiClient, data })
         if (Object.keys(executionState.steps).length === 0) {
             ctx.log.error({ runId: data.runId, executionType: data.executionType }, 'RESUME operation has empty execution state — this is a bug that would cause an infinite loop')
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.VALIDATION,
                 params: {
                     message: 'RESUME operation received with empty execution state',
@@ -156,7 +156,7 @@ async function buildFlowOperation(
 
 async function fetchExecutionState({ apiClient, data }: { apiClient: WorkerToApiContract, data: ExecuteFlowJobData }): Promise<ExecutionState> {
     if (isNil(data.logsFileId)) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.RESUME_LOGS_FILE_MISSING,
             params: { runId: data.runId },
         }, 'logsFileId is missing for RESUME operation')
@@ -164,7 +164,7 @@ async function fetchExecutionState({ apiClient, data }: { apiClient: WorkerToApi
     const buffer = await apiClient.getPayloadFile({ fileId: data.logsFileId, projectId: data.projectId })
     const parsed = JSON.parse(buffer.toString('utf-8'))
     if (isNil(parsed.executionState)) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.EXECUTION_STATE_MISSING,
             params: { logsFileId: data.logsFileId },
         }, 'executionState is missing in logs file')

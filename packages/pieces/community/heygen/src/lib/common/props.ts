@@ -1,7 +1,7 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { DynamicPropsValue, Property } from '@activepieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { DynamicPropsValue, Property } from '@openpieces/pieces-framework';
 import { heygenApiCall } from './client';
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import { heygenAuth } from './auth';
 
 export const folderDropdown = Property.Dropdown({

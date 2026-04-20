@@ -2,12 +2,12 @@ import {
   OAuth2Props,
   PiecePropertyMap,
   ArraySubProps,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   isNil,
   PropertyExecutionType,
   PropertySettings,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
 

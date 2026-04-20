@@ -1,6 +1,6 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { knockAuth, KNOCK_API_BASE_URL, knockHeaders } from './lib/auth';
 import { triggerWorkflow } from './lib/actions/trigger-workflow';
 import { identifyUser } from './lib/actions/identify-user';
@@ -15,7 +15,7 @@ export const knock = createPiece({
     'Notification infrastructure for developers. Manage users, trigger workflows, and track messages.',
   auth: knockAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/knock.png',
+  logoUrl: '/cdn/pieces/knock.png',
   categories: [PieceCategory.COMMUNICATION],
   authors: ['Harmatta'],
   actions: [

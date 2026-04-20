@@ -1,5 +1,5 @@
-import { OAuth2AuthorizationMethod } from '@activepieces/pieces-framework'
-import { ActivepiecesError,
+import { OAuth2AuthorizationMethod } from '@openpieces/pieces-framework'
+import { OpenPiecesError,
     AppConnectionType,
     BaseOAuth2ConnectionValue,
     ErrorCode,
@@ -7,11 +7,10 @@ import { ActivepiecesError,
     OAuth2ConnectionValueWithApp,
     OAuth2GrantType,
     resolveValueFromProps,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { AxiosError } from 'axios'
 import { FastifyBaseLogger } from 'fastify'
-import { secretManagersService } from '../../../../ee/secret-managers/secret-managers.service'
-import { apAxios } from '../../../../helper/ap-axios'
+import axios from 'axios'
 import {
     ClaimOAuth2Request,
     OAuth2Service,
@@ -71,7 +70,7 @@ export const credentialsOauth2Service = (log: FastifyBaseLogger): OAuth2Service<
             }
             const urlSearchParams = new URLSearchParams(Object.fromEntries(Object.entries(body).map(([key, value]) => [key, String(value)])))
             const response = (
-                await apAxios.post(request.tokenUrl, urlSearchParams, {
+                await axios.post(request.tokenUrl, urlSearchParams, {
                     headers,
                 })
             ).data
@@ -100,7 +99,7 @@ export const credentialsOauth2Service = (log: FastifyBaseLogger): OAuth2Service<
                 log.error('Unknown Error:')
                 log.error(e)
             }
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.INVALID_CLAIM,
                 params: {
                     clientId: request.clientId,
@@ -113,19 +112,13 @@ export const credentialsOauth2Service = (log: FastifyBaseLogger): OAuth2Service<
     },
 
     async refresh({
-        platformId,
-        projectId,
         connectionValue: appConnection,
     }: RefreshOAuth2Request<OAuth2ConnectionValueWithApp>): Promise<OAuth2ConnectionValueWithApp> {
         if (!oauth2Util(log).isExpired(appConnection)) {
             return appConnection
         }
-        const smService = secretManagersService(log)
-        const resolveParams = { platformId, projectIds: projectId ? [projectId] : undefined, throwOnFailure: true }
-        const [client_id, client_secret] = await Promise.all([
-            smService.resolveString({ key: appConnection.client_id, ...resolveParams }),
-            smService.resolveString({ key: appConnection.client_secret, ...resolveParams }),
-        ])
+        const client_id = appConnection.client_id
+        const client_secret = appConnection.client_secret
         const grantType =
             appConnection.grant_type ?? OAuth2GrantType.AUTHORIZATION_CODE   
         const body: Record<string, string> = {}
@@ -171,7 +164,7 @@ export const credentialsOauth2Service = (log: FastifyBaseLogger): OAuth2Service<
                 throw new Error(`Unknown authorization method: ${authorizationMethod}`)
         }
         const response = (
-            await apAxios.post(appConnection.token_url, new URLSearchParams(body), {
+            await axios.post(appConnection.token_url, new URLSearchParams(body), {
                 headers,
                 timeout: 20000,
             })

@@ -1,6 +1,6 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 import { getSchoolProfile } from './lib/actions/get-school-profile';
 import { getCompanyProfile } from './lib/actions/get-company-profile';
@@ -35,7 +35,7 @@ export const enrichlayer = createPiece({
   description:
     'Professional network data enrichment API — company profiles, person data, work emails, and more.',
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/enrichlayer.png',
+  logoUrl: '/cdn/pieces/enrichlayer.png',
   categories: [PieceCategory.SALES_AND_CRM],
   authors: ['enrichlayer'],
   auth: enrichlayerAuth,

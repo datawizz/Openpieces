@@ -1,4 +1,4 @@
-import { Property } from '@activepieces/pieces-framework';
+import { Property } from '@openpieces/pieces-framework';
 import { CopperApiService } from './requests';
 import { CopperAuth } from './constants';
 

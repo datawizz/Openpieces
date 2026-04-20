@@ -1,6 +1,6 @@
 import {
-    ActivepiecesError,
-    ApId,
+    OpenPiecesError,
+    OpId,
     apId,
     assertNotNullOrUndefined,
     ColorName,
@@ -13,7 +13,7 @@ import {
     ProjectType,
     spreadIfDefined,
     UserId,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { Brackets, EntityManager, IsNull, Not, ObjectLiteral, SelectQueryBuilder } from 'typeorm'
 import { userService } from '../user/user-service'
@@ -110,7 +110,7 @@ export const projectService = (log: FastifyBaseLogger) => ({
         const project = await this.getOne(projectId)
 
         if (isNil(project)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityId: projectId,
@@ -140,7 +140,7 @@ export const projectService = (log: FastifyBaseLogger) => ({
             isPrivileged: userService(log).isUserPrivileged(user),
         })
         if (isNil(projects) || projects.length === 0) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityId: userId,
@@ -242,7 +242,7 @@ async function assertExternalIdIsUnique(externalId: string | undefined | null, p
         })
 
         if (externalIdAlreadyExists) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.PROJECT_EXTERNAL_ID_ALREADY_EXISTS,
                 params: {
                     externalId,
@@ -310,7 +310,7 @@ type GetByPlatformIdAndExternalIdParams = {
 
 type AddProjectToPlatformParams = {
     projectId: ProjectId
-    platformId: ApId
+    platformId: OpId
 }
 
 type NewProject = Omit<Project, 'created' | 'updated' | 'deleted'>

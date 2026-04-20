@@ -1,5 +1,5 @@
-import { createAction, Property, DynamicPropsValue } from '@activepieces/pieces-framework';
-import { propsValidation } from '@activepieces/pieces-common';
+import { createAction, Property, DynamicPropsValue } from '@openpieces/pieces-framework';
+import { propsValidation } from '@openpieces/pieces-common';
 import { runwayAuth } from '../common';
 import RunwayML from '@runwayml/sdk';
 import { z } from 'zod';

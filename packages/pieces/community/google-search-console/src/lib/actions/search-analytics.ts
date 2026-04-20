@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { googleSearchConsoleAuth } from '../auth';
 import { createAuthClient } from '../../';
 import { commonProps } from '../common';

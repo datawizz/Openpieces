@@ -1,5 +1,5 @@
 import { pipedriveAuth } from '../auth';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { personCommonProps, personIdProp, customFieldsProp } from '../common/props';
 import {
 	pipedriveApiCall,
@@ -8,8 +8,8 @@ import {
 	pipedriveTransformCustomFields,
 } from '../common';
 import { GetField, GetPersonResponse } from '../common/types';
-import { HttpMethod } from '@activepieces/pieces-common';
-import { isEmpty } from '@activepieces/shared';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { isEmpty } from '@openpieces/shared';
 
 export const updatePersonAction = createAction({
 	auth: pipedriveAuth,

@@ -1,6 +1,6 @@
 import {
-  ApErrorParams,
-  ApFlagId,
+  OpErrorParams,
+  OpFlagId,
   FlowOperationType,
   FlowStatus,
   FlowVersion,
@@ -16,13 +16,13 @@ import {
   Template,
   UncategorizedFolderId,
   UpdateRunProgressRequest,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { QueryClient, useMutation, useQuery } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
-import { useApErrorDialogStore } from '@/components/custom/ap-error-dialog/ap-error-dialog-store';
+import { useOpErrorDialogStore } from '@/components/custom/op-error-dialog/op-error-dialog-store';
 import { useSocket } from '@/components/providers/socket-provider';
 import { internalErrorToast } from '@/components/ui/sonner';
 import { flowRunsApi } from '@/features/flow-runs/api/flow-runs-api';
@@ -66,12 +66,12 @@ export const flowHooks = {
     setIsPublishing,
   }: UseChangeFlowStatusParams) => {
     const { data: enableFlowOnPublish } = flagsHooks.useFlag<boolean>(
-      ApFlagId.ENABLE_FLOW_ON_PUBLISH,
+      OpFlagId.ENABLE_FLOW_ON_PUBLISH,
     );
     const { data: triggerTimeout } = flagsHooks.useFlag<number>(
-      ApFlagId.TRIGGER_TIMEOUT_SECONDS,
+      OpFlagId.TRIGGER_TIMEOUT_SECONDS,
     );
-    const { openDialog } = useApErrorDialogStore();
+    const { openDialog } = useOpErrorDialogStore();
     return useMutation({
       mutationFn: async () => {
         if (change === 'publish') {
@@ -119,7 +119,7 @@ export const flowHooks = {
           });
           return;
         }
-        const apError = error.response.data as ApErrorParams;
+        const apError = error.response.data as OpErrorParams;
         if (apError.code === ErrorCode.TRIGGER_UPDATE_STATUS) {
           const params = apError.params as Record<string, string>;
           openDialog({
@@ -223,7 +223,7 @@ export const flowHooks = {
           displayName: t('Untitled'),
         });
         const mcpPiece = await piecesApi.get({
-          name: '@activepieces/piece-mcp',
+          name: '@openpieces/piece-mcp',
         });
         const trigger = mcpPiece.triggers['mcp_tool'];
         if (!trigger) {

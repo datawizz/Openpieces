@@ -2,9 +2,9 @@ import {
   HttpMethod,
   HttpRequest,
   httpClient,
-} from '@activepieces/pieces-common';
-import { AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
-import { isNil } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
+import { isNil } from '@openpieces/shared';
 import { ampecoAuth } from './auth';
 
 /**

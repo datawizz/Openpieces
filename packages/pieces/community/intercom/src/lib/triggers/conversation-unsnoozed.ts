@@ -1,9 +1,9 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { intercomAuth } from '../auth';
 import { intercomClient } from '../common';
 
 export const conversationUnsnoozed = createTrigger({
-	// auth: check https://www.activepieces.com/docs/developers/piece-reference/authentication,
+	// auth: check https://www.openpieces.com/docs/developers/piece-reference/authentication,
 	name: 'conversationUnsnoozed',
 	displayName: 'Conversation unsnoozed',
 	description: 'Triggers when a conversation is unsnoozed',

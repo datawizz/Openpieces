@@ -2,14 +2,12 @@ import {
   FlowActionType,
   isNil,
   FlowTriggerType,
-  TelemetryEventName,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { MoveLeft } from 'lucide-react';
 import React from 'react';
 
 import { CardList } from '@/components/custom/card-list';
-import { useTelemetry } from '@/components/providers/telemetry-provider';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import {
   PieceSelectorItem,
@@ -17,7 +15,6 @@ import {
   StepMetadataWithSuggestions,
   pieceSelectorUtils,
   CORE_ACTIONS_METADATA,
-  usePieceSearchContext,
 } from '@/features/pieces';
 
 import { useBuilderStateContext } from '../builder-hooks';
@@ -72,8 +69,6 @@ export const PieceActionsOrTriggersList: React.FC<
   hidePieceIconAndDescription,
   operation,
 }) => {
-  const { capture } = useTelemetry();
-  const { searchQuery } = usePieceSearchContext();
   const [handleAddingOrUpdatingStep] = useBuilderStateContext((state) => [
     state.handleAddingOrUpdatingStep,
   ]);
@@ -101,20 +96,6 @@ export const PieceActionsOrTriggersList: React.FC<
                 hidePieceIconAndDescription={hidePieceIconAndDescription}
                 stepMetadataWithSuggestions={stepMetadataWithSuggestions}
                 onClick={() => {
-                  if (
-                    item.type === FlowActionType.PIECE ||
-                    item.type === FlowTriggerType.PIECE
-                  ) {
-                    capture({
-                      name: TelemetryEventName.PIECE_SELECTOR_SEARCH,
-                      payload: {
-                        search: searchQuery,
-                        isTrigger: item.type === FlowTriggerType.PIECE,
-                        selectedActionOrTriggerName: item.actionOrTrigger.name,
-                      },
-                    });
-                  }
-
                   handleAddingOrUpdatingStep({
                     pieceSelectorItem: item,
                     operation,

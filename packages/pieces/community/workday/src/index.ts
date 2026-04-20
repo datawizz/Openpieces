@@ -1,9 +1,9 @@
 import {
 	OAuth2PropertyValue,
 	createPiece,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 import { workdayAuth } from './lib/auth';
 
@@ -39,7 +39,7 @@ export const workday = createPiece({
 	description:
 		'Cloud-based enterprise platform for human resources, finance, and planning.',
 	minimumSupportedRelease: '0.36.1',
-	logoUrl: 'https://cdn.activepieces.com/pieces/workday.jpg',
+	logoUrl: '/cdn/pieces/workday.jpg',
 	authors: [],
 	categories: [PieceCategory.HUMAN_RESOURCES],
 	auth: workdayAuth,

@@ -1,11 +1,11 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import {
   HttpRequest,
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { discordAuth } from '../auth';
-import { ExecutionType } from '@activepieces/shared';
+import { ExecutionType } from '@openpieces/shared';
 import { discordCommon } from '../common';
 
 export const discordSendApprovalMessage = createAction({

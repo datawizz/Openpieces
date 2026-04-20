@@ -1,9 +1,9 @@
 import {
-  ApErrorParams,
+  OpErrorParams,
   ChatUIResponse,
   FileResponseInterface,
   isNil,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { BotIcon } from 'lucide-react';
 import React from 'react';
 import { z } from 'zod';
@@ -33,7 +33,7 @@ interface ChatMessageListProps extends React.HTMLAttributes<HTMLDivElement> {
   messagesRef?: React.RefObject<HTMLDivElement | null>;
   messages?: Messages;
   chatUI?: ChatUIResponse | null | undefined;
-  sendingError?: ApErrorParams | null;
+  sendingError?: OpErrorParams | null;
   isSending?: boolean;
   flowId?: string;
   sendMessage?: (arg0: { isRetrying: boolean; message: ChatMessage }) => void;

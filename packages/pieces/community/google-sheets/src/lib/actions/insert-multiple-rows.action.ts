@@ -5,7 +5,7 @@ import {
 	DynamicPropsValue,
 	OAuth2PropertyValue,
 	Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
 	Dimension,
 	googleSheetsCommon,
@@ -18,7 +18,7 @@ import {
 } from '../common/common';
 import { getWorkSheetName, getWorkSheetGridSize } from '../triggers/helpers';
 import { google, sheets_v4 } from 'googleapis';
-import { MarkdownVariant } from '@activepieces/shared';
+import { MarkdownVariant } from '@openpieces/shared';
 import { parse } from 'csv-parse/sync';
 import { commonProps } from '../common/props';
 

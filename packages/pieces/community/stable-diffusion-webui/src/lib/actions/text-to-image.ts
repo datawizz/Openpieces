@@ -1,13 +1,13 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { randomBytes } from 'node:crypto';
 import {
   httpClient,
   HttpMethod,
   HttpRequest,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { stableDiffusionAuth } from '../auth';
 import { StableDiffusionAuthType } from '../../index';
-import { kebabCase } from '@activepieces/shared';
+import { kebabCase } from '@openpieces/shared';
 
 export const textToImage = createAction({
   name: 'textToImage',

@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { generateArticleAction } from './lib/actions/generate-article';
 import { sendPromptAction } from './lib/actions/send-prompt';
 import { rapidTextAiAuth } from './lib/common/auth';
@@ -9,7 +9,7 @@ export const rapidtextAi = createPiece({
   auth: rapidTextAiAuth,
   minimumSupportedRelease: '0.36.1',
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
-  logoUrl: 'https://cdn.activepieces.com/pieces/rapidtext-ai.png',
+  logoUrl: '/cdn/pieces/rapidtext-ai.png',
   authors: ['kishanprmr'],
   actions: [generateArticleAction, sendPromptAction],
   triggers: [],

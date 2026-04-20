@@ -1,7 +1,7 @@
-import { FieldType } from '@activepieces/shared';
+import { FieldType } from '@openpieces/shared';
 import { createContext, useContext } from 'react';
 
-import { useTableState } from './ap-table-state-provider';
+import { useTableState } from './op-table-state-provider';
 
 type Cell = {
   rowIdx: number;

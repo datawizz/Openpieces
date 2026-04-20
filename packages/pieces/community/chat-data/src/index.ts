@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { createChatbot } from './lib/actions/createChatbot';
 import { deleteChatbot } from './lib/actions/deleteChatbot';
 import { sendMessage } from './lib/actions/sendMessage';
@@ -12,7 +12,7 @@ export const chatData = createPiece({
   description: 'Build AI-chatbots with support for live chat escalation, knowledge bases, or custom backend endpoints.',
   auth:chatDataAuth ,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/chat-data.png',
+  logoUrl: '/cdn/pieces/chat-data.png',
   authors: ['sparkybug', 'onyedikachi-david'],
   actions: [
     createChatbot,

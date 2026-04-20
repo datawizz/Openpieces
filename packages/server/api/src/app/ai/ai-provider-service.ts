@@ -1,5 +1,5 @@
 import {
-    ActivepiecesError, ActivePiecesProviderAuthConfig, AIProviderAuthConfig, AIProviderConfig, AIProviderModel, AIProviderName, AIProviderWithoutSensitiveData,
+    OpenPiecesError, OpenPiecesProviderAuthConfig, AIProviderAuthConfig, AIProviderConfig, AIProviderModel, AIProviderName, AIProviderWithoutSensitiveData,
     apId,
     CreateAIProviderRequest,
     ErrorCode,
@@ -8,14 +8,12 @@ import {
     PlatformId,
     spreadIfDefined,
     UpdateAIProviderRequest,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import dayjs from 'dayjs'
 import { FastifyBaseLogger } from 'fastify'
 import cron from 'node-cron'
 import { In } from 'typeorm'
 import { repoFactory } from '../core/db/repo-factory'
-import { openRouterApi } from '../ee/platform/platform-plan/openrouter/openrouter-api'
-import { platformPlanService } from '../ee/platform/platform-plan/platform-plan.service'
 import { flagService } from '../flags/flag.service'
 import { encryptUtils } from '../helper/encryption'
 import { rejectedPromiseHandler } from '../helper/promise-handler'
@@ -37,18 +35,18 @@ export const aiProviderService = (log: FastifyBaseLogger) => ({
     },
 
     async listProviders(platformId: PlatformId): Promise<AIProviderWithoutSensitiveData[]> {
-        const activepiecesExists = await aiProviderRepo().existsBy({
+        const openpiecesExists = await aiProviderRepo().existsBy({
             platformId,
-            provider: AIProviderName.ACTIVEPIECES,
+            provider: AIProviderName.OPENPIECES,
         })
 
-        if (flagService(log).aiCreditsEnabled() && !activepiecesExists) {
+        if (flagService(log).aiCreditsEnabled() && !openpiecesExists) {
             await aiProviderRepo().save({
                 id: apId(),
                 auth: await encryptUtils.encryptObject({}),
                 config: {},
-                provider: AIProviderName.ACTIVEPIECES,
-                displayName: 'Activepieces',
+                provider: AIProviderName.OPENPIECES,
+                displayName: 'OpenPieces',
                 platformId,
             })
         }
@@ -100,8 +98,8 @@ export const aiProviderService = (log: FastifyBaseLogger) => ({
             platformId,
             id: providerId,
         })
-        if (isNil(aiProvider) || aiProvider.provider === AIProviderName.ACTIVEPIECES) {
-            throw new ActivepiecesError({
+        if (isNil(aiProvider) || aiProvider.provider === AIProviderName.OPENPIECES) {
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: { entityId: providerId, entityType: 'AIProvider' },
             })
@@ -138,7 +136,7 @@ export const aiProviderService = (log: FastifyBaseLogger) => ({
             const errorMessage = error instanceof Error ? error.message : 'Unknown error'
             const includeHttpErrorInMessage = provider === AIProviderName.CLOUDFLARE_GATEWAY
             log.error({ err: error }, '[aiProviderService#validateProviderCredentials] Failed to validate provider credentials')
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.INVALID_AI_PROVIDER_CREDENTIALS,
                 params: {
                     provider,
@@ -150,13 +148,13 @@ export const aiProviderService = (log: FastifyBaseLogger) => ({
             })
         }
     },
-    async getConfigOrThrow({ platformId, provider }: GetOrCreateActivepiecesConfigResponse): Promise<GetProviderConfigResponse> {
+    async getConfigOrThrow({ platformId, provider }: GetOrCreateOpenPiecesConfigResponse): Promise<GetProviderConfigResponse> {
         const aiProvider = await aiProviderRepo().findOneBy({
             platformId,
             provider,
         })
         if (isNil(aiProvider)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityId: provider,
@@ -167,12 +165,12 @@ export const aiProviderService = (log: FastifyBaseLogger) => ({
 
         let auth = await encryptUtils.decryptObject<AIProviderAuthConfig>(aiProvider.auth)
 
-        if (aiProvider.provider === AIProviderName.ACTIVEPIECES) {
+        if (aiProvider.provider === AIProviderName.OPENPIECES) {
             const doesHaveKeys = !isNil(auth) && !isNil(auth.apiKey) && auth.apiKey !== ''
             if (!doesHaveKeys) {
-                const { auth: activePiecesAuth } = await enrichWithKeysIfNeeded(aiProvider, platformId, log)
+                const { auth: openPiecesAuth } = await enrichWithKeysIfNeeded(aiProvider, platformId, log)
 
-                auth = activePiecesAuth
+                auth = openPiecesAuth
             }
 
         }
@@ -180,45 +178,45 @@ export const aiProviderService = (log: FastifyBaseLogger) => ({
 
         return { provider: aiProvider.provider, auth, config: aiProvider.config, platformId }
     },
-    async getActivepiecesProviderIfEnriched(platformId: PlatformId): Promise<ActivePiecesProviderAuthConfig | null> {
+    async getOpenPiecesProviderIfEnriched(platformId: PlatformId): Promise<OpenPiecesProviderAuthConfig | null> {
         const aiProvider = await aiProviderRepo().findOneBy({
             platformId,
-            provider: AIProviderName.ACTIVEPIECES,
+            provider: AIProviderName.OPENPIECES,
         })
         if (isNil(aiProvider)) {
             return null
         }
-        const doesHaveKeys = await doesActivepiecesProviderHasKeys(aiProvider)
+        const doesHaveKeys = await doesOpenPiecesProviderHasKeys(aiProvider)
         if (!doesHaveKeys) {
             return null
         }
         const { auth } = await this.getConfigOrThrow({ platformId, provider: aiProvider.provider })
 
-        return auth as ActivePiecesProviderAuthConfig
+        return auth as OpenPiecesProviderAuthConfig
     },
 
-    async getOrCreateActivePiecesProviderAuthConfig(platformId: PlatformId): Promise<ActivePiecesProviderAuthConfig> {
+    async getOrCreateOpenPiecesProviderAuthConfig(platformId: PlatformId): Promise<OpenPiecesProviderAuthConfig> {
         const aiProvider = await aiProviderRepo().findOneBy({
             platformId,
-            provider: AIProviderName.ACTIVEPIECES,
+            provider: AIProviderName.OPENPIECES,
         })
         if (isNil(aiProvider)) {
             await aiProviderRepo().save({
                 id: apId(),
                 auth: await encryptUtils.encryptObject({}),
                 config: {},
-                provider: AIProviderName.ACTIVEPIECES,
-                displayName: 'Activepieces',
+                provider: AIProviderName.OPENPIECES,
+                displayName: 'OpenPieces',
                 platformId,
             })
         }
 
-        const { auth } = await this.getConfigOrThrow({ platformId, provider: AIProviderName.ACTIVEPIECES })
-        const activePiecesAuth = auth as ActivePiecesProviderAuthConfig
+        const { auth } = await this.getConfigOrThrow({ platformId, provider: AIProviderName.OPENPIECES })
+        const openPiecesAuth = auth as OpenPiecesProviderAuthConfig
         rejectedPromiseHandler(systemJobsSchedule(log).upsertJob({
             job: {
                 name: SystemJobName.AI_CREDIT_UPDATE_CHECK,
-                data: { apiKeyHash: activePiecesAuth.apiKeyHash, platformId },
+                data: { apiKeyHash: openPiecesAuth.apiKeyHash, platformId },
                 jobId: `ai-credit-update-check-${platformId}`,
             },
             schedule: {
@@ -226,62 +224,50 @@ export const aiProviderService = (log: FastifyBaseLogger) => ({
                 date: dayjs(),
             },
         }), log)
-        return activePiecesAuth
+        return openPiecesAuth
     },
 
-    async getAllActivePiecesProvidersConfigs(platformIds?: string[]): Promise<{ [platformId: string]: ActivePiecesProviderAuthConfig }> {
+    async getAllOpenPiecesProvidersConfigs(platformIds?: string[]): Promise<{ [platformId: string]: OpenPiecesProviderAuthConfig }> {
         const aiProviders = await aiProviderRepo().find({
             where: {
-                provider: AIProviderName.ACTIVEPIECES,
+                provider: AIProviderName.OPENPIECES,
                 platformId: platformIds?.length ? In(platformIds) : undefined,
             },
         })
 
-        const result: { [platformId: string]: ActivePiecesProviderAuthConfig } = {}
+        const result: { [platformId: string]: OpenPiecesProviderAuthConfig } = {}
         for (const aiProvider of aiProviders) {
-            const hasKeys = await doesActivepiecesProviderHasKeys(aiProvider)
+            const hasKeys = await doesOpenPiecesProviderHasKeys(aiProvider)
             if (!hasKeys) continue
 
-            result[aiProvider.platformId] = await encryptUtils.decryptObject<ActivePiecesProviderAuthConfig>(aiProvider.auth)
+            result[aiProvider.platformId] = await encryptUtils.decryptObject<OpenPiecesProviderAuthConfig>(aiProvider.auth)
         }
 
         return result
     },
 })
 
-type GetOrCreateActivepiecesConfigResponse = {
+type GetOrCreateOpenPiecesConfigResponse = {
     platformId: PlatformId
     provider: AIProviderName
 }
 
-async function enrichWithKeysIfNeeded(aiProvider: AIProviderSchema, platformId: PlatformId, log: FastifyBaseLogger): Promise<GetProviderConfigResponse> {
-    const platformPlan = await platformPlanService(log).getOrCreateForPlatform(platformId)
-    const limit = platformPlan.includedAiCredits / 1000
-    const { key, data } = await openRouterApi.createKey({
-        name: `Platform ${platformId}`, 
-        limit,
+async function enrichWithKeysIfNeeded(_aiProvider: AIProviderSchema, platformId: PlatformId, _log: FastifyBaseLogger): Promise<GetProviderConfigResponse> {
+    throw new OpenPiecesError({
+        code: ErrorCode.ENTITY_NOT_FOUND,
+        params: {
+            entityId: platformId,
+            entityType: 'AIProvider',
+            message: 'AI credits are not available in this edition',
+        },
     })
-    const rawAuth: ActivePiecesProviderAuthConfig = { apiKey: key, apiKeyHash: data.hash }
-    const savedAiProvider = await aiProviderRepo().save({
-        id: aiProvider.id,
-        platformId,
-        provider: AIProviderName.ACTIVEPIECES,
-        displayName: 'Activepieces',
-        config: {},
-        auth: await encryptUtils.encryptObject(rawAuth),
-    })
-    await platformPlanService(log).update({
-        platformId,
-        lastFreeAiCreditsRenewalDate: new Date().toISOString(),
-    })
-    return { provider: savedAiProvider.provider, auth: rawAuth, config: savedAiProvider.config, platformId }
 }
 
 
-async function doesActivepiecesProviderHasKeys(aiProvider: AIProviderSchema): Promise<boolean> {
+async function doesOpenPiecesProviderHasKeys(aiProvider: AIProviderSchema): Promise<boolean> {
     if (isNil(aiProvider) || isNil(aiProvider.auth)) {
         return false
     }
-    const decryptedAuth = await encryptUtils.decryptObject<ActivePiecesProviderAuthConfig>(aiProvider.auth)
+    const decryptedAuth = await encryptUtils.decryptObject<OpenPiecesProviderAuthConfig>(aiProvider.auth)
     return !isNil(decryptedAuth) && !isNil(decryptedAuth.apiKey) && decryptedAuth.apiKey !== ''
 }

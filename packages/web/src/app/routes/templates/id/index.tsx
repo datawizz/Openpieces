@@ -7,7 +7,7 @@ import {
   FlowOperationStatus,
   TemplateType,
   Template,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { ReactFlowProvider } from '@xyflow/react';
 import { t } from 'i18next';
 import { ArrowLeft, ArrowRight, Link, ExternalLink } from 'lucide-react';

@@ -1,7 +1,7 @@
 import { chromium } from '@playwright/test';
 import { AuthenticationPage } from './pages/authentication.page';
 
-export const DEFAULT_EMAIL = 'test@activepieces.com';
+export const DEFAULT_EMAIL = 'test@openpieces.com';
 export const DEFAULT_PASSWORD = 'TestPassword123!@#';
 
 async function globalSetup() {
@@ -9,7 +9,7 @@ async function globalSetup() {
 
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({
-    baseURL: process.env.AP_FRONTEND_URL,
+    baseURL: process.env.OP_FRONTEND_URL,
   });
   const page = await context.newPage();
 

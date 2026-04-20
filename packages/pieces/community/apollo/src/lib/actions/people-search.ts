@@ -1,10 +1,10 @@
 import { apolloAuth } from '../auth';
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
 import {
   Property,
   StoreScope,
   createAction,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 
 export const peopleSearch = createAction({
   auth: apolloAuth,

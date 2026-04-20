@@ -1,14 +1,14 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { mailercheckAuth } from './lib/common/auth';
 import { verifyAnEmailAddress } from './lib/actions/verify-an-email-address';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 export const mailercheck = createPiece({
   displayName: 'Mailercheck',
   auth: mailercheckAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/mailercheck.png',
+  logoUrl: '/cdn/pieces/mailercheck.png',
   categories: [PieceCategory.SALES_AND_CRM],
   description:
     'MailerCheck is an easy-to-use email and campaign analysis tool. Anyone using an email service provider can keep their email lists clean and their campaigns deliverable.',

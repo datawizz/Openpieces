@@ -1,5 +1,5 @@
 import { googleDriveAuth, createGoogleClient } from '../auth';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { common } from '../common';
 import { google } from 'googleapis';
 

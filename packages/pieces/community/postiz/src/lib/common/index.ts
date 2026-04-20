@@ -3,8 +3,8 @@ import {
   HttpMethod,
   HttpMessageBody,
   HttpResponse,
-} from '@activepieces/pieces-common';
-import { Property } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { Property } from '@openpieces/pieces-framework';
 import { postizAuth, PostizAuth } from './auth';
 
 const DEFAULT_BASE_URL = 'https://api.postiz.com/public/v1';

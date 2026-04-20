@@ -1,4 +1,4 @@
-import { ApFlagId, SourceCode, deepMergeAndCast } from '@activepieces/shared';
+import { OpFlagId, SourceCode, deepMergeAndCast } from '@openpieces/shared';
 import { javascript } from '@codemirror/lang-javascript';
 import { json } from '@codemirror/lang-json';
 import { githubDark, githubLight } from '@uiw/codemirror-theme-github';
@@ -46,7 +46,7 @@ const CodeEditor = ({
   const codeEditorTheme = theme === 'dark' ? githubDark : githubLight;
 
   const { data: allowNpmPackagesInCodeStep } = flagsHooks.useFlag<boolean>(
-    ApFlagId.ALLOW_NPM_PACKAGES_IN_CODE_STEP,
+    OpFlagId.ALLOW_NPM_PACKAGES_IN_CODE_STEP,
   );
 
   const extensions = [

@@ -2,8 +2,8 @@ import {
   PieceProperty,
   PiecePropertyMap,
   PropertyType,
-} from '@activepieces/pieces-framework';
-import { isNil, PropertySettings } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { isNil, PropertySettings } from '@openpieces/shared';
 import { t } from 'i18next';
 import { ControllerRenderProps, UseFormReturn } from 'react-hook-form';
 
@@ -11,7 +11,7 @@ import { SecretInput } from '@/app/connections/secret-input';
 import { ColorPicker } from '@/components/custom/color-picker';
 import { DictionaryInput } from '@/components/custom/dictionary-input';
 import { JsonEditor } from '@/components/custom/json-editor';
-import { ApMarkdown } from '@/components/custom/markdown';
+import { OpMarkdown } from '@/components/custom/markdown';
 import { MultiSelectPieceProperty } from '@/components/custom/multi-select-piece-property';
 import { SearchableSelect } from '@/components/custom/searchable-select';
 import { FormControl } from '@/components/ui/form';
@@ -118,7 +118,7 @@ export const selectGenericFormComponentForProperty = ({
       );
     case PropertyType.MARKDOWN:
       return (
-        <ApMarkdown
+        <OpMarkdown
           markdown={property.description}
           variables={markdownVariables}
           variant={property.variant}

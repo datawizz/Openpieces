@@ -1,8 +1,8 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { sendMessage } from './lib/actions/send-message';
 import { newMessage } from './lib/triggers/new-message';
 import { chatwootAuth } from './lib/auth';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { getChatwootAuth } from './lib/common/types';
 import { CHATWOOT_AUTH_HEADER } from './lib/common/constants';
 
@@ -12,7 +12,7 @@ export const chatwoot = createPiece({
   auth: chatwootAuth,
   minimumSupportedRelease: '0.30.0',
   logoUrl:
-    'https://cdn.activepieces.com/pieces/chatwoot.png',
+    '/cdn/pieces/chatwoot.png',
   authors: ['AhmadTash'],
   actions: [sendMessage,
     createCustomApiCallAction({

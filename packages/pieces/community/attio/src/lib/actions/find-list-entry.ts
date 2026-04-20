@@ -1,5 +1,5 @@
-import { createAction } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { createAction } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { attioAuth } from '../auth';
 import { attioPaginatedApiCall } from '../common/client';
 import { formatInputFields, listFields, listIdDropdown } from '../common/props';

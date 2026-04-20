@@ -1,7 +1,7 @@
 
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 import { formitableTriggers } from './lib/triggers';
 
 const markdown = `
@@ -42,7 +42,7 @@ export const formitable = createPiece({
   description: 'Restaurant reservation and guest management platform',
   auth: formitableAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/formitable.png',
+  logoUrl: '/cdn/pieces/formitable.png',
   authors: ['onyedikachi-david'],
   categories: [PieceCategory.SALES_AND_CRM],
   actions: [],

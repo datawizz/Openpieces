@@ -2,7 +2,7 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { moonclerkAuth } from '../common/auth';
 export const newPayment = createTrigger({
   auth: moonclerkAuth,

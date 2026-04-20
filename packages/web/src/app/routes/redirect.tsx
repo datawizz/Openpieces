@@ -1,4 +1,4 @@
-import { ErrorCode } from '@activepieces/shared';
+import { ErrorCode } from '@openpieces/shared';
 import { t } from 'i18next';
 import React, { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';

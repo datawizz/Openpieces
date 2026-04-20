@@ -1,9 +1,9 @@
 
-import { createTrigger, Property, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, Property, TriggerStrategy } from '@openpieces/pieces-framework';
 import { organizationIdDropdown, videoaskIdDropdown } from '../common/props';
 import { videoaskAuth } from '../common/auth';
 import { makeRequest } from '../common/client';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 export const formTranscribed = createTrigger({
     auth: videoaskAuth,
     name: 'formTranscribed',

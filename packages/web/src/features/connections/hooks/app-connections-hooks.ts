@@ -1,9 +1,9 @@
 import {
   getAuthPropertyForValue,
   PieceAuthProperty,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
-  ApErrorParams,
+  OpErrorParams,
   AppConnectionScope,
   AppConnectionWithoutSensitiveData,
   ErrorCode,
@@ -11,15 +11,13 @@ import {
   ListAppConnectionsRequestQuery,
   ReplaceAppConnectionsRequestBody,
   UpsertAppConnectionRequestBody,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { UseFormReturn } from 'react-hook-form';
 import { toast } from 'sonner';
 
-import { useEmbedding } from '@/components/providers/embed-provider';
 import { internalErrorToast } from '@/components/ui/sonner';
-import { projectMembersApi } from '@/features/members/api/project-members-api';
 import { api } from '@/lib/api';
 import { authenticationSession } from '@/lib/authentication-session';
 
@@ -48,7 +46,6 @@ type UseRenameAppConnectionProps = {
 type UseUpsertAppConnectionProps = {
   isGlobalConnection: boolean;
   reconnectConnection: AppConnectionWithoutSensitiveData | null;
-  externalIdComingFromSdk?: string | null;
   setErrorMessage: (message: string) => void;
   form: UseFormReturn<{
     request: UpsertAppConnectionRequestBody & {
@@ -66,7 +63,6 @@ export const appConnectionsMutations = {
   useUpsertAppConnection: ({
     isGlobalConnection,
     reconnectConnection,
-    externalIdComingFromSdk,
     setErrorMessage,
     form,
     setOpen,
@@ -81,8 +77,7 @@ export const appConnectionsMutations = {
         );
         if (
           !isNameUnique &&
-          reconnectConnection?.displayName !== formValues.displayName &&
-          (isNil(externalIdComingFromSdk) || externalIdComingFromSdk === '')
+          reconnectConnection?.displayName !== formValues.displayName
         ) {
           throw new ConnectionNameAlreadyExists();
         }
@@ -112,7 +107,7 @@ export const appConnectionsMutations = {
             message: err.message,
           });
         } else if (api.isError(err)) {
-          const apError = err.response?.data as ApErrorParams;
+          const apError = err.response?.data as OpErrorParams;
           switch (apError.code) {
             case ErrorCode.INVALID_CLOUD_CLAIM: {
               setErrorMessage(
@@ -306,7 +301,6 @@ export const appConnectionsQueries = {
 
   useConnectionsOwners: () => {
     const projectId = authenticationSession.getProjectId() ?? '';
-    const isEmbedding = useEmbedding().embedState.isEmbedded;
 
     return useQuery({
       queryKey: ['app-connections-owners', projectId],
@@ -314,20 +308,6 @@ export const appConnectionsQueries = {
         const { data: owners } = await appConnectionsApi.getOwners({
           projectId,
         });
-        const { data: projectMembers } = await projectMembersApi.list({
-          projectId,
-        });
-        if (isEmbedding) {
-          return owners.filter(
-            (owner) =>
-              !isNil(
-                projectMembers.find(
-                  (member) => member.user.email === owner.email,
-                ),
-              ),
-          );
-        }
-
         return owners;
       },
     });

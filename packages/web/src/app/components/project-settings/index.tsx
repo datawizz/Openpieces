@@ -1,12 +1,10 @@
 import {
-  ApFlagId,
   isNil,
   Permission,
-  PlatformRole,
   ProjectType,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
-import { Bell, GitBranch, Puzzle, Settings, Users } from 'lucide-react';
+import { Puzzle, Settings, Users } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -17,29 +15,18 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { projectCollectionUtils } from '@/features/projects';
-import { ApProjectDisplay } from '@/features/projects/components/ap-project-display';
+import { OpProjectDisplay } from '@/features/projects/components/op-project-display';
 import { useAuthorization } from '@/hooks/authorization-hooks';
-import { flagsHooks } from '@/hooks/flags-hooks';
-import { platformHooks } from '@/hooks/platform-hooks';
-import { userHooks } from '@/hooks/user-hooks';
 import { cn } from '@/lib/utils';
 
 import { ProjectAvatar } from '../project-avatar';
 
-import { AlertsSettings } from './alerts';
-import { EnvironmentSettings } from './environment';
 import { GeneralSettings, FormValues } from './general';
 import { McpServerSettings } from './mcp-server';
 import { MembersSettings } from './members';
 import { PiecesSettings } from './pieces';
 
-type TabId =
-  | 'general'
-  | 'members'
-  | 'alerts'
-  | 'pieces'
-  | 'environment'
-  | 'mcp';
+export type TabId = 'general' | 'members' | 'pieces' | 'mcp';
 
 interface ProjectSettingsDialogProps {
   open: boolean;
@@ -47,7 +34,6 @@ interface ProjectSettingsDialogProps {
   initialTab?: TabId;
   initialValues?: {
     projectName?: string;
-    externalId?: string;
   };
 }
 
@@ -62,18 +48,10 @@ export function ProjectSettingsDialog({
   const { project } = projectCollectionUtils.useCurrentProject();
   const previousOpenRef = useRef(open);
 
-  const { data: showAlerts } = flagsHooks.useFlag(ApFlagId.SHOW_ALERTS);
-  const { data: showProjectMembers } = flagsHooks.useFlag(
-    ApFlagId.SHOW_PROJECT_MEMBERS,
-  );
-  const { platform } = platformHooks.useCurrentPlatform();
-  const platformRole = userHooks.getCurrentUserPlatformRole();
-
   const form = useForm<FormValues>({
     defaultValues: {
       projectName: initialValues?.projectName,
       icon: project.icon,
-      externalId: initialValues?.externalId,
       maxConcurrentJobs: project.maxConcurrentJobs,
     },
     disabled: checkAccess(Permission.WRITE_PROJECT) === false,
@@ -82,7 +60,6 @@ export function ProjectSettingsDialog({
   const handleSave = (values: FormValues) => {
     projectCollectionUtils.update(project.id, {
       displayName: values.projectName,
-      externalId: values.externalId,
       icon: values.icon,
       maxConcurrentJobs: values.maxConcurrentJobs,
     });
@@ -105,9 +82,7 @@ export function ProjectSettingsDialog({
     previousOpenRef.current = open;
   }, [open, project]);
 
-  const hasGeneralSettings =
-    project.type === ProjectType.TEAM ||
-    (platform.plan.embeddingEnabled && platformRole === PlatformRole.ADMIN);
+  const hasGeneralSettings = project.type === ProjectType.TEAM;
 
   const tabs = [
     {
@@ -122,17 +97,7 @@ export function ProjectSettingsDialog({
       icon: <Users className="w-4 h-4" />,
       disabled:
         project.type !== ProjectType.TEAM ||
-        !checkAccess(Permission.READ_PROJECT_MEMBER) ||
-        !showProjectMembers,
-    },
-    {
-      id: 'alerts' as TabId,
-      label: t('Alert Emails'),
-      icon: <Bell className="w-4 h-4" />,
-      disabled:
-        project.type !== ProjectType.TEAM ||
-        !checkAccess(Permission.READ_ALERT) ||
-        !showAlerts,
+        !checkAccess(Permission.READ_PROJECT_MEMBER),
     },
     {
       id: 'mcp' as TabId,
@@ -146,12 +111,6 @@ export function ProjectSettingsDialog({
       icon: <Puzzle className="w-4 h-4" />,
       disabled: false,
     },
-    {
-      id: 'environment' as TabId,
-      label: t('Environment'),
-      icon: <GitBranch className="w-4 h-4" />,
-      disabled: !checkAccess(Permission.READ_PROJECT_RELEASE),
-    },
   ].filter((tab) => !tab.disabled);
 
   const renderTabContent = () => {
@@ -160,12 +119,8 @@ export function ProjectSettingsDialog({
         return <GeneralSettings form={form} />;
       case 'members':
         return <MembersSettings />;
-      case 'alerts':
-        return <AlertsSettings />;
       case 'pieces':
         return <PiecesSettings />;
-      case 'environment':
-        return <EnvironmentSettings />;
       case 'mcp':
         return <McpServerSettings />;
       default:
@@ -217,7 +172,7 @@ export function ProjectSettingsDialog({
         <div className="flex h-[700px]">
           <div className="w-[238px]">
             <nav className="bg-sidebar space-y-1 bg-muted rounded-sm rounded-r-none h-full flex flex-col rounded-l-md">
-              <ApProjectDisplay
+              <OpProjectDisplay
                 title={form.watch('projectName') ?? project.displayName}
                 icon={form.watch('icon') ?? project.icon}
                 containerClassName="px-3 my-4"

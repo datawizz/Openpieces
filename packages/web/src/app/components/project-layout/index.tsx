@@ -1,16 +1,12 @@
-import { ApEdition, ApFlagId, isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import React, { ComponentType } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Navigate, useLocation } from 'react-router-dom';
 
-import { ChartLineIcon } from '@/components/icons/chart-line';
+import { t } from 'i18next';
+
 import { CompassIcon } from '@/components/icons/compass';
-import { TrophyIcon } from '@/components/icons/trophy';
-import { useEmbedding } from '@/components/providers/embed-provider';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar-shadcn';
-import { PurchaseExtraFlowsDialog } from '@/features/billing';
 import { projectHooks } from '@/features/projects';
-import { flagsHooks } from '@/hooks/flags-hooks';
 
 import { authenticationSession } from '../../../lib/authentication-session';
 import {
@@ -45,12 +41,9 @@ export function ProjectDashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { data: edition } = flagsHooks.useFlag<ApEdition>(ApFlagId.EDITION);
   const currentProjectId = authenticationSession.getProjectId();
-  const { t } = useTranslation();
   const location = useLocation();
   const isPlatformPage = location.pathname.includes('/platform/');
-  const isEmbedded = useEmbedding().embedState.isEmbedded;
   if (isNil(currentProjectId) || currentProjectId === '') {
     return <Navigate to="/sign-in" replace />;
   }
@@ -59,22 +52,8 @@ export function ProjectDashboardLayout({
     {
       to: '/templates',
       label: t('Explore'),
-      show: !isEmbedded,
+      show: true,
       icon: CompassIcon,
-      hasPermission: true,
-    },
-    {
-      to: '/impact',
-      label: t('Impact'),
-      show: !isEmbedded,
-      icon: ChartLineIcon,
-      hasPermission: true,
-    },
-    {
-      to: '/leaderboard',
-      label: t('Leaderboard'),
-      show: !isEmbedded,
-      icon: TrophyIcon,
       hasPermission: true,
     },
   ];
@@ -88,12 +67,10 @@ export function ProjectDashboardLayout({
       <GlobalSearchProvider>
         <ProjectDashboardLayoutInner
           hideHeader={hideHeader}
-          isEmbedded={isEmbedded}
           currentProjectId={currentProjectId}
         >
           {children}
         </ProjectDashboardLayoutInner>
-        {edition === ApEdition.CLOUD && <PurchaseExtraFlowsDialog />}
       </GlobalSearchProvider>
     </ProjectChangedRedirector>
   );
@@ -101,12 +78,10 @@ export function ProjectDashboardLayout({
 
 function ProjectDashboardLayoutInner({
   hideHeader,
-  isEmbedded,
   currentProjectId,
   children,
 }: {
   hideHeader: boolean;
-  isEmbedded: boolean;
   currentProjectId: string;
   children: React.ReactNode;
 }) {
@@ -114,7 +89,7 @@ function ProjectDashboardLayoutInner({
 
   return (
     <SidebarProvider hoverMode={!searchOpen}>
-      {!isEmbedded && <ProjectDashboardSidebar />}
+      <ProjectDashboardSidebar />
       <SidebarInset className="flex flex-col h-full overflow-hidden bg-sidebar">
         <div className="flex-1 flex flex-col pr-2 pt-3 pb-3 overflow-hidden">
           <div

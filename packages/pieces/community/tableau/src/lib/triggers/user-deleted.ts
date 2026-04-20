@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { tableauAuth } from '../auth';
 import { createWebhook, deleteWebhook, WebhookData } from '../common';
 
@@ -20,7 +20,7 @@ export const userDeletedTrigger = createTrigger({
 
   async onEnable(context) {
     const webhookData: WebhookData = {
-      name: `ActivePieces_User_Deleted_${context.webhookUrl.substring(context.webhookUrl.lastIndexOf('/') + 1)}`,
+      name: `OpenPieces_User_Deleted_${context.webhookUrl.substring(context.webhookUrl.lastIndexOf('/') + 1)}`,
       event: 'UserDeleted',
       destinationUrl: context.webhookUrl,
     };

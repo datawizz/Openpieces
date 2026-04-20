@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { gmailAuth, createGoogleClient } from '../auth';
 import { google } from 'googleapis';
 import { convertAttachment, parseStream } from '../common/data';

@@ -1,15 +1,15 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { createTranscription } from './lib/actions/create-transcription';
 import { uploadAFile } from './lib/actions/upload-a-file';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { gladiaAuth } from './lib/common/auth';
 
 export const gladia = createPiece({
   displayName: 'Gladia',
   auth: gladiaAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/gladia.png',
+  logoUrl: '/cdn/pieces/gladia.png',
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['sanket-a11y'],
   actions: [

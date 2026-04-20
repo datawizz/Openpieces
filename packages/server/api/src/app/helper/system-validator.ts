@@ -1,5 +1,5 @@
 import { inspect } from 'util'
-import { ApEdition, ApEnvironment, DefaultProjectRole, ExecutionMode, FileLocation, isNil, PieceSyncMode } from '@activepieces/shared'
+import { OpEdition, OpEnvironment, DefaultProjectRole, ExecutionMode, FileLocation, isNil } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { DatabaseType } from '../database/database-type'
 import { RedisType } from '../database/redis/types'
@@ -50,7 +50,7 @@ const systemPropValidators: {
     [AppSystemProp.SKIP_PROJECT_LIMITS_CHECK]: booleanValidator,
     [AppSystemProp.LOG_LEVEL]: enumValidator(['error', 'warn', 'info', 'debug', 'trace']),
     [AppSystemProp.LOG_PRETTY]: booleanValidator,
-    [AppSystemProp.ENVIRONMENT]: enumValidator(Object.values(ApEnvironment)),
+    [AppSystemProp.ENVIRONMENT]: enumValidator(Object.values(OpEnvironment)),
     [AppSystemProp.TRIGGER_TIMEOUT_SECONDS]: numberValidator,
     [AppSystemProp.TRIGGER_HOOKS_TIMEOUT_SECONDS]: numberValidator,
     [AppSystemProp.FLOW_TIMEOUT_SECONDS]: numberValidator,
@@ -61,7 +61,6 @@ const systemPropValidators: {
     [AppSystemProp.MAX_FLOW_RUN_LOG_SIZE_MB]: numberValidator,
     [AppSystemProp.SANDBOX_MEMORY_LIMIT]: numberValidator,
     [AppSystemProp.SANDBOX_PROPAGATED_ENV_VARS]: stringValidator,
-    [AppSystemProp.SENTRY_DSN]: urlValidator,
     [AppSystemProp.RUNS_METADATA_UPDATE_CONCURRENCY]: numberValidator,
     [AppSystemProp.LOKI_PASSWORD]: stringValidator,
     [AppSystemProp.LOKI_URL]: urlValidator,
@@ -77,7 +76,6 @@ const systemPropValidators: {
     // AppSystemProp
     [AppSystemProp.API_KEY]: stringValidator,
     [AppSystemProp.TEMPLATES_API_KEY]: stringValidator,
-    [AppSystemProp.TEMPLATE_MANAGER_API_KEY]: stringValidator,
     [AppSystemProp.API_RATE_LIMIT_AUTHN_ENABLED]: booleanValidator,
     [AppSystemProp.API_RATE_LIMIT_AUTHN_MAX]: numberValidator,
     [AppSystemProp.API_RATE_LIMIT_AUTHN_WINDOW]: stringValidator,
@@ -91,7 +89,7 @@ const systemPropValidators: {
     [AppSystemProp.JWT_SECRET]: stringValidator,
     [AppSystemProp.DEFAULT_CONCURRENT_JOBS_LIMIT]: numberValidator,
     [AppSystemProp.PIECES_CACHE_MAX_ENTRIES]: numberValidator,
-    [AppSystemProp.PIECES_SYNC_MODE]: enumValidator(Object.values(PieceSyncMode)),
+    [AppSystemProp.PIECES_SYNC_MODE]: enumValidator(['NONE', 'OFFICIAL_AUTO']),
     [AppSystemProp.POSTGRES_DATABASE]: stringValidator,
     [AppSystemProp.POSTGRES_HOST]: stringValidator,
     [AppSystemProp.POSTGRES_PASSWORD]: stringValidator,
@@ -133,10 +131,8 @@ const systemPropValidators: {
     [AppSystemProp.SMTP_SENDER_EMAIL]: (value: string) => value.includes('@') ? true : 'Value must be a valid email address',
     [AppSystemProp.SMTP_SENDER_NAME]: stringValidator,
     [AppSystemProp.SMTP_USERNAME]: stringValidator,
-    [AppSystemProp.TELEMETRY_ENABLED]: booleanValidator,
     [AppSystemProp.TRIGGER_DEFAULT_POLL_INTERVAL]: numberValidator,
     [AppSystemProp.WEBHOOK_TIMEOUT_SECONDS]: numberValidator,
-    [AppSystemProp.LOAD_TRANSLATIONS_FOR_DEV_PIECES]: booleanValidator,
     [AppSystemProp.APPSUMO_TOKEN]: stringValidator,
     [AppSystemProp.FILE_STORAGE_LOCATION]: enumValidator(Object.values(FileLocation)),
     [AppSystemProp.FIREBASE_ADMIN_CREDENTIALS]: stringValidator,
@@ -145,7 +141,7 @@ const systemPropValidators: {
     [AppSystemProp.STRIPE_WEBHOOK_SECRET]: stringValidator,
     [AppSystemProp.INTERNAL_URL]: stringValidator,
     [AppSystemProp.WORKERS]: numberValidator,
-    [AppSystemProp.EDITION]: enumValidator(Object.values(ApEdition)),
+    [AppSystemProp.EDITION]: enumValidator(Object.values(OpEdition)),
     [AppSystemProp.FEATUREBASE_API_KEY]: stringValidator,
     [AppSystemProp.OPENROUTER_PROVISION_KEY]: stringValidator,
     [AppSystemProp.SCIM_DEFAULT_PROJECT_ROLE]: enumValidator(Object.values(DefaultProjectRole)),
@@ -170,6 +166,7 @@ const systemPropValidators: {
     // MCP
     [AppSystemProp.MCP_OAUTH_ISSUER_URL]: urlValidator,
     [AppSystemProp.ENABLE_FLOW_ON_PUBLISH]: booleanValidator,
+    [AppSystemProp.LOAD_TRANSLATIONS_FOR_DEV_PIECES]: booleanValidator,
     [AppSystemProp.ISSUE_ARCHIVE_DAYS]: (value: string) => {
         const days = parseInt(value)
         if (isNaN(days) || days < 0) {
@@ -216,9 +213,9 @@ const validateSystemPropTypes = () => {
 export const validateEnvPropsOnStartup = async (log: FastifyBaseLogger): Promise<void> => {
 
     const environment = system.get(AppSystemProp.ENVIRONMENT)
-    const fileStorageLocation = process.env.AP_FILE_STORAGE_LOCATION
+    const fileStorageLocation = process.env.OP_FILE_STORAGE_LOCATION
     
-    if (environment !== ApEnvironment.TESTING && fileStorageLocation === FileLocation.S3) {
+    if (environment !== OpEnvironment.TESTING && fileStorageLocation === FileLocation.S3) {
         try {
             await s3Helper(log).validateS3Configuration()
         }
@@ -226,7 +223,7 @@ export const validateEnvPropsOnStartup = async (log: FastifyBaseLogger): Promise
             throw new Error(JSON.stringify({
                 error: inspect(error),
                 message: 'S3 validation failed. Check your configuration and credentials.',
-                docUrl: 'https://www.activepieces.com/docs/install/configuration/overview#configure-s3-optional',
+                docUrl: 'https://www.openpieces.com/docs/install/configuration/overview#configure-s3-optional',
             }))
         }
     }
@@ -238,11 +235,11 @@ export const validateEnvPropsOnStartup = async (log: FastifyBaseLogger): Promise
         }, '[validateEnvPropsOnStartup]')
     }
 
-    const codeSandboxType = process.env.AP_CODE_SANDBOX_TYPE
+    const codeSandboxType = process.env.OP_CODE_SANDBOX_TYPE
     if (!isNil(codeSandboxType)) {
         throw new Error(JSON.stringify({
             message: 'AP_CODE_SANDBOX_TYPE is deprecated, please use AP_EXECUTION_MODE instead',
-            docUrl: 'https://www.activepieces.com/docs/install/configuration/overview',
+            docUrl: 'https://www.openpieces.com/docs/install/configuration/overview',
         }))
     }
     const encryptionKey = await encryptUtils.getEncryptionKey()
@@ -250,7 +247,7 @@ export const validateEnvPropsOnStartup = async (log: FastifyBaseLogger): Promise
     if (!isValidHexKey) {
         throw new Error(JSON.stringify({
             message: 'AP_ENCRYPTION_KEY is missing or invalid. It must be a 32-character hexadecimal string (representing 16 bytes). You can generate one using the command: `openssl rand -hex 16`',
-            docUrl: 'https://www.activepieces.com/docs/install/configuration/environment-variables',
+            docUrl: 'https://www.openpieces.com/docs/install/configuration/environment-variables',
         }))
     }
     const isApp = system.isApp()
@@ -268,17 +265,17 @@ export const validateEnvPropsOnStartup = async (log: FastifyBaseLogger): Promise
     if (isNil(jwtSecret)) {
         throw new Error(JSON.stringify({
             message: 'AP_JWT_SECRET is undefined, please define it in the environment variables',
-            docUrl: 'https://www.activepieces.com/docs/install/configuration/environment-variables',
+            docUrl: 'https://www.openpieces.com/docs/install/configuration/environment-variables',
         }))
     }
 
     const edition = system.getEdition()
-    if ([ApEdition.CLOUD, ApEdition.ENTERPRISE].includes(edition) && environment === ApEnvironment.PRODUCTION) {
+    if ([OpEdition.CLOUD, OpEdition.ENTERPRISE].includes(edition) && environment === OpEnvironment.PRODUCTION) {
         const executionMode = system.getOrThrow<ExecutionMode>(AppSystemProp.EXECUTION_MODE)
         if (![ExecutionMode.SANDBOX_PROCESS, ExecutionMode.SANDBOX_CODE_ONLY, ExecutionMode.SANDBOX_CODE_AND_PROCESS].includes(executionMode)) {
             throw new Error(JSON.stringify({
                 message: `Execution mode ${executionMode} is no longer supported in this edition, check the documentation for recent changes`,
-                docUrl: 'https://www.activepieces.com/docs/install/configuration/overview',
+                docUrl: 'https://www.openpieces.com/docs/install/configuration/overview',
             }))
         }
     }

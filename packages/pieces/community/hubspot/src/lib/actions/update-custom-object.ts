@@ -1,5 +1,5 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { MarkdownVariant } from '@activepieces/shared';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { MarkdownVariant } from '@openpieces/shared';
 import { hubspotAuth } from '../auth';
 import {
 	customObjectDropdown,

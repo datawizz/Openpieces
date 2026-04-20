@@ -1,16 +1,16 @@
 {
-  "name": "@activepieces/piece-image-helper",
+  "name": "@openpieces/piece-image-helper",
   "version": "0.1.12",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
   "dependencies": {
-    "@activepieces/pieces-common": "workspace:*",
-    "@activepieces/pieces-framework": "workspace:*",
-    "@activepieces/shared": "workspace:*",
-    "exifreader": "4.20.0",
-    "jimp": "^0.22.12",
-    "mime-types": "2.1.35",
-    "tslib": "2.6.2"
+    "exifreader": "catalog:",
+    "jimp": "catalog:",
+    "mime-types": "catalog:",
+    "tslib": "catalog:",
+    "@openpieces/pieces-common": "workspace:*",
+    "@openpieces/pieces-framework": "workspace:*",
+    "@openpieces/shared": "workspace:*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
@@ -18,7 +18,7 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@types/mime-types": "2.1.1",
-    "vitest": "3.0.8"
+    "@types/mime-types": "catalog:",
+    "vitest": "catalog:"
   }
 }

@@ -1,6 +1,6 @@
-import { PieceMetadataModel, PieceMetadataModelSummary } from '@activepieces/pieces-framework'
+import { PieceMetadataModel, PieceMetadataModelSummary } from '@openpieces/pieces-framework'
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     ALL_PRINCIPAL_TYPES,
     EngineResponse,
     ErrorCode,
@@ -20,14 +20,13 @@ import {
     RegistryPiecesRequestQuery,
     SampleDataFileType,
     WorkerJobType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { ProjectResourceType } from '../../core/security/authorization/common'
 import { securityAccess } from '../../core/security/authorization/fastify-security'
 import { flowService } from '../../flows/flow/flow.service'
 import { sampleDataService } from '../../flows/step-run/sample-data.service'
 import { userInteractionWatcher } from '../../workers/user-interaction-watcher'
-import { pieceSyncService } from '../piece-sync-service'
 import { getPiecePackageWithoutArchive, pieceMetadataService } from './piece-metadata-service'
 
 export const pieceModule: FastifyPluginAsyncZod = async (app) => {
@@ -49,7 +48,7 @@ const basePiecesController: FastifyPluginAsyncZod = async (app) => {
 
         const oldSyncCall = !isNil(query.release)
         if (oldSyncCall) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.PIECE_SYNC_NOT_SUPPORTED,
                 params: {
                     message: 'This endpoint is deprecated. Please use it without release parameter.',
@@ -72,12 +71,7 @@ const basePiecesController: FastifyPluginAsyncZod = async (app) => {
             suggestionType: query.suggestionType,
             locale: query.locale as LocalesEnum | undefined,
         })
-        return pieceMetadataSummary.map((piece) => {
-            return {
-                ...piece,
-                i18n: undefined,
-            }
-        })
+        return pieceMetadataSummary
     })
 
     app.get(
@@ -151,8 +145,6 @@ const basePiecesController: FastifyPluginAsyncZod = async (app) => {
         })
         return pieces
     })
-
-    app.post('/sync', SyncPiecesRequest, async (req) => pieceSyncService(req.log).sync({ publishCacheRefresh: true }))
 
     app.post(
         '/options',
@@ -269,8 +261,3 @@ const ListPieceVersionsWithScopeRequest = {
     },
 }
 
-const SyncPiecesRequest = {
-    config: {
-        security: securityAccess.publicPlatform([PrincipalType.USER]),
-    },
-}

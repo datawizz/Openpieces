@@ -1,7 +1,7 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import * as actions from './lib/actions';
 import { assemblyaiAuth } from './lib/auth';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 
 export const assemblyai = createPiece({
   displayName: 'AssemblyAI',
@@ -10,7 +10,7 @@ export const assemblyai = createPiece({
   description:
     "Transcribe and extract data from audio using AssemblyAI's Speech AI.",
   minimumSupportedRelease: '0.82.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/assemblyai.png',
+  logoUrl: '/cdn/pieces/assemblyai.png',
   authors: ['AssemblyAI'],
   actions: [
     actions.uploadFile,

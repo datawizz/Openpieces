@@ -1,7 +1,7 @@
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
-import { Property } from '@activepieces/pieces-framework';
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
-import { AuthenticationType } from '@activepieces/pieces-common';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
+import { Property } from '@openpieces/pieces-framework';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
+import { AuthenticationType } from '@openpieces/pieces-common';
 import { meistertaskAuth } from '../auth';
 
 export const MEISTERTASK_API_URL = 'https://www.meistertask.com/api';

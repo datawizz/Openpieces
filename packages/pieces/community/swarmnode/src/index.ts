@@ -1,8 +1,8 @@
 
-import { createPiece } from "@activepieces/pieces-framework";
+import { createPiece } from "@openpieces/pieces-framework";
 import { swarmnodeAuth } from "./lib/common/auth";
 import { getExecutionAction } from "./lib/actions/get-execution";
-import { createCustomApiCallAction } from "@activepieces/pieces-common";
+import { createCustomApiCallAction } from "@openpieces/pieces-common";
 import { BASE_URL } from "./lib/common/constants";
 import { executeAgentAction } from "./lib/actions/execute-agent";
 
@@ -10,7 +10,7 @@ export const swarmnode = createPiece({
   displayName: "SwarmNode",
   auth: swarmnodeAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/swarmnode.png",
+  logoUrl: "/cdn/pieces/swarmnode.png",
   authors: ['kishanprmr'],
   actions: [
     executeAgentAction,

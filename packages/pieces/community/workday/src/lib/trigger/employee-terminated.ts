@@ -1,5 +1,5 @@
-import { DedupeStrategy, HttpMethod, Polling, pollingHelper } from '@activepieces/pieces-common';
-import { AppConnectionValueForAuthProperty, TriggerStrategy, createTrigger } from '@activepieces/pieces-framework';
+import { DedupeStrategy, HttpMethod, Polling, pollingHelper } from '@openpieces/pieces-common';
+import { AppConnectionValueForAuthProperty, TriggerStrategy, createTrigger } from '@openpieces/pieces-framework';
 import dayjs from 'dayjs';
 import { workdayAuth } from '../auth';
 import { workdayRequest, WorkdayService } from '../common';

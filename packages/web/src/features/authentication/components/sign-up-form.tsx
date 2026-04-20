@@ -1,10 +1,4 @@
-import {
-  OtpType,
-  ApEdition,
-  ApFlagId,
-  ErrorCode,
-  isNil,
-} from '@activepieces/shared';
+import { OpEdition, OpFlagId, ErrorCode, isNil } from '@openpieces/shared';
 import { t } from 'i18next';
 import { useMemo, useRef, useState } from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
@@ -26,7 +20,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
-import { CheckEmailNote } from '@/features/authentication/components/check-email-note';
 import { PasswordValidator } from '@/features/authentication/components/password-validator';
 import { flagsHooks } from '@/hooks/flags-hooks';
 import { api } from '@/lib/api';
@@ -46,19 +39,13 @@ type SignUpSchema = {
   newsLetter: boolean;
 };
 
-const SignUpForm = ({
-  showCheckYourEmailNote,
-  setShowCheckYourEmailNote,
-}: {
-  showCheckYourEmailNote: boolean;
-  setShowCheckYourEmailNote: (value: boolean) => void;
-}) => {
+const SignUpForm = () => {
   const [searchParams] = useSearchParams();
   const { data: termsOfServiceUrl } = flagsHooks.useFlag<string>(
-    ApFlagId.TERMS_OF_SERVICE_URL,
+    OpFlagId.TERMS_OF_SERVICE_URL,
   );
   const { data: privacyPolicyUrl } = flagsHooks.useFlag<string>(
-    ApFlagId.PRIVACY_POLICY_URL,
+    OpFlagId.PRIVACY_POLICY_URL,
   );
 
   const form = useForm<SignUpSchema>({
@@ -69,25 +56,25 @@ const SignUpForm = ({
     },
   });
   const websiteName = flagsHooks.useWebsiteBranding()?.websiteName;
-  const { data: edition } = flagsHooks.useFlag<ApEdition>(ApFlagId.EDITION);
+  const { data: edition } = flagsHooks.useFlag<OpEdition>(OpFlagId.EDITION);
   const showNewsLetterCheckbox = useMemo(() => {
     if (!edition || !websiteName) {
       return false;
     }
     switch (edition) {
-      case ApEdition.CLOUD: {
+      case OpEdition.CLOUD: {
         if (
           typeof websiteName === 'string' &&
-          websiteName.toLowerCase() === 'activepieces'
+          websiteName.toLowerCase() === 'openpieces'
         ) {
           form.setValue('newsLetter', true);
           return true;
         }
         return false;
       }
-      case ApEdition.ENTERPRISE:
+      case OpEdition.ENTERPRISE:
         return false;
-      case ApEdition.COMMUNITY: {
+      case OpEdition.COMMUNITY: {
         form.setValue('newsLetter', true);
         return true;
       }
@@ -98,12 +85,8 @@ const SignUpForm = ({
 
   const { mutate, isPending } = authMutations.useSignUp({
     onSuccess: (data) => {
-      if (data.verified) {
-        authenticationSession.saveResponse(data, false);
-        redirectAfterLogin();
-      } else {
-        setShowCheckYourEmailNote(true);
-      }
+      authenticationSession.saveResponse(data, false);
+      redirectAfterLogin();
     },
     onError: (error) => {
       if (api.isError(error)) {
@@ -117,10 +100,6 @@ const SignUpForm = ({
           return;
         }
         switch (errorCode) {
-          case ErrorCode.EMAIL_IS_NOT_VERIFIED: {
-            setShowCheckYourEmailNote(true);
-            break;
-          }
           case ErrorCode.INVITATION_ONLY_SIGN_UP: {
             form.setError('root.serverError', {
               message: t(
@@ -172,14 +151,7 @@ const SignUpForm = ({
   const [isPasswordFocused, setPasswordFocused] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  return showCheckYourEmailNote ? (
-    <div className="pt-6">
-      <CheckEmailNote
-        email={form.getValues().email.trim().toLowerCase()}
-        type={OtpType.EMAIL_VERIFICATION}
-      />
-    </div>
-  ) : (
+  return (
     <>
       <Form {...form}>
         <form className="grid space-y-4">
@@ -308,7 +280,7 @@ const SignUpForm = ({
                     ></Checkbox>
                   </FormControl>
                   <Label htmlFor="newsLetter">
-                    {t(`Receive updates and newsletters from activepieces`)}
+                    {t(`Receive updates and newsletters from openpieces`)}
                   </Label>
                   <FormMessage />
                 </FormItem>
@@ -331,7 +303,7 @@ const SignUpForm = ({
         </form>
       </Form>
 
-      {edition === ApEdition.CLOUD && (
+      {edition === OpEdition.CLOUD && (
         <div
           className={cn('text-center text-sm', {
             'mt-4': termsOfServiceUrl || privacyPolicyUrl,

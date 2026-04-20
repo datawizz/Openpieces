@@ -1,6 +1,6 @@
 import path from 'path'
-import { environmentMigrations } from '@activepieces/server-utils'
-import { assertNotNullOrUndefined } from '@activepieces/shared'
+import { environmentMigrations } from '@openpieces/server-utils'
+import { assertNotNullOrUndefined } from '@openpieces/shared'
 
 export type SystemProp = AppSystemProp
 
@@ -9,7 +9,6 @@ let cachedVersion: string | undefined
 export enum AppSystemProp {
     API_KEY = 'API_KEY',
     TEMPLATES_API_KEY = 'TEMPLATES_API_KEY',
-    TEMPLATE_MANAGER_API_KEY = 'TEMPLATE_MANAGER_API_KEY',
     API_RATE_LIMIT_AUTHN_ENABLED = 'API_RATE_LIMIT_AUTHN_ENABLED',
     API_RATE_LIMIT_AUTHN_MAX = 'API_RATE_LIMIT_AUTHN_MAX',
     API_RATE_LIMIT_AUTHN_WINDOW = 'API_RATE_LIMIT_AUTHN_WINDOW',
@@ -101,7 +100,6 @@ export enum AppSystemProp {
     SANDBOX_PROPAGATED_ENV_VARS = 'SANDBOX_PROPAGATED_ENV_VARS',
     SCIM_DEFAULT_PROJECT_ROLE = 'SCIM_DEFAULT_PROJECT_ROLE',
     SECRET_MANAGER_API_KEY = 'SECRET_MANAGER_API_KEY',
-    SENTRY_DSN = 'SENTRY_DSN',
     SKIP_PROJECT_LIMITS_CHECK = 'SKIP_PROJECT_LIMITS_CHECK',
     SMTP_HOST = 'SMTP_HOST',
     SMTP_PASSWORD = 'SMTP_PASSWORD',
@@ -111,7 +109,6 @@ export enum AppSystemProp {
     SMTP_USERNAME = 'SMTP_USERNAME',
     STRIPE_SECRET_KEY = 'STRIPE_SECRET_KEY',
     STRIPE_WEBHOOK_SECRET = 'STRIPE_WEBHOOK_SECRET',
-    TELEMETRY_ENABLED = 'TELEMETRY_ENABLED',
     TRIGGER_DEFAULT_POLL_INTERVAL = 'TRIGGER_DEFAULT_POLL_INTERVAL',
     TRIGGER_HOOKS_TIMEOUT_SECONDS = 'TRIGGER_HOOKS_TIMEOUT_SECONDS',
     TRIGGER_TIMEOUT_SECONDS = 'TRIGGER_TIMEOUT_SECONDS',
@@ -148,7 +145,7 @@ export const environmentVariables = {
     },
     getEnvironment: (prop: AppSystemProp): string | undefined => {
         const environmnetVariables = environmentMigrations.migrate()
-        return environmnetVariables['AP_' + prop]
+        return environmnetVariables['OP_' + prop]
     },
     getEnvironmentOrThrow: (prop: AppSystemProp): string => {
         const value = environmentVariables.getEnvironment(prop)
@@ -169,12 +166,12 @@ export const apVersionUtil = {
                 return cachedVersion
             }
             const response = await fetch(
-                'https://raw.githubusercontent.com/activepieces/activepieces/main/package.json',
+                'https://raw.githubusercontent.com/datawizz/openpieces/main/package.json',
                 {
                     signal: AbortSignal.timeout(5000),
                 },
             )
-            const data: PackageJson = await response.json()
+            const data = await response.json() as PackageJson
             cachedVersion = data.version
             return data.version
         }

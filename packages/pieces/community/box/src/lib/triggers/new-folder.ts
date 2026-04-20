@@ -2,7 +2,7 @@ import {
   createTrigger,
   TriggerStrategy,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 
 import { boxAuth } from '../..';
 import { WebhookInformation, common } from '../common';

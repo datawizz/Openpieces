@@ -3,7 +3,7 @@ import {
     JobData,
     RunEnvironment,
     StreamStepProgress,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { z } from 'zod'
 
 export * from './runs-metadata-queue-factory'
@@ -23,14 +23,14 @@ export const getWorkerGroupQueueName = (workerGroupId: string): string => {
     return `platform-${workerGroupId}-jobs`
 }
 
-export const ApQueueJob = z.object({
+export const OpQueueJob = z.object({
     id: z.string(),
     data: z.custom<JobData>(),
     engineToken: z.string(),
     attempsStarted: z.number(),
 })
 
-export type ApQueueJob = z.infer<typeof ApQueueJob>
+export type OpQueueJob = z.infer<typeof OpQueueJob>
 
 export const MigrateJobsRequest = z.object({
     jobData: z.record(z.string(), z.unknown()),

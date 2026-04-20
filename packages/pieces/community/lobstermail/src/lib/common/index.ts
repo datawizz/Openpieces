@@ -2,8 +2,8 @@ import {
   HttpMethod,
   AuthenticationType,
   httpClient,
-} from '@activepieces/pieces-common';
-import { Property } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { Property } from '@openpieces/pieces-framework';
 import { lobstermailAuth } from '../..';
 
 const baseUrl = 'https://api.lobstermail.ai';

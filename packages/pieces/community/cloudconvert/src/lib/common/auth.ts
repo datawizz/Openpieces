@@ -1,5 +1,5 @@
-import { OAuth2GrantType } from '@activepieces/shared';
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
+import { OAuth2GrantType } from '@openpieces/shared';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
 
 export const cloudconvertAuth = PieceAuth.OAuth2({
     description: 'Connect your CloudConvert account using OAuth2',

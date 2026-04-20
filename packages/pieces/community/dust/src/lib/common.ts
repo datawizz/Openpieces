@@ -1,9 +1,9 @@
-import { Property } from '@activepieces/pieces-framework';
+import { Property } from '@openpieces/pieces-framework';
 import {
   httpClient,
   HttpMessageBody,
   HttpMethod,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { dustAuth, DustAuthType } from '..';
 import { DustAPI } from '@dust-tt/client';
 

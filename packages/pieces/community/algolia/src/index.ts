@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 
 import { browseRecordsAction } from './lib/actions/browse-records';
 import { deleteRecordsAction } from './lib/actions/delete-records';
@@ -12,7 +12,7 @@ export const algolia = createPiece({
   description:
     'Manage your Algolia search indices — add, browse, and delete records.',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/algolia.png',
+  logoUrl: '/cdn/pieces/algolia.png',
   categories: [PieceCategory.DEVELOPER_TOOLS],
   authors: ['veri5ied'],
   auth: algoliaAuth,

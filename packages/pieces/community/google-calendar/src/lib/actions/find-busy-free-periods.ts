@@ -1,5 +1,5 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { HttpRequest, HttpMethod, AuthenticationType, httpClient } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { HttpRequest, HttpMethod, AuthenticationType, httpClient } from '@openpieces/pieces-common';
 import { googleCalendarCommon, googleCalendarAuth, getAccessToken, GoogleCalendarAuthValue } from '../common';
 import { getCalendars } from '../common/helper';
 import dayjs from 'dayjs';

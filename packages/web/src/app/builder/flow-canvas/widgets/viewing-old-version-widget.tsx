@@ -1,4 +1,4 @@
-import { isNil, Permission } from '@activepieces/shared';
+import { isNil, Permission } from '@openpieces/shared';
 import { t } from 'i18next';
 import { Info } from 'lucide-react';
 

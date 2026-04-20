@@ -1,11 +1,11 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { microsoftTeamsAuth } from '../auth';
 import { microsoftTeamsCommon } from '../common';
 import { createGraphClient } from '../common/graph';
 import {
   assertNotNullOrUndefined,
   ExecutionType,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { ChatMessage } from '@microsoft/microsoft-graph-types';
 
 export const requestApprovalInChannel = createAction({

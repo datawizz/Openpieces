@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 
 import { addRowsAction } from './lib/actions/add-rows';
 import { deleteRowAction } from './lib/actions/delete-row';
@@ -14,7 +14,7 @@ export const glide = createPiece({
   displayName: 'Glide',
   description: "Manage Glide Big Tables and rows with Glide’s API.",
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/glide.png',
+  logoUrl: '/cdn/pieces/glide.png',
   categories: [PieceCategory.PRODUCTIVITY],
   authors: ['veri5ied'],
   auth: glideAuth,

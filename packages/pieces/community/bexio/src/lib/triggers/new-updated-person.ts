@@ -1,5 +1,5 @@
-import { createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
-import { DedupeStrategy, Polling, pollingHelper } from '@activepieces/pieces-common';
+import { createTrigger, TriggerStrategy, AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
+import { DedupeStrategy, Polling, pollingHelper } from '@openpieces/pieces-common';
 import { bexioAuth } from '../auth';
 import { BexioClient } from '../common/client';
 import dayjs from 'dayjs';

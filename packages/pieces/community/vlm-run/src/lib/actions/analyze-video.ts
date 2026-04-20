@@ -1,5 +1,5 @@
-import { propsValidation } from '@activepieces/pieces-common';
-import { createAction } from '@activepieces/pieces-framework';
+import { propsValidation } from '@openpieces/pieces-common';
+import { createAction } from '@openpieces/pieces-framework';
 import { vlmRunAuth, vlmRunCommon } from '../common';
 import { analyzeVideoProperties } from '../common/properties';
 import { analyzeVideoSchema } from '../common/schemas';

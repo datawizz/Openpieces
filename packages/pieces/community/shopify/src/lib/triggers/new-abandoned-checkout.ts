@@ -2,8 +2,8 @@ import {
   Polling,
   DedupeStrategy,
   pollingHelper,
-} from '@activepieces/pieces-common';
-import { TriggerStrategy, createTrigger } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { TriggerStrategy, createTrigger } from '@openpieces/pieces-framework';
 import { getAbandonedCheckouts } from '../common';
 import { shopifyAuth } from '../..';
 import { ShopifyAuth } from '../common/types';

@@ -1,8 +1,8 @@
 import {
   createCustomApiCallAction,
   HttpMethod,
-} from '@activepieces/pieces-common';
-import { AppConnectionValueForAuthProperty, createPiece, PieceAuth } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { AppConnectionValueForAuthProperty, createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { wufooApiCall } from './lib/common/client';
 import { createFormEntryAction } from './lib/actions/create-form-entry';
 import { findFormAction } from './lib/actions/find-form';
@@ -10,14 +10,14 @@ import { findSubmissionByFieldAction } from './lib/actions/find-submission-by-fi
 import { getEntryDetailsAction } from './lib/actions/get-entry-details';
 import { newFormEntryTrigger } from './lib/triggers/new-form-entry';
 import { newFormTrigger } from './lib/triggers/new-form';
-import { AppConnectionType } from '@activepieces/shared';
+import { AppConnectionType } from '@openpieces/shared';
 import { wufooAuth } from './lib/auth';
 
 export const wufoo = createPiece({
   displayName: 'Wufoo',
   auth: wufooAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/wufoo.png',
+  logoUrl: '/cdn/pieces/wufoo.png',
   authors: ['krushnarout','onyedikachi-david'],
   actions: [
     createFormEntryAction,

@@ -3,16 +3,16 @@ import {
   OAuth2Props,
   PieceMetadataModel,
   PieceMetadataModelSummary,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
-  ApFlagId,
+  OpFlagId,
   AppConnectionType,
   OAuth2GrantType,
   UpsertCloudOAuth2Request,
   UpsertOAuth2Request,
   UpsertPlatformOAuth2Request,
   isNil,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { useFormContext, UseFormReturn } from 'react-hook-form';
@@ -58,11 +58,11 @@ function OAuth2ConnectionSettings({
   const isConnectButtonEnabled =
     isClientIdValid && isClientSecretValid && isPropsValid;
   const { data: thirdPartyUrl } = flagsHooks.useFlag<string>(
-    ApFlagId.THIRD_PARTY_AUTH_PROVIDER_REDIRECT_URL,
+    OpFlagId.THIRD_PARTY_AUTH_PROVIDER_REDIRECT_URL,
   );
   const redirectUrl =
     oauth2App.oauth2Type === AppConnectionType.CLOUD_OAUTH2
-      ? 'https://secrets.activepieces.com/redirect'
+      ? 'https://secrets.openpieces.com/redirect'
       : thirdPartyUrl ?? 'no_redirect_url_found';
 
   const showRedirectUrlInput =

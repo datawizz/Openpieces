@@ -1,11 +1,11 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import {
   AuthenticationType,
   HttpMethod,
   HttpRequest,
   httpClient,
   propsValidation,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { cometApiAuth } from '../common/auth';
 import { z } from 'zod';
 import { modelIdDropdown } from '../common/props';

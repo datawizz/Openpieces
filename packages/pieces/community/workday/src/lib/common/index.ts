@@ -5,8 +5,8 @@ import {
 	HttpResponse,
 	httpClient,
 	QueryParams,
-} from '@activepieces/pieces-common';
-import { OAuth2PropertyValue } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { OAuth2PropertyValue } from '@openpieces/pieces-framework';
 import { XMLParser } from 'fast-xml-parser';
 
 const DEFAULT_HOST = 'wd2-impl-services1.workday.com';

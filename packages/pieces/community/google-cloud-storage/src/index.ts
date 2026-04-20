@@ -1,6 +1,6 @@
 
-import { createPiece } from "@activepieces/pieces-framework";
-import { PieceCategory } from "@activepieces/shared";
+import { createPiece } from "@openpieces/pieces-framework";
+import { PieceCategory } from "@openpieces/shared";
 import { googleCloudStorageAuth } from "./lib/common/auth";
 import { createBucket } from "./lib/actions/create-bucket";
 import { deleteEmptyBucket } from "./lib/actions/delete-empty-bucket";
@@ -22,7 +22,7 @@ export const googleCloudStorage = createPiece({
   description: "Automate file storage operations with Google Cloud Storage. Upload, download, manage buckets, set permissions, and monitor changes with real-time triggers.",
   auth: googleCloudStorageAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/google-cloud-storage.png",
+  logoUrl: "/cdn/pieces/google-cloud-storage.png",
   authors: ["sparkybug"],
   categories: [PieceCategory.CONTENT_AND_FILES],
   actions: [

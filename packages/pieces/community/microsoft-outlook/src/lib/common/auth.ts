@@ -1,9 +1,9 @@
-import { OAuth2PropertyValue, PieceAuth } from '@activepieces/pieces-framework';
+import { OAuth2PropertyValue, PieceAuth } from '@openpieces/pieces-framework';
 import { microsoftCloudProperty, getGraphBaseUrl, getMicrosoftCloudFromAuth } from './microsoft-cloud';
 import { Client } from '@microsoft/microsoft-graph-client';
 
 const authDesc = `
-If you’d like to use your own custom Azure app instead of the default Activepieces app, follow the [Azure app creation guide](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app#register-an-application),
+If you’d like to use your own custom Azure app instead of the default OpenPieces app, follow the [Azure app creation guide](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app#register-an-application),
  set the **Redirect URI** to {{redirectUrl}} and add the following **Microsoft Graph (Delegated) permissions** under **API permissions**:
  - User.Read
  - Mail.ReadWrite

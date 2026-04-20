@@ -1,9 +1,9 @@
 import {
   Property,
   createAction,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { googleAuth } from '../..';
-import { HttpMethod, httpClient, propsValidation } from '@activepieces/pieces-common';
+import { HttpMethod, httpClient, propsValidation } from '@openpieces/pieces-common';
 import { z } from 'zod';
 
 export const createReply = createAction({

@@ -1,13 +1,12 @@
-import { apDayjsDuration, memoryLock } from '@activepieces/server-utils'
-import { ApId, EventDestinationJobData, ExecuteFlowJobData, getDefaultJobPriority, isNil, JOB_PRIORITY, JobData, PollingJobData, RenewWebhookJobData, ScheduleOptions, UserInteractionJobData, WebhookJobData, WorkerJobType } from '@activepieces/shared'
+import { apDayjsDuration, memoryLock } from '@openpieces/server-utils'
+import { OpId, EventDestinationJobData, ExecuteFlowJobData, getDefaultJobPriority, isNil, JOB_PRIORITY, JobData, PollingJobData, RenewWebhookJobData, ScheduleOptions, UserInteractionJobData, WebhookJobData, WorkerJobType } from '@openpieces/shared'
 import { Job, Queue } from 'bullmq'
 import { BullMQOtel } from 'bullmq-otel'
 import { FastifyBaseLogger } from 'fastify'
 import { redisConnections } from '../../database/redis-connections'
-import { workerGroupService } from '../../ee/platform/platform-plan/worker-group.service'
 import { system } from '../../helper/system/system'
 import { AppSystemProp } from '../../helper/system/system-props'
-import { getWorkerGroupQueueName, QueueName } from '../job'
+import { QueueName } from '../job'
 
 const EIGHT_MINUTES_IN_MILLISECONDS = apDayjsDuration(8, 'minute').asMilliseconds()
 const REDIS_FAILED_JOB_RETENTION_DAYS = apDayjsDuration(system.getNumberOrThrow(AppSystemProp.REDIS_FAILED_JOB_RETENTION_DAYS), 'day').asSeconds()
@@ -24,7 +23,7 @@ export const jobQueue = (log: FastifyBaseLogger) => ({
         const { type, data } = params
 
         const platformId = data.platformId
-        const queueName = await getQueueName(platformId, log)
+        const queueName = getQueueName(platformId, log)
         const queue = await ensureQueueExists({ log, queueName })
 
         switch (type) {
@@ -56,7 +55,7 @@ export const jobQueue = (log: FastifyBaseLogger) => ({
         }
     },
 
-    async removeRepeatingJob({ flowVersionId }: { flowVersionId: ApId }): Promise<void> {
+    async removeRepeatingJob({ flowVersionId }: { flowVersionId: OpId }): Promise<void> {
         const allQueues = [...dedicatedWorkersQueues.values()].filter(queue => !isNil(queue))
 
         await Promise.allSettled(
@@ -68,8 +67,8 @@ export const jobQueue = (log: FastifyBaseLogger) => ({
         }, '[jobQueue#removeRepeatingJob] removed jobs from all queues')
     },
 
-    async removeOneTimeJob({ jobId, platformId }: { jobId: ApId, platformId: string | null }): Promise<void> {
-        const queueName = await getQueueName(platformId, log)
+    async removeOneTimeJob({ jobId, platformId }: { jobId: OpId, platformId: string | null }): Promise<void> {
+        const queueName = getQueueName(platformId, log)
         const queue = await ensureQueueExists({ log, queueName })
         const job = await queue.getJob(jobId)
         if (!isNil(job)) {
@@ -170,15 +169,8 @@ export function isUserInteractionJobData(jobData: JobData): jobData is UserInter
     return USER_INTERACTION_JOB_TYPES.has(jobData.jobType)
 }
 
-async function getQueueName(platformId: string | null, log: FastifyBaseLogger): Promise<string> {
-    if (!platformId) {
-        return QueueName.WORKER_JOBS
-    }
-    const groupId = await workerGroupService(log).getWorkerGroupId({ platformId })
-    if (isNil(groupId)) {
-        return QueueName.WORKER_JOBS
-    }
-    return getWorkerGroupQueueName(groupId)
+function getQueueName(_platformId: string | null, _log: FastifyBaseLogger): string {
+    return QueueName.WORKER_JOBS
 }
 
 
@@ -188,7 +180,7 @@ export enum JobType {
 }
 
 type BaseAddParams<JD extends Omit<JobData, 'engineToken'>, JT extends JobType> = {
-    id: ApId
+    id: OpId
     data: JD
     type: JT
     delay?: number

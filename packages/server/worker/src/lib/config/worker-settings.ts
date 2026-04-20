@@ -1,4 +1,4 @@
-import { assertNotNullOrUndefined, WorkerSettingsResponse } from '@activepieces/shared'
+import { assertNotNullOrUndefined, WorkerSettingsResponse } from '@openpieces/shared'
 
 let settings: WorkerSettingsResponse | undefined
 let settingsResolver: (() => void) | null = null

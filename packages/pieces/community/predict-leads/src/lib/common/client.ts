@@ -3,7 +3,7 @@ import {
   HttpMethod,
   QueryParams,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 
 function emptyValueFilter(
   accessor: (key: string) => any

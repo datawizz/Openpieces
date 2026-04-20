@@ -1,15 +1,14 @@
 import os from 'os'
 import path from 'path'
 import {
-    ActivepiecesError,
-    ApEdition,
+    OpenPiecesError,
+    OpEdition,
     DefaultProjectRole,
     ErrorCode,
     ExecutionMode,
     FileLocation,
     isNil,
-    PieceSyncMode,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { DatabaseType } from '../../database/database-type'
 import { RedisType } from '../../database/redis/types'
@@ -25,20 +24,18 @@ const systemPropDefaultValues: Partial<Record<SystemProp, string>> = {
     [AppSystemProp.WORKERS]: '1',
     [AppSystemProp.CLIENT_REAL_IP_HEADER]: 'x-real-ip',
     [AppSystemProp.CLOUD_AUTH_ENABLED]: 'true',
-    [AppSystemProp.CONFIG_PATH]: path.join(os.homedir(), '.activepieces'),
+    [AppSystemProp.CONFIG_PATH]: path.join(os.homedir(), '.openpieces'),
     [AppSystemProp.DB_TYPE]: DatabaseType.POSTGRES,
-    [AppSystemProp.EDITION]: ApEdition.COMMUNITY,
+    [AppSystemProp.EDITION]: OpEdition.COMMUNITY,
     [AppSystemProp.APP_WEBHOOK_SECRETS]: '{}',
     [AppSystemProp.CONTAINER_TYPE]: ContainerType.WORKER_AND_APP,
     [AppSystemProp.PORT]: '3000',
     [AppSystemProp.EXECUTION_DATA_RETENTION_DAYS]: '30',
     [AppSystemProp.PAUSED_FLOW_TIMEOUT_DAYS]: '30',
     [AppSystemProp.PIECES_CACHE_MAX_ENTRIES]: '1000',
-    [AppSystemProp.PIECES_SYNC_MODE]: PieceSyncMode.OFFICIAL_AUTO,
     [AppSystemProp.ENVIRONMENT]: 'prod',
     [AppSystemProp.EXECUTION_MODE]: ExecutionMode.UNSANDBOXED,
     [AppSystemProp.WEBHOOK_TIMEOUT_SECONDS]: '30',
-    [AppSystemProp.LOAD_TRANSLATIONS_FOR_DEV_PIECES]: 'false',
     [AppSystemProp.LOG_LEVEL]: 'info',
     [AppSystemProp.LOG_PRETTY]: 'false',
     [AppSystemProp.S3_USE_SIGNED_URLS]: 'false',
@@ -55,7 +52,6 @@ const systemPropDefaultValues: Partial<Record<SystemProp, string>> = {
     [AppSystemProp.EVENT_DESTINATION_TIMEOUT_SECONDS]: '10',
     [AppSystemProp.REDIS_FAILED_JOB_RETENTION_DAYS]: '30',
     [AppSystemProp.REDIS_FAILED_JOB_RETENTION_MAX_COUNT]: '100000',
-    [AppSystemProp.TELEMETRY_ENABLED]: 'true',
     [AppSystemProp.REDIS_TYPE]: RedisType.STANDALONE,
     [AppSystemProp.TRIGGER_DEFAULT_POLL_INTERVAL]: '5',
     [AppSystemProp.DEFAULT_CONCURRENT_JOBS_LIMIT]: '5',
@@ -84,14 +80,14 @@ export const system = {
         const value = system.getNumber(prop)
 
         if (isNil(value)) {
-            throw new ActivepiecesError(
+            throw new OpenPiecesError(
                 {
                     code: ErrorCode.SYSTEM_PROP_NOT_DEFINED,
                     params: {
                         prop,
                     },
                 },
-                `System property AP_${prop} is not defined, please check the documentation`,
+                `System property OP_${prop} is not defined, please check the documentation`,
             )
         }
         return value
@@ -125,14 +121,14 @@ export const system = {
     getBooleanOrThrow(prop: SystemProp): boolean {
         const value = this.getBoolean(prop)
         if (isNil(value)) {
-            throw new ActivepiecesError(
+            throw new OpenPiecesError(
                 {
                     code: ErrorCode.SYSTEM_PROP_NOT_DEFINED,
                     params: {
                         prop,
                     },
                 },
-                `System property AP_${prop} is not defined, please check the documentation`,
+                `System property OP_${prop} is not defined, please check the documentation`,
             )
         }
         return value
@@ -149,21 +145,21 @@ export const system = {
         const value = getEnvVarOrReturnDefaultValue(prop) as T | undefined
 
         if (value === undefined) {
-            throw new ActivepiecesError(
+            throw new OpenPiecesError(
                 {
                     code: ErrorCode.SYSTEM_PROP_NOT_DEFINED,
                     params: {
                         prop,
                     },
                 },
-                `System property AP_${prop} is not defined, please check the documentation`,
+                `System property OP_${prop} is not defined, please check the documentation`,
             )
         }
 
         return value
     },
-    getEdition(): ApEdition {
-        return this.getOrThrow<ApEdition>(AppSystemProp.EDITION)
+    getEdition(): OpEdition {
+        return this.getOrThrow<OpEdition>(AppSystemProp.EDITION)
     },
     isWorker(): boolean {
         return [ContainerType.WORKER, ContainerType.WORKER_AND_APP].includes(

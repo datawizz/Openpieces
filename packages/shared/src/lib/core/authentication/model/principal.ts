@@ -1,37 +1,37 @@
 import type { PlatformId } from '../../../management/platform'
 import type { ProjectId } from '../../../management/project'
-import type { ApId } from '../../common/id-generator'
+import type { OpId } from '../../common/id-generator'
 import { PrincipalType } from './principal-type'
 
 export type WorkerPrincipal = {
-    id: ApId
+    id: OpId
     type: PrincipalType.WORKER
 }
 
 export type AnnonymousPrincipal = {
-    id: ApId
+    id: OpId
     type: PrincipalType.UNKNOWN
 }
 
 export type ServicePrincipal = {
-    id: ApId
+    id: OpId
     type: PrincipalType.SERVICE
     platform: {
-        id: ApId
+        id: OpId
     }
 }
 
 export type UserPrincipal = {
-    id: ApId
+    id: OpId
     type: PrincipalType.USER
     platform: {
-        id: ApId
+        id: OpId
     }
     tokenVersion?: string
 }
 
 export type EnginePrincipal = {
-    id: ApId
+    id: OpId
     type: PrincipalType.ENGINE
     projectId: ProjectId
     platform: {

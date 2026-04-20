@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from "@activepieces/pieces-framework";
-import { httpClient, HttpMethod, createCustomApiCallAction, HttpHeaders } from '@activepieces/pieces-common';
-import { PieceCategory } from "@activepieces/shared";
+import { createPiece, PieceAuth } from "@openpieces/pieces-framework";
+import { httpClient, HttpMethod, createCustomApiCallAction, HttpHeaders } from '@openpieces/pieces-common';
+import { PieceCategory } from "@openpieces/shared";
 
 import { getYoutubeDetails } from './lib/actions/get-youtube-details';
 import { getYoutubeTranscript } from './lib/actions/get-youtube-transcript';
@@ -14,7 +14,7 @@ export const socialkit = createPiece({
   displayName: "Socialkit",
   auth: socialkitAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/socialkit.png",
+  logoUrl: "/cdn/pieces/socialkit.png",
   authors: ['david-oluwaseun420'],
   categories: [PieceCategory.CONTENT_AND_FILES],
   actions: [

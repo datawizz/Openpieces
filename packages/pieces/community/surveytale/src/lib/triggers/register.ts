@@ -1,7 +1,7 @@
-import { TriggerStrategy, createTrigger } from '@activepieces/pieces-framework'
-import { httpClient, HttpRequest, HttpMethod } from '@activepieces/pieces-common'
+import { TriggerStrategy, createTrigger } from '@openpieces/pieces-framework'
+import { httpClient, HttpRequest, HttpMethod } from '@openpieces/pieces-common'
 import { SURVEYTALE_BASE_URL, surveyTaleAuth } from '../auth'
-import { isNil } from '@activepieces/shared'
+import { isNil } from '@openpieces/shared'
 import { surveyIdProp } from '../common/props'
 
 export const surveyTaleRegisterTrigger = ({

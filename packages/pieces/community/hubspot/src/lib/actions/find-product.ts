@@ -1,6 +1,6 @@
-import { MarkdownVariant } from '@activepieces/shared';
+import { MarkdownVariant } from '@openpieces/shared';
 import { hubspotAuth } from '../auth';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { getDefaultPropertiesForObject, standardObjectPropertiesDropdown
 
  } from '../common/props';

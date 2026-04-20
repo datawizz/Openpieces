@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { fireberryAuth } from '../auth';
 import { objectTypeDropdown, objectFields } from '../common/props';
 import { FireberryClient } from '../common/client';

@@ -1,19 +1,13 @@
 {
-  "name": "@activepieces/piece-drupal",
+  "name": "@openpieces/piece-drupal",
   "version": "1.1.4",
-  "type": "commonjs",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
   "dependencies": {
-    "@activepieces/pieces-common": "workspace:*",
-    "@activepieces/pieces-framework": "workspace:*",
-    "@activepieces/shared": "workspace:*",
-    "tslib": "^2.3.0"
-  },
-  "peerDependencies": {
-    "@activepieces/shared": "*",
-    "@activepieces/pieces-framework": "*",
-    "@activepieces/pieces-common": "*"
+    "tslib": "catalog:",
+    "@openpieces/pieces-common": "workspace:*",
+    "@openpieces/pieces-framework": "workspace:*",
+    "@openpieces/shared": "workspace:*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.lib.json && cp package.json dist/",

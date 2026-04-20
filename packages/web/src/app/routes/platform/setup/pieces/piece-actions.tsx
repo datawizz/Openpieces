@@ -21,18 +21,18 @@ const PieceActions = ({ pieceName, isEnabled }: PieceActionsProps) => {
   const { mutate: togglePiece, isPending: isTogglePending } =
     platformPiecesMutations.useTogglePieceVisibility({
       platformId: platform.id,
-      filteredPieceNames: platform.filteredPieceNames,
+      filteredPieceNames: [],
       refetch,
     });
   const { mutate: togglePin, isPending: isPinPending } =
     platformPiecesMutations.useTogglePiecePin({
       platformId: platform.id,
-      pinnedPieces: platform.pinnedPieces,
+      pinnedPieces: [],
       refetch,
     });
 
-  const filtered = platform.filteredPieceNames.includes(pieceName);
-  const pinned = platform.pinnedPieces.includes(pieceName);
+  const filtered = false;
+  const pinned = false;
 
   return (
     <div className="flex gap-2">

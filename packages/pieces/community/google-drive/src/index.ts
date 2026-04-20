@@ -1,9 +1,9 @@
 import {
   createPiece,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 import { addPermission } from './lib/action/add-permission.action';
 import { googleDriveCreateNewFolder } from './lib/action/create-new-folder';
 import { googleDriveCreateNewTextFile } from './lib/action/create-new-text-file';
@@ -27,7 +27,7 @@ export { googleDriveAuth, getAccessToken, GoogleDriveAuthValue, createGoogleClie
 
 export const googleDrive = createPiece({
   minimumSupportedRelease: '0.5.6',
-  logoUrl: 'https://cdn.activepieces.com/pieces/google-drive.png',
+  logoUrl: '/cdn/pieces/google-drive.png',
   categories: [PieceCategory.CONTENT_AND_FILES],
   displayName: 'Google Drive',
   description: 'Cloud storage and file backup',
@@ -40,7 +40,7 @@ export const googleDrive = createPiece({
     'Salem-Alaa',
     'kishanprmr',
     'MoShizzle',
-    'AbdulTheActivePiecer',
+    'Abdul',
     'khaledmashaly',
     'abuaboud',
     'geekyme'

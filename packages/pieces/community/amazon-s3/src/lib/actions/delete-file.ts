@@ -1,4 +1,4 @@
-import { Property, createAction } from '@activepieces/pieces-framework';
+import { Property, createAction } from '@openpieces/pieces-framework';
 import { amazonS3Auth } from '../auth';
 import { createS3 } from '../common';
 

@@ -1,11 +1,11 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import {
   AuthenticationType,
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { zendeskAuth } from '../..';
-import { isEmpty } from '@activepieces/shared';
+import { isEmpty } from '@openpieces/shared';
 import dayjs from 'dayjs'
 
 type AuthProps = {

@@ -1,8 +1,8 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { livesessionAuth } from './lib/common/auth';
 import { sessionEvent } from './lib/triggers/session-event';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 
 export const livesession = createPiece({
   displayName: 'LiveSession',
@@ -11,7 +11,7 @@ export const livesession = createPiece({
   description:
     'LiveSession is the analytics platform that helps businesses scale up based on data.',
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
-  logoUrl: 'https://cdn.activepieces.com/pieces/livesession.png',
+  logoUrl: '/cdn/pieces/livesession.png',
   authors: ['sanket-a11y'],
   actions: [
     createCustomApiCallAction({

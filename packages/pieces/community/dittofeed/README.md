@@ -1,5 +1,5 @@
-# Dittofeed Piece for ActivePieces
+# Dittofeed Piece for OpenPieces
 
 ## Building
 
-Run `turbo run build --filter=@activepieces/piece-dittofeed` to build the library.
+Run `turbo run build --filter=@openpieces/piece-dittofeed` to build the library.

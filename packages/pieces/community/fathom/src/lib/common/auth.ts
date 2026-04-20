@@ -1,5 +1,5 @@
-import { PieceAuth, AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
-import { AppConnectionType } from '@activepieces/shared';
+import { PieceAuth, AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
+import { AppConnectionType } from '@openpieces/shared';
 import { Fathom } from 'fathom-typescript';
 
 const fathomOAuth2Auth = PieceAuth.OAuth2({

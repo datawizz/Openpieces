@@ -1,16 +1,16 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { pdfcrowdAuth } from './lib/common/auth';
 import { urlToPdfAction } from './lib/actions/url-to-pdf';
 import { htmlToPdfAction } from './lib/actions/html-to-pdf';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { BASE_URL } from './lib/common/client';
 
 export const pdfcrowd = createPiece({
   displayName: 'Pdfcrowd',
   auth: pdfcrowdAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/pdfcrowd.png',
+  logoUrl: '/cdn/pieces/pdfcrowd.png',
   authors: ['pdfcrowd', 'sanket-a11y'],
   categories: [PieceCategory.CONTENT_AND_FILES],
   description:

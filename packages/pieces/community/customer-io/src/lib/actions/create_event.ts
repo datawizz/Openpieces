@@ -1,7 +1,7 @@
-import { createAction, DynamicPropsValue, Property } from '@activepieces/pieces-framework';
+import { createAction, DynamicPropsValue, Property } from '@openpieces/pieces-framework';
 import { customerIOAuth } from '../auth';
 import { customerIOCommon } from '../common';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 
 export const createEvent = createAction({
   auth: customerIOAuth,

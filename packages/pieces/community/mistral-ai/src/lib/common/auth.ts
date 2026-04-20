@@ -1,5 +1,5 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod, AuthenticationType } from '@activepieces/pieces-common';
+import { PieceAuth } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod, AuthenticationType } from '@openpieces/pieces-common';
 
 export const mistralAuth = PieceAuth.SecretText({
 	displayName: 'API Key',

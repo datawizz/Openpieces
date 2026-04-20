@@ -1,9 +1,9 @@
-import { PieceMetadataModelSummary } from '@activepieces/pieces-framework';
+import { PieceMetadataModelSummary } from '@openpieces/pieces-framework';
 import {
   AppConnectionWithoutSensitiveData,
   FlowStatus,
   FolderDto,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import {
   Filter,
@@ -19,14 +19,12 @@ import {
   Workflow,
   X,
 } from 'lucide-react';
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { AnimatedIconButton } from '@/components/custom/animated-icon-button';
 import { PermissionNeededTooltip } from '@/components/custom/permission-needed-tooltip';
 import { DownloadIcon } from '@/components/icons/download';
 import { PlusIcon } from '@/components/icons/plus';
-import { useEmbedding } from '@/components/providers/embed-provider';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -37,7 +35,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { useOwnerOptions } from '@/features/automations/hooks/use-owner-options';
-import { TemplatesBrowseDialog } from '@/features/templates';
 import { formatUtils } from '@/lib/format-utils';
 import { cn, DASHBOARD_CONTENT_PADDING_X } from '@/lib/utils';
 
@@ -105,10 +102,7 @@ export const AutomationsFilters = ({
   isCreatingTable = false,
 }: AutomationsFiltersProps) => {
   const navigate = useNavigate();
-  const { embedState } = useEmbedding();
   const ownerOptions = useOwnerOptions();
-  const [isTemplatesBrowseDialogOpen, setIsTemplatesBrowseDialogOpen] =
-    useState(false);
   const typeOptions = [
     { value: 'flow', label: t('Flows') },
     { value: 'table', label: t('Tables') },
@@ -202,19 +196,17 @@ export const AutomationsFilters = ({
               searchable
             />
 
-            {!embedState.isEmbedded && (
-              <MultiSelectFilter
-                label={t('Owner')}
-                icon={<User className="h-4 w-4" />}
-                options={ownerOptions}
-                selectedValues={ownerFilter}
-                onChange={(values) => {
-                  onOwnerFilterChange(values);
-                  onFilterChange?.();
-                }}
-                searchable
-              />
-            )}
+            <MultiSelectFilter
+              label={t('Owner')}
+              icon={<User className="h-4 w-4" />}
+              options={ownerOptions}
+              selectedValues={ownerFilter}
+              onChange={(values) => {
+                onOwnerFilterChange(values);
+                onFilterChange?.();
+              }}
+              searchable
+            />
 
             {folderOptions.length > 0 && (
               <MultiSelectFilter
@@ -247,47 +239,45 @@ export const AutomationsFilters = ({
           </div>
 
           <div className="flex items-center gap-2">
-            {!embedState.hideExportAndImportFlow && (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <AnimatedIconButton
-                    icon={DownloadIcon}
-                    iconSize={16}
-                    variant="outline"
-                    size="sm"
-                    className="h-9"
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <AnimatedIconButton
+                  icon={DownloadIcon}
+                  iconSize={16}
+                  variant="outline"
+                  size="sm"
+                  className="h-9"
+                >
+                  {t('Import')}
+                </AnimatedIconButton>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <PermissionNeededTooltip
+                  hasPermission={userHasPermissionToWriteFlow}
+                >
+                  <DropdownMenuItem
+                    disabled={!userHasPermissionToWriteFlow}
+                    onClick={onImportFlow}
+                    className="cursor-pointer"
                   >
-                    {t('Import')}
-                  </AnimatedIconButton>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-48">
-                  <PermissionNeededTooltip
-                    hasPermission={userHasPermissionToWriteFlow}
+                    <Workflow className="h-4 w-4 mr-2" />
+                    {t('Import Flow')}
+                  </DropdownMenuItem>
+                </PermissionNeededTooltip>
+                <PermissionNeededTooltip
+                  hasPermission={userHasPermissionToWriteTable}
+                >
+                  <DropdownMenuItem
+                    disabled={!userHasPermissionToWriteTable}
+                    onClick={onImportTable}
+                    className="cursor-pointer"
                   >
-                    <DropdownMenuItem
-                      disabled={!userHasPermissionToWriteFlow}
-                      onClick={onImportFlow}
-                      className="cursor-pointer"
-                    >
-                      <Workflow className="h-4 w-4 mr-2" />
-                      {t('Import Flow')}
-                    </DropdownMenuItem>
-                  </PermissionNeededTooltip>
-                  <PermissionNeededTooltip
-                    hasPermission={userHasPermissionToWriteTable}
-                  >
-                    <DropdownMenuItem
-                      disabled={!userHasPermissionToWriteTable}
-                      onClick={onImportTable}
-                      className="cursor-pointer"
-                    >
-                      <Table2 className="h-4 w-4 mr-2" />
-                      {t('Import Table')}
-                    </DropdownMenuItem>
-                  </PermissionNeededTooltip>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            )}
+                    <Table2 className="h-4 w-4 mr-2" />
+                    {t('Import Table')}
+                  </DropdownMenuItem>
+                </PermissionNeededTooltip>
+              </DropdownMenuContent>
+            </DropdownMenu>
 
             <DropdownMenu open={isCreatingFlow || isCreatingTable || undefined}>
               <DropdownMenuTrigger asChild>
@@ -334,11 +324,7 @@ export const AutomationsFilters = ({
                       isCreatingTable
                     }
                     onSelect={() => {
-                      if (embedState.isEmbedded) {
-                        setIsTemplatesBrowseDialogOpen(true);
-                      } else {
-                        navigate('/templates');
-                      }
+                      navigate('/templates');
                     }}
                     className="cursor-pointer"
                   >
@@ -369,36 +355,30 @@ export const AutomationsFilters = ({
                     {isCreatingTable ? t('Creating...') : t('New Table')}
                   </DropdownMenuItem>
                 </PermissionNeededTooltip>
-                {!embedState.hideFolders && (
-                  <>
-                    <DropdownMenuSeparator />
-                    <PermissionNeededTooltip
-                      hasPermission={userHasPermissionToWriteFolder}
+                <>
+                  <DropdownMenuSeparator />
+                  <PermissionNeededTooltip
+                    hasPermission={userHasPermissionToWriteFolder}
+                  >
+                    <DropdownMenuItem
+                      disabled={
+                        !userHasPermissionToWriteFolder ||
+                        isCreatingFlow ||
+                        isCreatingTable
+                      }
+                      onClick={onCreateFolder}
+                      className="cursor-pointer"
                     >
-                      <DropdownMenuItem
-                        disabled={
-                          !userHasPermissionToWriteFolder ||
-                          isCreatingFlow ||
-                          isCreatingTable
-                        }
-                        onClick={onCreateFolder}
-                        className="cursor-pointer"
-                      >
-                        <FolderPlus className="h-4 w-4 mr-2" />
-                        {t('New Folder')}
-                      </DropdownMenuItem>
-                    </PermissionNeededTooltip>
-                  </>
-                )}
+                      <FolderPlus className="h-4 w-4 mr-2" />
+                      {t('New Folder')}
+                    </DropdownMenuItem>
+                  </PermissionNeededTooltip>
+                </>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
         </div>
       </div>
-      <TemplatesBrowseDialog
-        open={isTemplatesBrowseDialogOpen}
-        onOpenChange={setIsTemplatesBrowseDialogOpen}
-      />
     </>
   );
 };

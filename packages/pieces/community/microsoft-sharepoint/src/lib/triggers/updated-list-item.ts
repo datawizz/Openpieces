@@ -3,12 +3,12 @@ import {
   createTrigger,
   TriggerStrategy,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { getGraphBaseUrl } from '../common/microsoft-cloud';
 import { microsoftSharePointCommon } from '../common';
 import { Client } from '@microsoft/microsoft-graph-client';
 
-const clientState = 'activepieces_sharepoint_updated_list_item_trigger';
+const clientState = 'openpieces_sharepoint_updated_list_item_trigger';
 
 export const updatedListItemTrigger = createTrigger({
   auth: microsoftSharePointAuth,

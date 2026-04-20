@@ -1,8 +1,8 @@
 import { spawn } from 'node:child_process'
-import { copyFile, cp } from 'node:fs/promises'
+import { copyFile } from 'node:fs/promises'
 import { join } from 'path'
-import { memoryLock } from '@activepieces/server-utils'
-import { isNil, WebsocketClientEvent } from '@activepieces/shared'
+import { memoryLock } from '@openpieces/server-utils'
+import { isNil, WebsocketClientEvent } from '@openpieces/shared'
 import chokidar from 'chokidar'
 import { FastifyInstance } from 'fastify'
 import { system } from '../helper/system/system'
@@ -22,9 +22,9 @@ async function buildPieces(app: FastifyInstance, piecesInfo: PieceInfo[]): Promi
 
     const pieceFilters = piecesInfo.map(p => `--filter=${p.packageName}`)
     const filterArgs = [
-        '--filter=@activepieces/pieces-framework',
-        '--filter=@activepieces/pieces-common',
-        '--filter=@activepieces/shared',
+        '--filter=@openpieces/pieces-framework',
+        '--filter=@openpieces/pieces-common',
+        '--filter=@openpieces/shared',
         ...pieceFilters,
         '--force',
     ]
@@ -41,7 +41,6 @@ async function buildPieces(app: FastifyInstance, piecesInfo: PieceInfo[]): Promi
         const utils = filePiecesUtils(app.log)
         await Promise.all(piecesInfo.map(async (piece) => {
             await copyPackageJsonToDist(piece.pieceDirectory)
-            await copyI18nToDist(piece.pieceDirectory)
             const distPath = await utils.findDistPiecePathByPackageName(piece.packageName)
             if (distPath) {
                 utils.clearPieceModuleCache(distPath)
@@ -159,17 +158,6 @@ function spawnAndWait(cmd: string, args: string[]): Promise<void> {
 async function copyPackageJsonToDist(sourceDir: string): Promise<void> {
     const distDir = join(sourceDir, 'dist')
     await copyFile(join(sourceDir, 'package.json'), join(distDir, 'package.json'))
-}
-
-async function copyI18nToDist(sourceDir: string): Promise<void> {
-    const i18nSrc = join(sourceDir, 'src', 'i18n')
-    const distDir = join(sourceDir, 'dist')
-    try {
-        await cp(i18nSrc, join(distDir, 'src', 'i18n'), { recursive: true })
-    }
-    catch (error) {
-        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
-    }
 }
 
 type PieceInfo = {

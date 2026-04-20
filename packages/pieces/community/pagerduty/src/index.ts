@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { acknowledgeIncident } from './lib/actions/acknowledge-incident';
 import { createIncident } from './lib/actions/create-incident';
 import { getIncident } from './lib/actions/get-incident';
@@ -17,7 +17,7 @@ export const pagerduty = createPiece({
   description: 'Incident management workflows for PagerDuty REST API v2.',
   auth: pagerDutyAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/pagerduty.png',
+  logoUrl: '/cdn/pieces/pagerduty.png',
   categories: [PieceCategory.DEVELOPER_TOOLS],
   authors: ['Harmatta', 'sanket-a11y'],
   actions: [

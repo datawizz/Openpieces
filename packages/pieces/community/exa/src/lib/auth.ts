@@ -1,5 +1,5 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { PieceAuth } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { makeRequest } from './common';
 
 const markdownDescription = `
@@ -14,7 +14,7 @@ export const exaAuth = PieceAuth.SecretText({
     try
     {
       await makeRequest(auth,HttpMethod.POST,
-        '/search',{query:'Activepieces'}
+        '/search',{query:'OpenPieces'}
       )
 
       return{

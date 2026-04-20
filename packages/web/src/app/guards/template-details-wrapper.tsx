@@ -1,4 +1,4 @@
-import { TemplateType, isNil } from '@activepieces/shared';
+import { TemplateType, isNil } from '@openpieces/shared';
 import { Navigate, useParams, useLocation } from 'react-router-dom';
 
 import { PageTitle } from '@/app/components/page-title';

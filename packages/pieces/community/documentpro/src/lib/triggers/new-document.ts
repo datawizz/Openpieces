@@ -2,7 +2,7 @@ import {
   createTrigger,
   TriggerStrategy,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { documentproAuth } from '../common/auth';
 
 export const newDocument = createTrigger({
@@ -46,7 +46,7 @@ export const newDocument = createTrigger({
   },
   type: TriggerStrategy.WEBHOOK,
   async onEnable(context) {
-    // Webhook URL is automatically provided by Activepieces
+    // Webhook URL is automatically provided by OpenPieces
     // User needs to manually configure the webhook URL in DocumentPro dashboard
   },
   async onDisable(context) {

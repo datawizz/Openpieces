@@ -2,7 +2,7 @@ import {
   ProjectType,
   ProjectWithLimits,
   TeamProjectsLimit,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { ColumnDef } from '@tanstack/react-table';
 import { t } from 'i18next';
 import { CheckIcon, Package, Pencil, Trash } from 'lucide-react';
@@ -334,7 +334,7 @@ export default function ProjectsPage() {
       lockDescription={t(
         'Orchestrate your automation teams across projects with their own flows, connections and usage quotas',
       )}
-      lockVideoUrl="https://cdn.activepieces.com/videos/showcase/projects.mp4"
+      lockVideoUrl="https://cdn.openpieces.com/videos/showcase/projects.mp4"
     >
       <div className="flex flex-col w-full">
         <DashboardPageHeader

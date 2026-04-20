@@ -1,17 +1,17 @@
 
-    import { createPiece, PieceAuth } from "@activepieces/pieces-framework";
+    import { createPiece, PieceAuth } from "@openpieces/pieces-framework";
 import { generateAltTextAction } from "./lib/actions/generate-alt-text";
-import { createCustomApiCallAction } from "@activepieces/pieces-common";
+import { createCustomApiCallAction } from "@openpieces/pieces-common";
 import { altTextAiAuth } from "./lib/common/auth";
 import { BASE_URL } from "./lib/common/constants";
-import { PieceCategory } from "@activepieces/shared";
+import { PieceCategory } from "@openpieces/shared";
 
     export const altTextAi = createPiece({
       displayName: "AltText.ai",
       categories:[PieceCategory.ARTIFICIAL_INTELLIGENCE],
       auth: altTextAiAuth,
       minimumSupportedRelease: '0.36.1',
-      logoUrl: "https://cdn.activepieces.com/pieces/alt-text-ai.png",
+      logoUrl: "/cdn/pieces/alt-text-ai.png",
       authors: ['kishanprmr'],
       actions: [generateAltTextAction,
         createCustomApiCallAction({

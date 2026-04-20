@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     ErrorCode,
     ExecutionType,
     FlowActionType,
@@ -11,8 +11,8 @@ import {
     RunEnvironment,
     StepOutputStatus,
     WorkerJobType,
-} from '@activepieces/shared'
-import type { ExecuteFlowJobData, FlowVersion } from '@activepieces/shared'
+} from '@openpieces/shared'
+import type { ExecuteFlowJobData, FlowVersion } from '@openpieces/shared'
 
 const mockGetVersion = vi.fn()
 
@@ -53,7 +53,7 @@ function makeFlowVersion(): FlowVersion {
             lastUpdatedDate: '2024-01-01T00:00:00Z',
             type: FlowTriggerType.PIECE,
             settings: {
-                pieceName: '@activepieces/piece-gmail',
+                pieceName: '@openpieces/piece-gmail',
                 pieceVersion: '~0.1.0',
                 triggerName: 'new_email',
                 input: {},
@@ -66,7 +66,7 @@ function makeFlowVersion(): FlowVersion {
                 lastUpdatedDate: '2024-01-01T00:00:00Z',
                 type: FlowActionType.PIECE,
                 settings: {
-                    pieceName: '@activepieces/piece-slack',
+                    pieceName: '@openpieces/piece-slack',
                     pieceVersion: '~0.2.0',
                     actionName: 'send_message',
                     input: {},
@@ -151,8 +151,8 @@ describe('executeFlowJob', () => {
                 expect.fail('should have thrown')
             }
             catch (e) {
-                expect(e).toBeInstanceOf(ActivepiecesError)
-                expect((e as ActivepiecesError).error.code).toBe(ErrorCode.VALIDATION)
+                expect(e).toBeInstanceOf(OpenPiecesError)
+                expect((e as OpenPiecesError).error.code).toBe(ErrorCode.VALIDATION)
             }
 
             expect(ctx.log.error).toHaveBeenCalledWith(

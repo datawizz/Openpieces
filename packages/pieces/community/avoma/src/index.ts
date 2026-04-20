@@ -1,5 +1,5 @@
 
-import { createPiece } from "@activepieces/pieces-framework";
+import { createPiece } from "@openpieces/pieces-framework";
 import { newNote } from "./lib/triggers/new-note";
 import { createCall } from "./lib/actions/create-call";
 import { getMeetingTranscription } from "./lib/actions/get-meeting-transcription";
@@ -15,7 +15,7 @@ import { avomaCommon } from "./lib/common";
         'Avoma is an AI Meeting Assistant that automatically records, transcribes, and summarizes your meetings.',
       auth: avomaCommon.avomaAuth,
       minimumSupportedRelease: '0.36.1',
-      logoUrl: 'https://cdn.activepieces.com/pieces/avoma.png',
+      logoUrl: '/cdn/pieces/avoma.png',
       authors: ["fortunamide", "onyedikachi-david"],
       actions: [createCall, getMeetingRecording, getMeetingTranscription],
       triggers: [newNote, newMeetingScheduled, meetingRescheduled, meetingCancelled]

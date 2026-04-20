@@ -1,7 +1,7 @@
-import { AppConnectionValueForAuthProperty, DynamicPropsValue, Property } from '@activepieces/pieces-framework';
+import { AppConnectionValueForAuthProperty, DynamicPropsValue, Property } from '@openpieces/pieces-framework';
 import { mondayClient } from './client';
 import { MondayColumnType, MondayNotWritableColumnType } from './constants';
-import { convertMondayColumnToActivepiecesProp } from './helper';
+import { convertMondayColumnToOpenPiecesProp } from './helper';
 import { mondayAuth } from '../auth';
 
 export function makeClient(auth: AppConnectionValueForAuthProperty<typeof mondayAuth>): mondayClient {
@@ -205,7 +205,7 @@ auth: mondayAuth,
                 },
               });
             } else {
-              const prop = convertMondayColumnToActivepiecesProp(column);
+              const prop = convertMondayColumnToOpenPiecesProp(column);
               if (prop != null) fields[column.id] = prop;
             }
           }

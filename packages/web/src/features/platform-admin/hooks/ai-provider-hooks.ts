@@ -1,7 +1,7 @@
 import {
   CreateAIProviderRequest,
   UpdateAIProviderRequest,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 

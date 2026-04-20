@@ -10,7 +10,7 @@ import {
   StepSettings,
   FlowTriggerType,
   debounce,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { QueryClient } from '@tanstack/react-query';
 import { StoreApi } from 'zustand';
 

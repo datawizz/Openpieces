@@ -1,9 +1,9 @@
 import {
   Property,
   createAction,
-  ApFile,
+  OpFile,
   PieceAuth,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   ZipWriter,
   BlobWriter,
@@ -12,7 +12,7 @@ import {
 } from '@zip.js/zip.js';
 
 interface FileObject {
-  file: ApFile;
+  file: OpFile;
   filePath: string;
 }
 

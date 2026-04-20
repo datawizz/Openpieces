@@ -1,6 +1,6 @@
-import { File, KnowledgeBaseFile, Project } from '@activepieces/shared'
+import { File, KnowledgeBaseFile, Project } from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
-import { ApIdSchema, BaseColumnSchemaPart } from '../database/database-common'
+import { OpIdSchema, BaseColumnSchemaPart } from '../database/database-common'
 
 type KnowledgeBaseFileSchema = KnowledgeBaseFile & {
     project: Project
@@ -12,11 +12,11 @@ export const KnowledgeBaseFileEntity = new EntitySchema<KnowledgeBaseFileSchema>
     columns: {
         ...BaseColumnSchemaPart,
         projectId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: false,
         },
         fileId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: false,
         },
         displayName: {

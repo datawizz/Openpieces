@@ -1,14 +1,14 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { signrequestAuth } from './lib/common/auth';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 import { sendSignrequest } from './lib/actions/send-signrequest';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 export const signrequest = createPiece({
   displayName: 'Signrequest',
   auth: signrequestAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/signrequest.png',
+  logoUrl: '/cdn/pieces/signrequest.png',
   categories: [PieceCategory.SALES_AND_CRM],
   authors: ['sanket-a11y'],
   actions: [

@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth, Property } from "@activepieces/pieces-framework";
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth, Property } from "@openpieces/pieces-framework";
+import { PieceCategory } from '@openpieces/shared';
 import { downloadView } from './lib/actions/download-view';
 import { runExtractRefreshTask } from './lib/actions/run-extract-refresh-task';
 import { refreshWorkbook } from './lib/actions/refresh-workbook';
@@ -48,7 +48,7 @@ export const tableau = createPiece({
   description: "Business intelligence and analytics platform for data visualization",
   auth: tableauAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/tableau.png",
+  logoUrl: "/cdn/pieces/tableau.png",
   categories: [PieceCategory.BUSINESS_INTELLIGENCE],
   authors: ["onyedikachi-david"],
   actions: [downloadView, runExtractRefreshTask, refreshWorkbook, findView, findWorkbook],

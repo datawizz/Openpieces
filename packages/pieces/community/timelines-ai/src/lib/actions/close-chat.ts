@@ -1,4 +1,4 @@
-import { createAction } from '@activepieces/pieces-framework';
+import { createAction } from '@openpieces/pieces-framework';
 import { timelinesAiAuth, timelinesAiCommon } from '../common';
 import { chatDropdown } from '../common/properties';
 

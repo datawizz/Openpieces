@@ -1,11 +1,11 @@
 /// <reference types="vitest/globals" />
 
 import { changeFileEncoding } from '../src/lib/actions/change-file-encoding';
-import { createMockActionContext, ApFile } from '@activepieces/pieces-framework';
+import { createMockActionContext, OpFile } from '@openpieces/pieces-framework';
 
 describe('changeFileEncoding', () => {
   test('changes encoding from utf8 to base64', async () => {
-    const file = new ApFile('input.txt', Buffer.from('Hello, World!', 'utf8'), 'txt');
+    const file = new OpFile('input.txt', Buffer.from('Hello, World!', 'utf8'), 'txt');
     const ctx = createMockActionContext({
       propsValue: {
         inputFile: file,

@@ -1,4 +1,4 @@
-import { PlatformWithoutSensitiveData } from '@activepieces/shared';
+import { PlatformWithoutSensitiveData } from '@openpieces/shared';
 import {
   QueryClient,
   useMutation,

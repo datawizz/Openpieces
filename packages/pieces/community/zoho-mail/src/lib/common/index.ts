@@ -4,8 +4,8 @@ import {
 	HttpRequest,
 	QueryParams,
 	httpClient,
-} from '@activepieces/pieces-common';
-import { FilesService, PiecePropValueSchema } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { FilesService, PiecePropValueSchema } from '@openpieces/pieces-framework';
 import { Attachment, ParsedMail, simpleParser } from 'mailparser';
 import { zohoMailAuth } from './auth';
 

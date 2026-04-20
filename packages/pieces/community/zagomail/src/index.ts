@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { addedSubscriber } from './lib/triggers/added-subscriber';
 import { unsubscribedSubscriber } from './lib/triggers/unsubscribed-subscriber';
 import { taggedSubscriber } from './lib/triggers/tagged-subscriber';
@@ -15,7 +15,7 @@ import { zagomailAuth } from './lib/auth';
 export const zagomail = createPiece({
 	displayName: 'Zagomail',
 	description: 'All-in-one email marketing and automation platform',
-	logoUrl: 'https://cdn.activepieces.com/pieces/zagomail.png',
+	logoUrl: '/cdn/pieces/zagomail.png',
 	authors: ['gs03dev'],
 	auth: zagomailAuth,
 	actions: [

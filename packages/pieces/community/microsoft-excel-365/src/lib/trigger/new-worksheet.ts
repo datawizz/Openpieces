@@ -2,8 +2,8 @@ import {
   AppConnectionValueForAuthProperty,
   OAuth2PropertyValue,
   createTrigger
-} from '@activepieces/pieces-framework';
-import { TriggerStrategy } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
+import { TriggerStrategy } from '@openpieces/pieces-framework';
 import { excelCommon } from '../common/common';
 import { commonProps } from '../common/props';
 import { getDrivePath, createMSGraphClient } from '../common/helpers';
@@ -12,7 +12,7 @@ import {
   Polling,
   pollingHelper,
   DedupeStrategy
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 
 interface Worksheet {
   id: string;

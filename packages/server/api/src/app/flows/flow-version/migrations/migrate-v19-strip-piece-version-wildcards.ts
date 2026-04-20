@@ -5,7 +5,7 @@ import {
     FlowTriggerType,
     FlowVersion,
     isNil,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { system } from '../../../helper/system/system'
 import { pieceMetadataService } from '../../../pieces/metadata/piece-metadata-service'
 import { projectService } from '../../../project/project-service'

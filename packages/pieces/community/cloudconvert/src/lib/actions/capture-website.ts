@@ -1,7 +1,7 @@
-import { createAction } from '@activepieces/pieces-framework';
-import { propsValidation, httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createAction } from '@openpieces/pieces-framework';
+import { propsValidation, httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { cloudconvertAuth, CloudConvertClient, captureWebsiteSchema } from '../common';
-import { Property } from '@activepieces/pieces-framework';
+import { Property } from '@openpieces/pieces-framework';
 
 const captureWebsiteProps = () => ({
   url: Property.ShortText({
@@ -186,7 +186,7 @@ const captureWebsiteProps = () => ({
   }),
   store_file: Property.Checkbox({
     displayName: 'Store File',
-    description: 'Download and store the captured file in Activepieces',
+    description: 'Download and store the captured file in OpenPieces',
     required: false,
     defaultValue: true,
   }),

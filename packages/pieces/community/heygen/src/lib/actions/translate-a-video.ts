@@ -1,5 +1,5 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { heygenApiCall } from '../common/client';
 import { heygenAuth } from '../common/auth';
 import { brandVoiceDropdown, supportedLanguagesDropdown } from '../common/props';

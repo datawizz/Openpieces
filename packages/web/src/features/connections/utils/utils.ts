@@ -5,7 +5,7 @@ import {
   PieceMetadataModel,
   PieceMetadataModelSummary,
   PropertyType,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   AppConnectionType,
   AppConnectionWithoutSensitiveData,
@@ -15,7 +15,7 @@ import {
   apId,
   AppConnectionStatus,
   OAuth2GrantType,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { CheckIcon, UnplugIcon, XIcon } from 'lucide-react';
 
@@ -69,7 +69,6 @@ export const newConnectionUtils = {
   getConnectionName(
     piece: PieceMetadataModelSummary | PieceMetadataModel,
     reconnectConnection: AppConnectionWithoutSensitiveData | null,
-    externalIdComingFromSdk?: string | null,
   ): {
     externalId: string;
     displayName: string;
@@ -78,12 +77,6 @@ export const newConnectionUtils = {
       return {
         externalId: reconnectConnection.externalId,
         displayName: reconnectConnection.displayName,
-      };
-    }
-    if (externalIdComingFromSdk) {
-      return {
-        externalId: externalIdComingFromSdk,
-        displayName: externalIdComingFromSdk,
       };
     }
 

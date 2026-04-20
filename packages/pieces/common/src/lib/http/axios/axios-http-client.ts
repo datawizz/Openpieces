@@ -50,8 +50,8 @@ export class AxiosHttpClient extends BaseHttpClient {
         responseType,
       };
 
-      const ssrfProtectionEnabled = process.env['AP_SSRF_PROTECTION_ENABLED'] === 'true';
-      const ssrfAllowList = process.env['AP_SSRF_ALLOW_LIST']?.split(',').map((s) => s.trim()).filter(Boolean) ?? [];
+      const ssrfProtectionEnabled = process.env['OP_SSRF_PROTECTION_ENABLED'] === 'true';
+      const ssrfAllowList = process.env['OP_SSRF_ALLOW_LIST']?.split(',').map((s) => s.trim()).filter(Boolean) ?? [];
       
       if (ssrfProtectionEnabled) {
         const { httpSsrfAgent, httpsSsrfAgent } = getSsrfAgents(ssrfAllowList);

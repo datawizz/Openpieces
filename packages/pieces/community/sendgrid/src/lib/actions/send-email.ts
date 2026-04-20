@@ -1,10 +1,10 @@
-import { ApFile, createAction, Property } from '@activepieces/pieces-framework';
+import { OpFile, createAction, Property } from '@openpieces/pieces-framework';
 import {
   HttpMethod,
   AuthenticationType,
   httpClient,
   HttpRequest,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { getApiKey, getBaseUrl, sendgridAuth } from '../common';
 import { Attachment } from 'nodemailer/lib/mailer';
 import mime from 'mime-types';
@@ -81,7 +81,7 @@ export const sendEmail = createAction({
     const { to, from, from_name, reply_to, subject, content_type, content, attachments = [] } =
       context.propsValue;
 
-    const attachment_data: Attachment[] = (attachments as { file: ApFile; name?: string }[])
+    const attachment_data: Attachment[] = (attachments as { file: OpFile; name?: string }[])
       .map(({file, name}) => {
         const lookupResult = mime.lookup(
           file.extension ? file.extension : ''

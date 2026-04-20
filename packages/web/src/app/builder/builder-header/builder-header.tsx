@@ -1,11 +1,11 @@
 import {
-  ApFlagId,
+  OpFlagId,
   FlowOperationType,
   FlowVersionState,
   Permission,
   supportUrl,
   UncategorizedFolderId,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { ChevronDown, CircleHelp, HistoryIcon } from 'lucide-react';
@@ -20,9 +20,7 @@ import { useBuilderStateContext } from '@/app/builder/builder-hooks';
 import { RightSideBarType } from '@/app/builder/types';
 import { ActiveUsersWidget } from '@/components/custom/active-users-widget';
 import EditableText from '@/components/custom/editable-text';
-import { HomeButton } from '@/components/custom/home-button';
 import { PageHeader } from '@/components/custom/page-header';
-import { useEmbedding } from '@/components/providers/embed-provider';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -53,7 +51,7 @@ export const BuilderHeader = () => {
   const queryClient = useQueryClient();
   const openNewWindow = useNewWindow();
   const { data: showSupport } = flagsHooks.useFlag<boolean>(
-    ApFlagId.SHOW_COMMUNITY,
+    OpFlagId.SHOW_COMMUNITY,
   );
 
   const hasPermissionToReadRuns = useAuthorization().checkAccess(
@@ -73,7 +71,6 @@ export const BuilderHeader = () => {
     state.setRightSidebar,
   ]);
 
-  const { embedState } = useEmbedding();
   const { project } = projectCollectionUtils.useCurrentProject();
 
   const { data: folderData } = foldersHooks.useFolder(
@@ -101,74 +98,68 @@ export const BuilderHeader = () => {
     <div className="flex items-center gap-2 px-4">
       <Breadcrumb>
         <BreadcrumbList>
-          {!embedState.disableNavigationInBuilder && (
-            <>
-              <BreadcrumbItem>
-                <BreadcrumbLink
-                  onClick={goToFlowsPage}
-                  className="cursor-pointer text-sm"
-                >
-                  {getProjectName(project)}
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-            </>
-          )}
-          {!embedState.hideFlowNameInBuilder && (
-            <BreadcrumbItem>
-              <BreadcrumbPage>
-                <div
-                  className={cn('flex items-center gap-1 text-sm', {
-                    'max-w-[500px]': !isEditingFlowName,
-                  })}
-                >
-                  <EditableText
-                    className="hover:cursor-text"
-                    value={flowVersion.displayName}
-                    readonly={!isLatestVersion}
-                    onValueChange={(value) => {
-                      applyOperation(
-                        {
-                          type: FlowOperationType.CHANGE_NAME,
-                          request: {
-                            displayName: value,
-                          },
+          <BreadcrumbItem>
+            <BreadcrumbLink
+              onClick={goToFlowsPage}
+              className="cursor-pointer text-sm"
+            >
+              {getProjectName(project)}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>
+              <div
+                className={cn('flex items-center gap-1 text-sm', {
+                  'max-w-[500px]': !isEditingFlowName,
+                })}
+              >
+                <EditableText
+                  className="hover:cursor-text"
+                  value={flowVersion.displayName}
+                  readonly={!isLatestVersion}
+                  onValueChange={(value) => {
+                    applyOperation(
+                      {
+                        type: FlowOperationType.CHANGE_NAME,
+                        request: {
+                          displayName: value,
                         },
-                        () => {
-                          flowHooks.invalidateFlowsQuery(queryClient);
-                        },
-                      );
-                    }}
-                    isEditing={isEditingFlowName}
-                    setIsEditing={setIsEditingFlowName}
-                    tooltipContent=""
-                  />
-                  <FlowActionMenu
-                    onVersionsListClick={() => {
-                      setRightSidebar(RightSideBarType.VERSIONS);
-                    }}
-                    insideBuilder={true}
-                    flow={flow}
-                    flowVersion={flowVersion}
-                    readonly={!isLatestVersion}
-                    onDelete={goToFlowsPage}
-                    onRename={() => {
-                      setIsEditingFlowName(true);
-                    }}
-                    onMoveTo={(folderId) => moveToFolderClientSide(folderId)}
-                    onDuplicate={() => {}}
+                      },
+                      () => {
+                        flowHooks.invalidateFlowsQuery(queryClient);
+                      },
+                    );
+                  }}
+                  isEditing={isEditingFlowName}
+                  setIsEditing={setIsEditingFlowName}
+                  tooltipContent=""
+                />
+                <FlowActionMenu
+                  onVersionsListClick={() => {
+                    setRightSidebar(RightSideBarType.VERSIONS);
+                  }}
+                  insideBuilder={true}
+                  flow={flow}
+                  flowVersion={flowVersion}
+                  readonly={!isLatestVersion}
+                  onDelete={goToFlowsPage}
+                  onRename={() => {
+                    setIsEditingFlowName(true);
+                  }}
+                  onMoveTo={(folderId) => moveToFolderClientSide(folderId)}
+                  onDuplicate={() => {}}
+                >
+                  <Button
+                    variant="ghost"
+                    className="size-6 flex items-center justify-center"
                   >
-                    <Button
-                      variant="ghost"
-                      className="size-6 flex items-center justify-center"
-                    >
-                      <ChevronDown className="h-4 w-4 text-muted-foreground" />
-                    </Button>
-                  </FlowActionMenu>
-                </div>
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          )}
+                    <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                  </Button>
+                </FlowActionMenu>
+              </div>
+            </BreadcrumbPage>
+          </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
     </div>
@@ -202,8 +193,6 @@ export const BuilderHeader = () => {
     </div>
   );
 
-  const leftContent = embedState.isEmbedded ? <HomeButton /> : null;
-
   return (
     <div
       style={{
@@ -213,7 +202,6 @@ export const BuilderHeader = () => {
       <PageHeader
         title={titleContent}
         rightContent={rightContent}
-        leftContent={leftContent}
         className="select-none border-b"
       />
     </div>

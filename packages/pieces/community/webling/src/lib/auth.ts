@@ -1,5 +1,5 @@
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod, HttpRequest } from '@activepieces/pieces-common';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod, HttpRequest } from '@openpieces/pieces-common';
 
 export const weblingAuth = PieceAuth.CustomAuth({
   required: true,

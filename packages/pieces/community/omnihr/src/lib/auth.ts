@@ -1,4 +1,4 @@
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
 import { getAccessToken } from './common/client';
 
 export const omnihrAuth = PieceAuth.CustomAuth({

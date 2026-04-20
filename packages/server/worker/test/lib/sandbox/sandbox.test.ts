@@ -2,7 +2,7 @@ import { ChildProcess } from 'child_process'
 import { EventEmitter } from 'node:events'
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { io as ioClient, type Socket as ClientSocket } from 'socket.io-client'
-import { ActivepiecesError, EngineResponseStatus, ErrorCode, WorkerContract } from '@activepieces/shared'
+import { OpenPiecesError, EngineResponseStatus, ErrorCode, WorkerContract } from '@openpieces/shared'
 import { createSandbox } from '../../../src/lib/sandbox/sandbox'
 import { Sandbox, SandboxLogger, SandboxProcessMaker } from '../../../src/lib/sandbox/types'
 
@@ -288,7 +288,7 @@ describe('createSandbox', () => {
                 await executePromise
             }
             catch (err) {
-                expect((err as ActivepiecesError).error.code).toBe(ErrorCode.SANDBOX_EXECUTION_TIMEOUT)
+                expect((err as OpenPiecesError).error.code).toBe(ErrorCode.SANDBOX_EXECUTION_TIMEOUT)
             }
         })
 
@@ -312,7 +312,7 @@ describe('createSandbox', () => {
                 await executePromise
             }
             catch (err) {
-                expect((err as ActivepiecesError).error.code).toBe(ErrorCode.SANDBOX_MEMORY_ISSUE)
+                expect((err as OpenPiecesError).error.code).toBe(ErrorCode.SANDBOX_MEMORY_ISSUE)
             }
         })
 
@@ -339,7 +339,7 @@ describe('createSandbox', () => {
                 await executePromise
             }
             catch (err) {
-                expect((err as ActivepiecesError).error.code).toBe(ErrorCode.SANDBOX_LOG_SIZE_EXCEEDED)
+                expect((err as OpenPiecesError).error.code).toBe(ErrorCode.SANDBOX_LOG_SIZE_EXCEEDED)
             }
         })
 
@@ -363,7 +363,7 @@ describe('createSandbox', () => {
                 await executePromise
             }
             catch (err) {
-                expect((err as ActivepiecesError).error.code).toBe(ErrorCode.SANDBOX_INTERNAL_ERROR)
+                expect((err as OpenPiecesError).error.code).toBe(ErrorCode.SANDBOX_INTERNAL_ERROR)
             }
         })
 

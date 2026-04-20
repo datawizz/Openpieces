@@ -1,12 +1,12 @@
 import { z } from 'zod'
 import { BaseModelSchema } from '../../core/common'
-import { ApId } from '../../core/common/id-generator'
+import { OpId } from '../../core/common/id-generator'
 import { Permission } from '../../core/common/security/permission'
 import { PopulatedFlow } from '../flows/flow'
 
-export type McpId = ApId
+export type McpId = OpId
 
-export const MCP_TRIGGER_PIECE_NAME = '@activepieces/piece-mcp'
+export const MCP_TRIGGER_PIECE_NAME = '@openpieces/piece-mcp'
 
 export enum McpServerStatus {
     ENABLED = 'ENABLED',
@@ -15,9 +15,9 @@ export enum McpServerStatus {
 
 export const McpServer = z.object({
     ...BaseModelSchema,
-    projectId: ApId,
+    projectId: OpId,
     status: z.nativeEnum(McpServerStatus),
-    token: ApId,
+    token: OpId,
     enabledTools: z.array(z.string()).nullable(),
 })
 

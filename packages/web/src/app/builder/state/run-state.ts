@@ -12,7 +12,7 @@ import {
   StepRunResponse,
   stringifyNullOrUndefined,
   WebsocketClientEvent,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { Socket } from 'socket.io-client';
 import { StoreApi } from 'zustand';
 

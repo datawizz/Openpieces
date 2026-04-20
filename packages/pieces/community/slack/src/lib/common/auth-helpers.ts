@@ -1,6 +1,6 @@
-import { AppConnectionType } from '@activepieces/shared';
-import { AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { AppConnectionType } from '@openpieces/shared';
+import { AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import type { slackAuth } from '../auth';
 
 export type SlackAuthValue = AppConnectionValueForAuthProperty<

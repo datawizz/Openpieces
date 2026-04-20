@@ -4,7 +4,7 @@ import {
     HttpMethod,
     Polling,
     pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
     AppConnectionValueForAuthProperty,
     PiecePropValueSchema,
@@ -12,7 +12,7 @@ import {
     StaticPropsValue,
     TriggerStrategy,
     createTrigger,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { cloudinaryAuth } from '../common/auth';
 import { makeRequest } from '../common/client';
 import dayjs from 'dayjs';

@@ -1,8 +1,7 @@
-import { ActivepiecesError, ApEdition, ApEnvironment, assertNotNullOrUndefined, AuthenticationResponse, EndpointScope, ErrorCode, isNil, PrincipalType, Project, ProjectType, TelemetryEventName, User, UserIdentity, UserIdentityProvider, UserStatus } from '@activepieces/shared'
+import { OpenPiecesError, OpEdition, OpEnvironment, assertNotNullOrUndefined, AuthenticationResponse, EndpointScope, ErrorCode, isNil, PrincipalType, Project, ProjectType, User, UserIdentity, UserIdentityProvider, UserStatus } from '@openpieces/shared'
 import { FastifyBaseLogger, FastifyRequest } from 'fastify'
 import { system } from '../helper/system/system'
 import { AppSystemProp } from '../helper/system/system-props'
-import { telemetry } from '../helper/telemetry.utils'
 import { platformService } from '../platform/platform.service'
 import { projectService } from '../project/project-service'
 import { userService } from '../user/user-service'
@@ -21,7 +20,7 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
             
         })
         if (!isInvited) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.INVITATION_ONLY_SIGN_UP,
                 params: {
                     message: 'User is not invited to the platform',
@@ -41,7 +40,7 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
             ? findPersonalProject(projects, params.userId) ?? projects?.[0]
             : projects.find((project) => project.id === params.projectId)
         if (isNil(project)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.INVITATION_ONLY_SIGN_UP,
                 params: {
                     message: 'No project found for user',
@@ -50,7 +49,7 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
         }
         const identity = await userIdentityService(log).getOneOrFail({ id: user.identityId })
         if (!identity.verified) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.EMAIL_IS_NOT_VERIFIED,
                 params: {
                     email: identity.email,
@@ -58,7 +57,7 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
             })
         }
         if (user.status === UserStatus.INACTIVE) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.USER_IS_INACTIVE,
                 params: {
                     email: identity.email,
@@ -90,27 +89,8 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
         email,
         platformId,
     }: AssertDomainIsAllowedParams): Promise<void> {
-        const edition = system.getEdition()
-        if (edition === ApEdition.COMMUNITY) {
-            return
-        }
-        const platform = await platformService(log).getOneWithPlanOrThrow(platformId)
-        if (!platform.plan.ssoEnabled) {
-            return
-        }
-        const emailDomain = email.split('@')[1]
-        const isAllowedDomaiin =
-            !platform.enforceAllowedAuthDomains ||
-            platform.allowedAuthDomains.includes(emailDomain)
-
-        if (!isAllowedDomaiin) {
-            throw new ActivepiecesError({
-                code: ErrorCode.DOMAIN_NOT_ALLOWED,
-                params: {
-                    domain: emailDomain,
-                },
-            })
-        }
+        // Domain enforcement removed — enterprise feature
+        return
     },
 
     async assertEmailAuthIsEnabled({
@@ -118,7 +98,7 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
         provider,
     }: AssertEmailAuthIsEnabledParams): Promise<void> {
         const edition = system.getEdition()
-        if (edition === ApEdition.COMMUNITY) {
+        if (edition === OpEdition.COMMUNITY) {
             return
         }
         const platform = await platformService(log).getOneWithPlanOrThrow(platformId)
@@ -129,49 +109,22 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
             return
         }
         if (!platform.emailAuthEnabled) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.EMAIL_AUTH_DISABLED,
                 params: {},
             })
         }
     },
 
-    async sendTelemetry({
-        user,
-        identity,
-        project,
-    }: SendTelemetryParams): Promise<void> {
-        try {
-            await telemetry(log).identify(user, identity, project.id)
-
-            await telemetry(log).trackProject(project.id, {
-                name: TelemetryEventName.SIGNED_UP,
-                payload: {
-                    userId: identity.id,
-                    email: identity.email,
-                    firstName: identity.firstName,
-                    lastName: identity.lastName,
-                    projectId: project.id,
-                },
-            })
-        }
-        catch (e) {
-            log.warn({ err: e }, '[authenticationUtils#sendTelemetry] Failed to send telemetry')
-        }
-    },
-
     async saveNewsLetterSubscriber(user: User, platformId: string, identity: UserIdentity): Promise<void> {
         const platform = await platformService(log).getOneWithPlanOrThrow(platformId)
         const environment = system.get(AppSystemProp.ENVIRONMENT)
-        if (environment !== ApEnvironment.PRODUCTION) {
-            return
-        }
-        if (platform.plan.embeddingEnabled) {
+        if (environment !== OpEnvironment.PRODUCTION) {
             return
         }
         try {
             const response = await fetch(
-                'https://us-central1-activepieces-b3803.cloudfunctions.net/addContact',
+                'https://us-central1-openpieces-b3803.cloudfunctions.net/addContact',
                 {
                     method: 'POST',
                     headers: {
@@ -200,12 +153,6 @@ export const authenticationUtils = (log: FastifyBaseLogger) => ({
 
 function findPersonalProject(projects: Project[], userId: string): Project | undefined {
     return projects.find((project) => project.ownerId === userId && project.type === ProjectType.PERSONAL)
-}
-
-type SendTelemetryParams = {
-    identity: UserIdentity
-    user: User
-    project: Project
 }
 
 type AssertDomainIsAllowedParams = {

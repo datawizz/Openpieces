@@ -1,10 +1,10 @@
-import { HttpError } from '@activepieces/pieces-common';
+import { HttpError } from '@openpieces/pieces-common';
 import {
   createPiece,
   PieceAuth,
   Property,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import FormData from 'form-data';
 import { sendEmail } from './lib/actions/send-email';
 import { sendFromTemplate } from './lib/actions/send-from-template';
@@ -29,7 +29,7 @@ export const maileroo = createPiece({
   displayName: 'Maileroo',
   auth: mailerooAuth,
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/maileroo.png',
+  logoUrl: '/cdn/pieces/maileroo.png',
   categories: [
     PieceCategory.MARKETING,
     PieceCategory.BUSINESS_INTELLIGENCE,

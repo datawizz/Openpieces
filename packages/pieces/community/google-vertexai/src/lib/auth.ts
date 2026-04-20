@@ -1,4 +1,4 @@
-import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@activepieces/pieces-framework';
+import { AppConnectionValueForAuthProperty, PieceAuth, Property } from '@openpieces/pieces-framework';
 
 export const vertexAiAuth = PieceAuth.CustomAuth({
   description: `

@@ -1,10 +1,10 @@
-import { TriggerStrategy } from '@activepieces/pieces-framework'
+import { TriggerStrategy } from '@openpieces/pieces-framework'
 import {
-    ActivepiecesError,
-    ApEnvironment,
+    OpenPiecesError,
+    OpEnvironment,
     EngineResponseStatus,
     ErrorCode,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 const mockSubmitAndWaitForResponse = vi.fn()
@@ -14,7 +14,7 @@ const mockRemoveRepeatingJob = vi.fn()
 
 vi.mock('../../../../../src/app/helper/system/system', () => ({
     system: {
-        getOrThrow: vi.fn().mockReturnValue(ApEnvironment.PRODUCTION),
+        getOrThrow: vi.fn().mockReturnValue(OpEnvironment.PRODUCTION),
         getNumber: vi.fn().mockReturnValue(5),
     },
 }))
@@ -61,7 +61,7 @@ const mockLog = {
 const BASE_PARAMS = {
     flowId: 'flow-1',
     flowVersionId: 'fv-1',
-    pieceName: '@activepieces/piece-test',
+    pieceName: '@openpieces/piece-test',
     projectId: 'proj-1',
     simulate: false,
 }
@@ -130,7 +130,7 @@ describe('flowTriggerSideEffect', () => {
                     pieceTrigger: makeManualTrigger(),
                     ignoreError: false,
                 }),
-            ).rejects.toThrow(ActivepiecesError)
+            ).rejects.toThrow(OpenPiecesError)
         })
 
         it('should not throw when engine response is bad and ignoreError is true', async () => {
@@ -145,7 +145,7 @@ describe('flowTriggerSideEffect', () => {
 
         it('should throw when submitAndWaitForResponse throws and ignoreError is false', async () => {
             mockSubmitAndWaitForResponse.mockRejectedValue(
-                new ActivepiecesError({
+                new OpenPiecesError({
                     code: ErrorCode.ENGINE_OPERATION_FAILURE,
                     params: { message: 'Worker did not respond within the safety timeout' },
                 }),
@@ -157,12 +157,12 @@ describe('flowTriggerSideEffect', () => {
                     pieceTrigger: makeManualTrigger(),
                     ignoreError: false,
                 }),
-            ).rejects.toThrow(ActivepiecesError)
+            ).rejects.toThrow(OpenPiecesError)
         })
 
         it('should not throw when submitAndWaitForResponse throws and ignoreError is true', async () => {
             mockSubmitAndWaitForResponse.mockRejectedValue(
-                new ActivepiecesError({
+                new OpenPiecesError({
                     code: ErrorCode.ENGINE_OPERATION_FAILURE,
                     params: { message: 'Worker did not respond within the safety timeout' },
                 }),

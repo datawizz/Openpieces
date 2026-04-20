@@ -1,5 +1,5 @@
 import { fathomAuth, getFathomClient } from '../common/auth';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 
 export const getRecordingSummary = createAction({
   name: 'getRecordingSummary',

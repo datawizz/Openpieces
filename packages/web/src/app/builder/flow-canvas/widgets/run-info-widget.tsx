@@ -1,8 +1,8 @@
 import {
-  ApFlagId,
+  OpFlagId,
   FlowRunStatus,
   isFlowRunStateTerminal,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { CircleHelp } from 'lucide-react';
 
@@ -69,13 +69,13 @@ const RunInfoWidget = () => {
     ? flowRunUtils.getStatusIcon(run.status)
     : { variant: 'default' as const, Icon: CircleHelp };
   const { data: timeoutSeconds } = flagsHooks.useFlag<number>(
-    ApFlagId.FLOW_RUN_TIME_SECONDS,
+    OpFlagId.FLOW_RUN_TIME_SECONDS,
   );
   const { data: memoryLimit } = flagsHooks.useFlag<number>(
-    ApFlagId.FLOW_RUN_MEMORY_LIMIT_KB,
+    OpFlagId.FLOW_RUN_MEMORY_LIMIT_KB,
   );
   const { data: logSizeLimit } = flagsHooks.useFlag<number>(
-    ApFlagId.FLOW_RUN_LOG_SIZE_LIMIT_MB,
+    OpFlagId.FLOW_RUN_LOG_SIZE_LIMIT_MB,
   );
   if (!run) {
     return null;

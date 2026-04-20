@@ -1,11 +1,11 @@
 /// <reference types="vitest/globals" />
 
 import { checkFileType } from '../src/lib/actions/check-file-type';
-import { createMockActionContext, ApFile } from '@activepieces/pieces-framework';
+import { createMockActionContext, OpFile } from '@openpieces/pieces-framework';
 
 describe('checkFileType', () => {
   test('matches correct MIME type', async () => {
-    const file = new ApFile('photo.png', Buffer.from('fake-png'), 'png');
+    const file = new OpFile('photo.png', Buffer.from('fake-png'), 'png');
     const ctx = createMockActionContext({
       propsValue: {
         file,
@@ -20,7 +20,7 @@ describe('checkFileType', () => {
   });
 
   test('does not match incorrect MIME type', async () => {
-    const file = new ApFile('doc.pdf', Buffer.from('fake-pdf'), 'pdf');
+    const file = new OpFile('doc.pdf', Buffer.from('fake-pdf'), 'pdf');
     const ctx = createMockActionContext({
       propsValue: {
         file,

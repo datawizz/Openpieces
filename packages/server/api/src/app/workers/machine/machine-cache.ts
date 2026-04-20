@@ -1,5 +1,5 @@
-import { apDayjs } from '@activepieces/server-utils'
-import { MachineInformation, parseToJsonIfPossible } from '@activepieces/shared'
+import { apDayjs } from '@openpieces/server-utils'
+import { MachineInformation, parseToJsonIfPossible } from '@openpieces/shared'
 import { redisConnections } from '../../database/redis-connections'
 
 export type WorkerMachine = {

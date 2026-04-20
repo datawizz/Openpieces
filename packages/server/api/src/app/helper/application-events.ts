@@ -1,4 +1,4 @@
-import { apId, ApplicationEvent, isNil, PrincipalType } from '@activepieces/shared'
+import { apId, ApplicationEvent, isNil, PrincipalType } from '@openpieces/shared'
 import { FastifyBaseLogger, FastifyRequest } from 'fastify'
 import { authenticationUtils } from '../authentication/authentication-utils'
 import { userIdentityService } from '../authentication/user-identity/user-identity-service'

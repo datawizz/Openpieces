@@ -1,10 +1,10 @@
-import { AIProviderModel, AIProviderName, isNil } from '@activepieces/shared';
+import { AIProviderModel, AIProviderName, isNil } from '@openpieces/shared';
 import { useQuery } from '@tanstack/react-query';
 
 import { aiProviderApi } from '@/features/platform-admin/api/ai-provider-api';
 
 type Provider =
-  | 'activepieces'
+  | 'openpieces'
   | 'openai'
   | 'anthropic'
   | 'google'
@@ -46,7 +46,7 @@ const ALLOWED_MODELS_BY_PROVIDER: Partial<Record<Provider, readonly string[]>> =
     openai: OPENAI_MODELS,
     anthropic: ANTHROPIC_MODELS,
     google: GOOGLE_MODELS,
-    activepieces: [
+    openpieces: [
       ...OPENAI_MODELS.map((model) => `${AIProviderName.OPENAI}/${model}`),
       ...ANTHROPIC_OPENROUTER_MODELS.map(
         (model) => `${AIProviderName.ANTHROPIC}/${model}`,

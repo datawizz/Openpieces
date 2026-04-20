@@ -2,8 +2,8 @@ import {
 	httpClient,
 	HttpMethod,
 	AuthenticationType,
-} from '@activepieces/pieces-common';
-import { PieceAuth } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { PieceAuth } from '@openpieces/pieces-framework';
 import { TESTBED_URL, PRODUCTION_URL } from './client';
 
 async function testEndpoint(auth: string, baseUrl: string): Promise<boolean> {

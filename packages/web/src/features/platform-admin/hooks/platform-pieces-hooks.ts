@@ -16,14 +16,7 @@ export const platformPiecesMutations = {
     refetch: () => Promise<void>;
   }) => {
     return useMutation({
-      mutationFn: async (pieceName: string) => {
-        const newFilteredPieceNames = filteredPieceNames.includes(pieceName)
-          ? filteredPieceNames.filter((name) => name !== pieceName)
-          : [...filteredPieceNames, pieceName];
-        await platformApi.update(
-          { filteredPieceNames: newFilteredPieceNames },
-          platformId,
-        );
+      mutationFn: async (_pieceName: string) => {
         await refetch();
       },
       onSuccess: () => {
@@ -41,11 +34,7 @@ export const platformPiecesMutations = {
     refetch: () => Promise<void>;
   }) => {
     return useMutation({
-      mutationFn: async (pieceName: string) => {
-        const newPinnedPieces = pinnedPieces.includes(pieceName)
-          ? pinnedPieces.filter((name) => name !== pieceName)
-          : [...pinnedPieces, pieceName];
-        await platformApi.update({ pinnedPieces: newPinnedPieces }, platformId);
+      mutationFn: async (_pieceName: string) => {
         await refetch();
       },
       onSuccess: () => {
@@ -61,7 +50,7 @@ export const platformPiecesMutations = {
       onSuccess: () => {
         toast.success(t('Pieces synced'), {
           description: t(
-            'Pieces have been synced from the activepieces cloud.',
+            'Pieces have been synced from the openpieces cloud.',
           ),
         });
       },

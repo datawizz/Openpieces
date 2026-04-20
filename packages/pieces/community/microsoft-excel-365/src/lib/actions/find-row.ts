@@ -2,12 +2,12 @@ import {
   createAction,
   Property,
   OAuth2PropertyValue
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   httpClient,
   HttpMethod,
   AuthenticationType
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { excelAuth } from '../auth';
 import { commonProps } from '../common/props';
 import { getDrivePath, createMSGraphClient } from '../common/helpers';

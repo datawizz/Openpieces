@@ -1,4 +1,4 @@
-import { ExecutionMode, WorkerContract, WorkerToApiContract } from '@activepieces/shared'
+import { ExecutionMode, WorkerContract, WorkerToApiContract } from '@openpieces/shared'
 import { nanoid } from 'nanoid'
 import { Logger } from 'pino'
 import { getEnginePath, getGlobalCacheCommonPath, getGlobalCodeCachePath } from '../cache/cache-paths'
@@ -75,10 +75,10 @@ function buildSandboxEnv(settings: ReturnType<typeof workerSettings.getSettings>
         AP_SSRF_PROTECTION_ENABLED: settings.SSRF_PROTECTION_ENABLED === true ? 'true' : 'false',
     }
     if (settings.DEV_PIECES.length > 0) {
-        env['AP_DEV_PIECES'] = settings.DEV_PIECES.join(',')
+        env['OP_DEV_PIECES'] = settings.DEV_PIECES.join(',')
     }
     if (settings.SSRF_ALLOW_LIST.length > 0) {
-        env['AP_SSRF_ALLOW_LIST'] = settings.SSRF_ALLOW_LIST.join(',')
+        env['OP_SSRF_ALLOW_LIST'] = settings.SSRF_ALLOW_LIST.join(',')
     }
 
     for (const key of settings.SANDBOX_PROPAGATED_ENV_VARS) {

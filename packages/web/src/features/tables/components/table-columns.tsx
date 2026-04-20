@@ -1,4 +1,4 @@
-import { ApFlagId, isNil, Permission } from '@activepieces/shared';
+import { OpFlagId, isNil, Permission } from '@openpieces/shared';
 import { Plus } from 'lucide-react';
 import { ReactNode } from 'react';
 import { Column, RenderCellProps } from 'react-data-grid';
@@ -6,11 +6,11 @@ import { Column, RenderCellProps } from 'react-data-grid';
 import { useAuthorization } from '@/hooks/authorization-hooks';
 import { flagsHooks } from '@/hooks/flags-hooks';
 
-import { ClientRecordData } from '../stores/store/ap-tables-client-state';
+import { ClientRecordData } from '../stores/store/op-tables-client-state';
 import { Row } from '../types/types';
 
-import { ApFieldHeader } from './ap-field-header';
-import { useTableState } from './ap-table-state-provider';
+import { OpFieldHeader } from './op-field-header';
+import { useTableState } from './op-table-state-provider';
 import { EditableCell } from './editable-cell';
 import { NewFieldPopup } from './new-field-popup';
 import { SelectCell, SelectHeaderCell } from './select-column';
@@ -22,7 +22,7 @@ export function useTableColumns(createEmptyRecord: () => void) {
   ]);
 
   const { data: maxFields } = flagsHooks.useFlag<number>(
-    ApFlagId.MAX_FIELDS_PER_TABLE,
+    OpFlagId.MAX_FIELDS_PER_TABLE,
   );
 
   const lockedByOtherUser = useTableState((state) => state.lockedByOtherUser);
@@ -79,7 +79,7 @@ export function useTableColumns(createEmptyRecord: () => void) {
       minHeight: 37,
       resizable: true,
       name: '',
-      renderHeaderCell: () => <ApFieldHeader field={{ ...field, index }} />,
+      renderHeaderCell: () => <OpFieldHeader field={{ ...field, index }} />,
       renderCell: ({
         row,
         column,

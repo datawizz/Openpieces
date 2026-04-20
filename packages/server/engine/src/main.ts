@@ -1,4 +1,4 @@
-import { isNil } from '@activepieces/shared'
+import { isNil } from '@openpieces/shared'
 import { runProgressService } from './lib/handler/run-progress'
 import { workerSocket } from './lib/worker-socket'
 

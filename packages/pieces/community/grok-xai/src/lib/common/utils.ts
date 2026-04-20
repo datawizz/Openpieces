@@ -1,5 +1,5 @@
-import { AppConnectionValueForAuthProperty, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod, AuthenticationType } from '@activepieces/pieces-common';
+import { AppConnectionValueForAuthProperty, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod, AuthenticationType } from '@openpieces/pieces-common';
 import { XAI_BASE_URL } from './constants';
 import { grokAuth } from './auth';
 

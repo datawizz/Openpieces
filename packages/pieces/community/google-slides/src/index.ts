@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth, OAuth2PropertyValue } from "@activepieces/pieces-framework";
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createPiece, PieceAuth, OAuth2PropertyValue } from "@openpieces/pieces-framework";
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { refreshSheetsCharts } from "./lib/actions/refresh-charts";
 import { generateFromTemplate } from "./lib/actions/generate-from-template";
 import { getPresentation } from "./lib/actions/get-presentation";
@@ -9,7 +9,7 @@ export const googleSlide = createPiece({
   displayName: "Google Slides",
   auth: googleSlidesAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/google-slides.png",
+  logoUrl: "/cdn/pieces/google-slides.png",
   authors: ["Kevinyu-alan"],
   actions: [
     getPresentation,

@@ -1,10 +1,10 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import {
   PieceAuth,
   Property,
   createPiece,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { newTicketInView } from './lib/trigger/new-ticket-in-view';
 import { newTicket } from './lib/trigger/new-ticket';
 import { updatedTicket } from './lib/trigger/updated-ticket';
@@ -48,7 +48,7 @@ export const zendeskAuth = PieceAuth.CustomAuth({
       required: true,
     }),
     subdomain: Property.ShortText({
-      displayName: 'Organization (e.g activepieceshelp)',
+      displayName: 'Organization (e.g openpieceshelp)',
       description: 'The subdomain of your Zendesk instance',
       required: true,
     }),
@@ -61,7 +61,7 @@ export const zendesk = createPiece({
   description: 'Customer service software and support ticket system',
 
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/zendesk.png',
+  logoUrl: '/cdn/pieces/zendesk.png',
   authors: ["kishanprmr","MoShizzle","khaledmashaly","abuaboud","aryel780","onyedikachi-david","murex971"],
   categories: [PieceCategory.CUSTOMER_SUPPORT],
   auth: zendeskAuth,

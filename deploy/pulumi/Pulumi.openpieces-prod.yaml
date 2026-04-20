@@ -1,0 +1,19 @@
+encryptionsalt: v1:icXg2cmIvSc=:v1:y8+4YhdMCPPDY26J:5cNYmimH353n8sjUDDc6srvcPgb+8Q==
+config:
+  openpieces:environment: "prod"
+  openpieces:apEncryptionKey:  
+  openpieces:apJwtSecret: 
+  openpieces:deployLocalBuild: "true"
+  openpieces:repoName: "openpieces-prod-repo"
+  openpieces:containerCpu: "512"
+  openpieces:containerMemory: "1024"
+  openpieces:containerInstances: "1"
+  openpieces:usePostgres: "true"
+  openpieces:dbInstanceClass: "db.t3.small"
+  openpieces:dbIsPublic: "false"
+  openpieces:dbPassword:
+    secure: v1:MXNSOcqZCp10X2PX:mU2iTrcETjdisk8FkD5yHLJYUxRei/9l
+  openpieces:dbUsername: "postgres"
+  openpieces:useRedis: "true"
+  openpieces:redisNodeType: "cache.t3.small"
+  aws:region: "us-east-1"

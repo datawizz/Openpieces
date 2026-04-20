@@ -1,10 +1,10 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { getContentsAction } from './lib/actions/get-contents';
 import { generateAnswerAction } from './lib/actions/generate-answer';
 import { performSearchAction } from './lib/actions/perform-search';
 import { findSimilarLinksAction } from './lib/actions/find-similar-links';
-import { createCustomApiCallAction, HttpMethod } from '@activepieces/pieces-common';
+import { createCustomApiCallAction, HttpMethod } from '@openpieces/pieces-common';
 import { makeRequest } from './lib/common';
 import { exaAuth } from './lib/auth';
 
@@ -15,7 +15,7 @@ export const exa = createPiece({
   description: 'AI-powered search and content extraction from the web.',
   auth: exaAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/exa.png',
+  logoUrl: '/cdn/pieces/exa.png',
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE,PieceCategory.PRODUCTIVITY],
   authors: ['krushnarout','kishanprmr'],
   actions: [

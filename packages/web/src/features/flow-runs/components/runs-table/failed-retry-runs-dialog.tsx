@@ -1,8 +1,8 @@
 import {
-  ApFlagId,
+  OpFlagId,
   ErrorCode,
   FlowRunWithRetryError,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { ExternalLink } from 'lucide-react';
 
@@ -34,7 +34,7 @@ export const FailedRetryRunsDialog = ({
 }: FailedRetryRunsDialogProps) => {
   const openNewWindow = useNewWindow();
   const { data: retentionDays } = flagsHooks.useFlag<number>(
-    ApFlagId.EXECUTION_DATA_RETENTION_DAYS,
+    OpFlagId.EXECUTION_DATA_RETENTION_DAYS,
   );
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -68,12 +68,7 @@ export const FailedRetryRunsDialog = ({
                     <p className="text-xs text-muted-foreground">
                       {run.error?.errorCode ===
                       ErrorCode.FLOW_RUN_RETRY_OUTSIDE_RETENTION
-                        ? t(
-                            'Retry is only available for {failedJobRetentionDays} after a run fails.',
-                            {
-                              failedJobRetentionDays: retentionDays,
-                            },
-                          )
+                        ? `Retry is only available for ${retentionDays === 1 ? '1 day' : `${retentionDays} days`} after a run fails.`
                         : run.error.errorMessage ?? t('Internal server error')}
                     </p>
                   </div>

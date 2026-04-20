@@ -1,7 +1,7 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { PieceAuth } from '@activepieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { PieceAuth } from '@openpieces/pieces-framework';
 import { makeRequest } from './client';
-import { AppConnectionType } from '@activepieces/shared';
+import { AppConnectionType } from '@openpieces/shared';
 
 export const guideliteAuth = PieceAuth.SecretText({
   displayName: 'Guidelite API Key',

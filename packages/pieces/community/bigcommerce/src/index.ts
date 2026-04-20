@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { abandonedCart } from './lib/triggers/abandoned-cart';
 import { cartCreated } from './lib/triggers/cart-created';
 import { customerAddressCreated } from './lib/triggers/customer-address-created';
@@ -20,7 +20,7 @@ import { listOrders } from './lib/actions/list-orders';
 import { listCategories } from './lib/actions/list-categories';
 import { createBlogPost } from './lib/actions/create-blog-post';
 import { createCustomerAddress } from './lib/actions/create-customer-address';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { bigCommerceAuth, GET_BASE_URL } from './lib/common/constants';
 import { searchCustomer } from './lib/actions/search-customer';
 import { searchProduct } from './lib/actions/search-product';
@@ -35,7 +35,7 @@ export const bigcommerce = createPiece({
     'BigCommerce is a leading e-commerce platform that enables businesses to create and manage online stores.',
   auth: bigcommerceAuth,
   minimumSupportedRelease: '0.82.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/bigcommerce.png',
+  logoUrl: '/cdn/pieces/bigcommerce.png',
   authors: ['gs03-dev', 'sanket-a11y', 'Angelebeats'],
   actions: [
     createCustomer,

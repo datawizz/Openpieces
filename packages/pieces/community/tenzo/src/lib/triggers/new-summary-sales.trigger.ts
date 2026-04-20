@@ -1,13 +1,13 @@
 import {
   createTrigger,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   DedupeStrategy,
   HttpMethod,
   Polling,
   pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { tenzoAuth, TenzoAuthValue } from '../common/auth';
 import { tenzoApiCall } from '../common/client';
 import { tenzoCommon } from '../common/props';

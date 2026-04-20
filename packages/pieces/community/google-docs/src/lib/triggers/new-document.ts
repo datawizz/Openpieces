@@ -1,10 +1,10 @@
 import { googleDocsAuth, createGoogleClient } from '../auth';
-import { DedupeStrategy, Polling, pollingHelper } from '@activepieces/pieces-common';
+import { DedupeStrategy, Polling, pollingHelper } from '@openpieces/pieces-common';
 import {
 	AppConnectionValueForAuthProperty,
 	createTrigger,
 	TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { folderIdProp } from '../common/props';
 import dayjs from 'dayjs';
 import { google, drive_v3 } from 'googleapis';

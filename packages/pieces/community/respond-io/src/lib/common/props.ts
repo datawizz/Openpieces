@@ -1,7 +1,7 @@
-import { Property } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { Property } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { respondIoApiCall } from './client';
-import { PiecePropValueSchema } from '@activepieces/pieces-framework';
+import { PiecePropValueSchema } from '@openpieces/pieces-framework';
 import { respondIoAuth } from './auth';
 
 // --- Interfaces for Contact Dropdown ---

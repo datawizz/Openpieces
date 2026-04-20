@@ -1,4 +1,4 @@
-import { Property, OAuth2PropertyValue } from '@activepieces/pieces-framework';
+import { Property, OAuth2PropertyValue } from '@openpieces/pieces-framework';
 import {
   getAccessTokenOrThrow,
   HttpMethod,
@@ -6,7 +6,7 @@ import {
   HttpResponse,
   httpClient,
   AuthenticationType,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { asanaAuth } from '../auth';
 
 export const asanaCommon = {

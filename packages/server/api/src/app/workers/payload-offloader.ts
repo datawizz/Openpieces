@@ -3,7 +3,7 @@ import {
     FileCompression,
     FileType,
     JobPayload,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { fileService } from '../file/file.service'
 import { system } from '../helper/system/system'

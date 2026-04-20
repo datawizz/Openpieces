@@ -1,10 +1,10 @@
-import { apId, FlowRun, FlowRunStatus, isFlowRunStateTerminal, isNil, spreadIfDefined } from '@activepieces/shared'
+import { apId, FlowRun, FlowRunStatus, isFlowRunStateTerminal, isNil, spreadIfDefined } from '@openpieces/shared'
 import { Queue, Worker } from 'bullmq'
 import { BullMQOtel } from 'bullmq-otel'
 import { FastifyBaseLogger } from 'fastify'
 import { distributedLock, distributedStore, redisConnections } from '../../database/redis-connections'
-import { domainHelper } from '../../ee/custom-domains/domain-helper'
 import { exceptionHandler } from '../../helper/exception-handler'
+import { networkUtils } from '../../helper/network-utils'
 import { system } from '../../helper/system/system'
 import { AppSystemProp } from '../../helper/system/system-props'
 import { projectService } from '../../project/project-service'
@@ -180,7 +180,7 @@ async function markParentRunAsFailed({
     parentRunId,
     childRunId,
     projectId,
-    platformId,
+    platformId: _platformId,
     log,
 }: MarkParentRunAsFailedParams): Promise<void> {
     const flowRun = await flowRunRepo().findOneBy({
@@ -191,7 +191,7 @@ async function markParentRunAsFailed({
         return
     }
 
-    const childRunUrl = await domainHelper.getPublicUrl({ path: `/projects/${projectId}/runs/${childRunId}`, platformId })
+    const childRunUrl = networkUtils.combineUrl(system.getOrThrow(AppSystemProp.FRONTEND_URL), `projects/${projectId}/runs/${childRunId}`)
     const errorPayload = {
         body: {
             status: 'error',

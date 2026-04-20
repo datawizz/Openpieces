@@ -1,5 +1,5 @@
-import { AppConnectionValueForAuthProperty, PieceAuth } from '@activepieces/pieces-framework';
-import { tryCatch } from '@activepieces/shared';
+import { AppConnectionValueForAuthProperty, PieceAuth } from '@openpieces/pieces-framework';
+import { tryCatch } from '@openpieces/shared';
 import { Client } from 'recurly';
 
 export const recurlyAuth = PieceAuth.SecretText({

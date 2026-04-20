@@ -1,10 +1,8 @@
-import { isNil, PopulatedMcpServer, TelemetryEventName } from '@activepieces/shared'
+import { isNil, PopulatedMcpServer } from '@openpieces/shared'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import { FastifyBaseLogger } from 'fastify'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { securityAccess } from '../../core/security/authorization/fastify-security'
-import { rejectedPromiseHandler } from '../../helper/promise-handler'
-import { telemetry } from '../../helper/telemetry.utils'
 import { mcpServerService } from '../mcp-service'
 import { mcpOAuthTokenService } from './token/mcp-oauth-token.service'
 
@@ -54,14 +52,6 @@ export const mcpOAuthHttpController: FastifyPluginAsyncZod = async (app) => {
                 message: 'Invalid or expired access token',
             })
         }
-
-        rejectedPromiseHandler(telemetry(req.log).trackProject(identity.projectId, {
-            name: TelemetryEventName.MCP_SERVER_CONNECTED,
-            payload: {
-                projectId: identity.projectId,
-                userId: identity.userId,
-            },
-        }), req.log)
 
         let mcp: PopulatedMcpServer
         try {

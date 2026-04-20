@@ -1,6 +1,6 @@
-import { ActivepiecesError, ErrorCode, isNil, PlatformRole, Principal, PrincipalType } from '@activepieces/shared'
+import { OpenPiecesError, ErrorCode, isNil, PlatformRole, Principal, PrincipalType } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
-import { rbacService } from '../../../../ee/authentication/project-role/rbac-service'
+import { projectService } from '../../../../project/project-service'
 import { userService } from '../../../../user/user-service'
 import { AuthorizationRouteSecurity, ProjectAuthorizationConfig } from '../../authorization/authorization'
 import { AuthorizationType, RouteKind } from '../../authorization/common'
@@ -35,7 +35,7 @@ async function assertPlatformIsOwnedByCurrentPrincipal(principal: Principal, log
     }
     const user = await userService(log).getOneOrFail({ id: principal.id })
     if (user.platformRole !== PlatformRole.ADMIN) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.AUTHORIZATION,
             params: {
                 message: 'User is not an admin/owner of the platform.',
@@ -47,20 +47,46 @@ async function assertPlatformIsOwnedByCurrentPrincipal(principal: Principal, log
 
 async function assertAccessToProject(principal: Principal, projectSecurity: ProjectAuthorizationConfig, log: FastifyBaseLogger): Promise<void> {
     if (isNil(projectSecurity.projectId)) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.AUTHORIZATION,
-            params: {
-                message: 'Project ID is required',
-            },
+            params: { message: 'Project ID is required' },
         })
     }
-    await rbacService(log).assertPrinicpalAccessToProject({ principal, permission: projectSecurity.permission, projectId: projectSecurity.projectId })
+    const projectId = projectSecurity.projectId
+    switch (principal.type) {
+        case PrincipalType.UNKNOWN:
+        case PrincipalType.WORKER:
+            throw new OpenPiecesError({
+                code: ErrorCode.AUTHORIZATION,
+                params: { message: 'Principal is not allowed to access this project', projectId },
+            })
+        case PrincipalType.USER:
+            break
+        case PrincipalType.ENGINE:
+            if (principal.projectId !== projectId) {
+                throw new OpenPiecesError({
+                    code: ErrorCode.AUTHORIZATION,
+                    params: { message: 'Engine is not allowed to access this project', projectId },
+                })
+            }
+            break
+        case PrincipalType.SERVICE: {
+            const project = await projectService(log).getOneOrThrow(projectId)
+            if (project.platformId !== principal.platform.id) {
+                throw new OpenPiecesError({
+                    code: ErrorCode.AUTHORIZATION,
+                    params: { message: 'Service is not allowed to access this project', projectId },
+                })
+            }
+            break
+        }
+    }
 }
 
 
 async function assertPrinicpalIsOneOf< T extends readonly PrincipalType[]>(allowedPrincipals: T, currentPrincipal: PrincipalType): Promise<void> {
     if (!allowedPrincipals.includes(currentPrincipal)) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.AUTHORIZATION,
             params: {
                 message: 'principal is not allowed for this route',

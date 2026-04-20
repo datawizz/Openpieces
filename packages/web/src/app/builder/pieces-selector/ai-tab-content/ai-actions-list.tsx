@@ -1,19 +1,16 @@
 import {
-  ApFlagId,
+  OpFlagId,
   FlowActionType,
-  TelemetryEventName,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
-import { useTelemetry } from '@/components/providers/telemetry-provider';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import {
   PieceSelectorOperation,
   StepMetadataWithSuggestions,
-  usePieceSearchContext,
 } from '@/features/pieces';
 import { flagsHooks } from '@/hooks/flags-hooks';
 
@@ -29,13 +26,13 @@ type AIPieceActionsListProps = {
 };
 
 const ACTION_ICON_MAP: Record<string, string> = {
-  run_agent: 'https://cdn.activepieces.com/pieces/new-core/agent.svg',
-  generateImage: 'https://cdn.activepieces.com/pieces/new-core/image-ai.svg',
-  askAi: 'https://cdn.activepieces.com/pieces/new-core/text-ai.svg',
-  summarizeText: 'https://cdn.activepieces.com/pieces/new-core/text-ai.svg',
-  classifyText: 'https://cdn.activepieces.com/pieces/new-core/text-ai.svg',
+  run_agent: 'https://cdn.openpieces.com/pieces/new-core/agent.svg',
+  generateImage: 'https://cdn.openpieces.com/pieces/new-core/image-ai.svg',
+  askAi: 'https://cdn.openpieces.com/pieces/new-core/text-ai.svg',
+  summarizeText: 'https://cdn.openpieces.com/pieces/new-core/text-ai.svg',
+  classifyText: 'https://cdn.openpieces.com/pieces/new-core/text-ai.svg',
   extractStructuredData:
-    'https://cdn.activepieces.com/pieces/new-core/utility-ai.svg',
+    'https://cdn.openpieces.com/pieces/new-core/utility-ai.svg',
 };
 
 export const AIPieceActionsList: React.FC<AIPieceActionsListProps> = ({
@@ -43,13 +40,11 @@ export const AIPieceActionsList: React.FC<AIPieceActionsListProps> = ({
   hidePieceIconAndDescription,
   operation,
 }) => {
-  const { capture } = useTelemetry();
-  const { searchQuery } = usePieceSearchContext();
   const [handleAddingOrUpdatingStep] = useBuilderStateContext((state) => [
     state.handleAddingOrUpdatingStep,
   ]);
   const { data: isAgentsConfigured } = flagsHooks.useFlag<boolean>(
-    ApFlagId.AGENTS_CONFIGURED,
+    OpFlagId.AGENTS_CONFIGURED,
   );
   const navigate = useNavigate();
 
@@ -64,7 +59,7 @@ export const AIPieceActionsList: React.FC<AIPieceActionsListProps> = ({
           const actionIcon =
             item.type === FlowActionType.PIECE
               ? ACTION_ICON_MAP[item.actionOrTrigger.name]
-              : 'https://cdn.activepieces.com/pieces/new-core/image-ai.svg';
+              : 'https://cdn.openpieces.com/pieces/new-core/image-ai.svg';
           return (
             <AIActionItem
               key={index}
@@ -90,16 +85,6 @@ export const AIPieceActionsList: React.FC<AIPieceActionsListProps> = ({
                   return;
                 }
 
-                if (item.type === FlowActionType.PIECE) {
-                  capture({
-                    name: TelemetryEventName.PIECE_SELECTOR_SEARCH,
-                    payload: {
-                      search: searchQuery,
-                      isTrigger: false,
-                      selectedActionOrTriggerName: item.actionOrTrigger.name,
-                    },
-                  });
-                }
                 handleAddingOrUpdatingStep({
                   pieceSelectorItem: item,
                   operation,

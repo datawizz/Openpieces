@@ -1,13 +1,13 @@
 import { pipedriveAuth } from '../auth';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import {
 	pipedriveApiCall,
 	pipedrivePaginatedV1ApiCall,
 	pipedrivePaginatedV2ApiCall,
 	pipedriveTransformCustomFields,
 } from '../common';
-import { HttpMethod, QueryParams } from '@activepieces/pieces-common';
-import { isNil } from '@activepieces/shared';
+import { HttpMethod, QueryParams } from '@openpieces/pieces-common';
+import { isNil } from '@openpieces/shared';
 import { GetField } from '../common/types';
 
 export const findProductsAction = createAction({

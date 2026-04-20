@@ -2,8 +2,8 @@ import {
   HttpMethod,
   HttpRequest,
   httpClient,
-} from '@activepieces/pieces-common';
-import { createAction } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { createAction } from '@openpieces/pieces-framework';
 
 import { acumbamailAuth } from '../auth';
 import { acumbamailCommon } from '../common';

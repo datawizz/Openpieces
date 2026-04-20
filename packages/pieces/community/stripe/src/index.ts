@@ -2,9 +2,9 @@ import {
   createCustomApiCallAction,
   httpClient,
   HttpMethod,
-} from '@activepieces/pieces-common';
-import { PieceAuth, createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { PieceAuth, createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { stripeCreateCustomer } from './lib/actions/create-customer';
 import { stripeCreateInvoice } from './lib/actions/create-invoice';
 import { stripeRetrieveCustomer } from './lib/actions/retrieve-customer';
@@ -67,13 +67,13 @@ export const stripe = createPiece({
   description: 'Online payment processing for internet businesses',
 
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/stripe.png',
+  logoUrl: '/cdn/pieces/stripe.png',
   authors: [
     'lldiegon',
     'doskyft',
     'kishanprmr',
     'MoShizzle',
-    'AbdulTheActivePiecer',
+    'Abdul',
     'khaledmashaly',
     'abuaboud',
     'Prabhukiran161',

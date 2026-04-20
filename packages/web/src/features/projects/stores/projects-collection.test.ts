@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { PiecesFilterType, ProjectType } from '@activepieces/shared';
-import type { ProjectWithLimits } from '@activepieces/shared';
+import { PiecesFilterType, ProjectType } from '@openpieces/shared';
+import type { ProjectWithLimits } from '@openpieces/shared';
 import {
   and,
   createCollection,

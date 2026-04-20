@@ -1,4 +1,4 @@
-import { isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import { DragMoveEvent, useDndMonitor, useDroppable } from '@dnd-kit/core';
 import { Handle, Position } from '@xyflow/react';
 import { Plus } from 'lucide-react';
@@ -11,10 +11,10 @@ import { cn } from '@/lib/utils';
 import { useBuilderStateContext } from '../../builder-hooks';
 import { flowCanvasConsts } from '../utils/consts';
 import { flowCanvasUtils } from '../utils/flow-canvas-utils';
-import { ApBigAddButtonNode } from '../utils/types';
+import { OpBigAddButtonNode } from '../utils/types';
 
-const ApBigAddButtonCanvasNode = React.memo(
-  ({ data, id }: Omit<ApBigAddButtonNode, 'position'>) => {
+const OpBigAddButtonCanvasNode = React.memo(
+  ({ data, id }: Omit<OpBigAddButtonNode, 'position'>) => {
     const [isIsStepInsideDropzone, setIsStepInsideDropzone] = useState(false);
     const [readonly, activeDraggingStep, isPieceSelectorOpened] =
       useBuilderStateContext((state) => [
@@ -44,8 +44,8 @@ const ApBigAddButtonCanvasNode = React.memo(
         {
           <div
             style={{
-              height: `${flowCanvasConsts.AP_NODE_SIZE.STEP.height}px`,
-              width: `${flowCanvasConsts.AP_NODE_SIZE.STEP.width}px`,
+              height: `${flowCanvasConsts.OP_NODE_SIZE.STEP.height}px`,
+              width: `${flowCanvasConsts.OP_NODE_SIZE.STEP.width}px`,
             }}
             className="flex justify-center items-center "
           >
@@ -54,15 +54,15 @@ const ApBigAddButtonCanvasNode = React.memo(
               <div className="bg-builder-background">
                 <div
                   style={{
-                    height: `${flowCanvasConsts.AP_NODE_SIZE.BIG_ADD_BUTTON.height}px`,
-                    width: `${flowCanvasConsts.AP_NODE_SIZE.BIG_ADD_BUTTON.width}px`,
+                    height: `${flowCanvasConsts.OP_NODE_SIZE.BIG_ADD_BUTTON.height}px`,
+                    width: `${flowCanvasConsts.OP_NODE_SIZE.BIG_ADD_BUTTON.width}px`,
                   }}
                   className=" cursor-auto border-none flex items-center justify-center relative "
                 >
                   <div
                     style={{
-                      height: `${flowCanvasConsts.AP_NODE_SIZE.BIG_ADD_BUTTON.height}px`,
-                      width: `${flowCanvasConsts.AP_NODE_SIZE.BIG_ADD_BUTTON.width}px`,
+                      height: `${flowCanvasConsts.OP_NODE_SIZE.BIG_ADD_BUTTON.height}px`,
+                      width: `${flowCanvasConsts.OP_NODE_SIZE.BIG_ADD_BUTTON.width}px`,
                     }}
                     id={id}
                     className={cn('rounded-lg bg-background relative', {
@@ -104,11 +104,11 @@ const ApBigAddButtonCanvasNode = React.memo(
                     //this is an invisible div that is used to show the drop indicator when the step is being dragged over the big add button, it is a rectangle so there is more leanancy to drop the step on the big add button
                     <div
                       style={{
-                        height: `${flowCanvasConsts.AP_NODE_SIZE.STEP.height}px`,
-                        width: `${flowCanvasConsts.AP_NODE_SIZE.STEP.width}px`,
+                        height: `${flowCanvasConsts.OP_NODE_SIZE.STEP.height}px`,
+                        width: `${flowCanvasConsts.OP_NODE_SIZE.STEP.width}px`,
                         top: `-${
-                          flowCanvasConsts.AP_NODE_SIZE.STEP.height / 2 -
-                          flowCanvasConsts.AP_NODE_SIZE.BIG_ADD_BUTTON.width / 2
+                          flowCanvasConsts.OP_NODE_SIZE.STEP.height / 2 -
+                          flowCanvasConsts.OP_NODE_SIZE.BIG_ADD_BUTTON.width / 2
                         }px`,
                       }}
                       className=" absolute "
@@ -123,14 +123,14 @@ const ApBigAddButtonCanvasNode = React.memo(
             {readonly && (
               <div
                 style={{
-                  height: `${flowCanvasConsts.AP_NODE_SIZE.STEP.height}px`,
-                  width: `${flowCanvasConsts.AP_NODE_SIZE.STEP.width}px`,
+                  height: `${flowCanvasConsts.OP_NODE_SIZE.STEP.height}px`,
+                  width: `${flowCanvasConsts.OP_NODE_SIZE.STEP.width}px`,
                 }}
                 className=" cursor-auto  flex items-center justify-center relative "
               >
                 <svg
-                  height={flowCanvasConsts.AP_NODE_SIZE.STEP.height}
-                  width={flowCanvasConsts.AP_NODE_SIZE.STEP.width}
+                  height={flowCanvasConsts.OP_NODE_SIZE.STEP.height}
+                  width={flowCanvasConsts.OP_NODE_SIZE.STEP.width}
                   className="overflow-visible border-transparent "
                   style={{
                     stroke: 'var(--xy-edge-stroke, var(--xy-edge-stroke))',
@@ -140,9 +140,9 @@ const ApBigAddButtonCanvasNode = React.memo(
                   <g>
                     <path
                       d={`M ${
-                        flowCanvasConsts.AP_NODE_SIZE.STEP.width / 2
+                        flowCanvasConsts.OP_NODE_SIZE.STEP.width / 2
                       } -10 v ${
-                        flowCanvasConsts.AP_NODE_SIZE.STEP.height + 14
+                        flowCanvasConsts.OP_NODE_SIZE.STEP.height + 14
                       }`}
                       fill="transparent"
                       strokeWidth="1.5"
@@ -169,5 +169,5 @@ const ApBigAddButtonCanvasNode = React.memo(
   },
 );
 
-ApBigAddButtonCanvasNode.displayName = 'ApBigAddButtonCanvasNode';
-export { ApBigAddButtonCanvasNode };
+OpBigAddButtonCanvasNode.displayName = 'OpBigAddButtonCanvasNode';
+export { OpBigAddButtonCanvasNode };

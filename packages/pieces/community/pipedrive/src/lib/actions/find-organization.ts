@@ -1,4 +1,4 @@
-import { createAction } from '@activepieces/pieces-framework';
+import { createAction } from '@openpieces/pieces-framework';
 import { pipedriveAuth } from '../auth';
 import {
 	pipedriveApiCall,
@@ -6,8 +6,8 @@ import {
 	pipedriveTransformCustomFields,
 } from '../common';
 import { GetField } from '../common/types';
-import { HttpMethod } from '@activepieces/pieces-common';
-import { isNil } from '@activepieces/shared';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { isNil } from '@openpieces/shared';
 import { searchFieldProp, searchFieldValueProp } from '../common/props';
 import { ORGANIZATION_OPTIONAL_FIELDS } from '../common/constants';
 
@@ -35,7 +35,7 @@ export const findOrganizationAction = createAction({
 			method: HttpMethod.POST,
 			resourceUri: '/v1/filters',
 			body: {
-				name: 'Activepieces Find Organization Filter',
+				name: 'OpenPieces Find Organization Filter',
 				type: 'org',
 				conditions: {
 					glue: 'and',

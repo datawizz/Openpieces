@@ -4,8 +4,8 @@ import {
 	DynamicPropsValue,
 	PiecePropValueSchema,
 	AppConnectionValueForAuthProperty,
-} from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { confluenceAuth } from '../auth';
 import { confluenceApiCall } from '../common';
 

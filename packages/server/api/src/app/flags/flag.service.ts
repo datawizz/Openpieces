@@ -1,10 +1,9 @@
-import { ApEdition, ApFlagId, ExecutionMode, Flag, isNil } from '@activepieces/shared'
+import { OpEdition, OpFlagId, ExecutionMode, Flag, isNil } from '@openpieces/shared'
 import dayjs from 'dayjs'
 import { FastifyBaseLogger } from 'fastify'
 import { In } from 'typeorm'
 import { repoFactory } from '../core/db/repo-factory'
-import { federatedAuthnService } from '../ee/authentication/federated-authn/federated-authn-service'
-import { domainHelper } from '../ee/custom-domains/domain-helper'
+import { networkUtils } from '../helper/network-utils'
 import { system } from '../helper/system/system'
 import { AppSystemProp, apVersionUtil } from '../helper/system/system-props'
 import { FlagEntity } from './flag.entity'
@@ -13,48 +12,47 @@ import { webhookSecretsUtils } from './webhook-secrets-util'
 
 const flagRepo = repoFactory(FlagEntity)
 
-export const flagService = (log: FastifyBaseLogger) => ({
+export const flagService = (_log: FastifyBaseLogger) => ({
     save: async (flag: FlagType): Promise<Flag> => {
         return flagRepo().save({
             id: flag.id,
             value: flag.value,
         })
     },
-    async getOne(flagId: ApFlagId): Promise<Flag | null> {
+    async getOne(flagId: OpFlagId): Promise<Flag | null> {
         return flagRepo().findOneBy({ id: flagId })
     },
     async getAll(): Promise<Flag[]> {
         const flags = await flagRepo().findBy({
             id: In([
-                ApFlagId.SHOW_POWERED_BY_IN_FORM,
-                ApFlagId.CLOUD_AUTH_ENABLED,
-                ApFlagId.CURRENT_VERSION,
-                ApFlagId.EDITION,
-                ApFlagId.EMAIL_AUTH_ENABLED,
-                ApFlagId.EXECUTION_DATA_RETENTION_DAYS,
-                ApFlagId.ENVIRONMENT,
-                ApFlagId.PUBLIC_URL,
-                ApFlagId.LATEST_VERSION,
-                ApFlagId.PRIVACY_POLICY_URL,
-                ApFlagId.PIECES_SYNC_MODE,
-                ApFlagId.PRIVATE_PIECES_ENABLED,
-                ApFlagId.FLOW_RUN_TIME_SECONDS,
-                ApFlagId.SHOW_COMMUNITY,
-                ApFlagId.SUPPORTED_APP_WEBHOOKS,
-                ApFlagId.TELEMETRY_ENABLED,
-                ApFlagId.TEMPLATES_PROJECT_ID,
-                ApFlagId.TERMS_OF_SERVICE_URL,
-                ApFlagId.THEME,
-                ApFlagId.THIRD_PARTY_AUTH_PROVIDER_REDIRECT_URL,
-                ApFlagId.THIRD_PARTY_AUTH_PROVIDERS_TO_SHOW_MAP,
-                ApFlagId.SAML_AUTH_ACS_URL,
-                ApFlagId.USER_CREATED,
-                ApFlagId.WEBHOOK_URL_PREFIX,
-                ApFlagId.ALLOW_NPM_PACKAGES_IN_CODE_STEP,
-                ApFlagId.MAX_FIELDS_PER_TABLE,
-                ApFlagId.MAX_RECORDS_PER_TABLE,
-                ApFlagId.MAX_FILE_SIZE_MB,
-                ApFlagId.TEMPLATES_CATEGORIES,
+                OpFlagId.SHOW_POWERED_BY_IN_FORM,
+                OpFlagId.CLOUD_AUTH_ENABLED,
+                OpFlagId.CURRENT_VERSION,
+                OpFlagId.EDITION,
+                OpFlagId.EMAIL_AUTH_ENABLED,
+                OpFlagId.EXECUTION_DATA_RETENTION_DAYS,
+                OpFlagId.ENVIRONMENT,
+                OpFlagId.PUBLIC_URL,
+                OpFlagId.LATEST_VERSION,
+                OpFlagId.PRIVACY_POLICY_URL,
+                OpFlagId.PIECES_SYNC_MODE,
+                OpFlagId.PRIVATE_PIECES_ENABLED,
+                OpFlagId.FLOW_RUN_TIME_SECONDS,
+                OpFlagId.SHOW_COMMUNITY,
+                OpFlagId.SUPPORTED_APP_WEBHOOKS,
+                OpFlagId.TEMPLATES_PROJECT_ID,
+                OpFlagId.TERMS_OF_SERVICE_URL,
+                OpFlagId.THEME,
+                OpFlagId.THIRD_PARTY_AUTH_PROVIDER_REDIRECT_URL,
+                OpFlagId.THIRD_PARTY_AUTH_PROVIDERS_TO_SHOW_MAP,
+                OpFlagId.SAML_AUTH_ACS_URL,
+                OpFlagId.USER_CREATED,
+                OpFlagId.WEBHOOK_URL_PREFIX,
+                OpFlagId.ALLOW_NPM_PACKAGES_IN_CODE_STEP,
+                OpFlagId.MAX_FIELDS_PER_TABLE,
+                OpFlagId.MAX_RECORDS_PER_TABLE,
+                OpFlagId.MAX_FILE_SIZE_MB,
+                OpFlagId.TEMPLATES_CATEGORIES,
             ]),
         })
         const now = dayjs().toISOString()
@@ -64,238 +62,230 @@ export const flagService = (log: FastifyBaseLogger) => ({
         const latestVersion = await apVersionUtil.getLatestRelease()
         flags.push(
             {
-                id: ApFlagId.ENVIRONMENT,
+                id: OpFlagId.ENVIRONMENT,
                 value: system.get(AppSystemProp.ENVIRONMENT),
                 created,
                 updated,
             },
             {
-                id: ApFlagId.AGENTS_CONFIGURED,
+                id: OpFlagId.AGENTS_CONFIGURED,
                 // TODO (@abuaboud): add new check
                 value: true,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.SHOW_ALERTS,
-                value: system.getEdition() !== ApEdition.COMMUNITY,
+                id: OpFlagId.SHOW_ALERTS,
+                value: system.getEdition() !== OpEdition.COMMUNITY,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.SHOW_PROJECT_MEMBERS,
-                value: system.getEdition() !== ApEdition.COMMUNITY,
+                id: OpFlagId.SHOW_PROJECT_MEMBERS,
+                value: system.getEdition() !== OpEdition.COMMUNITY,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.SHOW_BADGES,
+                id: OpFlagId.SHOW_BADGES,
                 value: true,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.CAN_BUY_ACTIVE_FLOWS,
-                value: system.getEdition() === ApEdition.CLOUD,
+                id: OpFlagId.CAN_BUY_ACTIVE_FLOWS,
+                value: system.getEdition() === OpEdition.CLOUD,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.CAN_BUY_AI_CREDITS,
+                id: OpFlagId.CAN_BUY_AI_CREDITS,
                 value: !isNil(system.get(AppSystemProp.OPENROUTER_PROVISION_KEY)),
                 created,
                 updated,
             },
             {
-                id: ApFlagId.SHOW_BILLING_LIMITS_ON_SIDEBAR,
-                value: system.getEdition() === ApEdition.CLOUD,
+                id: OpFlagId.SHOW_BILLING_LIMITS_ON_SIDEBAR,
+                value: system.getEdition() === OpEdition.CLOUD,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.SHOW_BILLING_PAGE,
-                value: system.getEdition() === ApEdition.CLOUD,
+                id: OpFlagId.SHOW_BILLING_PAGE,
+                value: system.getEdition() === OpEdition.CLOUD,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.SHOW_POWERED_BY_IN_FORM,
+                id: OpFlagId.SHOW_POWERED_BY_IN_FORM,
                 value: true,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.PIECES_SYNC_MODE,
+                id: OpFlagId.PIECES_SYNC_MODE,
                 value: system.get(AppSystemProp.PIECES_SYNC_MODE),
                 created,
                 updated,
             },
             {
-                id: ApFlagId.ENABLE_FLOW_ON_PUBLISH,
+                id: OpFlagId.ENABLE_FLOW_ON_PUBLISH,
                 value: system.getBoolean(AppSystemProp.ENABLE_FLOW_ON_PUBLISH) ?? true,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.EXECUTION_DATA_RETENTION_DAYS,
+                id: OpFlagId.EXECUTION_DATA_RETENTION_DAYS,
                 value: system.getNumber(AppSystemProp.EXECUTION_DATA_RETENTION_DAYS),
                 created,
                 updated,
             },
             {
-                id: ApFlagId.CLOUD_AUTH_ENABLED,
+                id: OpFlagId.CLOUD_AUTH_ENABLED,
                 value: system.getBoolean(AppSystemProp.CLOUD_AUTH_ENABLED) ?? true,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.EDITION,
+                id: OpFlagId.EDITION,
                 value: system.getEdition(),
                 created,
                 updated,
             },
             {
-                id: ApFlagId.THIRD_PARTY_AUTH_PROVIDERS_TO_SHOW_MAP,
+                id: OpFlagId.THIRD_PARTY_AUTH_PROVIDERS_TO_SHOW_MAP,
                 value: {},
                 created,
                 updated,
             },
             {
-                id: ApFlagId.THIRD_PARTY_AUTH_PROVIDER_REDIRECT_URL,
-                value: await federatedAuthnService(log).getThirdPartyRedirectUrl(undefined),
+                id: OpFlagId.THIRD_PARTY_AUTH_PROVIDER_REDIRECT_URL,
+                value: getPublicUrl('redirect'),
                 created,
                 updated,
             },
             {
-                id: ApFlagId.EMAIL_AUTH_ENABLED,
+                id: OpFlagId.EMAIL_AUTH_ENABLED,
                 value: true,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.THEME,
+                id: OpFlagId.THEME,
                 value: defaultTheme,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.SHOW_COMMUNITY,
-                value: system.getEdition() !== ApEdition.ENTERPRISE,
+                id: OpFlagId.SHOW_COMMUNITY,
+                value: system.getEdition() !== OpEdition.ENTERPRISE,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.PRIVATE_PIECES_ENABLED,
-                value: system.getEdition() !== ApEdition.COMMUNITY,
+                id: OpFlagId.PRIVATE_PIECES_ENABLED,
+                value: system.getEdition() !== OpEdition.COMMUNITY,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.PRIVACY_POLICY_URL,
-                value: 'https://www.activepieces.com/privacy',
+                id: OpFlagId.PRIVACY_POLICY_URL,
+                value: 'https://www.openpieces.com/privacy',
                 created,
                 updated,
             },
             {
-                id: ApFlagId.TERMS_OF_SERVICE_URL,
-                value: 'https://www.activepieces.com/terms',
+                id: OpFlagId.TERMS_OF_SERVICE_URL,
+                value: 'https://www.openpieces.com/terms',
                 created,
                 updated,
             },
             {
-                id: ApFlagId.TELEMETRY_ENABLED,
-                value: system.getBoolean(AppSystemProp.TELEMETRY_ENABLED) ?? true,
+                id: OpFlagId.PUBLIC_URL,
+                value: getPublicUrl(''),
                 created,
                 updated,
             },
             {
-                id: ApFlagId.PUBLIC_URL,
-                value: await domainHelper.getPublicUrl({
-                    path: '',
-                }),
-                created,
-                updated,
-            },
-            {
-                id: ApFlagId.FLOW_RUN_TIME_SECONDS,
+                id: OpFlagId.FLOW_RUN_TIME_SECONDS,
                 value: system.getNumberOrThrow(AppSystemProp.FLOW_TIMEOUT_SECONDS),
                 created,
                 updated,
             },
             {
-                id: ApFlagId.TRIGGER_TIMEOUT_SECONDS,
+                id: OpFlagId.TRIGGER_TIMEOUT_SECONDS,
                 value: system.getNumberOrThrow(AppSystemProp.TRIGGER_TIMEOUT_SECONDS),
                 created,
                 updated,
             },
             {
-                id: ApFlagId.FLOW_RUN_MEMORY_LIMIT_KB,
+                id: OpFlagId.FLOW_RUN_MEMORY_LIMIT_KB,
                 value: system.getNumber(AppSystemProp.SANDBOX_MEMORY_LIMIT),
                 created,
                 updated,
             },
             {
-                id: ApFlagId.FLOW_RUN_LOG_SIZE_LIMIT_MB,
+                id: OpFlagId.FLOW_RUN_LOG_SIZE_LIMIT_MB,
                 value: system.getNumber(AppSystemProp.MAX_FLOW_RUN_LOG_SIZE_MB),
                 created,
                 updated,
             },
             {
-                id: ApFlagId.PAUSED_FLOW_TIMEOUT_DAYS,
+                id: OpFlagId.PAUSED_FLOW_TIMEOUT_DAYS,
                 value: system.getNumber(AppSystemProp.PAUSED_FLOW_TIMEOUT_DAYS),
                 created,
                 updated,
             },
             {
-                id: ApFlagId.WEBHOOK_TIMEOUT_SECONDS,
+                id: OpFlagId.WEBHOOK_TIMEOUT_SECONDS,
                 value: system.getNumber(AppSystemProp.WEBHOOK_TIMEOUT_SECONDS),
                 created,
                 updated,
             },
             {
-                id: ApFlagId.CURRENT_VERSION,
+                id: OpFlagId.CURRENT_VERSION,
                 value: currentVersion,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.LATEST_VERSION,
+                id: OpFlagId.LATEST_VERSION,
                 value: latestVersion,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.ALLOW_NPM_PACKAGES_IN_CODE_STEP,
+                id: OpFlagId.ALLOW_NPM_PACKAGES_IN_CODE_STEP,
                 value: system.get(AppSystemProp.EXECUTION_MODE) !== ExecutionMode.SANDBOX_CODE_ONLY,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.MAX_RECORDS_PER_TABLE,
+                id: OpFlagId.MAX_RECORDS_PER_TABLE,
                 value: system.getNumber(AppSystemProp.MAX_RECORDS_PER_TABLE),
                 created,
                 updated,
             },
             {
-                id: ApFlagId.MAX_FIELDS_PER_TABLE,
+                id: OpFlagId.MAX_FIELDS_PER_TABLE,
                 value: system.getNumber(AppSystemProp.MAX_FIELDS_PER_TABLE),
                 created,
                 updated,
             },
             {
-                id: ApFlagId.MAX_FILE_SIZE_MB,
+                id: OpFlagId.MAX_FILE_SIZE_MB,
                 value: system.getNumber(AppSystemProp.MAX_FILE_SIZE_MB),
                 created,
                 updated,
             },
             {
-                id: ApFlagId.PROJECT_RATE_LIMITER_ENABLED,
+                id: OpFlagId.PROJECT_RATE_LIMITER_ENABLED,
                 value: system.getBoolean(AppSystemProp.PROJECT_RATE_LIMITER_ENABLED) ?? false,
                 created,
                 updated,
             },
             {
-                id: ApFlagId.DEFAULT_CONCURRENT_JOBS_LIMIT,
+                id: OpFlagId.DEFAULT_CONCURRENT_JOBS_LIMIT,
                 value: system.getNumber(AppSystemProp.DEFAULT_CONCURRENT_JOBS_LIMIT),
                 created,
                 updated,
@@ -305,15 +295,13 @@ export const flagService = (log: FastifyBaseLogger) => ({
         if (system.isApp()) {
             flags.push(
                 {
-                    id: ApFlagId.WEBHOOK_URL_PREFIX,
-                    value: await domainHelper.getPublicApiUrl({
-                        path: 'v1/webhooks',
-                    }),
+                    id: OpFlagId.WEBHOOK_URL_PREFIX,
+                    value: getPublicApiUrl('v1/webhooks'),
                     created,
                     updated,
                 },
                 {
-                    id: ApFlagId.SUPPORTED_APP_WEBHOOKS,
+                    id: OpFlagId.SUPPORTED_APP_WEBHOOKS,
                     value: getSupportedAppWebhooks(),
                     created,
                     updated,
@@ -330,6 +318,15 @@ export const flagService = (log: FastifyBaseLogger) => ({
 
 
 
+function getPublicUrl(path?: string): string {
+    return networkUtils.combineUrl(system.getOrThrow(AppSystemProp.FRONTEND_URL), path ?? '')
+}
+
+function getPublicApiUrl(path?: string): string {
+    const cleanPath = path?.replace(/^\//, '') ?? ''
+    return networkUtils.combineUrl(system.getOrThrow(AppSystemProp.FRONTEND_URL), `api/${cleanPath}`)
+}
+
 function getSupportedAppWebhooks(): string[] {
     const webhookSecrets = system.get(AppSystemProp.APP_WEBHOOK_SECRETS)
     if (isNil(webhookSecrets)) {
@@ -340,13 +337,12 @@ function getSupportedAppWebhooks(): string[] {
 }
 
 export type FlagType =
-    | BaseFlagStructure<ApFlagId.PUBLIC_URL, string>
-    | BaseFlagStructure<ApFlagId.TELEMETRY_ENABLED, boolean>
-    | BaseFlagStructure<ApFlagId.USER_CREATED, boolean>
-    | BaseFlagStructure<ApFlagId.WEBHOOK_URL_PREFIX, string>
-    | BaseFlagStructure<ApFlagId.TEMPLATES_CATEGORIES, string[]>
+    | BaseFlagStructure<OpFlagId.PUBLIC_URL, string>
+    | BaseFlagStructure<OpFlagId.USER_CREATED, boolean>
+    | BaseFlagStructure<OpFlagId.WEBHOOK_URL_PREFIX, string>
+    | BaseFlagStructure<OpFlagId.TEMPLATES_CATEGORIES, string[]>
 
-type BaseFlagStructure<K extends ApFlagId, V> = {
+type BaseFlagStructure<K extends OpFlagId, V> = {
     id: K
     value: V
 }

@@ -1,7 +1,7 @@
 import {
   createTrigger,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { capsuleCrmAuth } from './auth';
 import { capsuleCrmClient } from './client';
 
@@ -32,7 +32,7 @@ export const capsuleCrmCreateTrigger = ({
       const hook = await capsuleCrmClient.subscribeRestHook(context.auth, {
         targetUrl: context.webhookUrl,
         event: event,
-        description: `Activepieces - ${displayName}`,
+        description: `OpenPieces - ${displayName}`,
       });
       await context.store.put(`capsule_crm_trigger_${name}`, {
         hookId: hook.id,

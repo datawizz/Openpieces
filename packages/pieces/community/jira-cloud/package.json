@@ -1,19 +1,19 @@
 {
-  "name": "@activepieces/piece-jira-cloud",
+  "name": "@openpieces/piece-jira-cloud",
   "version": "0.3.0",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
   "dependencies": {
-    "@activepieces/pieces-common": "workspace:*",
-    "@activepieces/pieces-framework": "workspace:*",
-    "@activepieces/shared": "workspace:*",
-    "@atlaskit/adf-schema": "50.4.0",
-    "@atlaskit/editor-json-transformer": "8.27.2",
-    "@atlaskit/editor-markdown-transformer": "5.16.6",
-    "dayjs": "1.11.9",
-    "form-data": "4.0.4",
-    "zod": "4.3.6",
-    "tslib": "2.6.2"
+    "@atlaskit/adf-schema": "catalog:",
+    "@atlaskit/editor-json-transformer": "catalog:",
+    "@atlaskit/editor-markdown-transformer": "catalog:",
+    "dayjs": "catalog:",
+    "form-data": "catalog:",
+    "tslib": "catalog:",
+    "zod": "catalog:",
+    "@openpieces/pieces-common": "workspace:*",
+    "@openpieces/pieces-framework": "workspace:*",
+    "@openpieces/shared": "workspace:*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.lib.json && cp package.json dist/",

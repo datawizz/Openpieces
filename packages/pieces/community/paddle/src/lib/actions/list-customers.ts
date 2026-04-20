@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 
 import { paddleAuth } from '../auth';
 import { paddleClient } from '../common/client';

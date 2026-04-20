@@ -1,4 +1,4 @@
-import { ApEdition, ExecutionType, JOB_PRIORITY, PlanName, StreamStepProgress, RATE_LIMIT_PRIORITY, RunEnvironment, WorkerJobType } from '@activepieces/shared'
+import { OpEdition, ExecutionType, JOB_PRIORITY, PlanName, StreamStepProgress, RATE_LIMIT_PRIORITY, RunEnvironment, WorkerJobType } from '@openpieces/shared'
 import { Job } from 'bullmq'
 import { FastifyBaseLogger } from 'fastify'
 import { Redis } from 'ioredis'
@@ -75,7 +75,7 @@ describe('rateLimiterInterceptor', () => {
             if (prop === AppSystemProp.DEFAULT_CONCURRENT_JOBS_LIMIT) return 100
             return 0
         })
-        vi.spyOn(system, 'getEdition').mockReturnValue(ApEdition.COMMUNITY)
+        vi.spyOn(system, 'getEdition').mockReturnValue(OpEdition.COMMUNITY)
 
         const redis = await redisConnections.useExisting()
         await deleteKeysByPattern(redis, 'active_jobs_set:*')
@@ -342,7 +342,7 @@ describe('rateLimiterInterceptor', () => {
         })
 
         it('should use plan limit on cloud edition', async () => {
-            vi.spyOn(system, 'getEdition').mockReturnValue(ApEdition.CLOUD)
+            vi.spyOn(system, 'getEdition').mockReturnValue(OpEdition.CLOUD)
             vi.spyOn(system, 'getNumberOrThrow').mockImplementation((prop) => {
                 if (prop === AppSystemProp.FLOW_TIMEOUT_SECONDS) return 600
                 if (prop === AppSystemProp.DEFAULT_CONCURRENT_JOBS_LIMIT) return 100
@@ -366,7 +366,7 @@ describe('rateLimiterInterceptor', () => {
         })
 
         it('should ignore plan on non-cloud edition', async () => {
-            vi.spyOn(system, 'getEdition').mockReturnValue(ApEdition.COMMUNITY)
+            vi.spyOn(system, 'getEdition').mockReturnValue(OpEdition.COMMUNITY)
             vi.spyOn(system, 'getNumberOrThrow').mockImplementation((prop) => {
                 if (prop === AppSystemProp.FLOW_TIMEOUT_SECONDS) return 600
                 if (prop === AppSystemProp.DEFAULT_CONCURRENT_JOBS_LIMIT) return 100

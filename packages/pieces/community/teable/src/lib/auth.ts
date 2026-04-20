@@ -1,5 +1,5 @@
-import { PieceAuth, Property } from '@activepieces/pieces-framework';
-import { AppConnectionType } from '@activepieces/shared';
+import { PieceAuth, Property } from '@openpieces/pieces-framework';
+import { AppConnectionType } from '@openpieces/shared';
 import { TeableClient } from './common/client';
 import { TEABLE_CLOUD_URL } from './common/constants';
 

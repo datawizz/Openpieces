@@ -3,7 +3,7 @@ import {
   FlowVersion,
   Step,
   flowStructureUtil,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useReactFlow } from '@xyflow/react';
 import { t } from 'i18next';
 import React, { useMemo } from 'react';
@@ -53,7 +53,11 @@ const IncompleteSettingsButton: React.FC<IncompleteSettingsButtonProps> = ({
           e.preventDefault();
         }}
       >
-        {t('incompleteSteps', { invalidSteps: invalidSteps })}
+        {invalidSteps === 0
+          ? 'no incomplete steps'
+          : invalidSteps === 1
+            ? 'Complete 1 step'
+            : `Complete ${invalidSteps} steps`}
       </Button>
     )
   );

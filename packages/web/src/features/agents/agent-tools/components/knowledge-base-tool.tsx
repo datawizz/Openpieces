@@ -3,7 +3,7 @@ import {
   AgentTool,
   AIProviderName,
   KnowledgeBaseSourceType,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { BookOpen, FileText, Table2, X } from 'lucide-react';
 

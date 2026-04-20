@@ -1,7 +1,7 @@
 {
   "Telegram Bot": "Телеграмма бот",
   "Build chatbots for Telegram": "Построить чатботов для Telegram",
-  "\n**Authentication**:\n\n1. Begin a conversation with the [Botfather](https://telegram.me/BotFather).\n2. Type in \"/newbot\"\n3. Choose a name for your bot\n4. Choose a username for your bot.\n5. Copy the token value from the Botfather and use it activepieces connection.\n6. Congratulations! You can now use your new Telegram connection in your flows.\n": "\n**Authentication**:\n\n1. Начать разговор с [Botfather](https://telegram.me/BotFather).\n2. Введите \"/newbot\"\n3. Выберите имя для вашего бота\n4. Выберите имя пользователя для вашего бота.\n5. Скопируйте значение фишки из Botfather и используйте его активное соединение.\nПоздравляем! Теперь вы можете использовать новое Telegram соединение в ваших потоках.\n",
+  "\n**Authentication**:\n\n1. Begin a conversation with the [Botfather](https://telegram.me/BotFather).\n2. Type in \"/newbot\"\n3. Choose a name for your bot\n4. Choose a username for your bot.\n5. Copy the token value from the Botfather and use it openpieces connection.\n6. Congratulations! You can now use your new Telegram connection in your flows.\n": "\n**Authentication**:\n\n1. Начать разговор с [Botfather](https://telegram.me/BotFather).\n2. Введите \"/newbot\"\n3. Выберите имя для вашего бота\n4. Выберите имя пользователя для вашего бота.\n5. Скопируйте значение фишки из Botfather и используйте его активное соединение.\nПоздравляем! Теперь вы можете использовать новое Telegram соединение в ваших потоках.\n",
   "Send Text Message": "Отправить текстовое сообщение",
   "Send Media": "Отправить медиа",
   "Get Chat Member": "Получить участника чата",

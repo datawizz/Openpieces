@@ -1,9 +1,9 @@
 import {
-  ProjectMemberWithUser,
   Permission,
   UserInvitation,
   UserWithMetaInformation,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
+import { useQuery } from '@tanstack/react-query';
 import { ColumnDef } from '@tanstack/react-table';
 import { t } from 'i18next';
 import { Info, Trash2, User, Shield, ChevronDown } from 'lucide-react';
@@ -28,7 +28,8 @@ import {
   RoleSelector,
   projectMembersMutations,
 } from '@/features/members';
-import { projectRoleQueries } from '@/features/platform-admin';
+import { ProjectMemberWithUser } from '@/features/members/api/project-members-api';
+import { projectRoleApi } from '@/features/platform-admin';
 import { projectCollectionUtils } from '@/features/projects';
 import { useAuthorization } from '@/hooks/authorization-hooks';
 import { formatUtils } from '@/lib/format-utils';
@@ -61,7 +62,10 @@ const RoleCell = ({
   row: { original: MemberRowData };
   refetch: () => void;
 }) => {
-  const { data: rolesData } = projectRoleQueries.useProjectRoles(true);
+  const { data: rolesData } = useQuery({
+    queryKey: ['project-roles'],
+    queryFn: () => projectRoleApi.list(),
+  });
 
   const roles = rolesData?.data ?? [];
   const { checkAccess } = useAuthorization();

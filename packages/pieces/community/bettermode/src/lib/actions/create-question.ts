@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { createQuestion } from '../api';
 import { buildMemberSpacesDropdown } from '../props';
 import { bettermodeAuth } from '../auth';

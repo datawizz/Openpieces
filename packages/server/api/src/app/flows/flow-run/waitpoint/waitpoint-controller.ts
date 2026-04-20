@@ -1,8 +1,10 @@
-import { CreateWaitpointRequest, CreateWaitpointResponse } from '@activepieces/shared'
+import { CreateWaitpointRequest, CreateWaitpointResponse } from '@openpieces/shared'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { StatusCodes } from 'http-status-codes'
 import { securityAccess } from '../../../core/security/authorization/fastify-security'
-import { domainHelper } from '../../../ee/custom-domains/domain-helper'
+import { networkUtils } from '../../../helper/network-utils'
+import { system } from '../../../helper/system/system'
+import { AppSystemProp } from '../../../helper/system/system-props'
 import { waitpointService } from './waitpoint-service'
 
 export const waitpointController: FastifyPluginAsyncZod = async (app) => {
@@ -19,9 +21,7 @@ export const waitpointController: FastifyPluginAsyncZod = async (app) => {
             workerHandlerId: workerHandlerId ?? undefined,
             httpRequestId: httpRequestId ?? undefined,
         })
-        const resumeUrl = await domainHelper.getPublicApiUrl({
-            path: `v1/flow-runs/${flowRunId}/waitpoints/${waitpoint.id}`,
-        })
+        const resumeUrl = networkUtils.combineUrl(system.getOrThrow(AppSystemProp.FRONTEND_URL), `api/v1/flow-runs/${flowRunId}/waitpoints/${waitpoint.id}`)
         return reply.status(StatusCodes.CREATED).send({
             id: waitpoint.id,
             resumeUrl,

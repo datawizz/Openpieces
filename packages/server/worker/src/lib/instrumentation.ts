@@ -10,7 +10,7 @@ if (system.getBoolean(WorkerSystemProp.OTEL_ENABLED)) {
     const traceExporter = new OTLPTraceExporter()
 
     const resource = resourceFromAttributes({
-        [ATTR_SERVICE_NAME]: 'activepieces-worker',
+        [ATTR_SERVICE_NAME]: 'openpieces-worker',
     })
 
     const sdk = new NodeSDK({

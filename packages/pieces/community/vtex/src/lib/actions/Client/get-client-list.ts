@@ -1,4 +1,4 @@
-import { createAction } from '@activepieces/pieces-framework';
+import { createAction } from '@openpieces/pieces-framework';
 import { Client } from '../../common/Client';
 import { vtexAuth } from '../../..';
 

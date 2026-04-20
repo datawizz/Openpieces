@@ -1,28 +1,22 @@
-import { ActivepiecesError,
-    ApEdition,
+import { OpenPiecesError,
+    AiCreditsAutoTopUpState,
     apId,
     ErrorCode,
-    FederatedAuthnProviderConfig,
-    FederatedAuthnProviderConfigWithoutSensitiveData,
-    FilteredPieceBehavior,
     isNil,
-    OPEN_SOURCE_PLAN,
     Platform,
     PlatformId,
     PlatformPlanLimits,
     PlatformUsage,
     PlatformWithoutSensitiveData,
     spreadIfDefined,
+    TeamProjectsLimit,
     UpdatePlatformRequestBody,
     UserId,
     UserStatus,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { repoFactory } from '../core/db/repo-factory'
-import { invalidateSamlClientCache } from '../ee/authentication/saml-authn/saml-client'
-import { platformPlanService } from '../ee/platform/platform-plan/platform-plan.service'
 import { defaultTheme } from '../flags/theme'
-import { system } from '../helper/system/system'
 import { projectService } from '../project/project-service'
 import { userService } from '../user/user-service'
 import { PlatformEntity } from './platform.entity'
@@ -67,13 +61,6 @@ export const platformService = (log: FastifyBaseLogger) => ({
             fullLogoUrl: fullLogoUrl ?? defaultTheme.logos.fullLogoUrl,
             favIconUrl: favIconUrl ?? defaultTheme.logos.favIconUrl,
             emailAuthEnabled: true,
-            filteredPieceNames: [],
-            enforceAllowedAuthDomains: false,
-            allowedAuthDomains: [],
-            filteredPieceBehavior: FilteredPieceBehavior.BLOCKED,
-            federatedAuthProviders: {},
-            cloudAuthEnabled: true,
-            pinnedPieces: [],
         }
 
         const savedPlatform = await platformRepo().save(newPlatform)
@@ -98,37 +85,14 @@ export const platformService = (log: FastifyBaseLogger) => ({
     },
     async update(params: UpdateParams): Promise<Platform> {
         const platform = await this.getOneOrThrow(params.id)
-        const federatedAuthProviders = {
-            ...platform.federatedAuthProviders,
-            ...(params.federatedAuthProviders ?? {}),
-        }
         const updatedPlatform: Platform = {
             ...platform,
-            federatedAuthProviders,
             ...spreadIfDefined('name', params.name),
             ...spreadIfDefined('primaryColor', params.primaryColor),
             ...spreadIfDefined('logoIconUrl', params.logoIconUrl),
             ...spreadIfDefined('fullLogoUrl', params.fullLogoUrl),
             ...spreadIfDefined('favIconUrl', params.favIconUrl),
-            ...spreadIfDefined('filteredPieceNames', params.filteredPieceNames),
-            ...spreadIfDefined('filteredPieceBehavior', params.filteredPieceBehavior),
-            ...spreadIfDefined('cloudAuthEnabled', params.cloudAuthEnabled),
             ...spreadIfDefined('emailAuthEnabled', params.emailAuthEnabled),
-            ...spreadIfDefined(
-                'enforceAllowedAuthDomains',
-                params.enforceAllowedAuthDomains,
-            ),
-            ...spreadIfDefined('allowedAuthDomains', params.allowedAuthDomains),
-            ...spreadIfDefined('pinnedPieces', params.pinnedPieces),
-        }
-        if (!isNil(params.plan)) {
-            await platformPlanService(log).update({
-                platformId: params.id,
-                ...params.plan,
-            })
-        }
-        if (!isNil(params.federatedAuthProviders?.saml)) {
-            invalidateSamlClientCache(params.id)
         }
         log.info({ platformId: params.id }, 'Platform updated')
         return platformRepo().save(updatedPlatform)
@@ -139,7 +103,7 @@ export const platformService = (log: FastifyBaseLogger) => ({
         })
 
         if (isNil(platform)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityId: id,
@@ -158,17 +122,15 @@ export const platformService = (log: FastifyBaseLogger) => ({
         }
         return {
             ...platform,
-            federatedAuthProviders: stripSensitiveData(platform.federatedAuthProviders),
-            usage: await getUsage(log, platform),
-            plan: await getPlan(log, platform),
+            usage: getUsage(log, platform),
+            plan: getPlan(log, platform),
         }
     },
     async getOneWithPlanOrThrow(id: PlatformId): Promise<Omit<PlatformWithoutSensitiveData, 'usage'>> {
         const platform = await this.getOneOrThrow(id)
         return {
             ...platform,
-            federatedAuthProviders: stripSensitiveData(platform.federatedAuthProviders),
-            plan: await getPlan(log, platform),
+            plan: getPlan(log, platform),
         }
     },
     async getOneWithPlanAndUsageOrThrow(id: PlatformId): Promise<PlatformWithoutSensitiveData> {
@@ -179,7 +141,6 @@ export const platformService = (log: FastifyBaseLogger) => ({
         ])
         return {
             ...platform,
-            federatedAuthProviders: stripSensitiveData(platform.federatedAuthProviders),
             usage,
             plan,
         }
@@ -191,32 +152,54 @@ export const platformService = (log: FastifyBaseLogger) => ({
     },
 })
 
-async function getUsage(log: FastifyBaseLogger, platform: Platform): Promise<PlatformUsage | undefined> {
-    const edition = system.getEdition()
-    if (edition === ApEdition.COMMUNITY) {
-        return undefined
-    }
-    return platformPlanService(log).getUsage(platform.id)
+const COMMUNITY_PLAN: PlatformPlanLimits = {
+    plan: null,
+    includedAiCredits: 0,
+    lastFreeAiCreditsRenewalDate: null,
+    tablesEnabled: true,
+    eventStreamingEnabled: false,
+    aiCreditsAutoTopUpState: AiCreditsAutoTopUpState.DISABLED,
+    aiCreditsAutoTopUpThreshold: null,
+    aiCreditsAutoTopUpCreditsToAdd: null,
+    maxAutoTopUpCreditsMonthly: null,
+    environmentsEnabled: false,
+    showPoweredBy: false,
+    auditLogEnabled: false,
+    agentsEnabled: true,
+    aiProvidersEnabled: true,
+    managePiecesEnabled: true,
+    manageTemplatesEnabled: true,
+    customAppearanceEnabled: false,
+    teamProjectsLimit: TeamProjectsLimit.UNLIMITED,
+    projectRolesEnabled: false,
+    customDomainsEnabled: false,
+    globalConnectionsEnabled: false,
+    customRolesEnabled: false,
+    apiKeysEnabled: false,
+    ssoEnabled: false,
+    secretManagersEnabled: false,
+    scimEnabled: false,
+    licenseKey: null,
+    licenseExpiresAt: null,
+    stripeCustomerId: null,
+    stripeSubscriptionId: null,
+    stripeSubscriptionStatus: null,
+    stripeSubscriptionStartDate: null,
+    stripeSubscriptionEndDate: null,
+    stripeSubscriptionCancelDate: null,
+    projectsLimit: null,
+    activeFlowsLimit: null,
+    dedicatedWorkers: null,
+    canary: false,
+    workerGroupId: null,
 }
 
-async function getPlan(log: FastifyBaseLogger, platform: Platform): Promise<PlatformPlanLimits> {
-    const edition = system.getEdition()
-    if (edition === ApEdition.COMMUNITY) {
-        return {
-            ...OPEN_SOURCE_PLAN,
-            stripeSubscriptionStartDate: 0,
-            stripeSubscriptionEndDate: 0,
-        }
-    }
-    return platformPlanService(log).getOrCreateForPlatform(platform.id)
+function getUsage(_log: FastifyBaseLogger, _platform: Platform): PlatformUsage | undefined {
+    return undefined
 }
 
-function stripSensitiveData(providers: FederatedAuthnProviderConfig): FederatedAuthnProviderConfigWithoutSensitiveData {
-    return {
-        google: providers.google ? { clientId: providers.google.clientId } : null,
-        github: providers.github ? { clientId: providers.github.clientId } : null,
-        saml: providers.saml ? {} : null,
-    }
+function getPlan(_log: FastifyBaseLogger, _platform: Platform): PlatformPlanLimits {
+    return COMMUNITY_PLAN
 }
 
 type AddParams = {

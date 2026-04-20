@@ -1,12 +1,12 @@
-import { TriggerBase } from '@activepieces/pieces-framework'
+import { TriggerBase } from '@openpieces/pieces-framework'
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     ErrorCode,
     FlowTriggerType,
     FlowVersion,
     isNil,
     ProjectId,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { pieceMetadataService } from '../../pieces/metadata/piece-metadata-service'
 import { projectService } from '../../project/project-service'
@@ -20,7 +20,7 @@ export const triggerUtils = (log: FastifyBaseLogger) => ({
 
         })
         if (isNil(pieceTrigger)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENTITY_NOT_FOUND,
                 params: {
                     entityType: 'piece_trigger',

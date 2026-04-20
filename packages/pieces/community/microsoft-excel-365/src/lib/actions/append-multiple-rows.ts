@@ -1,5 +1,5 @@
-import { createAction, DynamicPropsValue, OAuth2PropertyValue, Property } from '@activepieces/pieces-framework';
-import { MarkdownVariant } from '@activepieces/shared';
+import { createAction, DynamicPropsValue, OAuth2PropertyValue, Property } from '@openpieces/pieces-framework';
+import { MarkdownVariant } from '@openpieces/shared';
 import { WorkbookRange } from '@microsoft/microsoft-graph-types';
 import {
 	createMSGraphClient,

@@ -1,10 +1,10 @@
-import { facebookLeads } from '@activepieces/piece-facebook-leads'
-import { intercom } from '@activepieces/piece-intercom'
-import { slack } from '@activepieces/piece-slack'
-import { square } from '@activepieces/piece-square'
-import { Piece, PieceAuthProperty } from '@activepieces/pieces-framework'
+import { facebookLeads } from '@openpieces/piece-facebook-leads'
+import { intercom } from '@openpieces/piece-intercom'
+import { slack } from '@openpieces/piece-slack'
+import { square } from '@openpieces/piece-square'
+import { Piece, PieceAuthProperty } from '@openpieces/pieces-framework'
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     apId,
     assertNotNullOrUndefined,
     ErrorCode,
@@ -13,14 +13,16 @@ import {
     LATEST_JOB_DATA_SCHEMA_VERSION,
     RunEnvironment,
     WorkerJobType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyRequest } from 'fastify'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { StatusCodes } from 'http-status-codes'
 import { securityAccess } from '../../core/security/authorization/fastify-security'
-import { domainHelper } from '../../ee/custom-domains/domain-helper'
 import { flowService } from '../../flows/flow/flow.service'
+import { networkUtils } from '../../helper/network-utils'
 import { rejectedPromiseHandler } from '../../helper/promise-handler'
+import { system } from '../../helper/system/system'
+import { AppSystemProp } from '../../helper/system/system-props'
 import { projectService } from '../../project/project-service'
 import { WebhookFlowVersionToRun, webhookService } from '../../webhooks/webhook.service'
 import { jobQueue, JobType } from '../../workers/job-queue/job-queue'
@@ -35,10 +37,10 @@ const appWebhooks: Record<string, Piece<PieceAuthProperty | PieceAuthProperty[] 
     intercom,
 }
 const pieceNames: Record<string, string> = {
-    slack: '@activepieces/piece-slack',
-    square: '@activepieces/piece-square',
-    'facebook-leads': '@activepieces/piece-facebook-leads',
-    intercom: '@activepieces/piece-intercom',
+    slack: '@openpieces/piece-slack',
+    square: '@openpieces/piece-square',
+    'facebook-leads': '@openpieces/piece-facebook-leads',
+    intercom: '@openpieces/piece-intercom',
 }
 
 export const appEventRoutingModule: FastifyPluginAsyncZod = async (app) => {
@@ -75,7 +77,7 @@ export const appEventRoutingController: FastifyPluginAsyncZod = async (
             }
             const piece = appWebhooks[pieceUrl]
             if (isNil(piece)) {
-                throw new ActivepiecesError({
+                throw new OpenPiecesError({
                     code: ErrorCode.ENTITY_NOT_FOUND,
                     params: {
                         entityType: 'piece',
@@ -89,7 +91,7 @@ export const appEventRoutingController: FastifyPluginAsyncZod = async (
             const { reply, event, identifierValue } = piece.events.parseAndReply({
                 payload,
                 server: {
-                    publicUrl: await domainHelper.getPublicUrl({ path: '' }),
+                    publicUrl: networkUtils.combineUrl(system.getOrThrow(AppSystemProp.FRONTEND_URL), ''),
                 },
             })
             if (!isNil(reply)) {

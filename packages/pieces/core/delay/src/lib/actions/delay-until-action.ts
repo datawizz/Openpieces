@@ -1,5 +1,5 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { ExecutionType } from '@activepieces/shared';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { ExecutionType } from '@openpieces/shared';
 import dayjs from 'dayjs';
 import { markdownDescription } from '../common';
 

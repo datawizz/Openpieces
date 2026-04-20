@@ -2,13 +2,13 @@ import {
   createAction,
   Property,
   BasicAuthPropertyValue,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   AuthenticationType,
   HttpRequest,
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { generatebannersAuth } from '../auth';
 
 export const renderTemplate = createAction({

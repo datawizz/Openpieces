@@ -1,7 +1,7 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { generateText } from './lib/actions/generate-text';
 import { cohereAuth } from './lib/auth';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 export const cohere = createPiece({
   displayName: 'Cohere',
@@ -9,7 +9,7 @@ export const cohere = createPiece({
   auth: cohereAuth,
   minimumSupportedRelease: '0.30.0',
   logoUrl:
-    'https://cdn.activepieces.com/pieces/cohere.png',
+    '/cdn/pieces/cohere.png',
   authors: ['AhmadTash'],
   actions: [generateText,
     createCustomApiCallAction({

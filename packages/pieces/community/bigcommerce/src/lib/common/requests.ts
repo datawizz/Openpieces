@@ -1,4 +1,4 @@
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
 import { bigCommerceAuth, GET_BASE_URL } from './constants';
 
 async function fireHttpRequest({

@@ -2,4 +2,4 @@
 
 ## Building
 
-Run `turbo run build --filter=@activepieces/piece-microsoft-teams` to build the library.
+Run `turbo run build --filter=@openpieces/piece-microsoft-teams` to build the library.

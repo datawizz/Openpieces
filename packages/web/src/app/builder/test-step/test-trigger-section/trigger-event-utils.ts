@@ -1,5 +1,5 @@
-import { TriggerBase, TriggerStrategy } from '@activepieces/pieces-framework';
-import { TriggerTestStrategy } from '@activepieces/shared';
+import { TriggerBase, TriggerStrategy } from '@openpieces/pieces-framework';
+import { TriggerTestStrategy } from '@openpieces/shared';
 
 import { pieceSelectorUtils } from '@/features/pieces';
 
@@ -27,7 +27,7 @@ export const triggerEventUtils = {
       return 'chat-trigger';
     }
     if (
-      pieceName === '@activepieces/piece-webhook' &&
+      pieceName === '@openpieces/piece-webhook' &&
       triggerName === 'catch_webhook'
     ) {
       return 'webhook';

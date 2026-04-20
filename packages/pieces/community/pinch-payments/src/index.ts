@@ -1,4 +1,4 @@
-import { createPiece } from "@activepieces/pieces-framework";
+import { createPiece } from "@openpieces/pieces-framework";
 import { pinchPaymentsAuth } from "./lib/common/auth";
 import { createOrUpdatePayerAction } from "./lib/actions/create-or-update-payer";
 import { createRealtimePaymentAction } from "./lib/actions/create-realtime-payment";
@@ -22,7 +22,7 @@ import { scheduledProcessTrigger } from "./lib/triggers/scheduled-process";
 import { transferTrigger } from "./lib/triggers/transfer";
 import { disputeCreatedTrigger } from "./lib/triggers/dispute-created";
 import { disputeUpdatedTrigger } from "./lib/triggers/dispute-updated";
-import { PieceCategory } from "@activepieces/shared";
+import { PieceCategory } from "@openpieces/shared";
 
 export const pinchPayments = createPiece({
   displayName: "Pinch Payments",
@@ -30,7 +30,7 @@ export const pinchPayments = createPiece({
   auth: pinchPaymentsAuth,
   minimumSupportedRelease: '0.36.1',
   categories: [PieceCategory.PAYMENT_PROCESSING],
-  logoUrl: "https://cdn.activepieces.com/pieces/pinch-payments.jpg",
+  logoUrl: "/cdn/pieces/pinch-payments.jpg",
   authors: ['onyedikachi-david', 'dkarzon'],
   actions: [
     createOrUpdatePayerAction,

@@ -1,6 +1,6 @@
-import { createAction, Property } from "@activepieces/pieces-framework";
+import { createAction, Property } from "@openpieces/pieces-framework";
 import { housecallProAuth, baseUrl } from "../common";
-import { HttpMethod, httpClient } from "@activepieces/pieces-common";
+import { HttpMethod, httpClient } from "@openpieces/pieces-common";
 
 export const createEstimateOptionAttachment = createAction({
   auth: housecallProAuth,

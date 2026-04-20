@@ -2,4 +2,4 @@
 
 ## Building
 
-Run `turbo run build --filter=@activepieces/piece-tiny-talk-ai` to build the library.
+Run `turbo run build --filter=@openpieces/piece-tiny-talk-ai` to build the library.

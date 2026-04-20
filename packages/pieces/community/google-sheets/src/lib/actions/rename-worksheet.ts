@@ -1,5 +1,5 @@
 import { googleSheetsAuth } from '../common/common';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { includeTeamDrivesProp, sheetIdProp, spreadsheetIdProp } from '../common/props';
 import { google } from 'googleapis';
 import { createGoogleClient } from '../common/common';

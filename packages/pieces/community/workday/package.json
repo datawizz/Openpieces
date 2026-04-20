@@ -1,16 +1,15 @@
 {
-  "name": "@activepieces/piece-workday",
+  "name": "@openpieces/piece-workday",
   "version": "0.0.5",
-  "type": "commonjs",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
   "dependencies": {
-    "@activepieces/pieces-common": "workspace:*",
-    "@activepieces/pieces-framework": "workspace:*",
-    "@activepieces/shared": "workspace:*",
-    "dayjs": "1.11.9",
-    "fast-xml-parser": "4.5.5",
-    "tslib": "2.6.2"
+    "dayjs": "catalog:",
+    "fast-xml-parser": "catalog:",
+    "tslib": "catalog:",
+    "@openpieces/pieces-common": "workspace:*",
+    "@openpieces/pieces-framework": "workspace:*",
+    "@openpieces/shared": "workspace:*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.lib.json && cp package.json dist/",

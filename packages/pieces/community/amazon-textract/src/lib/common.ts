@@ -1,4 +1,4 @@
-import { ApFile } from '@activepieces/pieces-framework';
+import { OpFile } from '@openpieces/pieces-framework';
 import {
   TextractClient,
   Block,
@@ -124,7 +124,7 @@ export function createTextractClient(auth: TextractAuth): TextractClient {
 // ─── Document Input Builder ───────────────────────────────────────────────────
 
 export function buildDocumentInput(
-  file: ApFile | null | undefined,
+  file: OpFile | null | undefined,
   s3Bucket: string | undefined,
   s3Key: string | undefined
 ): { Bytes?: Uint8Array; S3Object?: { Bucket: string; Name: string } } {

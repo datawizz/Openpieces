@@ -2,10 +2,10 @@ import {
   createTrigger,
   TriggerStrategy,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { promotekitAuth } from '../..';
 import { promotekitApiCall, promotekitCommon } from '../common';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 
 const EVENT_TYPE_OPTIONS = [
   { label: 'Affiliate Created', value: 'affiliate.created' },

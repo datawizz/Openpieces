@@ -3,9 +3,9 @@ import {
   httpClient,
   HttpMethod,
   AuthenticationType,
-} from '@activepieces/pieces-common';
-import { PieceAuth, Property, createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory, tryCatch } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { PieceAuth, Property, createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory, tryCatch } from '@openpieces/shared';
 import { sendEmail } from './lib/actions/send-email';
 import { validateEmail } from './lib/actions/validate-email';
 import { addMailingListMember } from './lib/actions/add-mailing-list-member';
@@ -79,7 +79,7 @@ export const mailgun = createPiece({
   description:
     'Email delivery service for sending, receiving, and tracking emails',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/mailgun.png',
+  logoUrl: '/cdn/pieces/mailgun.png',
   categories: [PieceCategory.MARKETING, PieceCategory.COMMUNICATION],
   auth: mailgunAuth,
   authors: ['bst1n', 'onyedikachi-david'],

@@ -1,13 +1,13 @@
 import {
   Property,
   BasicAuthPropertyValue,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   HttpMethod,
   HttpMessageBody,
   httpClient,
   AuthenticationType,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { twilioAuth } from '../..';
 
 export const twilioCommon = {

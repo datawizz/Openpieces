@@ -5,7 +5,7 @@ import {
   isNil,
   Permission,
   PopulatedFlow,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useMutation } from '@tanstack/react-query';
 import { t } from 'i18next';
 import { Info } from 'lucide-react';

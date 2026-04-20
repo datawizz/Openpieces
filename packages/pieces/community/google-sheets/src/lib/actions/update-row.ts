@@ -1,9 +1,9 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { areSheetIdsValid, createGoogleClient, Dimension, objectToArray, ValueInputOption } from '../common/common';
 import { googleSheetsAuth } from '../common/common';
 import { getWorkSheetName } from '../triggers/helpers';
 import { google } from 'googleapis';
-import {  isString } from '@activepieces/shared';
+import {  isString } from '@openpieces/shared';
 import { commonProps, isFirstRowHeaderProp, rowValuesProp } from '../common/props';
 
 export const updateRowAction = createAction({

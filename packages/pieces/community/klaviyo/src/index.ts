@@ -1,6 +1,6 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 
 import {
   klaviyoAuth,
@@ -25,7 +25,7 @@ export const klaviyo = createPiece({
   displayName: 'Klaviyo',
   auth: klaviyoAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/klaviyo.png',
+  logoUrl: '/cdn/pieces/klaviyo.png',
   categories: [PieceCategory.MARKETING],
   authors: ['Sanket6652'],
   actions: [

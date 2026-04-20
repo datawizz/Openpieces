@@ -1,9 +1,6 @@
-import { apId, isEmpty, isNil, PackageType, PieceType } from '@activepieces/shared'
+import { apId, PackageType, PieceType } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import semVer from 'semver'
-import { system } from '../../../helper/system/system'
-import { AppSystemProp } from '../../../helper/system/system-props'
-import { PieceRegistryEntry } from '../piece-cache'
 import { PieceMetadataSchema } from '../piece-metadata-entity'
 import { filePiecesUtils } from './file-pieces-utils'
 
@@ -26,20 +23,15 @@ export function lastVersionOfEachPiece(pieces: PieceMetadataSchema[]): PieceMeta
     const seen = new Map<string, PieceMetadataSchema>()
     for (const piece of pieces) {
         const existing = seen.get(piece.name)
-        if (isNil(existing) || isNewerVersion(piece.version, existing.version)) {
+        if (!existing || isNewerVersion(piece.version, existing.version)) {
             seen.set(piece.name, piece)
         }
     }
     return Array.from(seen.values())
 }
 
-export async function loadDevPiecesIfEnabled(log: FastifyBaseLogger): Promise<PieceMetadataSchema[]> {
-    const devPiecesConfig = system.get(AppSystemProp.DEV_PIECES)
-    if (isNil(devPiecesConfig) || isEmpty(devPiecesConfig)) {
-        return []
-    }
-    const piecesNames = devPiecesConfig.split(',')
-    const pieces = await filePiecesUtils(log).loadDistPiecesMetadata(piecesNames)
+export async function loadAllLocalPieces(log: FastifyBaseLogger): Promise<PieceMetadataSchema[]> {
+    const pieces = await filePiecesUtils(log).loadAllDistPiecesMetadata()
 
     return pieces.map((p): PieceMetadataSchema => ({
         id: apId(),
@@ -52,29 +44,14 @@ export async function loadDevPiecesIfEnabled(log: FastifyBaseLogger): Promise<Pi
     }))
 }
 
-export function filterPieceBasedOnType(platformId: string | undefined, piece: PieceMetadataSchema | PieceRegistryEntry): boolean {
-    return isOfficialPiece(piece) || isCustomPiece(platformId, piece)
-}
-
-export function isOfficialPiece(piece: PieceMetadataSchema | PieceRegistryEntry): boolean {
-    return piece.pieceType === PieceType.OFFICIAL && isNil(piece.platformId)
-}
-
-export function isCustomPiece(platformId: string | undefined, piece: PieceMetadataSchema | PieceRegistryEntry): boolean {
-    if (isNil(platformId)) {
-        return false
-    }
-    return piece.platformId === platformId && piece.pieceType === PieceType.CUSTOM
-}
-
 export function isSupportedRelease(release: string | undefined, piece: { minimumSupportedRelease?: string, maximumSupportedRelease?: string }): boolean {
-    if (isNil(release) || !semVer.valid(release)) {
+    if (!release || !semVer.valid(release)) {
         return true
     }
-    if (!isNil(piece.maximumSupportedRelease) && semVer.valid(piece.maximumSupportedRelease) && semVer.compare(release, piece.maximumSupportedRelease) === 1) {
+    if (piece.maximumSupportedRelease && semVer.valid(piece.maximumSupportedRelease) && semVer.compare(release, piece.maximumSupportedRelease) === 1) {
         return false
     }
-    if (!isNil(piece.minimumSupportedRelease) && semVer.valid(piece.minimumSupportedRelease) && semVer.compare(release, piece.minimumSupportedRelease) === -1) {
+    if (piece.minimumSupportedRelease && semVer.valid(piece.minimumSupportedRelease) && semVer.compare(release, piece.minimumSupportedRelease) === -1) {
         return false
     }
     return true

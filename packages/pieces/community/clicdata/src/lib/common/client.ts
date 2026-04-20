@@ -4,8 +4,8 @@ import {
   HttpMethod,
   HttpRequest,
   QueryParams,
-} from '@activepieces/pieces-common';
-import { AppConnectionType } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { AppConnectionType } from '@openpieces/shared';
 
 const DEFAULT_API_VERSION = '2022.01';
 const BASE_URL = 'https://api.clicdata.com';

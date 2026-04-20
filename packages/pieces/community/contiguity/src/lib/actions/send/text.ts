@@ -1,12 +1,12 @@
 import {
     HttpMethod,
     propsValidation,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { contiguityAuth } from '../../..';
 import {
     Property,
     createAction,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { z } from 'zod';
 import { _fetch } from '../../common/request';
 

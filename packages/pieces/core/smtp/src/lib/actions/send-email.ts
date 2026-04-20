@@ -1,4 +1,4 @@
-import { ApFile, Property, createAction } from '@activepieces/pieces-framework';
+import { OpFile, Property, createAction } from '@openpieces/pieces-framework';
 import { smtpAuth } from '../..';
 import { smtpCommon } from '../common';
 import { Attachment, Headers } from 'nodemailer/lib/mailer';
@@ -84,7 +84,7 @@ export const sendEmail = createAction({
   run: async ({ auth, propsValue }) => {
     const transporter = smtpCommon.createSMTPTransport(auth.props);
 
-    const attachments = propsValue['attachments'] as {file: ApFile; name: string | undefined; }[];
+    const attachments = propsValue['attachments'] as {file: OpFile; name: string | undefined; }[];
 
     const attachment_data: Attachment[] = attachments.map(({file, name}) => {
       const lookupResult = mime.lookup(

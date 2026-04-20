@@ -1,0 +1,72 @@
+name: openpieces
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: openpieces-app
+    restart: unless-stopped
+    ports:
+      - '8080:80'
+    depends_on:
+      - postgres
+      - redis
+    env_file: ../.env
+    environment:
+      - OP_CONTAINER_TYPE=APP
+    volumes:
+      - ../cache:/usr/src/app/cache
+    networks:
+      - openpieces
+
+  worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - app
+    env_file: ../.env
+    environment:
+      - OP_CONTAINER_TYPE=WORKER
+    deploy:
+      replicas: 5
+    volumes:
+      - ../cache:/usr/src/app/cache
+    networks:
+      - openpieces
+
+  postgres:
+    image: 'pgvector/pgvector:pg14'
+    container_name: postgres
+    restart: unless-stopped
+    env_file: ../.env
+    entrypoint:
+      - sh
+      - -c
+      - |
+        export POSTGRES_DB="$$OP_POSTGRES_DATABASE"
+        export POSTGRES_USER="$$OP_POSTGRES_USERNAME"
+        export POSTGRES_PASSWORD="$$OP_POSTGRES_PASSWORD"
+        exec docker-entrypoint.sh postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - openpieces
+
+  redis:
+    image: 'redis:7.0.7'
+    container_name: redis
+    restart: unless-stopped
+    volumes:
+      - 'redis_data:/data'
+    networks:
+      - openpieces
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  openpieces:

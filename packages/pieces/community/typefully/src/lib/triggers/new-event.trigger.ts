@@ -1,4 +1,4 @@
-import { createTrigger, Property, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, Property, TriggerStrategy } from '@openpieces/pieces-framework';
 import { typefullyAuth } from '../auth';
 import { instructionsMarkdown, sampleData } from '../common/props';
 

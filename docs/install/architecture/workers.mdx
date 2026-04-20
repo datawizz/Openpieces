@@ -19,9 +19,9 @@ This documentation will not discuss how the engine works other than stating that
 
 ## Sandbox Architecture
 
-The sandbox is a standalone package (`@activepieces/sandbox`) that manages isolated execution environments for the engine. It consists of the following components:
+The sandbox is a standalone package (`@openpieces/sandbox`) that manages isolated execution environments for the engine. It consists of the following components:
 
-- **Sandbox Pool**: Manages a pool of sandbox instances based on `AP_WORKER_CONCURRENCY`. Sandboxes can be reused across executions (in trusted modes) or shut down after each use (for full isolation).
+- **Sandbox Pool**: Manages a pool of sandbox instances based on `OP_WORKER_CONCURRENCY`. Sandboxes can be reused across executions (in trusted modes) or shut down after each use (for full isolation).
 - **Sandbox Process**: Each sandbox spawns a child process. The process type depends on the execution mode — either a simple `fork()` or an `isolate` binary for kernel-level isolation.
 - **WebSocket Server**: A Socket.IO server (on port 12345) that handles bidirectional communication between the worker and the engine running inside each sandbox. The engine connects with its `sandboxId` and exchanges operations and results over WebSocket events.
 
@@ -44,7 +44,7 @@ The sandbox is a standalone package (`@activepieces/sandbox`) that manages isola
 
 ## Execution Modes
 
-Sandbox in Activepieces means in which environment the engine will execute the flow. There are four types of sandboxes, each with different trade-offs:
+Sandbox in OpenPieces means in which environment the engine will execute the flow. There are four types of sandboxes, each with different trade-offs:
 
 <Snippet file="execution-mode.mdx" />
 
@@ -56,10 +56,10 @@ In both modes, the sandbox spawns the engine using a simple Node.js `fork()` wit
 
 <Steps>
   <Step title="Prepare Code Pieces">
-    If the code doesn't exist, it will be built with bun and the necessary npm packages will be prepared, if possible.
+    If the code doesn't exist, it will be compiled and the necessary packages will be prepared.
   </Step>
-  <Step title="Install Pieces">
-    Pieces are npm packages, we use `bun` to install the pieces.
+  <Step title="Load Pieces">
+    All pieces are pre-installed in the container image at build time.
   </Step>
   <Step title="Execution">
     The sandbox allocates a process from the pool. The engine stays running and connected via WebSocket. Each sandbox executes one engine operation at a time and sends back the result upon completion.
@@ -91,8 +91,8 @@ Each flow will have a folder with everything required to execute the flow, which
   <Step title="Prepare Code Pieces">
     If the code doesn't exist, it will be compiled and the necessary npm packages will be prepared, if possible.
   </Step>
-  <Step title="Install Pieces">
-    Pieces are npm packages. If they don't exist, we use `bun` to install them.
+  <Step title="Load Pieces">
+    All pieces are pre-installed in the container image at build time.
   </Step>
 </Steps>
 

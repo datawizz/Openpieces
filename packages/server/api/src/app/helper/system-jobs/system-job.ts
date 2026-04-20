@@ -1,5 +1,5 @@
-import { apDayjs, apDayjsDuration } from '@activepieces/server-utils'
-import { assertNotNullOrUndefined, isNil, tryCatch } from '@activepieces/shared'
+import { apDayjs, apDayjsDuration } from '@openpieces/server-utils'
+import { assertNotNullOrUndefined, isNil, tryCatch } from '@openpieces/shared'
 import { Job, JobsOptions, Queue, Worker } from 'bullmq'
 import { FastifyBaseLogger } from 'fastify'
 import { redisConnections } from '../../database/redis-connections'

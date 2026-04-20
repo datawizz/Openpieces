@@ -1,6 +1,6 @@
 import {
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   fetchSubscriberByEmail,
   fetchSubscribedTags,

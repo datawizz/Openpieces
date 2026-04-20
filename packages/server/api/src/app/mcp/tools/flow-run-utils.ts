@@ -1,4 +1,4 @@
-import { FlowOperationType, FlowRun, FlowRunStatus, flowStructureUtil, isFlowRunStateTerminal, isNil, RunEnvironment, SampleDataFileType, StepOutputStatus } from '@activepieces/shared'
+import { FlowOperationType, FlowRun, FlowRunStatus, flowStructureUtil, isFlowRunStateTerminal, isNil, RunEnvironment, SampleDataFileType, StepOutputStatus } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { flowService } from '../../flows/flow/flow.service'
 import { flowRunService } from '../../flows/flow-run/flow-run-service'
@@ -21,7 +21,7 @@ export async function executeFlowTest({ flowId, projectId, stepName, triggerTest
     }
 
     if (!flow.version.trigger.valid) {
-        return { content: [{ type: 'text', text: '❌ Flow trigger is not configured. Use ap_update_trigger to set up the trigger before testing.' }] }
+        return { content: [{ type: 'text', text: '❌ Flow trigger is not configured. Use op_update_trigger to set up the trigger before testing.' }] }
     }
 
     let warning = ''
@@ -75,7 +75,7 @@ export async function executeFlowTest({ flowId, projectId, stepName, triggerTest
         return {
             content: [{
                 type: 'text',
-                text: `⏳ Test still running after 120s. Run ID: ${completedRun.id} (status: ${completedRun.status}). Use ap_get_run to check results later.`,
+                text: `⏳ Test still running after 120s. Run ID: ${completedRun.id} (status: ${completedRun.status}). Use op_get_run to check results later.`,
             }],
         }
     }
@@ -84,7 +84,7 @@ export async function executeFlowTest({ flowId, projectId, stepName, triggerTest
         return {
             content: [{
                 type: 'text',
-                text: '❌ Test failed with INTERNAL_ERROR (no step data). Check that all steps are properly configured using ap_flow_structure.',
+                text: '❌ Test failed with INTERNAL_ERROR (no step data). Check that all steps are properly configured using op_flow_structure.',
             }],
         }
     }

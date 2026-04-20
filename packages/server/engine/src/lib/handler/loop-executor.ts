@@ -1,5 +1,5 @@
-import { LATEST_CONTEXT_VERSION } from '@activepieces/pieces-framework'
-import { FlowRunStatus, isNil, LoopOnItemsAction, LoopStepOutput, StepOutputStatus } from '@activepieces/shared'
+import { LATEST_CONTEXT_VERSION } from '@openpieces/pieces-framework'
+import { FlowRunStatus, isNil, LoopOnItemsAction, LoopStepOutput, StepOutputStatus } from '@openpieces/shared'
 import { BaseExecutor } from './base-executor'
 import { flowExecutor } from './flow-executor'
 

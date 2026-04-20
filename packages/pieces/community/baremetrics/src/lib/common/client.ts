@@ -3,8 +3,8 @@ import {
   httpClient,
   HttpMethod,
   HttpRequest,
-} from '@activepieces/pieces-common';
-import { AppConnectionType } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { AppConnectionType } from '@openpieces/shared';
 
 export type BaremetricsAuth =
   | {

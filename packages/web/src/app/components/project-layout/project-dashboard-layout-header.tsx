@@ -1,4 +1,4 @@
-import { Permission } from '@activepieces/shared';
+import { Permission } from '@openpieces/shared';
 import { t } from 'i18next';
 import { useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -7,7 +7,6 @@ import { BoxIcon } from '@/components/icons/box';
 import { ConnectIcon } from '@/components/icons/connect';
 import { HistoryIcon } from '@/components/icons/history';
 import { WorkflowIcon } from '@/components/icons/workflow';
-import { useEmbedding } from '@/components/providers/embed-provider';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { projectCollectionUtils } from '@/features/projects';
@@ -59,10 +58,8 @@ const AnimatedTab = ({
 export const ProjectDashboardLayoutHeader = () => {
   const { project } = projectCollectionUtils.useCurrentProject();
   const { checkAccess } = useAuthorization();
-  const { embedState } = useEmbedding();
   const location = useLocation();
   const navigate = useNavigate();
-  const isEmbedded = embedState.isEmbedded;
 
   const primaryTabs: ProjectDashboardLayoutHeaderTab[] = [
     {
@@ -95,8 +92,7 @@ export const ProjectDashboardLayoutHeader = () => {
       label: t('Releases'),
       hasPermission:
         project.releasesEnabled &&
-        checkAccess(Permission.READ_PROJECT_RELEASE) &&
-        !isEmbedded,
+        checkAccess(Permission.READ_PROJECT_RELEASE),
       show: project.releasesEnabled,
     },
   ];
@@ -110,35 +106,33 @@ export const ProjectDashboardLayoutHeader = () => {
 
   return (
     <div className="flex flex-col">
-      {!isEmbedded && <ProjectDashboardPageHeader />}
+      <ProjectDashboardPageHeader />
       <Tabs className="px-3 pt-2 border-b">
-        {!embedState.hideSideNav && (
-          <TabsList variant="outline">
-            {visiblePrimaryTabs.map((tab) => (
-              <AnimatedTab
-                key={tab.to}
-                tab={tab}
-                isActive={location.pathname.includes(tab.to)}
-                onClick={() => navigate(tab.to)}
+        <TabsList variant="outline">
+          {visiblePrimaryTabs.map((tab) => (
+            <AnimatedTab
+              key={tab.to}
+              tab={tab}
+              isActive={location.pathname.includes(tab.to)}
+              onClick={() => navigate(tab.to)}
+            />
+          ))}
+          {visiblePrimaryTabs.length > 0 &&
+            visibleSecondaryTabs.length > 0 && (
+              <Separator
+                orientation="vertical"
+                className="mx-2 h-5 self-center mb-2"
               />
-            ))}
-            {visiblePrimaryTabs.length > 0 &&
-              visibleSecondaryTabs.length > 0 && (
-                <Separator
-                  orientation="vertical"
-                  className="mx-2 h-5 self-center mb-2"
-                />
-              )}
-            {visibleSecondaryTabs.map((tab) => (
-              <AnimatedTab
-                key={tab.to}
-                tab={tab}
-                isActive={location.pathname.includes(tab.to)}
-                onClick={() => navigate(tab.to)}
-              />
-            ))}
-          </TabsList>
-        )}
+            )}
+          {visibleSecondaryTabs.map((tab) => (
+            <AnimatedTab
+              key={tab.to}
+              tab={tab}
+              isActive={location.pathname.includes(tab.to)}
+              onClick={() => navigate(tab.to)}
+            />
+          ))}
+        </TabsList>
       </Tabs>
     </div>
   );

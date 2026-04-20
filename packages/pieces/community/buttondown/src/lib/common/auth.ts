@@ -1,5 +1,5 @@
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
-import { PieceAuth } from '@activepieces/pieces-framework';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
+import { PieceAuth } from '@openpieces/pieces-framework';
 import { BUTTONDOWN_BASE_URL } from './client';
 
 interface ButtondownPingResponse {

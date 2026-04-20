@@ -1,10 +1,10 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { getGraphBaseUrl } from './lib/common/microsoft-cloud';
 import {
   createPiece,
   OAuth2PropertyValue,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 
 import { addAttachmentAction } from './lib/actions/add-attachment';
 import { completeTaskAction } from './lib/actions/complete-task';
@@ -31,7 +31,7 @@ export const microsoftTodo = createPiece({
   categories: [PieceCategory.PRODUCTIVITY],
   auth: microsoftToDoAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/microsoft-todo.png',
+  logoUrl: '/cdn/pieces/microsoft-todo.png',
   authors: ['onyedikachi-david', 'david-oluwaseun420'],
   actions: [
     createTask,

@@ -1,4 +1,4 @@
-import { createPiece, OAuth2PropertyValue } from "@activepieces/pieces-framework";
+import { createPiece, OAuth2PropertyValue } from "@openpieces/pieces-framework";
 import { vimeoAuth } from "./lib/auth";
 import { uploadVideo } from './lib/actions/upload-video';
 import { deleteVideo } from './lib/actions/delete-video';
@@ -8,14 +8,14 @@ import { newVideoLiked } from './lib/triggers/new-video-liked';
 import { newVideoBySearch } from './lib/triggers/new-video-by-search';
 import { newVideoOfMine } from './lib/triggers/new-video-of-mine';
 import { newVideoByUser } from './lib/triggers/new-video-by-user';
-import { PieceCategory } from "@activepieces/shared";
-import { createCustomApiCallAction } from "@activepieces/pieces-common";
+import { PieceCategory } from "@openpieces/shared";
+import { createCustomApiCallAction } from "@openpieces/pieces-common";
 
 export const vimeo = createPiece({
   displayName: "Vimeo",
   auth: vimeoAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: "https://cdn.activepieces.com/pieces/vimeo.png",
+  logoUrl: "/cdn/pieces/vimeo.png",
   categories: [PieceCategory.CONTENT_AND_FILES],
   authors: ['privatestefans','sanket-a11y'],
   actions: [

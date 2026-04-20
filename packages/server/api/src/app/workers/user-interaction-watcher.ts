@@ -1,4 +1,4 @@
-import { ActivepiecesError, apId, ErrorCode, isNil, LATEST_JOB_DATA_SCHEMA_VERSION, UserInteractionJobDataWithoutWatchingInformation } from '@activepieces/shared'
+import { OpenPiecesError, apId, ErrorCode, isNil, LATEST_JOB_DATA_SCHEMA_VERSION, UserInteractionJobDataWithoutWatchingInformation } from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { engineResponseWatcher } from './engine-response-watcher'
 import { jobQueue, JobType } from './job-queue/job-queue'
@@ -20,7 +20,7 @@ export const userInteractionWatcher = {
         })
         const result = await engineResponseWatcher(log).oneTimeListener<T>(id, true, WATCHER_SAFETY_TIMEOUT_MS, undefined)
         if (isNil(result)) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.ENGINE_OPERATION_FAILURE,
                 params: { message: 'Worker did not respond within the safety timeout' },
             })

@@ -1,7 +1,6 @@
-import { PieceMetadata, PieceMetadataModel, PieceMetadataModelSummary, PiecePackageInformation, pieceTranslation } from '@activepieces/pieces-framework'
+import { PieceMetadataModel, PieceMetadataModelSummary, PiecePackageInformation } from '@openpieces/pieces-framework'
 import {
-    ActivepiecesError,
-    apId,
+    OpenPiecesError,
     assertNotNullOrUndefined,
     ErrorCode,
     EXACT_VERSION_REGEX,
@@ -15,19 +14,13 @@ import {
     PieceSortBy,
     PieceType,
     PlatformId,
-    PrivatePiecePackage,
-    PublicPiecePackage,
     SuggestionType,
-} from '@activepieces/shared'
-import dayjs from 'dayjs'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import semVer from 'semver'
-import { EntityManager, IsNull } from 'typeorm'
 import { repoFactory } from '../../core/db/repo-factory'
-import { enterpriseFilteringUtils } from '../../ee/pieces/filters/piece-filtering-utils'
-import { pubsub } from '../../helper/pubsub'
 import { pieceTagService } from '../tags/pieces/piece-tag.service'
-import { PIECE_METADATA_REFRESH_CHANNEL, pieceCache, PieceMetadataRefreshMessage, PieceMetadataRefreshType } from './piece-cache'
+import { pieceCache } from './piece-cache'
 import { PieceMetadataEntity, PieceMetadataSchema } from './piece-metadata-entity'
 import { pieceListUtils } from './utils'
 
@@ -44,7 +37,7 @@ export const pieceMetadataService = (log: FastifyBaseLogger) => {
                 locale: params.locale,
             })
             const piecesWithTags = await enrichTags(params.platformId, translatedPieces, params.includeTags)
-            const filteredPieces = await pieceListUtils(log).filterPieces({
+            const filteredPieces = pieceListUtils(log).filterPieces({
                 ...params,
                 pieces: piecesWithTags,
                 suggestionType: params.suggestionType,
@@ -78,45 +71,33 @@ export const pieceMetadataService = (log: FastifyBaseLogger) => {
                 previous: null,
             }
         },
-        async get({ projectId, platformId, version, name }: GetOrThrowParams): Promise<PieceMetadataModel | undefined> {
-            const bestMatch = await findExactVersion(log, { name, version, platformId })
+        async get({ platformId: _platformId, version, name }: GetOrThrowParams): Promise<PieceMetadataModel | undefined> {
+            const bestMatch = await findExactVersion(log, { name, version, platformId: undefined })
             if (isNil(bestMatch)) {
                 return undefined
             }
             const piece = await pieceCache(log).getPieceVersion({
                 pieceName: bestMatch.name,
                 version: bestMatch.version,
-                platformId: bestMatch.platformId,
             })
 
             if (isNil(piece)) {
                 return undefined
             }
 
-            const isFiltered = await enterpriseFilteringUtils(log).isFiltered({
-                piece,
-                projectId,
-                platformId,
-            })
-            if (isFiltered) {
-                return undefined
-            }
             return piece
         },
-        async getOrThrow({ version, name, platformId, locale }: GetOrThrowParams): Promise<PieceMetadataModel> {
+        async getOrThrow({ version, name, platformId }: GetOrThrowParams): Promise<PieceMetadataModel> {
             const piece = await this.get({ version, name, platformId })
             if (isNil(piece)) {
-                throw new ActivepiecesError({
+                throw new OpenPiecesError({
                     code: ErrorCode.ENTITY_NOT_FOUND,
                     params: {
                         message: `piece_metadata_not_found pieceName=${name}`,
                     },
                 })
             }
-            if (isNil(locale) || locale === LocalesEnum.ENGLISH) {
-                return piece
-            }
-            return pieceTranslation.translatePiece<PieceMetadataModel>({ piece, locale, mutate: false })
+            return piece
         },
         async updateUsage({ id, usage }: UpdateUsage): Promise<void> {
             const existingMetadata = await pieceRepos().findOneByOrFail({
@@ -127,11 +108,6 @@ export const pieceMetadataService = (log: FastifyBaseLogger) => {
                 updated: existingMetadata.updated,
                 created: existingMetadata.created,
             })
-            const message: PieceMetadataRefreshMessage = {
-                type: PieceMetadataRefreshType.UPDATE_USAGE,
-                piece: { name: existingMetadata.name, version: existingMetadata.version, platformId: existingMetadata.platformId, projectUsage: usage },
-            }
-            await pubsub.publish(PIECE_METADATA_REFRESH_CHANNEL, JSON.stringify(message))
         },
         async resolveExactVersion({ name, version, platformId }: GetExactPieceVersionParams): Promise<string> {
             const isExactVersion = EXACT_VERSION_REGEX.test(version)
@@ -148,107 +124,25 @@ export const pieceMetadataService = (log: FastifyBaseLogger) => {
 
             return pieceMetadata.version
         },
-        async create({
-            pieceMetadata,
-            platformId,
-            packageType,
-            pieceType,
-            archiveId,
-            publishCacheRefresh = true,
-        }: CreateParams): Promise<PieceMetadataSchema> {
-            const existingMetadata = await pieceRepos().findOneBy({
-                name: pieceMetadata.name,
-                version: pieceMetadata.version,
-                platformId: platformId ?? IsNull(),
-            })
-            if (!isNil(existingMetadata)) {
-                throw new ActivepiecesError({
-                    code: ErrorCode.VALIDATION,
-                    params: {
-                        message: `piece_metadata_already_exists name=${pieceMetadata.name} version=${pieceMetadata.version}`,
-                    },
-                })
-            }
-            const createdDate = await findOldestCreatedDate({
-                name: pieceMetadata.name,
-                platformId,
-            })
-            const savedPiece = await pieceRepos().save({
-                id: apId(),
-                packageType,
-                pieceType,
-                archiveId,
-                platformId,
-                created: createdDate,
-                ...pieceMetadata,
-            })
-            if (publishCacheRefresh) {
-                const message: PieceMetadataRefreshMessage = { type: PieceMetadataRefreshType.CREATE, piece: savedPiece }
-                await pubsub.publish(PIECE_METADATA_REFRESH_CHANNEL, JSON.stringify(message))
-            }
-            return savedPiece
-        },
-
-        async bulkDelete(pieces: { name: string, version: string }[]): Promise<void> {
-            const deleted: { name: string, version: string }[] = []
-            await Promise.all(pieces.map(async (piece) => {
-                const result = await pieceRepos().delete({
-                    name: piece.name,
-                    version: piece.version,
-                })
-                if (result.affected && result.affected > 0) {
-                    deleted.push(piece)
-                }
-            }))
-            if (deleted.length > 0) {
-                const message: PieceMetadataRefreshMessage = { type: PieceMetadataRefreshType.DELETE, pieces: deleted }
-                await pubsub.publish(PIECE_METADATA_REFRESH_CHANNEL, JSON.stringify(message))
-            }
-        },
     }
 }
 
 export const getPiecePackageWithoutArchive = async (
     log: FastifyBaseLogger,
     platformId: PlatformId | undefined,
-    pkg: Omit<PublicPiecePackage, 'directoryPath' | 'pieceType' | 'packageType'> | Omit<PrivatePiecePackage, 'archiveId' | 'archive' | 'pieceType' | 'packageType'>,
+    pkg: { pieceName: string, pieceVersion: string },
 ): Promise<PiecePackage> => {
     const pieceMetadata = await pieceMetadataService(log).getOrThrow({
         name: pkg.pieceName,
         version: pkg.pieceVersion,
         platformId,
     })
-    switch (pieceMetadata.packageType) {
-        case PackageType.ARCHIVE:
-            assertNotNullOrUndefined(pieceMetadata.platformId, 'platformId is required')
-            return {
-                pieceName: pieceMetadata.name,
-                pieceVersion: pieceMetadata.version,
-                pieceType: pieceMetadata.pieceType,
-                packageType: pieceMetadata.packageType,
-                archiveId: pieceMetadata.archiveId!,
-                platformId: pieceMetadata.platformId,
-            }
-        case PackageType.REGISTRY: {
-            const piecePlatformId = pieceMetadata.platformId
-            if (pieceMetadata.pieceType === PieceType.CUSTOM) {
-                assertNotNullOrUndefined(piecePlatformId, 'platformId is required')
-                return {
-                    pieceName: pieceMetadata.name,
-                    pieceVersion: pieceMetadata.version,
-                    packageType: pieceMetadata.packageType,
-                    pieceType: pieceMetadata.pieceType,
-                    platformId: piecePlatformId,
-                }
-            }
-            return {
-                pieceName: pieceMetadata.name,
-                pieceVersion: pieceMetadata.version,
-                packageType: pieceMetadata.packageType,
-                pieceType: pieceMetadata.pieceType,
-            }
-        }
-    }
+    return {
+        pieceName: pieceMetadata.name,
+        pieceVersion: pieceMetadata.version,
+        packageType: PackageType.REGISTRY,
+        pieceType: PieceType.OFFICIAL,
+    } as PiecePackage
 }
 
 export function toPieceMetadataModelSummary<T extends PieceMetadataSchema | PieceMetadataModel>(
@@ -271,19 +165,6 @@ export function toPieceMetadataModelSummary<T extends PieceMetadataSchema | Piec
     })
 }
 
-const findOldestCreatedDate = async ({ name, platformId }: { name: string, platformId?: string }): Promise<string> => {
-    const piece = await pieceRepos().findOne({
-        where: {
-            name,
-            platformId: platformId ?? IsNull(),
-        },
-        order: {
-            created: 'ASC',
-        },
-    })
-    return piece?.created ?? dayjs().toISOString()
-}
-
 const enrichTags = async (platformId: string | undefined, pieces: PieceMetadataSchema[], includeTags: boolean | undefined): Promise<PieceMetadataSchema[]> => {
     if (!includeTags || isNil(platformId)) {
         return pieces
@@ -297,28 +178,13 @@ const enrichTags = async (platformId: string | undefined, pieces: PieceMetadataS
     })
 }
 
-const sortByVersionDescending = <T extends { version: string }>(a: T, b: T): number => {
-    const aValid = semVer.valid(a.version)
-    const bValid = semVer.valid(b.version)
-    if (!aValid && !bValid) {
-        return b.version.localeCompare(a.version)
-    }
-    if (!aValid) {
-        return 1
-    }
-    if (!bValid) {
-        return -1
-    }
-    return semVer.rcompare(a.version, b.version)
-}
-
 const findExactVersion = async (
     log: FastifyBaseLogger,
     params: { name: string, version: string | undefined, platformId: string | undefined },
-): Promise<{ name: string, version: string, platformId: string | undefined } | undefined> => {
-    const { name, version, platformId } = params
+): Promise<{ name: string, version: string } | undefined> => {
+    const { name, version } = params
     const versionToSearch = findNextExcludedVersion(version)
-    const registry = await pieceCache(log).getRegistry({ release: undefined, platformId })
+    const registry = await pieceCache(log).getRegistry({ release: undefined })
     const matchingRegistryEntries = registry.filter((entry) => {
         if (entry.name !== name) {
             return false
@@ -338,8 +204,22 @@ const findExactVersion = async (
     return {
         name: sortedEntries[0].name,
         version: sortedEntries[0].version,
-        platformId: sortedEntries[0].platformId,
     }
+}
+
+const sortByVersionDescending = <T extends { version: string }>(a: T, b: T): number => {
+    const aValid = semVer.valid(a.version)
+    const bValid = semVer.valid(b.version)
+    if (!aValid && !bValid) {
+        return b.version.localeCompare(a.version)
+    }
+    if (!aValid) {
+        return 1
+    }
+    if (!bValid) {
+        return -1
+    }
+    return semVer.rcompare(a.version, b.version)
 }
 
 const findNextExcludedVersion = (version: string | undefined): { baseVersion: string, nextExcludedVersion: string } | undefined => {
@@ -390,9 +270,6 @@ const increaseMajorVersion = (version: string): string => {
     return incrementedVersion
 }
 
-
-// Types
-
 type ListParams = {
     projectId?: string
     platformId?: string
@@ -410,20 +287,9 @@ type ListParams = {
 type GetOrThrowParams = {
     name: string
     version?: string
-    entityManager?: EntityManager
     projectId?: string
     platformId?: string
     locale?: LocalesEnum
-}
-
-type CreateParams = {
-    pieceMetadata: PieceMetadata
-    platformId?: string
-    projectId?: string
-    packageType: PackageType
-    pieceType: PieceType
-    archiveId?: string
-    publishCacheRefresh?: boolean
 }
 
 type UpdateUsage = {
@@ -443,7 +309,6 @@ type RegistryParams = {
 
 type ListVersionsParams = {
     name: string
-    platformId: string 
+    platformId: string
     projectId: string
 }
-

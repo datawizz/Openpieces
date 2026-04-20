@@ -1,4 +1,4 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
+import { PieceAuth } from '@openpieces/pieces-framework';
 import { WhatsAppClient } from '@kapso/whatsapp-cloud-api';
 
 export const KAPSO_BASE_URL = 'https://api.kapso.ai/meta/whatsapp';

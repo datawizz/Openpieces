@@ -1,10 +1,9 @@
-import { PieceMetadata } from '@activepieces/pieces-framework'
+import { PieceMetadata } from '@openpieces/pieces-framework'
 import {
     EngineResponse,
     EngineResponseStatus,
     ExecuteExtractPieceMetadataOperation,
-} from '@activepieces/shared'
-import { EngineConstants } from '../handler/context/engine-constants'
+} from '@openpieces/shared'
 import { pieceHelper } from '../helper/piece-helper'
 
 
@@ -13,7 +12,6 @@ export const pieceMetadataOperation = {
         const input = operation as ExecuteExtractPieceMetadataOperation
         const output = await pieceHelper.extractPieceMetadata({
             params: input,
-            devPieces: EngineConstants.DEV_PIECES,
         })
         return {
             status: EngineResponseStatus.OK,

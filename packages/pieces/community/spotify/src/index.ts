@@ -1,8 +1,8 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import {
   OAuth2PropertyValue,
   createPiece,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import actions from './lib/actions';
 import { spotifyCommon } from './lib/common';
 import triggers from './lib/triggers';
@@ -12,7 +12,7 @@ export const spotify = createPiece({
   description: 'Music for everyone',
   auth: spotifyCommon.authentication,
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/spotify.png',
+  logoUrl: '/cdn/pieces/spotify.png',
   categories: [],
   authors: [
     'JanHolger',

@@ -2,12 +2,12 @@ import {
   DedupeStrategy,
   Polling,
   pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
   createTrigger,
   TriggerStrategy,
   AppConnectionValueForAuthProperty,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import dayjs from 'dayjs';
 import { getNotionToken, NotionAuthValue, notionCommon } from '../common';
 import { Client } from '@notionhq/client';
@@ -57,7 +57,7 @@ export const newComment = createTrigger({
     ],
     display_name: {
       type: 'integration',
-      resolved_name: 'Activepieces',
+      resolved_name: 'OpenPieces',
     },
   },
   type: TriggerStrategy.POLLING,

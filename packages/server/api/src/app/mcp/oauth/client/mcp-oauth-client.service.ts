@@ -1,6 +1,6 @@
 import { randomBytes } from 'crypto'
-import { cryptoUtils } from '@activepieces/server-utils'
-import { apId, McpOAuthClient } from '@activepieces/shared'
+import { cryptoUtils } from '@openpieces/server-utils'
+import { apId, McpOAuthClient } from '@openpieces/shared'
 import { repoFactory } from '../../../core/db/repo-factory'
 import { McpOAuthClientEntity } from './mcp-oauth-client.entity'
 

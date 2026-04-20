@@ -2,8 +2,8 @@ import {
   httpClient,
   HttpMethod,
   AuthenticationType,
-} from '@activepieces/pieces-common';
-import { OAuth2PropertyValue } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { OAuth2PropertyValue } from '@openpieces/pieces-framework';
 
 export const gcsCommon = {
   gcsBaseUrl: 'https://www.googleapis.com/storage/v1',

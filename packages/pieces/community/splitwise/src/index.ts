@@ -1,8 +1,8 @@
 
-    import { createPiece, PieceAuth } from "@activepieces/pieces-framework";
+    import { createPiece, PieceAuth } from "@openpieces/pieces-framework";
 import { createExpenseAction } from './lib/actions/create-expense';
 import { newExpenseTrigger } from './lib/triggers/new-expense';
-import { PieceCategory } from "@activepieces/shared";
+import { PieceCategory } from "@openpieces/shared";
 import { splitwiseAuth } from './lib/auth';
 
 const markdownDescription = `
@@ -16,7 +16,7 @@ export const splitwise = createPiece({
   minimumSupportedRelease: '0.36.1',
   description: "Splitwise is a expense splitting app that helps you track and settle bills with friends, family, and roommates.",
   categories: [PieceCategory.ACCOUNTING],
-  logoUrl: "https://cdn.activepieces.com/pieces/splitwise.png",
+  logoUrl: "/cdn/pieces/splitwise.png",
   authors: ["onyedikachi-david"],
   actions: [createExpenseAction],
   triggers: [newExpenseTrigger],

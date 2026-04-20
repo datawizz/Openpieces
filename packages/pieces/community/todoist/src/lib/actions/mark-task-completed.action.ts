@@ -1,6 +1,6 @@
-import { assertNotNullOrUndefined } from '@activepieces/shared';
+import { assertNotNullOrUndefined } from '@openpieces/shared';
 import { todoistAuth } from '../..';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { todoistRestClient } from '../common/client/rest-client';
 
 export const todoistMarkTaskCompletedAction = createAction({

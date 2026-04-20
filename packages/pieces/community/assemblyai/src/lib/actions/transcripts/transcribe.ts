@@ -3,8 +3,8 @@ import {
   CreateWaitpointResult,
   createAction,
   Property,
-} from '@activepieces/pieces-framework';
-import { ExecutionType } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { ExecutionType } from '@openpieces/shared';
 import { TranscriptParams } from 'assemblyai';
 import { assemblyaiAuth } from '../../auth';
 import { getAssemblyAIClient } from '../../client';

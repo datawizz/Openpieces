@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from 'crypto'
-import { PropertyType } from '@activepieces/pieces-framework'
-import { ActivepiecesError,
+import { PropertyType } from '@openpieces/pieces-framework'
+import { OpenPiecesError,
     AppConnection,
     AppConnectionType,
     assertNotNullOrUndefined,
@@ -11,11 +11,10 @@ import { ActivepiecesError,
     OAuth2GrantType,
     PlatformId,
     resolveValueFromProps,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { isAxiosError } from 'axios'
 import { FastifyBaseLogger } from 'fastify'
 import { nanoid } from 'nanoid'
-import { secretManagersService } from '../../../ee/secret-managers/secret-managers.service'
 import { pieceMetadataService } from '../../../pieces/metadata/piece-metadata-service'
 
 export const oauth2Util = (log: FastifyBaseLogger) => ({
@@ -84,7 +83,7 @@ export const oauth2Util = (log: FastifyBaseLogger) => ({
             case PropertyType.OAUTH2:
                 return resolveValueFromProps(props, pieceAuth.tokenUrl)
             default:
-                throw new ActivepiecesError({
+                throw new OpenPiecesError({
                     code: ErrorCode.INVALID_APP_CONNECTION,
                     params: {
                         error: 'invalid auth type',
@@ -98,7 +97,7 @@ export const oauth2Util = (log: FastifyBaseLogger) => ({
         pieceVersion,
         clientId,
         redirectUrl,
-        projectId,
+        projectId: _projectId,
         props,
     }: BuildAuthorizationUrlParams): Promise<GetOAuth2AuthorizationUrlResponse> => {
         const pieceMetadata = await pieceMetadataService(log).getOrThrow({
@@ -111,18 +110,13 @@ export const oauth2Util = (log: FastifyBaseLogger) => ({
             : pieceMetadata.auth
         assertNotNullOrUndefined(pieceAuth, 'auth')
         if (pieceAuth.type !== PropertyType.OAUTH2) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.INVALID_APP_CONNECTION,
                 params: { error: 'invalid auth type' },
             })
         }
 
-        const resolvedClientId = await secretManagersService(log).resolveString({
-            key: clientId,
-            platformId,
-            throwOnFailure: true,
-            projectIds: projectId ? [projectId] : undefined,
-        })
+        const resolvedClientId = clientId
         const authUrl = resolveValueFromProps(props, pieceAuth.authUrl)
         const scope = resolveValueFromProps(props, pieceAuth.scope.join(' '))
 

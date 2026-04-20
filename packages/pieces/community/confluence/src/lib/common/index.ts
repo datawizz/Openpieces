@@ -5,8 +5,8 @@ import {
 	HttpMethod,
 	HttpRequest,
 	QueryParams,
-} from '@activepieces/pieces-common';
-import { isNil } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { isNil } from '@openpieces/shared';
 
 export type ConfluenceApiCallParams = {
 	domain: string;

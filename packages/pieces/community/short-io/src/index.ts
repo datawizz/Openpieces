@@ -1,7 +1,7 @@
 import {
   createCustomApiCallAction
-} from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
 import { shortIoAuth } from './lib/common/auth';
 import { createCountryTargetingRuleAction } from './lib/actions/create-country-targeting-for-a-link';
 import { createShortLinkAction } from './lib/actions/create-short-link';
@@ -18,7 +18,7 @@ export const shortIo = createPiece({
   displayName: 'Short.io',
   auth: shortIoAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/short-io.png',
+  logoUrl: '/cdn/pieces/short-io.png',
   authors: ['aryel780'],
   actions: [
     createCountryTargetingRuleAction,

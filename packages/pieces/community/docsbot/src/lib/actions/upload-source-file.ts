@@ -1,5 +1,5 @@
-import { propsValidation } from '@activepieces/pieces-common';
-import { createAction } from '@activepieces/pieces-framework';
+import { propsValidation } from '@openpieces/pieces-common';
+import { createAction } from '@openpieces/pieces-framework';
 import { docsbotAuth, docsbotCommon } from '../common';
 
 export const uploadSourceFile = createAction({

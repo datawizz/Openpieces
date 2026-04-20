@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { vtexAuth } from '../../..';
 import { SkuFile } from '../../common/SKU-File';
 import { Replace } from '../../common/types';

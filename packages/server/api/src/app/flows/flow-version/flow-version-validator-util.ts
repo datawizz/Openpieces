@@ -2,7 +2,7 @@ import {
     PieceAuthProperty,
     piecePropertiesUtils,
     PiecePropertyMap,
-} from '@activepieces/pieces-framework'
+} from '@openpieces/pieces-framework'
 import {
     CodeActionSettings,
     FlowActionType,
@@ -18,7 +18,7 @@ import {
     RouterActionSettingsWithValidation,
     SourceCode,
     UserId,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { z } from 'zod'
 import { pieceMetadataService } from '../../pieces/metadata/piece-metadata-service'

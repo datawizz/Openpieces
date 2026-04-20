@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import {
   extractWebpageContentAction,
   webSearchSummarizationAction,
@@ -18,7 +18,7 @@ export const jinaAi = createPiece({
   description: 'AI-powered web content extraction, search, and classification',
   auth: jinaAiAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/jinaai.jpeg',
+  logoUrl: '/cdn/pieces/jinaai.jpeg',
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['denieler'],
   actions: [

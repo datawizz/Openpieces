@@ -5,7 +5,7 @@ import {
   flowStructureUtil,
   isNil,
   StepLocationRelativeToParent,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { useReactFlow } from '@xyflow/react';
 import { t } from 'i18next';
 import { CopyPlus, EllipsisVertical, Trash2 } from 'lucide-react';
@@ -99,7 +99,7 @@ const BranchLabel = (props: BaseBranchLabel) => {
           )}
           style={{
             height: flowCanvasConsts.LABEL_HEIGHT + 'px',
-            maxWidth: flowCanvasConsts.AP_NODE_SIZE.STEP.width - 10 + 'px',
+            maxWidth: flowCanvasConsts.OP_NODE_SIZE.STEP.width - 10 + 'px',
           }}
           onClick={() => {
             if (

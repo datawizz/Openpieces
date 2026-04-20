@@ -1,12 +1,12 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { asknewsAuth } from './lib/common/auth';
 import { searchNews } from './lib/actions/search-news';
 import { generateNewsKnowledgeGraph } from './lib/actions/generate-news-knowledge-graph';
 import { getArticleById } from './lib/actions/get-article-by-id';
 import { asknewsChatCompletion } from './lib/actions/asknews-chat-completion';
 import { searchStories } from './lib/actions/search-stories';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 import { createANewsletter } from './lib/actions/create-a-newsletter';
 import { updateANewsletter } from './lib/actions/update-a-newsletter';
 import { alertForQuery } from './lib/triggers/alert-for-query';
@@ -15,7 +15,7 @@ export const asknews = createPiece({
   displayName: 'AskNews',
   auth: asknewsAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/asknews.png',
+  logoUrl: '/cdn/pieces/asknews.png',
   authors: ['sanket-a11y'],
   categories: [PieceCategory.COMMERCE],
   description:

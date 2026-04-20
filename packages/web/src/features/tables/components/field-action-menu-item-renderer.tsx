@@ -7,7 +7,7 @@ import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
 
 import { FieldHeaderContext } from '../utils/utils';
 
-import { useTableState } from './ap-table-state-provider';
+import { useTableState } from './op-table-state-provider';
 import RenameFieldPopoverContent from './rename-field-popovercontent';
 
 export enum FieldActionType {
@@ -15,7 +15,7 @@ export enum FieldActionType {
   RENAME,
 }
 
-const ApFieldActionMenuItemRenderer = ({
+const OpFieldActionMenuItemRenderer = ({
   action,
 }: {
   action: FieldActionType;
@@ -78,5 +78,5 @@ const ApFieldActionMenuItemRenderer = ({
   }
 };
 
-ApFieldActionMenuItemRenderer.displayName = 'ApFieldActionMenuItemRenderer';
-export default ApFieldActionMenuItemRenderer;
+OpFieldActionMenuItemRenderer.displayName = 'OpFieldActionMenuItemRenderer';
+export default OpFieldActionMenuItemRenderer;

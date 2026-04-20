@@ -1,4 +1,4 @@
-import { Property } from '@activepieces/pieces-framework';
+import { Property } from '@openpieces/pieces-framework';
 import { clickfunnelsApiService } from './requests';
 import { clickfunnelsAuth } from './constants';
 

@@ -1,5 +1,5 @@
-import { createAction, PieceAuth, Property } from '@activepieces/pieces-framework';
-import { ExecutionType, MarkdownVariant } from '@activepieces/shared';
+import { createAction, PieceAuth, Property } from '@openpieces/pieces-framework';
+import { ExecutionType, MarkdownVariant } from '@openpieces/shared';
 
 export const waitForApprovalLink = createAction({
   auth: PieceAuth.None(),

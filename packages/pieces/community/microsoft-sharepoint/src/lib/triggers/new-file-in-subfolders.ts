@@ -6,13 +6,13 @@ import {
   Property,
   DropdownOption,
   PiecePropValueSchema,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { getGraphBaseUrl } from '../common/microsoft-cloud';
 import { microsoftSharePointCommon } from '../common';
 import { Client, PageCollection } from '@microsoft/microsoft-graph-client';
 import { DriveItem } from '@microsoft/microsoft-graph-types';
 
-const clientState = 'activepieces_sharepoint_subfolder_trigger';
+const clientState = 'openpieces_sharepoint_subfolder_trigger';
 
 export const newFileInSubfoldersTrigger = createTrigger({
   auth: microsoftSharePointAuth,

@@ -1,6 +1,6 @@
 import { hunterAuth } from '../auth';
-import { createTrigger, TriggerStrategy, PiecePropValueSchema, AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
-import { DedupeStrategy, HttpMethod, Polling, pollingHelper } from '@activepieces/pieces-common';
+import { createTrigger, TriggerStrategy, PiecePropValueSchema, AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
+import { DedupeStrategy, HttpMethod, Polling, pollingHelper } from '@openpieces/pieces-common';
 import { hunterApiCall } from '../common';
 import { Lead } from '../common/types';
 

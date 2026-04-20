@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceAuth, createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceAuth, createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { createInbox } from './lib/actions/create-inbox';
 import { getInbox } from './lib/actions/get-inbox';
 import { deleteInbox } from './lib/actions/delete-inbox';
@@ -34,7 +34,7 @@ export const lobstermail = createPiece({
   description:
     'Email infrastructure for AI agents — create inboxes, send and receive email, search, threads, and webhooks.',
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/lobstermail.png',
+  logoUrl: '/cdn/pieces/lobstermail.png',
   authors: ['ibussieres'],
   categories: [PieceCategory.COMMUNICATION],
   auth: lobstermailAuth,

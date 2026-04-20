@@ -3,13 +3,13 @@ import {
     HttpMethod,
     Polling,
     pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
     AppConnectionValueForAuthProperty,
     OAuth2PropertyValue,
     TriggerStrategy,
     createTrigger,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { querySalesforceApi } from '../common';
 
 import dayjs from 'dayjs';

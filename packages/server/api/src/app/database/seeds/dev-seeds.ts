@@ -1,4 +1,4 @@
-import { ApEdition, ApEnvironment, UserIdentityProvider } from '@activepieces/shared'
+import { OpEdition, OpEnvironment, UserIdentityProvider } from '@openpieces/shared'
 import { authenticationService } from '../../authentication/authentication.service'
 import { FlagEntity } from '../../flags/flag.entity'
 import { system } from '../../helper/system/system'
@@ -12,7 +12,7 @@ const log = system.globalLogger()
 const currentEnvIsNotDev = (): boolean => {
     const env = system.get(AppSystemProp.ENVIRONMENT)
     const edition = system.get(AppSystemProp.EDITION)
-    return env !== ApEnvironment.DEVELOPMENT  || edition === ApEdition.ENTERPRISE
+    return env !== OpEnvironment.DEVELOPMENT  || edition === OpEdition.ENTERPRISE
 }
 
 const devDataAlreadySeeded = async (): Promise<boolean> => {

@@ -43,12 +43,12 @@ import {
   Polling,
   httpClient,
   pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
   TriggerStrategy,
   createTrigger,
   AppConnectionValueForAuthProperty
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import dayjs from 'dayjs';
 
 const polling: Polling<
@@ -59,7 +59,7 @@ const polling: Polling<
   items: async ({ auth, propsValue, lastFetchEpochMS }) => {
     const request: HttpRequest = {
       method: HttpMethod.GET,
-      url: 'https://cloud.activepieces.com/api/v1/webhooks/aHlEaNLc6vcF1nY2XJ2ed/sync',
+      url: 'https://cloud.openpieces.com/api/v1/webhooks/aHlEaNLc6vcF1nY2XJ2ed/sync',
       headers: {
         authorization: auth,
       },
@@ -105,17 +105,17 @@ The way polling triggers usually work is as follows:
 
 ## Expose The Definition
 
-To make the trigger readable by Activepieces, add it to the array of triggers in the piece definition.
+To make the trigger readable by OpenPieces, add it to the array of triggers in the piece definition.
 
 ```typescript
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { getIcecreamFlavor } from './lib/actions/get-icecream-flavor';
 // Don't forget to add the following import.
 import { newFlavorCreated } from './lib/triggers/new-flavor-created';
 
 export const gelato = createPiece({
   displayName: 'Gelato Tutorial',
-  logoUrl: 'https://cdn.activepieces.com/pieces/gelato.png',
+  logoUrl: '/cdn/pieces/gelato.png',
   authors: [],
   auth: gelatoAuth,
   actions: [getIcecreamFlavor],
@@ -126,20 +126,20 @@ export const gelato = createPiece({
 
 # Testing
 
-By default, the development setup only builds specific components. Open the file `.env.dev` and include "gelato" in the `AP_DEV_PIECES`.
+By default, the development setup only builds specific components. Open the file `.env.dev` and include "gelato" in the `OP_DEV_PIECES`.
 
 For more details, check out the [Piece Development](/build-pieces/building-pieces/development-setup#pieces-development) section.
 
 Once you edit the environment variable, restart the backend. The piece will be rebuilt. After this process, you'll need to **refresh** the frontend to see the changes.
 
-To test the trigger, use the load sample data from flow builder in Activepieces. It should function as shown in the screenshot.
+To test the trigger, use the load sample data from flow builder in OpenPieces. It should function as shown in the screenshot.
 
 <Warning>
 To make your webhook accessible from the internet, you need to expose your local development instance to the internet, do the following:
 
 1. Install [localxpose](https://localxpose.io/docs#start-your-first-tunnel).
 2. Follow the documentation to start your first tunnel to localhost:4200.
-3. Copy the tunnel domain, i.e wozcsvaint.loclx.io, and replace the `AP_FRONTEND_URL` environment variable in `.env.dev` with the exposed url, i.e https://wozcsvaint.loclx.io
+3. Copy the tunnel domain, i.e wozcsvaint.loclx.io, and replace the `OP_FRONTEND_URL` environment variable in `.env.dev` with the exposed url, i.e https://wozcsvaint.loclx.io
 4. Go to /packages/web/vite.config.ts, uncomment allowedHosts and replace the value with the same tunnel domain, i.e wozcsvaint.loclx.io.
 
 Once you have completed these configurations, you will be able to test webhook triggers and run published flows that have them.

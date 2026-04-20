@@ -2,4 +2,4 @@
 
 ## Building
 
-Run `turbo run build --filter=@activepieces/piece-omni-co` to build the library.
+Run `turbo run build --filter=@openpieces/piece-omni-co` to build the library.

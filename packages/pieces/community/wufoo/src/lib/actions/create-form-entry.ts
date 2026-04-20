@@ -1,5 +1,5 @@
-import { HttpMethod } from '@activepieces/pieces-common';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { wufooApiCall } from '../common/client';
 import { wufooAuth } from '../auth';
 import { formIdentifier, dynamicFormFields } from '../common/props';

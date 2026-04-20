@@ -1,4 +1,4 @@
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import crypto from 'crypto';
 
 export const systemeIoCommon = {
@@ -75,7 +75,7 @@ export const systemeIoCommon = {
       method: HttpMethod.POST,
       url: '/webhooks',
       body: {
-        name: `Activepieces Webhook - ${eventType}`,
+        name: `OpenPieces Webhook - ${eventType}`,
         url: webhookUrl,
         subscriptions: [eventType],
         secret: secret,

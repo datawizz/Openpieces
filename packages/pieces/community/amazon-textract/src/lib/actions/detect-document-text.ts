@@ -1,4 +1,4 @@
-import { DynamicPropsValue, Property, createAction } from '@activepieces/pieces-framework';
+import { DynamicPropsValue, Property, createAction } from '@openpieces/pieces-framework';
 import { DetectDocumentTextCommand } from '@aws-sdk/client-textract';
 import { amazonTextractAuth } from '../auth';
 import {

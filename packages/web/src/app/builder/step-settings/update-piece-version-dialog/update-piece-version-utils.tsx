@@ -1,4 +1,4 @@
-import { OAuth2Props, PiecePropertyMap } from '@activepieces/pieces-framework';
+import { OAuth2Props, PiecePropertyMap } from '@openpieces/pieces-framework';
 import {
   FlowActionType,
   FlowOperationRequest,
@@ -7,7 +7,7 @@ import {
   isNil,
   PieceAction,
   PieceTrigger,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { AlertTriangle, ArrowUp, Info } from 'lucide-react';
 import semver from 'semver';

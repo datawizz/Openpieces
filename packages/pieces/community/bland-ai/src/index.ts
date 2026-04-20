@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { blandAiAuth, BLAND_AI_BASE_URL } from './lib/auth';
 import { sendCall } from './lib/actions/send-call';
 import { getCallDetails } from './lib/actions/get-call-details';
@@ -10,7 +10,7 @@ export const blandAi = createPiece({
   displayName: 'Bland AI',
   description: 'AI phone calling platform for outbound and conversational voice workflows.',
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/bland-ai.png',
+  logoUrl: '/cdn/pieces/bland-ai.png',
   categories: [PieceCategory.COMMUNICATION],
   auth: blandAiAuth,
   authors: ['Harmatta'],

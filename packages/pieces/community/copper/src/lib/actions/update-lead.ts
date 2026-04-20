@@ -2,7 +2,7 @@ import {
   createAction,
   InputPropertyMap,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { CopperAuth, isNonEmptyStr } from '../common/constants';
 import { leadDropdown, peopleDropdown } from '../common/props';
 import { CopperApiService } from '../common/requests';

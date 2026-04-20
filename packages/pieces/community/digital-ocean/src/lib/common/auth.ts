@@ -1,10 +1,10 @@
 import {
   AppConnectionValueForAuthProperty,
   PieceAuth,
-} from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { digitalOceanApiCall } from './client';
-import { AppConnectionType } from '@activepieces/shared';
+import { AppConnectionType } from '@openpieces/shared';
 
 export const digitalOceanAuth = [
   PieceAuth.OAuth2({

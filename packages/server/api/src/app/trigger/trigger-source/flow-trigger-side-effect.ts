@@ -2,10 +2,10 @@ import {
     TriggerBase,
     TriggerStrategy,
     WebhookRenewStrategy,
-} from '@activepieces/pieces-framework'
+} from '@openpieces/pieces-framework'
 import {
-    ActivepiecesError,
-    ApEnvironment,
+    OpenPiecesError,
+    OpEnvironment,
     EngineResponse,
     EngineResponseStatus,
     ErrorCode,
@@ -20,7 +20,7 @@ import {
     TriggerSourceScheduleType,
     tryCatch,
     WorkerJobType,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { system } from '../../helper/system/system'
 import { AppSystemProp } from '../../helper/system/system-props'
@@ -29,12 +29,12 @@ import { jobQueue, JobType } from '../../workers/job-queue/job-queue'
 import { userInteractionWatcher } from '../../workers/user-interaction-watcher'
 import { appEventRoutingService } from '../app-event-routing/app-event-routing.service'
 
-const environment = system.getOrThrow<ApEnvironment>(AppSystemProp.ENVIRONMENT)
+const environment = system.getOrThrow<OpEnvironment>(AppSystemProp.ENVIRONMENT)
 
 export const flowTriggerSideEffect = (log: FastifyBaseLogger) => {
     return {
         async enable(params: EnableFlowTriggerParams): Promise<ActiveTriggerReturn> {
-            if (environment === ApEnvironment.TESTING) {
+            if (environment === OpEnvironment.TESTING) {
                 return {
                     scheduleOptions: undefined,
                 }
@@ -84,7 +84,7 @@ export const flowTriggerSideEffect = (log: FastifyBaseLogger) => {
             }
         },
         async disable(params: DisableFlowTriggerParams): Promise<void> {
-            if (environment === ApEnvironment.TESTING) {
+            if (environment === OpEnvironment.TESTING) {
                 return
             }
             const { flowId, flowVersionId, projectId, simulate, pieceTrigger } = params
@@ -215,7 +215,7 @@ async function handlePollingTrigger({ engineHelperResponse, flowId, flowVersionI
 
 function assertEngineResponseIsOk(engineHelperResponse: EngineResponse<ExecuteTriggerResponse<TriggerHookType.ON_ENABLE | TriggerHookType.ON_DISABLE>>, flowId: FlowId, flowVersionId: FlowVersionId) {
     if (isNil(engineHelperResponse) || engineHelperResponse.status !== EngineResponseStatus.OK) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.TRIGGER_UPDATE_STATUS,
             params: {
                 flowId,

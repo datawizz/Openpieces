@@ -1,25 +1,25 @@
 import { BaseModel } from '../common/base-model'
-import { ApId } from '../common/id-generator'
+import { OpId } from '../common/id-generator'
 
-export type FlagId = ApId
+export type FlagId = OpId
 
 export type Flag = {
     value: unknown
 } & BaseModel<FlagId>
 
-export enum ApEnvironment {
+export enum OpEnvironment {
     PRODUCTION = 'prod',
     DEVELOPMENT = 'dev',
     TESTING = 'test',
 }
 
-export enum ApEdition {
+export enum OpEdition {
     COMMUNITY = 'ce',
     ENTERPRISE = 'ee',
     CLOUD = 'cloud',
 }
 
-export enum ApFlagId {
+export enum OpFlagId {
     SHOW_BADGES = 'SHOW_BADGES',
     SHOW_POWERED_BY_IN_FORM = 'SHOW_POWERED_BY_IN_FORM',
     CLOUD_AUTH_ENABLED = 'CLOUD_AUTH_ENABLED',

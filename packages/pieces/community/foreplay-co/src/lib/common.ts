@@ -1,5 +1,5 @@
-import { httpClient, HttpMethod, AuthenticationType } from "@activepieces/pieces-common";
-import { AppConnectionValueForAuthProperty } from "@activepieces/pieces-framework";
+import { httpClient, HttpMethod, AuthenticationType } from "@openpieces/pieces-common";
+import { AppConnectionValueForAuthProperty } from "@openpieces/pieces-framework";
 import { foreplayCoAuth } from "..";
 
 export interface ForeplayCoApiCallProps {

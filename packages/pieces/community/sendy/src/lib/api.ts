@@ -2,7 +2,7 @@ import {
   httpClient,
   HttpMethod,
   HttpRequest,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { SendyAuthType } from './auth';
 
 type KeyValuePair = { [key: string]: string | boolean | undefined };

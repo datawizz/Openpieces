@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { buttondownAuth } from './lib/common/auth';
 import { createSubscriber } from './lib/actions/create-subscriber';
 import { listSubscribers } from './lib/actions/list-subscribers';
@@ -14,7 +14,7 @@ export const buttondown = createPiece({
   description: 'Automate your Buttondown newsletter workflows.',
   auth: buttondownAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/buttondown.png',
+  logoUrl: '/cdn/pieces/buttondown.png',
   authors: ['jacksbox-cassandra'],
   categories: [PieceCategory.MARKETING, PieceCategory.COMMUNICATION],
   actions: [createSubscriber, listSubscribers, sendEmail, customApiCall],

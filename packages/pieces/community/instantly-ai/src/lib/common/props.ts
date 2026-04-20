@@ -1,5 +1,5 @@
-import { HttpMethod, QueryParams } from '@activepieces/pieces-common';
-import { DropdownOption, Property } from '@activepieces/pieces-framework';
+import { HttpMethod, QueryParams } from '@openpieces/pieces-common';
+import { DropdownOption, Property } from '@openpieces/pieces-framework';
 import { makeRequest } from './client';
 import { instantlyAiAuth } from '../auth';
 

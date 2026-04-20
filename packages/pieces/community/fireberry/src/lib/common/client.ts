@@ -1,5 +1,5 @@
-import { HttpMethod, httpClient, HttpRequest, AuthenticationType } from '@activepieces/pieces-common';
-import { AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
+import { HttpMethod, httpClient, HttpRequest, AuthenticationType } from '@openpieces/pieces-common';
+import { AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
 import { fireberryAuth } from '../auth';
 
 const FIREBERRY_API_BASE_URL = 'https://api.fireberry.com';

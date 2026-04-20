@@ -5,11 +5,6 @@
   "type": "commonjs",
   "dependencies": {
     "@1password/sdk": "0.4.0",
-    "@activepieces/engine": "workspace:*",
-    "@activepieces/pieces-common": "workspace:*",
-    "@activepieces/pieces-framework": "workspace:*",
-    "@activepieces/server-utils": "workspace:*",
-    "@activepieces/shared": "workspace:*",
     "@ai-sdk/anthropic": "^3.0.0",
     "@ai-sdk/azure": "^3.0.0",
     "@ai-sdk/google": "^3.0.0",
@@ -112,13 +107,14 @@
     "tslib": "2.6.2",
     "typeorm": "0.3.28",
     "typeorm-pglite": "0.3.2",
-    "zod": "4.3.6"
+    "zod": "4.3.6",
+    "@openpieces/engine": "workspace:*",
+    "@openpieces/pieces-common": "workspace:*",
+    "@openpieces/pieces-framework": "workspace:*",
+    "@openpieces/server-utils": "workspace:*",
+    "@openpieces/shared": "workspace:*"
   },
   "devDependencies": {
-    "@activepieces/piece-facebook-leads": "workspace:*",
-    "@activepieces/piece-intercom": "workspace:*",
-    "@activepieces/piece-slack": "workspace:*",
-    "@activepieces/piece-square": "workspace:*",
     "@faker-js/faker": "8.2.0",
     "@types/bcrypt": "5.0.0",
     "@types/content-disposition": "0.5.9",
@@ -134,7 +130,11 @@
     "@types/semver": "7.5.6",
     "@types/tinycolor2": "1.4.5",
     "vitest": "3.0.8",
-    "webpack-ignore-dynamic-require": "1.0.0"
+    "webpack-ignore-dynamic-require": "1.0.0",
+    "@openpieces/piece-facebook-leads": "workspace:*",
+    "@openpieces/piece-intercom": "workspace:*",
+    "@openpieces/piece-slack": "workspace:*",
+    "@openpieces/piece-square": "workspace:*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.app.json",
@@ -148,10 +148,10 @@
     "test-ce": "export $(cat .env.tests | xargs) && AP_EDITION=ce npm run test-ce-command",
     "test-ee": "export $(cat .env.tests | xargs) && AP_EDITION=ee npm run test-ee-command",
     "test-cloud": "export $(cat .env.tests | xargs) && AP_EDITION=cloud npm run test-cloud-command",
-    "check-migrations": "echo '🔍 Checking for schema changes...' && export $(cat .env.tests | xargs) && export AP_DEV_PIECES='' && export AP_ENVIRONMENT=dev && AP_EDITION=ce && ts-node --transpile-only -r tsconfig-paths/register -P tsconfig.app.json node_modules/typeorm/cli.js migration:run -d src/app/database/migration-data-source.ts > /dev/null 2>&1 && echo 'Checking for schema drift...' && ts-node --transpile-only -r tsconfig-paths/register -P tsconfig.app.json node_modules/typeorm/cli.js migration:generate -p -d src/app/database/migration-data-source.ts src/app/database/migration/postgres/check --dryrun --check || (echo '❌ ERROR: Schema changes detected without migration!' && exit 1) && echo '✅ No missing migrations detected'",
-    "db": "ts-node --transpile-only -r tsconfig-paths/register -P tsconfig.app.json node_modules/typeorm/cli.js",
-    "db-migration": "export $(cat .env.tests | xargs) && export AP_DEV_PIECES='' && export AP_ENVIRONMENT=dev && export AP_EDITION=ce && ts-node --transpile-only -r tsconfig-paths/register -P tsconfig.app.json node_modules/typeorm/cli.js migration:generate -p -d src/app/database/migration-data-source.ts",
-    "test:docker": "UID=\"$(id -u)\" GID=\"$(id -g)\" docker compose --profile full -f docker-compose.test.yml up --exit-code-from app --attach app",
+    "check-migrations": "echo '🔍 Checking for schema changes...' && export $(cat .env.tests | xargs) && export AP_DEV_PIECES='' && export AP_ENVIRONMENT=dev && AP_EDITION=ce && tsx --tsconfig tsconfig.app.json node_modules/typeorm/cli.js migration:run -d src/app/database/migration-data-source.ts > /dev/null 2>&1 && echo 'Checking for schema drift...' && tsx --tsconfig tsconfig.app.json node_modules/typeorm/cli.js migration:generate -p -d src/app/database/migration-data-source.ts src/app/database/migration/postgres/check --dryrun --check || (echo '❌ ERROR: Schema changes detected without migration!' && exit 1) && echo '✅ No missing migrations detected'",
+    "db": "tsx --tsconfig tsconfig.app.json node_modules/typeorm/cli.js",
+    "db-migration": "export $(cat .env.tests | xargs) && export AP_DEV_PIECES='' && export AP_ENVIRONMENT=dev && export AP_EDITION=ce && tsx --tsconfig tsconfig.app.json node_modules/typeorm/cli.js migration:generate -p -d src/app/database/migration-data-source.ts",
+    "test:docker": "UID=\"$(id -u)\" GID=\"$(id -g)\" docker compose --profile full -f docker/docker-compose.test.yml up --exit-code-from app --attach app",
     "rollback": "node dist/src/rollback.js"
   }
 }

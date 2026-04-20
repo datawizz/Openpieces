@@ -9,7 +9,7 @@ import {
     StreamStepProgress,
     WebsocketClientEvent,
     WorkerToApiContract,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyBaseLogger } from 'fastify'
 import { websocketService } from '../../core/websockets.service'
 import { distributedStore } from '../../database/redis-connections'

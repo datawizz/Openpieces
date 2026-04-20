@@ -1,10 +1,10 @@
-import { FieldType, StaticDropdownEmptyOption } from '@activepieces/shared';
+import { FieldType, StaticDropdownEmptyOption } from '@openpieces/shared';
 import { useRef } from 'react';
 
 import { SearchableSelect } from '@/components/custom/searchable-select';
 import { cn } from '@/lib/utils';
 
-import { useTableState } from './ap-table-state-provider';
+import { useTableState } from './op-table-state-provider';
 import { useCellContext } from './cell-context';
 
 const DropdownEditor = () => {

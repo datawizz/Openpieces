@@ -1,5 +1,5 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 
 import { findMeetingByIdAction } from './lib/actions/find-meeting-by-id';
 import { findRecentMeetingAction } from './lib/actions/find-recent-meeting';
@@ -19,7 +19,7 @@ To use Fireflies.ai, you need to get an API key:
 export const firefliesAi = createPiece({
 	displayName: 'Fireflies.ai',
 	description: 'Meeting assistant that automatically records, transcribes, and analyzes conversations',
-	logoUrl: 'https://cdn.activepieces.com/pieces/fireflies-ai.png',
+	logoUrl: '/cdn/pieces/fireflies-ai.png',
 	authors: ['AnkitSharmaOnGithub'],
 	auth: firefliesAiAuth,
 	actions: [

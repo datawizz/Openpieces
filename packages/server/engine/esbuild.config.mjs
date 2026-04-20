@@ -21,9 +21,9 @@ const result = await esbuild.build({
     minifyWhitespace: true,
     metafile: true,
     alias: {
-        '@activepieces/shared': path.resolve(__dirname, '../../shared/src'),
-        '@activepieces/pieces-framework': path.resolve(__dirname, '../../pieces/framework/src'),
-        '@activepieces/pieces-common': path.resolve(__dirname, '../../pieces/common/src'),
+        '@openpieces/shared': path.resolve(__dirname, '../../shared/src'),
+        '@openpieces/pieces-framework': path.resolve(__dirname, '../../pieces/framework/src'),
+        '@openpieces/pieces-common': path.resolve(__dirname, '../../pieces/common/src'),
     },
     external: ['isolated-vm', 'utf-8-validate', 'bufferutil'],
 })

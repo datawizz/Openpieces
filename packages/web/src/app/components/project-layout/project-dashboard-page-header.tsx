@@ -1,11 +1,10 @@
 import {
-  ApFlagId,
+  OpFlagId,
   isNil,
   Permission,
-  PlatformRole,
   ProjectType,
   UserStatus,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
 import { UsersRound, Lock } from 'lucide-react';
 import { useState } from 'react';
@@ -24,13 +23,12 @@ import {
 } from '@/components/ui/tooltip';
 import { InviteUserDialog, projectMembersHooks } from '@/features/members';
 import { getProjectName, projectCollectionUtils } from '@/features/projects';
-import { ApProjectDisplay } from '@/features/projects/components/ap-project-display';
+import { OpProjectDisplay } from '@/features/projects/components/op-project-display';
 import { useAuthorization } from '@/hooks/authorization-hooks';
 import { flagsHooks } from '@/hooks/flags-hooks';
 import { platformHooks } from '@/hooks/platform-hooks';
-import { userHooks } from '@/hooks/user-hooks';
 
-import { ProjectSettingsDialog } from '../project-settings';
+import { ProjectSettingsDialog, TabId } from '../project-settings';
 
 export const ProjectDashboardPageHeader = ({
   children,
@@ -43,22 +41,19 @@ export const ProjectDashboardPageHeader = ({
   const { platform } = platformHooks.useCurrentPlatform();
   const [inviteOpen, setInviteOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [settingsInitialTab, setSettingsInitialTab] = useState<
-    'general' | 'members' | 'alerts' | 'pieces' | 'environment'
-  >('general');
+  const [settingsInitialTab, setSettingsInitialTab] = useState<TabId>('general');
   const location = useLocation();
   const { projectMembers } = projectMembersHooks.useProjectMembers();
   const activeProjectMembers = projectMembers?.filter(
     (member) => member.user.status === UserStatus.ACTIVE,
   );
   const { checkAccess } = useAuthorization();
-  const { data: user } = userHooks.useCurrentUser();
   const userHasPermissionToReadProjectMembers = checkAccess(
     Permission.READ_PROJECT_MEMBER,
   );
 
   const { data: showProjectMembersFlag } = flagsHooks.useFlag<boolean>(
-    ApFlagId.SHOW_PROJECT_MEMBERS,
+    OpFlagId.SHOW_PROJECT_MEMBERS,
   );
 
   const userHasPermissionToInviteUser = checkAccess(
@@ -76,17 +71,9 @@ export const ProjectDashboardPageHeader = ({
 
   const isProjectPage = location.pathname.includes('/projects/');
 
-  const hasGeneralSettings =
-    project.type === ProjectType.TEAM ||
-    (platform.plan.embeddingEnabled &&
-      user?.platformRole === PlatformRole.ADMIN);
+  const hasGeneralSettings = project.type === ProjectType.TEAM;
 
-  const getFirstAvailableTab = ():
-    | 'general'
-    | 'members'
-    | 'alerts'
-    | 'pieces'
-    | 'environment' => {
+  const getFirstAvailableTab = (): TabId => {
     if (hasGeneralSettings) return 'general';
     if (
       project.type === ProjectType.TEAM &&
@@ -99,7 +86,7 @@ export const ProjectDashboardPageHeader = ({
 
   const titleContent = (
     <div className="flex items-center gap-1">
-      <ApProjectDisplay
+      <OpProjectDisplay
         title={getProjectName(project)}
         maxLengthToNotShowTooltip={30}
         titleClassName="text-sm font-medium"

@@ -1,7 +1,7 @@
 import {
     ALL_PRINCIPAL_TYPES,
-    ApId,
-} from '@activepieces/shared'
+    OpId,
+} from '@openpieces/shared'
 import { FastifyBaseLogger, FastifyReply } from 'fastify'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { z } from 'zod'
@@ -105,7 +105,7 @@ const ResumeByWaitpointRequest = {
     },
     schema: {
         params: z.object({
-            id: ApId,
+            id: OpId,
             waitpointId: z.string(),
         }),
     },
@@ -117,7 +117,7 @@ const V0ResumeFlowRunRequest = {
     },
     schema: {
         params: z.object({
-            id: ApId,
+            id: OpId,
             requestId: z.string(),
         }),
     },

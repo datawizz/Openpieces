@@ -1,5 +1,5 @@
-import { Property, createAction } from '@activepieces/pieces-framework';
-import { isNil } from '@activepieces/shared';
+import { Property, createAction } from '@openpieces/pieces-framework';
+import { isNil } from '@openpieces/shared';
 
 const markdown = `
 **Advanced Piece**

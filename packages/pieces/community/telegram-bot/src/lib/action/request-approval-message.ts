@@ -1,11 +1,11 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
 import { telegramCommons } from '../common';
 import { telegramBotAuth } from '../..';
 import {
   assertNotNullOrUndefined,
   ExecutionType,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 
 const chatIdInfo = `
 **How to obtain Chat ID:**

@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { createContact } from './lib/actions/create-contact';
 import { createExpense } from './lib/actions/create-expence';
 import { createInvoice } from './lib/actions/create-invoice';
@@ -11,7 +11,7 @@ export const quaderno = createPiece({
   displayName: 'Quaderno',
   auth: quadernoAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/quaderno.png',
+  logoUrl: '/cdn/pieces/quaderno.png',
   categories: [PieceCategory.COMMERCE],
   description:
     'Quaderno is a tax software that handles sales tax, VAT, and GST for your online business. Automatically calculates tax, sends receipts and invoices, and provides instant multi-channel tax reports for your sales around the world.',

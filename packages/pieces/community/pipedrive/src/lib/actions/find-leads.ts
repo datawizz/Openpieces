@@ -1,7 +1,7 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { isNil } from '@activepieces/shared';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { isNil } from '@openpieces/shared';
 import { pipedriveApiCall } from '../common';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { pipedriveAuth } from '../auth';
 
 export const findLeadAction = createAction({

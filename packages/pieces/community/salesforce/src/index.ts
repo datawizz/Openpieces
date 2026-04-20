@@ -3,9 +3,9 @@ import {
 	Property,
 	createPiece,
 	OAuth2PropertyValue,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 import { addContactToCampaign } from './lib/action/add-contact-to-campaign';
 import { addFileToRecord } from './lib/action/add-file-to-record';
@@ -65,7 +65,7 @@ export const salesforce = createPiece({
 	displayName: 'Salesforce',
 	description: 'CRM software solutions and enterprise cloud computing',
 	minimumSupportedRelease: '0.30.0',
-	logoUrl: 'https://cdn.activepieces.com/pieces/salesforce.png',
+	logoUrl: '/cdn/pieces/salesforce.png',
 	authors: [
 		'HKudria',
 		'tanoggy',

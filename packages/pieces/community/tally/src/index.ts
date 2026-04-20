@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 
 import { tallyAuth } from './lib/auth';
 import { TALLY_API_BASE } from './lib/common/client';
@@ -11,7 +11,7 @@ export const tally = createPiece({
 	description: 'Receive form submissions from Tally forms',
 	auth: tallyAuth,
 	minimumSupportedRelease: '0.27.1',
-	logoUrl: 'https://cdn.activepieces.com/pieces/tally.png',
+	logoUrl: '/cdn/pieces/tally.png',
 	categories: [PieceCategory.FORMS_AND_SURVEYS],
 	authors: ['kishanprmr', 'abuaboud', 'bst1n'],
 	actions: [

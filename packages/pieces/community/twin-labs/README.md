@@ -2,4 +2,4 @@
 
 ## Building
 
-Run `turbo run build --filter=@activepieces/piece-twin-labs` to build the library.
+Run `turbo run build --filter=@openpieces/piece-twin-labs` to build the library.

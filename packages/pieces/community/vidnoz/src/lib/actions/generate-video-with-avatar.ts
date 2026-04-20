@@ -1,5 +1,5 @@
-import { createAction, DynamicPropsValue, Property } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { createAction, DynamicPropsValue, Property } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import FormData from 'form-data';
 
 import { vidnozAuth } from '../..';

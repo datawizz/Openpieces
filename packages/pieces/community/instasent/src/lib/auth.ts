@@ -1,12 +1,12 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { PieceAuth } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { BASE_URL } from './common/constants';
 
 const authDescriptionMarkdown = `
 ## Obtain your auth data
 1. Go to https://dashboard.instasent.com
 2. Access to your project
-3. Create an Activepieces data source
+3. Create an OpenPieces data source
 4. Copy the auth parameters and paste them in the fields below
 `;
 

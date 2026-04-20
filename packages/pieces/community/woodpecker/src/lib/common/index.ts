@@ -1,6 +1,6 @@
-import { HttpMethod, httpClient, HttpRequest } from '@activepieces/pieces-common';
-import { Property, TriggerStrategy } from '@activepieces/pieces-framework';
-import { TriggerHookContext } from '@activepieces/pieces-framework';
+import { HttpMethod, httpClient, HttpRequest } from '@openpieces/pieces-common';
+import { Property, TriggerStrategy } from '@openpieces/pieces-framework';
+import { TriggerHookContext } from '@openpieces/pieces-framework';
 import { woodpeckerAuth } from '../..';
 
 export const API_BASE_URL = 'https://api.woodpecker.co/rest';

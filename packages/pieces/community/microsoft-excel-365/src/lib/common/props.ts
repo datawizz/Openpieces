@@ -1,8 +1,8 @@
-import { DropdownOption, DynamicPropsValue, OAuth2PropertyValue, Property } from '@activepieces/pieces-framework';
+import { DropdownOption, DynamicPropsValue, OAuth2PropertyValue, Property } from '@openpieces/pieces-framework';
 import { createMSGraphClient, getHeaders } from './helpers';
 import { PageCollection } from '@microsoft/microsoft-graph-client';
 import { Drive, DriveItem, Site } from '@microsoft/microsoft-graph-types';
-import { isEmpty } from '@activepieces/shared';
+import { isEmpty } from '@openpieces/shared';
 import { excelAuth } from '../auth';
 
 const createEmptyOptions = (message: string) => {

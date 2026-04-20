@@ -1,4 +1,4 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { predisAiActions } from './lib/actions';
 import { predisAiTriggers } from './lib/triggers';
 
@@ -14,7 +14,7 @@ export const predisAi = createPiece({
   description: 'AI-powered social media content creation platform. Generate posts, videos, carousels, images, quotes, and memes with automated creation and webhook notifications.',
   auth: predisAiAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/predis-ai.png',
+  logoUrl: '/cdn/pieces/predis-ai.png',
   authors: ['onyedikachi-david'],
   actions: predisAiActions,
   triggers: predisAiTriggers,

@@ -1,4 +1,4 @@
-import { ConsumeJobRequest, isNil, tryCatch } from '@activepieces/shared'
+import { ConsumeJobRequest, isNil, tryCatch } from '@openpieces/shared'
 import { Worker as BullMQWorker } from 'bullmq'
 import { FastifyBaseLogger } from 'fastify'
 

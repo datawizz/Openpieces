@@ -3,8 +3,8 @@ import {
     FlowActionType,
     FlowTriggerType,
     FlowVersionState,
-} from '@activepieces/shared'
-import type { FlowVersion } from '@activepieces/shared'
+} from '@openpieces/shared'
+import type { FlowVersion } from '@openpieces/shared'
 
 const mockGetPiece = vi.fn()
 const mockGetPlatformId = vi.fn().mockResolvedValue('platform-1')
@@ -87,7 +87,7 @@ function makeFlowVersionWithPiece(): FlowVersion {
             lastUpdatedDate: '2024-01-01T00:00:00Z',
             type: FlowTriggerType.PIECE,
             settings: {
-                pieceName: '@activepieces/piece-gmail',
+                pieceName: '@openpieces/piece-gmail',
                 pieceVersion: '~0.1.0',
                 triggerName: 'new_email',
                 input: {},
@@ -100,7 +100,7 @@ function makeFlowVersionWithPiece(): FlowVersion {
                 lastUpdatedDate: '2024-01-01T00:00:00Z',
                 type: FlowActionType.PIECE,
                 settings: {
-                    pieceName: '@activepieces/piece-slack',
+                    pieceName: '@openpieces/piece-slack',
                     pieceVersion: '~0.2.0',
                     actionName: 'send_message',
                     input: {},
@@ -134,7 +134,7 @@ describe('lockPieceVersions', () => {
         })
 
         expect(result.success).toBe(false)
-        expect(result.message).toContain('@activepieces/piece-gmail')
+        expect(result.message).toContain('@openpieces/piece-gmail')
     })
 
     it('returns success:true with locked versions when all pieces are found', async () => {

@@ -3,12 +3,12 @@ import {
   HttpMethod,
   AuthenticationType,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import {
   Property,
   DropdownState,
   PiecePropValueSchema
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import { Stripe } from 'stripe';
 import { stripeAuth } from '../..';
 import {

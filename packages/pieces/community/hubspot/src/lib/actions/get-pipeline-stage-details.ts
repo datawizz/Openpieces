@@ -1,5 +1,5 @@
 import { hubspotAuth } from '../auth';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { Client } from '@hubspot/api-client';
 
 export const getPipelineStageDetailsAction = createAction({

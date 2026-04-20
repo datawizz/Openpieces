@@ -1,15 +1,15 @@
 import {
-  ApFile,
+  OpFile,
   createAction,
   DynamicPropsValue,
   Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   HttpMessageBody,
   HttpMethod,
   QueryParams,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { telegramCommons } from '../common';
 import { telegramBotAuth } from '../..';
 import FormData from 'form-data';
@@ -177,7 +177,7 @@ export const telegramSendMediaAction = createAction({
     let method = 'sendMessage';
     if (typeof mediaType !== 'undefined') {
       // send media message
-      const file = ctx.propsValue.media?.[mediaType] as ApFile | undefined;
+      const file = ctx.propsValue.media?.[mediaType] as OpFile | undefined;
       // const url = ctx.propsValue.media?.[mediaType + 'Url'] as string;
       const id = ctx.propsValue.media?.[mediaType + 'Id'] as string;
 

@@ -1,12 +1,12 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 
 import { captainDataAuth } from '../..';
 import { CAPTAIN_DATA_BASE_URL, CaptainDataAuthType } from '../..';
 import { workflowProp } from '../common';
 
 export const getJobResults = createAction({
-  // auth: check https://www.activepieces.com/docs/developers/piece-reference/authentication,
+  // auth: check https://www.openpieces.com/docs/developers/piece-reference/authentication,
   name: 'getJobResults',
   displayName: 'Get job results',
   description: 'Get all results for a specific job',

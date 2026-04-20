@@ -3,8 +3,8 @@ import {
   httpClient,
   HttpMethod,
   HttpRequest,
-} from '@activepieces/pieces-common';
-import { Property } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { Property } from '@openpieces/pieces-framework';
 import { plausibleAuth } from '../..';
 
 export const plausibleCommon = {

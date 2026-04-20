@@ -2,4 +2,4 @@
 
 ## Building
 
-Run `turbo run build --filter=@activepieces/piece-pandadoc` to build the library.
+Run `turbo run build --filter=@openpieces/piece-pandadoc` to build the library.

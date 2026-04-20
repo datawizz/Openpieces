@@ -7,7 +7,7 @@ export enum AIProviderName {
     ANTHROPIC = 'anthropic',
     AZURE = 'azure',
     GOOGLE = 'google',
-    ACTIVEPIECES = 'activepieces',
+    OPENPIECES = 'openpieces',
     CLOUDFLARE_GATEWAY = 'cloudflare-gateway',
     CUSTOM = 'custom',
 }
@@ -26,10 +26,10 @@ export type BaseAIProviderAuthConfig = z.infer<typeof BaseAIProviderAuthConfig>
 export const AnthropicProviderAuthConfig = BaseAIProviderAuthConfig
 export type AnthropicProviderAuthConfig = z.infer<typeof AnthropicProviderAuthConfig>
 
-export const ActivePiecesProviderAuthConfig = BaseAIProviderAuthConfig.extend({
+export const OpenPiecesProviderAuthConfig = BaseAIProviderAuthConfig.extend({
     apiKeyHash: z.string(),
 })
-export type ActivePiecesProviderAuthConfig = z.infer<typeof ActivePiecesProviderAuthConfig>
+export type OpenPiecesProviderAuthConfig = z.infer<typeof OpenPiecesProviderAuthConfig>
 
 export const OpenAICompatibleProviderAuthConfig = BaseAIProviderAuthConfig
 export type OpenAICompatibleProviderAuthConfig = z.infer<typeof OpenAICompatibleProviderAuthConfig>
@@ -52,8 +52,8 @@ export type OpenRouterProviderAuthConfig = z.infer<typeof OpenRouterProviderAuth
 export const AnthropicProviderConfig = z.object({})
 export type AnthropicProviderConfig = z.infer<typeof AnthropicProviderConfig>
 
-export const ActivePiecesProviderConfig = z.object({})
-export type ActivePiecesProviderConfig = z.infer<typeof ActivePiecesProviderConfig>
+export const OpenPiecesProviderConfig = z.object({})
+export type OpenPiecesProviderConfig = z.infer<typeof OpenPiecesProviderConfig>
 
 export const ProviderModelConfig = z.object({
     modelId: z.string(),
@@ -102,7 +102,7 @@ export const AIProviderAuthConfig = z.union([
     OpenRouterProviderAuthConfig,
     CloudflareGatewayProviderAuthConfig,
     OpenAICompatibleProviderAuthConfig,
-    ActivePiecesProviderAuthConfig,
+    OpenPiecesProviderAuthConfig,
 ])
 export type AIProviderAuthConfig = z.infer<typeof AIProviderAuthConfig>
 // Order matters, put schemas with required fields first, empty ones last. This is to avoid empty objects matching any object.
@@ -114,7 +114,7 @@ export const AIProviderConfig = z.union([
     GoogleProviderConfig,
     OpenAIProviderConfig,
     OpenRouterProviderConfig,
-    ActivePiecesProviderConfig,
+    OpenPiecesProviderConfig,
 ])
 export type AIProviderConfig = z.infer<typeof AIProviderConfig>
 
@@ -163,9 +163,9 @@ const ProviderConfigUnion = z.discriminatedUnion('provider', [
     }),
     z.object({
         displayName: z.string().min(1),
-        provider: z.literal(AIProviderName.ACTIVEPIECES),
-        config: ActivePiecesProviderConfig,
-        auth: ActivePiecesProviderAuthConfig,
+        provider: z.literal(AIProviderName.OPENPIECES),
+        config: OpenPiecesProviderConfig,
+        auth: OpenPiecesProviderAuthConfig,
     }),
 ])
 

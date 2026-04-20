@@ -1,5 +1,5 @@
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
-import { createAction, Property, DynamicPropsValue } from '@activepieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
+import { createAction, Property, DynamicPropsValue } from '@openpieces/pieces-framework';
 import { getApiEndpoint } from '../common';
 import { returningAiAuth } from '../auth';
 

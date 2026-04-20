@@ -1,11 +1,11 @@
-import { AppConnectionValueForAuthProperty, OAuth2PropertyValue, OAuth2Props, PieceAuth, PiecePropValueSchema, Property, ShortTextProperty, StaticPropsValue } from '@activepieces/pieces-framework';
+import { AppConnectionValueForAuthProperty, OAuth2PropertyValue, OAuth2Props, PieceAuth, PiecePropValueSchema, Property, ShortTextProperty, StaticPropsValue } from '@openpieces/pieces-framework';
 import {
 	httpClient,
 	HttpMethod,
 	AuthenticationType,
 	HttpRequest,
-} from '@activepieces/pieces-common';
-import { AppConnectionType, isNil, isString } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { AppConnectionType, isNil, isString } from '@openpieces/shared';
 import { google } from 'googleapis';
 import { OAuth2Client } from 'googleapis-common';
 import { mapRowsToColumnLabels } from '../triggers/helpers';

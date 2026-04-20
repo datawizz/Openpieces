@@ -1,6 +1,6 @@
 import { hubspotAuth } from '../auth';
-import { AuthenticationType, httpClient, HttpMethod } from '@activepieces/pieces-common';
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { AuthenticationType, httpClient, HttpMethod } from '@openpieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
 
 export const removeEmailSubscriptionAction = createAction({
 	auth: hubspotAuth,

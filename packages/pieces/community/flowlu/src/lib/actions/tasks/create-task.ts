@@ -1,7 +1,7 @@
 import {
   PiecePropValueSchema, Property,
   createAction,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import dayjs from 'dayjs';
 import { flowluAuth } from '../../auth';
 import { makeClient } from '../../common';

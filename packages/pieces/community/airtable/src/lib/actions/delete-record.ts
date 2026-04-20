@@ -1,4 +1,4 @@
-import { createAction } from '@activepieces/pieces-framework';
+import { createAction } from '@openpieces/pieces-framework';
 import { airtableCommon } from '../common';
 import { airtableAuth } from '../auth';
 

@@ -2,4 +2,4 @@
 
 ## Building
 
-Run `turbo run build --filter=@activepieces/piece-fillout-forms` to build the library.
+Run `turbo run build --filter=@openpieces/piece-fillout-forms` to build the library.

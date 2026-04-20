@@ -1,5 +1,5 @@
 import path from 'path'
-import { ApEnvironment, EXACT_VERSION_REGEX, PackageType, PiecePackage, PieceType, WorkerToApiContract } from '@activepieces/shared'
+import { OpEnvironment, EXACT_VERSION_REGEX, PiecePackage, PieceType, WorkerToApiContract } from '@openpieces/shared'
 import { trace } from '@opentelemetry/api'
 import { Logger } from 'pino'
 import { workerSettings } from '../../config/worker-settings'
@@ -23,7 +23,7 @@ export const pieceCache = (log: Logger, apiClient: WorkerToApiContract) => ({
             key: cacheKey,
             cacheMiss: (_: string) => {
                 const environment = workerSettings.getSettings().ENVIRONMENT
-                if (environment === ApEnvironment.TESTING) {
+                if (environment === OpEnvironment.TESTING) {
                     return true
                 }
                 const devPieces = workerSettings.getSettings().DEV_PIECES
@@ -58,35 +58,17 @@ async function getPiecePackage(query: PieceCacheKey, apiClient: WorkerToApiContr
         name: query.pieceName,
         version: query.pieceVersion,
         platformId: query.platformId,
-    }) as { packageType: PackageType, name: string, version: string, pieceType: PieceType, archiveId?: string } | null
+    }) as { name: string, version: string, pieceType: PieceType } | null
 
     if (!pieceMetadata) {
         throw new PieceNotFoundError(query.pieceName, query.pieceVersion)
     }
 
-    const baseProps = {
-        packageType: pieceMetadata.packageType,
+    return {
         pieceName: pieceMetadata.name,
         pieceVersion: pieceMetadata.version,
         pieceType: pieceMetadata.pieceType,
-    }
-
-    if (pieceMetadata.packageType === PackageType.ARCHIVE) {
-        return {
-            ...baseProps,
-            archiveId: pieceMetadata.archiveId!,
-            platformId: query.platformId,
-        } as PiecePackage
-    }
-
-    if (pieceMetadata.pieceType === PieceType.CUSTOM) {
-        return {
-            ...baseProps,
-            platformId: query.platformId,
-        } as PiecePackage
-    }
-
-    return baseProps as PiecePackage
+    } as PiecePackage
 }
 
 export class PieceNotFoundError extends Error {

@@ -1,19 +1,18 @@
-import {
-  ProjectMemberWithUser,
-  ApFlagId,
-  assertNotNullOrUndefined,
-} from '@activepieces/shared';
+import { OpFlagId, assertNotNullOrUndefined } from '@openpieces/shared';
 import { useMutation, useQuery } from '@tanstack/react-query';
 
 import { flagsHooks } from '@/hooks/flags-hooks';
 import { platformHooks } from '@/hooks/platform-hooks';
 import { authenticationSession } from '@/lib/authentication-session';
 
-import { projectMembersApi } from '../api/project-members-api';
+import {
+  projectMembersApi,
+  ProjectMemberWithUser,
+} from '../api/project-members-api';
 
 export const projectMembersHooks = {
   useProjectMembers: () => {
-    const { data } = flagsHooks.useFlag<boolean>(ApFlagId.SHOW_PROJECT_MEMBERS);
+    const { data } = flagsHooks.useFlag<boolean>(OpFlagId.SHOW_PROJECT_MEMBERS);
     const { platform } = platformHooks.useCurrentPlatform();
     const query = useQuery<ProjectMemberWithUser[]>({
       queryKey: ['project-members', authenticationSession.getProjectId()],

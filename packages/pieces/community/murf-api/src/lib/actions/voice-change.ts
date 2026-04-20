@@ -1,5 +1,5 @@
-import { ApFile, createAction, Property } from "@activepieces/pieces-framework";
-import { HttpMethod } from "@activepieces/pieces-common";
+import { OpFile, createAction, Property } from "@openpieces/pieces-framework";
+import { HttpMethod } from "@openpieces/pieces-common";
 import { murfAuth } from "../common/auth";
 import { murfCommon } from "../common/dropdown";
 import { makeRequest } from "../common/client";
@@ -69,7 +69,7 @@ export const voiceChange = createAction({
       const { voiceId, file, fileUrl, format, pitch, rate, encodeOutputAsBase64 } =
         propsValue as {
           voiceId: string;
-          file?: ApFile;
+          file?: OpFile;
           fileUrl?: string;
           format?: string;
           pitch?: number;

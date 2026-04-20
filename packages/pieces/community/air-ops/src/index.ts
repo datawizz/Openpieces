@@ -1,9 +1,9 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import {
   createCustomApiCallAction,
   HttpMethod,
-} from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 import { BASE_URL, makeRequest } from './lib/common';
 import { runWorkflow } from './lib/actions/run-workflow';
 import { runWorkflowAsync } from './lib/actions/run-workflow-async';
@@ -34,7 +34,7 @@ export const airOps = createPiece({
   description: 'Build and deploy AI-powered workflows and agents.',
   auth: airOpsAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/air-ops.png',
+  logoUrl: '/cdn/pieces/air-ops.png',
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['onyedikachi-david'],
   actions: [

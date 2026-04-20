@@ -2,7 +2,7 @@ import {
   FlowActionType,
   FlowOperationType,
   FlowTriggerType,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import React, { useState } from 'react';
 
 import { CardListItemSkeleton } from '@/components/custom/card-list';
@@ -44,7 +44,6 @@ export const PiecesCardList: React.FC<PiecesCardListProps> = ({
   );
   const { isLoading: isLoadingPieces, data: categories } =
     piecesHooks.usePiecesSearch({
-      shouldCaptureEvent: true,
       searchQuery,
       type:
         operation.type === FlowOperationType.UPDATE_TRIGGER

@@ -1,4 +1,4 @@
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { getPinchPaymentsToken, PinchPaymentsAuthCredentials } from './auth';
 
 const BASE_URL = 'https://api.getpinch.com.au';
@@ -24,7 +24,7 @@ export async function pinchPaymentsClient(
     headers: {
       'Authorization': `Bearer ${tokenResponse.access_token}`,
       'Content-Type': 'application/json',
-      'User-Agent': 'activepieces'
+      'User-Agent': 'openpieces'
     },
     body,
   });

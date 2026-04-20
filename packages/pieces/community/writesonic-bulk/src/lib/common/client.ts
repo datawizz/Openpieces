@@ -1,5 +1,5 @@
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
-import { AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
+import { AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
 import { writesonicBulkAuth } from './auth';
 
 export const BASE_URL = `https://api.writesonic.com/v2/business`;

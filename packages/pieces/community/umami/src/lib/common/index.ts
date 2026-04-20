@@ -4,8 +4,8 @@ import {
   HttpMessageBody,
   HttpResponse,
   QueryParams,
-} from '@activepieces/pieces-common';
-import { Property } from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-common';
+import { Property } from '@openpieces/pieces-framework';
 import {
   umamiAuth,
   getAuthHeaders,

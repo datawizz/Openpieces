@@ -6,12 +6,12 @@ import { cropImage } from '../src/lib/actions/crop-image.action';
 import { rotateImage } from '../src/lib/actions/rotate-image.action';
 import { resizeImage } from '../src/lib/actions/resize-Image.action';
 import { compressImage } from '../src/lib/actions/compress-image.actions';
-import { createMockActionContext, ApFile } from '@activepieces/pieces-framework';
+import { createMockActionContext, OpFile } from '@openpieces/pieces-framework';
 
-async function createTestImage(width = 10, height = 10): Promise<ApFile> {
+async function createTestImage(width = 10, height = 10): Promise<OpFile> {
   const image = new jimp(width, height, 0xff0000ff);
   const buffer = await image.getBufferAsync('image/png');
-  return new ApFile('test.png', buffer, 'png');
+  return new OpFile('test.png', buffer, 'png');
 }
 
 describe('imageToBase64', () => {

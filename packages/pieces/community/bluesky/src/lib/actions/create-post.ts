@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { blueskyAuth } from '../common/auth';
 import { createBlueskyAgent } from '../common/client';
 import { RichText } from '@atproto/api';
@@ -85,7 +85,7 @@ async function createEnhancedLinkEmbed(url: string, agent: any): Promise<any> {
   try {
     const response = await fetch(url, {
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; Activepieces-Bot/1.0)',
+        'User-Agent': 'Mozilla/5.0 (compatible; OpenPieces-Bot/1.0)',
       },
     });
     

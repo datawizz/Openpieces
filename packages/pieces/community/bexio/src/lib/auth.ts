@@ -1,4 +1,4 @@
-import { PieceAuth } from '@activepieces/pieces-framework';
+import { PieceAuth } from '@openpieces/pieces-framework';
 import { BexioClient } from './common/client';
 
 export const bexioAuth = PieceAuth.OAuth2({

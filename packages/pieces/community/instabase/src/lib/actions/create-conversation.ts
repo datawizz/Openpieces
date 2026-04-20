@@ -1,10 +1,10 @@
-import { createAction, Property, ApFile } from '@activepieces/pieces-framework';
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
+import { createAction, Property, OpFile } from '@openpieces/pieces-framework';
+import { HttpMethod, httpClient } from '@openpieces/pieces-common';
 import { instabaseAuth } from '../auth';
 import FormData from 'form-data';
 
 interface FileObject {
-  file: ApFile;
+  file: OpFile;
 }
 
 interface CreateConversationResponse {

@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { smartsheetAuth } from '../auth';
 import {
 	smartsheetCommon,
@@ -8,7 +8,7 @@ import {
 	findOrCreateWebhook,
 	verifyWebhookSignature,
 } from '../common';
-import { WebhookHandshakeStrategy } from '@activepieces/shared';
+import { WebhookHandshakeStrategy } from '@openpieces/shared';
 
 const TRIGGER_KEY = 'smartsheet_new_row_trigger';
 

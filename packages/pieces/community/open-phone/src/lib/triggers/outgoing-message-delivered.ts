@@ -1,5 +1,5 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
-import { HttpMethod } from '@activepieces/pieces-common';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
+import { HttpMethod } from '@openpieces/pieces-common';
 import { openPhoneAuth } from '../auth';
 import {
   openPhoneCommon,
@@ -41,7 +41,7 @@ export const outgoingMessageDelivered = createTrigger({
       url: context.webhookUrl,
       events: ['message.delivered'],
       resourceIds: phoneNumbers ? [phoneNumbers as string] : ['*'],
-      label: 'Activepieces Outgoing Message Delivered Trigger',
+      label: 'OpenPieces Outgoing Message Delivered Trigger',
       status: 'enabled',
     };
 

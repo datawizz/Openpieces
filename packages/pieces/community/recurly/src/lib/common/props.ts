@@ -1,5 +1,5 @@
-import { Property } from '@activepieces/pieces-framework';
-import { tryCatch } from '@activepieces/shared';
+import { Property } from '@openpieces/pieces-framework';
+import { tryCatch } from '@openpieces/shared';
 import { Account, Plan } from 'recurly';
 import { recurlyAuth } from '../auth';
 import { listAccounts, listPlans } from './client';

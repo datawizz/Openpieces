@@ -1,5 +1,5 @@
-import { PieceAuth, createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceAuth, createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { triggers } from './lib/triggers';
 
 export const calcomAuth = PieceAuth.SecretText({
@@ -12,9 +12,9 @@ export const calcom = createPiece({
   displayName: 'Cal.com',
   description: 'Open-source alternative to Calendly',
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/cal.com.png',
+  logoUrl: '/cdn/pieces/cal.com.png',
   categories: [PieceCategory.PRODUCTIVITY],
-  authors: ["kishanprmr","AbdulTheActivePiecer","khaledmashaly","abuaboud"],
+  authors: ["kishanprmr","Abdul","khaledmashaly","abuaboud"],
   auth: calcomAuth,
   actions: [],
   triggers,

@@ -12,7 +12,7 @@ export const hyperdxTransport: TransportProvider = {
         const token = environmentVariables.getEnvironmentOrThrow(AppSystemProp.HYPERDX_TOKEN)
         HyperDX.init({
             apiKey: token,
-            service: 'activepieces',
+            service: 'openpieces',
         })
 
         return pino(

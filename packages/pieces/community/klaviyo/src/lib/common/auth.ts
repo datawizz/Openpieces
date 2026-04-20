@@ -2,9 +2,9 @@ import {
   AppConnectionValueForAuthProperty,
   OAuth2AuthorizationMethod,
   PieceAuth,
-} from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
-import { AppConnectionType } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
+import { AppConnectionType } from '@openpieces/shared';
 
 export const klaviyoAuth = [
   PieceAuth.SecretText({

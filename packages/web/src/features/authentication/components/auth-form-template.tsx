@@ -1,9 +1,9 @@
 import {
-  ApFlagId,
+  OpFlagId,
   ThirdPartyAuthnProvidersToShowMap,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { t } from 'i18next';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
 import { FullLogo } from '@/components/custom/full-logo';
@@ -58,7 +58,7 @@ const AuthSeparator = ({
 }) => {
   const { data: thirdPartyAuthProviders } =
     flagsHooks.useFlag<ThirdPartyAuthnProvidersToShowMap>(
-      ApFlagId.THIRD_PARTY_AUTH_PROVIDERS_TO_SHOW_MAP,
+      OpFlagId.THIRD_PARTY_AUTH_PROVIDERS_TO_SHOW_MAP,
     );
 
   return (thirdPartyAuthProviders?.google || thirdPartyAuthProviders?.saml) &&
@@ -74,11 +74,10 @@ const AuthFormTemplate = React.memo(
     const isSignUp = form === 'signup';
     const token = authenticationSession.getToken();
     const redirectAfterLogin = useRedirectAfterLogin();
-    const [showCheckYourEmailNote, setShowCheckYourEmailNote] = useState(false);
     const { data: isEmailAuthEnabled } = flagsHooks.useFlag<boolean>(
-      ApFlagId.EMAIL_AUTH_ENABLED,
+      OpFlagId.EMAIL_AUTH_ENABLED,
     );
-    const isCloud = window.location.hostname === 'cloud.activepieces.com';
+    const isCloud = window.location.hostname === '';
     const data = {
       signin: {
         title: t('Welcome Back!'),
@@ -105,32 +104,25 @@ const AuthFormTemplate = React.memo(
     return (
       <>
         {isCloud && (
-          <Link to="https://activepieces.com" target="_blank" rel="noreferrer">
+          <Link to="https://openpieces.com" target="_blank" rel="noreferrer">
             <FullLogo />
           </Link>
         )}
         {!isCloud && <FullLogo />}
         <Card className="w-md rounded-sm drop-shadow-xl">
-          {!showCheckYourEmailNote && (
-            <CardHeader className="text-center">
-              <CardTitle className="text-2xl">{data.title}</CardTitle>
-              <CardDescription>{data.description}</CardDescription>
-            </CardHeader>
-          )}
+          <CardHeader className="text-center">
+            <CardTitle className="text-2xl">{data.title}</CardTitle>
+            <CardDescription>{data.description}</CardDescription>
+          </CardHeader>
 
           <CardContent>
-            {!showCheckYourEmailNote && <ThirdPartyLogin isSignUp={isSignUp} />}
+            <ThirdPartyLogin isSignUp={isSignUp} />
             <AuthSeparator
-              isEmailAuthEnabled={
-                (isEmailAuthEnabled ?? true) && !showCheckYourEmailNote
-              }
+              isEmailAuthEnabled={isEmailAuthEnabled ?? true}
             ></AuthSeparator>
             {isEmailAuthEnabled ? (
               isSignUp ? (
-                <SignUpForm
-                  setShowCheckYourEmailNote={setShowCheckYourEmailNote}
-                  showCheckYourEmailNote={showCheckYourEmailNote}
-                />
+                <SignUpForm />
               ) : (
                 <SignInForm />
               )

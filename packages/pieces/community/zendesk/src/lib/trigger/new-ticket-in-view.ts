@@ -3,7 +3,7 @@ import {
   createTrigger,
   Property,
   AppConnectionValueForAuthProperty,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   AuthenticationType,
   DedupeStrategy,
@@ -11,7 +11,7 @@ import {
   HttpMethod,
   Polling,
   pollingHelper,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { zendeskAuth } from '../..';
 
 export const newTicketInView = createTrigger({
@@ -58,7 +58,7 @@ export const newTicketInView = createTrigger({
     }),
   },
   sampleData: {
-    url: 'https://activepieceshelp.zendesk.com/api/v2/tickets/5.json',
+    url: 'https://openpieceshelp.zendesk.com/api/v2/tickets/5.json',
     id: 5,
     external_id: null,
     via: {

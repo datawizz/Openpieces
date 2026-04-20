@@ -1,5 +1,5 @@
-import { AuthenticationType, HttpError, HttpMethod, httpClient } from '@activepieces/pieces-common';
-import { tryCatch } from '@activepieces/shared';
+import { AuthenticationType, HttpError, HttpMethod, httpClient } from '@openpieces/pieces-common';
+import { tryCatch } from '@openpieces/shared';
 
 import type {
 	TallyForm,

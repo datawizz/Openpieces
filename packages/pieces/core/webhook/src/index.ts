@@ -1,6 +1,6 @@
-import { createPiece, PieceAuth } from '@activepieces/pieces-framework';
+import { createPiece, PieceAuth } from '@openpieces/pieces-framework';
 import { catchWebhook } from './lib/triggers/catch-hook';
-import { PieceCategory } from '@activepieces/shared';
+import { PieceCategory } from '@openpieces/shared';
 import { returnResponse } from './lib/actions/return-response';
 import { returnResponseAndWaitForNextWebhook } from './lib/actions/return-response-and-wait-for-next-webhook';
 
@@ -10,8 +10,8 @@ export const webhook = createPiece({
   auth: PieceAuth.None(),
   categories: [PieceCategory.CORE],
   minimumSupportedRelease: '0.82.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/new-core/webhooks.svg',
-  authors: ['abuaboud', 'pfernandez98', 'kishanprmr','AbdulTheActivePiecer'],
+  logoUrl: '/cdn/pieces/new-core/webhooks.svg',
+  authors: ['abuaboud', 'pfernandez98', 'kishanprmr','Abdul'],
   actions: [returnResponse,returnResponseAndWaitForNextWebhook],
   triggers: [catchWebhook],
 });

@@ -1,7 +1,7 @@
-import { FilteredPieceBehavior, Platform, User } from '@activepieces/shared'
+import { Platform, User } from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
 import {
-    ApIdSchema,
+    OpIdSchema,
     BaseColumnSchemaPart,
 } from '../database/database-common'
 
@@ -14,7 +14,7 @@ export const PlatformEntity = new EntitySchema<PlatformSchema>({
     columns: {
         ...BaseColumnSchemaPart,
         ownerId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: false,
         },
         name: {
@@ -37,39 +37,8 @@ export const PlatformEntity = new EntitySchema<PlatformSchema>({
             type: String,
             nullable: false,
         },
-        cloudAuthEnabled: {
-            type: Boolean,
-            nullable: false,
-            default: true,
-        },
-        filteredPieceNames: {
-            type: String,
-            array: true,
-            nullable: false,
-        },
-        filteredPieceBehavior: {
-            type: String,
-            enum: FilteredPieceBehavior,
-            nullable: false,
-        },
-        allowedAuthDomains: {
-            type: String,
-            array: true,
-        },
-        enforceAllowedAuthDomains: {
-            type: Boolean,
-            nullable: false,
-        },
         emailAuthEnabled: {
             type: Boolean,
-            nullable: false,
-        },
-        federatedAuthProviders: {
-            type: 'jsonb',
-        },
-        pinnedPieces: {
-            type: String,
-            array: true,
             nullable: false,
         },
     },

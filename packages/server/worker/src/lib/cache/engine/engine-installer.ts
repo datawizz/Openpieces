@@ -1,8 +1,8 @@
 import { PathLike } from 'fs'
 import { copyFile, rename } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { fileSystemUtils } from '@activepieces/server-utils'
-import { ApEnvironment } from '@activepieces/shared'
+import { fileSystemUtils } from '@openpieces/server-utils'
+import { OpEnvironment } from '@openpieces/shared'
 import { nanoid } from 'nanoid'
 import { Logger } from 'pino'
 import { workerSettings } from '../../config/worker-settings'
@@ -14,7 +14,7 @@ const ENGINE_INSTALLED = 'ENGINE_INSTALLED'
 
 export const engineInstaller = (_log: Logger) => ({
     async install({ path }: InstallParams): Promise<EngineInstallResult> {
-        const isDev = workerSettings.getSettings().ENVIRONMENT === ApEnvironment.DEVELOPMENT
+        const isDev = workerSettings.getSettings().ENVIRONMENT === OpEnvironment.DEVELOPMENT
         const cache = cacheState(path)
         const { cacheHit } = await cache.getOrSetCache({
             key: ENGINE_INSTALLED,

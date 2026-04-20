@@ -14,62 +14,62 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     locked: true,
     tools: [
       {
-        name: 'ap_list_flows',
+        name: 'op_list_flows',
         description: 'List all flows in the current project',
       },
       {
-        name: 'ap_flow_structure',
+        name: 'op_flow_structure',
         description:
           'Get the structure of a flow: step tree, configuration status, and valid insert locations',
       },
       {
-        name: 'ap_validate_flow',
+        name: 'op_validate_flow',
         description:
           'Validate a flow for structural issues without publishing — checks step validity, template references, and empty branches',
       },
       {
-        name: 'ap_list_pieces',
+        name: 'op_list_pieces',
         description:
           'List pieces with actions and triggers — required before adding or updating steps',
       },
       {
-        name: 'ap_get_piece_props',
+        name: 'op_get_piece_props',
         description:
           'Get detailed property schema for a specific piece action or trigger',
       },
       {
-        name: 'ap_validate_step_config',
+        name: 'op_validate_step_config',
         description:
           'Validate step configuration before applying — returns field-level errors without modifying any flow',
       },
       {
-        name: 'ap_list_connections',
+        name: 'op_list_connections',
         description:
           'List OAuth/app connections in the project — required before adding steps that need auth',
       },
       {
-        name: 'ap_list_ai_models',
+        name: 'op_list_ai_models',
         description: 'List configured AI providers and their available models',
       },
       {
-        name: 'ap_list_tables',
+        name: 'op_list_tables',
         description: 'List all tables and their fields in the current project',
       },
       {
-        name: 'ap_find_records',
+        name: 'op_find_records',
         description: 'Query records from a table with optional filtering',
       },
       {
-        name: 'ap_list_runs',
+        name: 'op_list_runs',
         description: 'List recent flow runs with optional filters',
       },
       {
-        name: 'ap_get_run',
+        name: 'op_get_run',
         description:
           'Get detailed results of a flow run including step outputs and errors',
       },
       {
-        name: 'ap_setup_guide',
+        name: 'op_setup_guide',
         description:
           'Get instructions for setting up connections or AI providers',
       },
@@ -79,19 +79,19 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     label: 'Flow Management',
     tools: [
       {
-        name: 'ap_create_flow',
+        name: 'op_create_flow',
         description: 'Create a new flow',
       },
       {
-        name: 'ap_rename_flow',
+        name: 'op_rename_flow',
         description: 'Rename an existing flow',
       },
       {
-        name: 'ap_change_flow_status',
+        name: 'op_change_flow_status',
         description: 'Enable or disable a flow',
       },
       {
-        name: 'ap_lock_and_publish',
+        name: 'op_lock_and_publish',
         description: 'Publish the current draft of a flow',
       },
     ],
@@ -100,23 +100,23 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     label: 'Flow Building',
     tools: [
       {
-        name: 'ap_build_flow',
+        name: 'op_build_flow',
         description: 'Create a complete flow in one call: trigger + steps',
       },
       {
-        name: 'ap_update_trigger',
+        name: 'op_update_trigger',
         description: 'Set or update the trigger for a flow',
       },
       {
-        name: 'ap_add_step',
+        name: 'op_add_step',
         description: 'Add a new step to a flow',
       },
       {
-        name: 'ap_update_step',
+        name: 'op_update_step',
         description: "Update an existing step's settings",
       },
       {
-        name: 'ap_delete_step',
+        name: 'op_delete_step',
         description: 'Delete a step from a flow',
       },
     ],
@@ -125,11 +125,11 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     label: 'Router & Branching',
     tools: [
       {
-        name: 'ap_add_branch',
+        name: 'op_add_branch',
         description: 'Add a conditional branch to a router step',
       },
       {
-        name: 'ap_delete_branch',
+        name: 'op_delete_branch',
         description: 'Delete a branch from a router step',
       },
     ],
@@ -138,7 +138,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     label: 'Annotations',
     tools: [
       {
-        name: 'ap_manage_notes',
+        name: 'op_manage_notes',
         description: 'Add, update, or delete canvas notes on a flow',
       },
     ],
@@ -147,27 +147,27 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     label: 'Tables',
     tools: [
       {
-        name: 'ap_create_table',
+        name: 'op_create_table',
         description: 'Create a new table with initial fields',
       },
       {
-        name: 'ap_delete_table',
+        name: 'op_delete_table',
         description: 'Permanently delete a table and all its data',
       },
       {
-        name: 'ap_manage_fields',
+        name: 'op_manage_fields',
         description: 'Add, rename, or delete fields on a table',
       },
       {
-        name: 'ap_insert_records',
+        name: 'op_insert_records',
         description: 'Insert one or more records into a table',
       },
       {
-        name: 'ap_update_record',
+        name: 'op_update_record',
         description: 'Update specific cells in a record',
       },
       {
-        name: 'ap_delete_records',
+        name: 'op_delete_records',
         description: 'Delete records by their IDs',
       },
     ],
@@ -176,15 +176,15 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     label: 'Testing & Runs',
     tools: [
       {
-        name: 'ap_test_flow',
+        name: 'op_test_flow',
         description: 'Test a flow end-to-end and get step-by-step results',
       },
       {
-        name: 'ap_test_step',
+        name: 'op_test_step',
         description: 'Test a single step within a flow',
       },
       {
-        name: 'ap_retry_run',
+        name: 'op_retry_run',
         description: 'Retry a failed flow run',
       },
     ],

@@ -3,17 +3,17 @@ import {
 	createAction,
 	PiecePropValueSchema,
 	Property,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
 	AuthenticationType,
 	httpClient,
 	HttpMethod,
 	HttpRequest,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { google } from 'googleapis';
 import { includeTeamDrivesProp } from '../common/props';
 import { createGoogleClient, getAccessToken, googleSheetsAuth } from '../common/common';
-import { AppConnectionType, isNil } from '@activepieces/shared';
+import { AppConnectionType, isNil } from '@openpieces/shared';
 
 export const createSpreadsheetAction = createAction({
 	auth: googleSheetsAuth,

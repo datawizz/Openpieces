@@ -1,8 +1,8 @@
 import {
   createCustomApiCallAction,
-} from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 
 import { createAffiliateAction } from './lib/actions/create-affiliate';
 import { createConversionAction } from './lib/actions/create-conversion';
@@ -15,7 +15,7 @@ export const tapfiliate = createPiece({
   displayName: 'Tapfiliate',
   description: 'Affiliate tracking and conversion management platform.',
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/tapfiliate.png',
+  logoUrl: '/cdn/pieces/tapfiliate.png',
   categories: [PieceCategory.MARKETING, PieceCategory.SALES_AND_CRM],
   authors: ['Harmatta', 'onyedikachi-david'],
   auth: tapfiliateAuth,

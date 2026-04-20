@@ -5,7 +5,7 @@ import {
   SeekPage,
   UpdateTemplateRequestBody,
   Flag,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 
 import { api } from '@/lib/api';
 

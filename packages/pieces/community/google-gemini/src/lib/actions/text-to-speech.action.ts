@@ -1,4 +1,4 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@openpieces/pieces-framework';
 import { googleGeminiAuth } from '../auth';
 import { GoogleGenAI } from '@google/genai';
 import wav from 'wav';

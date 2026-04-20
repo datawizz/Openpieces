@@ -2,12 +2,12 @@ import {
   createTrigger,
   Property,
   TriggerStrategy,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
   AuthenticationType,
   HttpMethod,
   httpClient,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { zendeskAuth } from '../..';
 
 const WEBHOOK_TRIGGER_KEY = 'zendesk_updated_ticket_webhook';
@@ -170,7 +170,7 @@ export const updatedTicket = createTrigger({
         },
         body: {
           webhook: {
-            name: `Activepieces Updated Ticket Webhook - ${Date.now()}`,
+            name: `OpenPieces Updated Ticket Webhook - ${Date.now()}`,
             endpoint: context.webhookUrl,
             http_method: 'POST',
             request_format: 'json',

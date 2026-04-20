@@ -2,8 +2,8 @@ import {
   PieceAuth,
   Property,
   createPiece,
-} from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { ListFoundationModelsCommand } from '@aws-sdk/client-bedrock';
 import { sendPrompt } from './lib/actions/send-prompt';
 import { generateContentFromImage } from './lib/actions/generate-content-from-image';
@@ -18,7 +18,7 @@ export const awsBedrock = createPiece({
   description: 'Build generative AI applications with foundation models',
   auth: awsBedrockAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/amazon-bedrock.png',
+  logoUrl: '/cdn/pieces/amazon-bedrock.png',
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ["onyedikachi-david"],
   actions: [sendPrompt, generateContentFromImage, generateImage, generateEmbeddings, customApiCall],

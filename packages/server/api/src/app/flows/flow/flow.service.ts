@@ -1,6 +1,6 @@
-import { apDayjs, apDayjsDuration } from '@activepieces/server-utils'
+import { apDayjs, apDayjsDuration } from '@openpieces/server-utils'
 import {
-    ActivepiecesError,
+    OpenPiecesError,
     apId,
     assertNotNullOrUndefined,
     CreateFlowRequest,
@@ -23,14 +23,13 @@ import {
     ProjectId,
     SeekPage,
     SharedTemplate,
-    TelemetryEventName,
     TemplateStatus,
     TemplateType,
     TriggerSource,
     UncategorizedFolderId,
     UserId,
     UserWithMetaInformation,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import dayjs from 'dayjs'
 import { FastifyBaseLogger } from 'fastify'
 import { EntityManager, In, IsNull, Not } from 'typeorm'
@@ -43,7 +42,6 @@ import { system } from '../../helper/system/system'
 import { AppSystemProp } from '../../helper/system/system-props'
 import { SystemJobName } from '../../helper/system-jobs/common'
 import { systemJobsSchedule } from '../../helper/system-jobs/system-job'
-import { telemetry } from '../../helper/telemetry.utils'
 import { projectService } from '../../project/project-service'
 import { triggerSourceService } from '../../trigger/trigger-source/trigger-source-service'
 import { flowVersionMigrationService } from '../flow-version/flow-version-migration.service'
@@ -80,16 +78,6 @@ export const flowService = (log: FastifyBaseLogger) => ({
                 notes: [],
             },
         )
-
-        telemetry(log).trackProject(savedFlow.projectId, {
-            name: TelemetryEventName.CREATED_FLOW,
-            payload: {
-                flowId: savedFlow.id,
-            },
-        })
-            .catch((e) =>
-                log.error({ err: e }, 'Failed to track project telemetry'),
-            )
 
         log.info({ flowId: savedFlow.id, projectId, displayName: request.displayName }, 'Flow created')
         return {
@@ -204,7 +192,7 @@ export const flowService = (log: FastifyBaseLogger) => ({
 
         const populatedFlows = await Promise.all(paginationResult.data.map(async (flow) => {
             if (isNil(flow.version)) {
-                throw new ActivepiecesError({
+                throw new OpenPiecesError({
                     code: ErrorCode.ENTITY_NOT_FOUND,
                     params: {
                         entityType: 'FlowVersion',
@@ -345,7 +333,7 @@ export const flowService = (log: FastifyBaseLogger) => ({
                 projectId,
             })
             if (flow.operationStatus === FlowOperationStatus.DELETING) {
-                throw new ActivepiecesError({
+                throw new OpenPiecesError({
                     code: ErrorCode.FLOW_OPERATION_IN_PROGRESS,
                     params: {
                         message: 'This flow is getting deleted.',
@@ -491,7 +479,7 @@ export const flowService = (log: FastifyBaseLogger) => ({
             projectId,
         })
         if (flow.operationStatus !== FlowOperationStatus.NONE) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.FLOW_OPERATION_IN_PROGRESS,
                 params: {
                     message: `Flow ${id} is already being ${flow.operationStatus}`,
@@ -739,7 +727,7 @@ const assertFlowIsNotNull: <T extends Flow>(
     flow: T | null
 ) => asserts flow is T = <T>(flow: T | null) => {
     if (isNil(flow)) {
-        throw new ActivepiecesError({
+        throw new OpenPiecesError({
             code: ErrorCode.ENTITY_NOT_FOUND,
             params: {},
         })

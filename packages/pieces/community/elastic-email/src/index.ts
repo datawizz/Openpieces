@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 
 import { elasticEmailAuth } from './lib/auth';
 import { ELASTIC_EMAIL_API_BASE } from './lib/common/constants';
@@ -21,7 +21,7 @@ export const elasticEmail = createPiece({
     'Email delivery and marketing platform for sending emails, managing contacts, campaigns, and segments.',
   auth: elasticEmailAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/elastic-email.png',
+  logoUrl: '/cdn/pieces/elastic-email.png',
   authors: ['Harmatta'],
   categories: [PieceCategory.MARKETING],
   actions: [

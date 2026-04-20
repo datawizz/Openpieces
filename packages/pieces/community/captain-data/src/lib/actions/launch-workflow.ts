@@ -1,11 +1,11 @@
-import { createAction, Property } from '@activepieces/pieces-framework';
-import { httpClient, HttpMethod } from '@activepieces/pieces-common';
+import { createAction, Property } from '@openpieces/pieces-framework';
+import { httpClient, HttpMethod } from '@openpieces/pieces-common';
 import { captainDataAuth } from '../..';
 import { CAPTAIN_DATA_BASE_URL } from '../..';
 import { workflowProp } from '../common';
 
 export const launchWorkflow = createAction({
-  // auth: check https://www.activepieces.com/docs/developers/piece-reference/authentication,
+  // auth: check https://www.openpieces.com/docs/developers/piece-reference/authentication,
   name: 'launchWorkflow',
   displayName: 'Launch a workflow',
   description: '',

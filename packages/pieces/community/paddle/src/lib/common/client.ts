@@ -1,4 +1,4 @@
-import { httpClient, HttpMethod, HttpRequest } from '@activepieces/pieces-common';
+import { httpClient, HttpMethod, HttpRequest } from '@openpieces/pieces-common';
 
 import { PaddleAuthType } from '../auth';
 
@@ -150,7 +150,7 @@ async function createNotificationSetting({
       destination: url,
       subscribed_events: subscribedEvents,
       active: true,
-      description:"Activepieces"
+      description:"OpenPieces"
     },
   });
 

@@ -1,6 +1,6 @@
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { validateEmail } from './lib/actions/validate-email';
 import { validatedMailsAuth } from './lib/common/auth';
 
@@ -8,7 +8,7 @@ export const validatedmails = createPiece({
   displayName: 'ValidatedMails',
   auth: validatedMailsAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/validatedmails.png',
+  logoUrl: '/cdn/pieces/validatedmails.png',
   categories: [PieceCategory.COMMUNICATION],
   description:
     'ValidatedMails validates email addresses in real time and returns status, score, and domain-level deliverability signals.',

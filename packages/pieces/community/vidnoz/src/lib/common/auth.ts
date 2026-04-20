@@ -3,7 +3,7 @@ import {
   httpClient,
   HttpRequest,
   HttpMethod,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 
 export const vidnozAuth = (auth: string) => ({
   type: AuthenticationType.BEARER_TOKEN as const,

@@ -1,4 +1,4 @@
-import { ApFlagId, supportUrl } from '@activepieces/shared';
+import { OpFlagId, supportUrl } from '@openpieces/shared';
 import { t } from 'i18next';
 import { BookOpen, CircleHelp, History } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -13,7 +13,7 @@ import { flagsHooks } from '@/hooks/flags-hooks';
 
 export const HelpAndFeedback = () => {
   const { data: showCommunity } = flagsHooks.useFlag<boolean>(
-    ApFlagId.SHOW_COMMUNITY,
+    OpFlagId.SHOW_COMMUNITY,
   );
 
   return (
@@ -25,7 +25,7 @@ export const HelpAndFeedback = () => {
       <DropdownMenuSubContent className="w-[220px]">
         <DropdownMenuItem asChild>
           <Link
-            to="https://activepieces.com/docs"
+            to="https://openpieces.com/docs"
             target="_blank"
             rel="noopener noreferrer"
             className="flex justify-between w-full"
@@ -39,7 +39,7 @@ export const HelpAndFeedback = () => {
 
         <DropdownMenuItem asChild>
           <Link
-            to="https://github.com/activepieces/activepieces/releases"
+            to="https://github.com/openpieces/openpieces/releases"
             target="_blank"
             rel="noopener noreferrer"
             className="flex justify-between w-full"

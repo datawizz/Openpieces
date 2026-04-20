@@ -1,4 +1,4 @@
-import { AgentTool, isNil, mcpToolNameUtils } from '@activepieces/shared';
+import { AgentTool, isNil, mcpToolNameUtils } from '@openpieces/shared';
 import { t } from 'i18next';
 import { ChevronLeft } from 'lucide-react';
 import { useMemo, useEffect } from 'react';
@@ -37,12 +37,12 @@ type AgentToolsDialogProps = {
 };
 
 const excludedPieces = [
-  '@activepieces/piece-ai',
-  '@activepieces/piece-mcp',
-  '@activepieces/piece-openai',
-  '@activepieces/piece-claude',
-  '@activepieces/piece-google-gemini',
-  '@activepieces/piece-grok-xai',
+  '@openpieces/piece-ai',
+  '@openpieces/piece-mcp',
+  '@openpieces/piece-openai',
+  '@openpieces/piece-claude',
+  '@openpieces/piece-google-gemini',
+  '@openpieces/piece-grok-xai',
 ];
 
 export function AgentPieceDialog({

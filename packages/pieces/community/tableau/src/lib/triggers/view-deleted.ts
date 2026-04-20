@@ -1,4 +1,4 @@
-import { createTrigger, TriggerStrategy } from '@activepieces/pieces-framework';
+import { createTrigger, TriggerStrategy } from '@openpieces/pieces-framework';
 import { tableauAuth } from '../auth';
 import { createWebhook, deleteWebhook, WebhookData } from '../common';
 
@@ -20,7 +20,7 @@ export const viewDeletedTrigger = createTrigger({
 
   async onEnable(context) {
     const webhookData: WebhookData = {
-      name: `ActivePieces_View_Deleted_${context.webhookUrl.substring(context.webhookUrl.lastIndexOf('/') + 1)}`,
+      name: `OpenPieces_View_Deleted_${context.webhookUrl.substring(context.webhookUrl.lastIndexOf('/') + 1)}`,
       event: 'ViewDeleted',
       destinationUrl: context.webhookUrl,
     };

@@ -1,23 +1,20 @@
-import { ApId, ApplicationEventName,
+import { OpId, ApplicationEventName,
     CountFlowsRequest,
     CreateFlowRequest,
     FlowOperationRequest,
     FlowOperationType,
-    FlowStatus,
     flowStructureUtil,
     FlowTrigger,
     GetFlowQueryParamsRequest,
     GetFlowTemplateRequestQuery,
-    GitPushOperationType,
     ListFlowsRequest,
     Permission,
-    PlatformUsageMetric,
     PopulatedFlow,
     PrincipalType,
     SeekPage,
     SERVICE_KEY_SECURITY_OPENAPI,
     SharedTemplate,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { StatusCodes } from 'http-status-codes'
 import { z } from 'zod'
@@ -25,9 +22,6 @@ import { authenticationUtils } from '../../authentication/authentication-utils'
 import { entitiesMustBeOwnedByCurrentProject } from '../../authentication/authorization'
 import { ProjectResourceType } from '../../core/security/authorization/common'
 import { securityAccess } from '../../core/security/authorization/fastify-security'
-import { assertUserHasPermissionToFlow } from '../../ee/authentication/project-role/rbac-middleware'
-import { platformPlanService } from '../../ee/platform/platform-plan/platform-plan.service'
-import { gitRepoService } from '../../ee/projects/project-release/git-sync/git-sync.service'
 import { applicationEvents } from '../../helper/application-events'
 import { userService } from '../../user/user-service'
 import { migrateFlowVersionTemplate } from '../flow-version/migrations'
@@ -71,7 +65,7 @@ export const flowController: FastifyPluginAsyncZod = async (app) => {
             security: [SERVICE_KEY_SECURITY_OPENAPI],
             body: FlowOperationRequest,
             params: z.object({
-                id: ApId,
+                id: OpId,
             }),
         },
         preValidation: async (request) => {
@@ -95,21 +89,12 @@ export const flowController: FastifyPluginAsyncZod = async (app) => {
         },
     }, async (request) => {
         const userId = await authenticationUtils(request.log).extractUserIdFromRequest(request)
-        await assertUserHasPermissionToFlow(request.principal, request.projectId, request.body.type, request.log)
 
         const flow = await flowService(request.log).getOnePopulatedOrThrow({
             id: request.params.id,
             projectId: request.projectId,
         })
 
-        const turnOnFlow = request.body.type === FlowOperationType.CHANGE_STATUS && request.body.request.status === FlowStatus.ENABLED
-        const publishDisabledFlow = request.body.type === FlowOperationType.LOCK_AND_PUBLISH && flow.status === FlowStatus.DISABLED
-        if (turnOnFlow || publishDisabledFlow) {
-            await platformPlanService(request.log).checkActiveFlowsExceededLimit(
-                request.principal.platform.id,
-                PlatformUsageMetric.ACTIVE_FLOWS,
-            )
-        }
         const updatedFlow = await flowService(request.log).update({
             id: request.params.id,
             userId: request.principal.type === PrincipalType.SERVICE ? null : userId,
@@ -171,14 +156,6 @@ export const flowController: FastifyPluginAsyncZod = async (app) => {
         const flow = await flowService(request.log).getOnePopulatedOrThrow({
             id: request.params.id,
             projectId: request.projectId,
-        })
-        await gitRepoService(request.log).onDeleted({
-            type: GitPushOperationType.DELETE_FLOW,
-            externalId: flow.externalId,
-            userId: request.principal.id,
-            projectId: request.projectId,
-            platformId: request.principal.platform.id,
-            log: request.log,
         })
         await flowService(request.log).delete({
             id: request.params.id,
@@ -289,7 +266,7 @@ const GetFlowTemplateRequestOptions = {
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         description: 'Export flow as template',
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         querystring: GetFlowTemplateRequestQuery,
         response: {
@@ -312,7 +289,7 @@ const GetFlowRequestOptions = {
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         description: 'Get a flow by id',
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         querystring: GetFlowQueryParamsRequest,
         response: {
@@ -335,7 +312,7 @@ const DeleteFlowRequestOptions = {
         security: [SERVICE_KEY_SECURITY_OPENAPI],
         description: 'Delete a flow',
         params: z.object({
-            id: ApId,
+            id: OpId,
         }),
         response: {
             [StatusCodes.NO_CONTENT]: z.never(),

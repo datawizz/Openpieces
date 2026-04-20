@@ -5,9 +5,9 @@ import {
   HttpRequest,
   HttpResponse,
   HttpMessageBody,
-} from '@activepieces/pieces-common';
+} from '@openpieces/pieces-common';
 import { freshserviceAuth } from '../../';
-import { AppConnectionValueForAuthProperty } from '@activepieces/pieces-framework';
+import { AppConnectionValueForAuthProperty } from '@openpieces/pieces-framework';
 
 type FreshserviceAuth = AppConnectionValueForAuthProperty<
   typeof freshserviceAuth

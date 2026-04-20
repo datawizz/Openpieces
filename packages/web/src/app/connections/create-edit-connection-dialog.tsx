@@ -4,22 +4,22 @@ import {
   PieceMetadataModel,
   PieceMetadataModelSummary,
   PropertyType,
-} from '@activepieces/pieces-framework';
+} from '@openpieces/pieces-framework';
 import {
-  ApFlagId,
+  OpFlagId,
   AppConnectionScope,
   AppConnectionType,
   AppConnectionWithoutSensitiveData,
   BOTH_CLIENT_CREDENTIALS_AND_AUTHORIZATION_CODE,
   isNil,
   UpsertAppConnectionRequestBody,
-} from '@activepieces/shared';
+} from '@openpieces/shared';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from 'i18next';
 import { useState } from 'react';
 import { Resolver, useForm } from 'react-hook-form';
 
-import { ApMarkdown } from '@/components/custom/markdown';
+import { OpMarkdown } from '@/components/custom/markdown';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -65,7 +65,6 @@ function CreateOrEditConnectionSection({
   piece,
   reconnectConnection,
   isGlobalConnection,
-  externalIdComingFromSdk,
   setOpen,
   selectedAuth,
   onTryAnotherMethodButtonClicked,
@@ -75,17 +74,15 @@ function CreateOrEditConnectionSection({
     selectedAuth.authProperty,
     {
       isGlobalConnection,
-      showConnectionNameField:
-        isNil(externalIdComingFromSdk) || externalIdComingFromSdk === '',
+      showConnectionNameField: true,
     },
   );
   const { externalId, displayName } = newConnectionUtils.getConnectionName(
     piece,
     reconnectConnection,
-    externalIdComingFromSdk,
   );
   const { data: redirectUrl } = flagsHooks.useFlag<string>(
-    ApFlagId.THIRD_PARTY_AUTH_PROVIDER_REDIRECT_URL,
+    OpFlagId.THIRD_PARTY_AUTH_PROVIDER_REDIRECT_URL,
   );
   const form = useForm<ConnectionFormValues>({
     defaultValues: {
@@ -118,7 +115,6 @@ function CreateOrEditConnectionSection({
     appConnectionsMutations.useUpsertAppConnection({
       isGlobalConnection,
       reconnectConnection,
-      externalIdComingFromSdk,
       setErrorMessage,
       form,
       setOpen,
@@ -147,39 +143,36 @@ function CreateOrEditConnectionSection({
             viewPortClassName="max-h-[calc(70vh-180px)] px-4 py-2 mb-1"
           >
             {' '}
-            <ApMarkdown
+            <OpMarkdown
               markdown={selectedAuth.authProperty.description}
               variables={{
                 redirectUrl: redirectUrl ?? '',
               }}
-            ></ApMarkdown>
+            ></OpMarkdown>
             {selectedAuth.authProperty.description && (
               <Separator className="my-4" />
             )}
-            {(isNil(externalIdComingFromSdk) ||
-              externalIdComingFromSdk === '') && (
-              <FormField
-                name="request.displayName"
-                control={form.control}
-                render={({ field }) => (
-                  <FormItem className="flex flex-col gap-2">
-                    <FormLabel htmlFor="displayName" showRequiredIndicator>
-                      {t('Connection Name')}
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        {...field}
-                        required
-                        id="displayName"
-                        type="text"
-                        placeholder={t('Connection name')}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              ></FormField>
-            )}
+            <FormField
+              name="request.displayName"
+              control={form.control}
+              render={({ field }) => (
+                <FormItem className="flex flex-col gap-2">
+                  <FormLabel htmlFor="displayName" showRequiredIndicator>
+                    {t('Connection Name')}
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      {...field}
+                      required
+                      id="displayName"
+                      type="text"
+                      placeholder={t('Connection name')}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            ></FormField>
             {isGlobalConnection && isNil(reconnectConnection) && (
               <div className="my-4 flex flex-col gap-4">
                 <ProjectSelector
@@ -356,7 +349,6 @@ function CreateOrEditConnectionDialog({
   setOpen,
   reconnectConnection,
   isGlobalConnection,
-  externalIdComingFromSdk,
 }: ConnectionDialogProps) {
   const { data: piecesOAuth2AppsMap, isPending: loadingPiecesOAuth2AppsMap } =
     oauthAppsQueries.usePiecesOAuth2AppsMap();
@@ -390,7 +382,6 @@ function CreateOrEditConnectionDialog({
             setOpen={setOpen}
             reconnectConnection={reconnectConnection}
             isGlobalConnection={isGlobalConnection}
-            externalIdComingFromSdk={externalIdComingFromSdk}
           />
         )}
       </DialogContent>
@@ -480,7 +471,6 @@ type ConnectionDialogProps = {
   ) => void;
   reconnectConnection: AppConnectionWithoutSensitiveData | null;
   isGlobalConnection: boolean;
-  externalIdComingFromSdk?: string | null;
 };
 
 type CreateOrEditConnectionDialogContentProps = {
@@ -488,7 +478,6 @@ type CreateOrEditConnectionDialogContentProps = {
   piecesOAuth2AppsMap: PiecesOAuth2AppsMap;
   reconnectConnection: AppConnectionWithoutSensitiveData | null;
   isGlobalConnection: boolean;
-  externalIdComingFromSdk?: string | null;
   setOpen: (
     open: boolean,
     connection?: AppConnectionWithoutSensitiveData,

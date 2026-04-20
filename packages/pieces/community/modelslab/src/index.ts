@@ -1,5 +1,5 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { PieceCategory } from '@openpieces/shared';
 import { modelsLabAuth } from './lib/common/auth';
 import { textToImage } from './lib/actions/text-to-image';
 
@@ -8,7 +8,7 @@ export const modelsLab = createPiece({
   description:
     'ModelsLab is a developer-first AI API platform for text-to-image generation, video creation, voice cloning, and more.',
   minimumSupportedRelease: '0.30.0',
-  logoUrl: 'https://cdn.activepieces.com/pieces/modelslab.png',
+  logoUrl: '/cdn/pieces/modelslab.png',
   categories: [PieceCategory.ARTIFICIAL_INTELLIGENCE],
   authors: ['adhikjoshi'],
   auth: modelsLabAuth,

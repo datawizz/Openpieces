@@ -2,8 +2,8 @@ import {
   createTrigger,
   TriggerStrategy,
   Property,
-} from '@activepieces/pieces-framework';
-import { MarkdownVariant } from '@activepieces/shared';
+} from '@openpieces/pieces-framework';
+import { MarkdownVariant } from '@openpieces/shared';
 import { dubAuth } from '../auth';
 
 export const linkClicked = createTrigger({

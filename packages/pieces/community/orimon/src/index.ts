@@ -1,14 +1,14 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { orimonAuth } from './lib/common/auth';
 import { sendMessage } from './lib/actions/send-message';
 import { newLead } from './lib/triggers/new-lead';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
 
 export const orimon = createPiece({
   displayName: 'Orimon',
   auth: orimonAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/orimon.png',
+  logoUrl: '/cdn/pieces/orimon.png',
   authors: ['sanket-a11y'],
   actions: [
     sendMessage,

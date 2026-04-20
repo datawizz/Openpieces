@@ -1,7 +1,7 @@
-import { File, FileCompression, FileType, Project } from '@activepieces/shared'
+import { File, FileCompression, FileType, Project } from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
 import {
-    ApIdSchema,
+    OpIdSchema,
     BaseColumnSchemaPart,
 } from '../database/database-common'
 
@@ -13,8 +13,8 @@ export const FileEntity = new EntitySchema<FileSchema>({
     name: 'file',
     columns: {
         ...BaseColumnSchemaPart,
-        projectId: { ...ApIdSchema, nullable: true },
-        platformId: { ...ApIdSchema, nullable: true },
+        projectId: { ...OpIdSchema, nullable: true },
+        platformId: { ...OpIdSchema, nullable: true },
         data: {
             type: 'bytea',
             nullable: true,

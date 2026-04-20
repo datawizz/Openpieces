@@ -1,5 +1,5 @@
 
-import { createPiece, PieceAuth, Property } from "@activepieces/pieces-framework";
+import { createPiece, PieceAuth, Property } from "@openpieces/pieces-framework";
 import { createOrder } from "./lib/actions/create-order"
 import { createPaymentLink } from "./lib/actions/create-payment-link"
 import { createRefund } from "./lib/actions/create-refund"
@@ -18,7 +18,7 @@ export const cashfreeTriggers = createPiece({
   auth: cashfreePaymentsAuth,
   minimumSupportedRelease: '0.36.1',
   logoUrl:
-    'https://cdn.activepieces.com/pieces/cashfree-payments.png',
+    '/cdn/pieces/cashfree-payments.png',
   authors: ['kartikvyas', 'sanket-a11y'],
   actions: [
     createOrder,

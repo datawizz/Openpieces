@@ -1,5 +1,5 @@
-import { httpClient, HttpMethod, AuthenticationType } from '@activepieces/pieces-common';
-import { AppConnectionValueForAuthProperty, PieceAuth } from '@activepieces/pieces-framework';
+import { httpClient, HttpMethod, AuthenticationType } from '@openpieces/pieces-common';
+import { AppConnectionValueForAuthProperty, PieceAuth } from '@openpieces/pieces-framework';
 
 export const insightlyAuth = PieceAuth.SecretText({
   displayName: 'API Key',

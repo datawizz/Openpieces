@@ -1,4 +1,4 @@
-import { ActivepiecesError, ApMultipartFile, ErrorCode, FileCompression, FileType, Permission, PrincipalType, SERVICE_KEY_SECURITY_OPENAPI, tryCatch } from '@activepieces/shared'
+import { OpenPiecesError, OpMultipartFile, ErrorCode, FileCompression, FileType, Permission, PrincipalType, SERVICE_KEY_SECURITY_OPENAPI, tryCatch } from '@openpieces/shared'
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod'
 import { StatusCodes } from 'http-status-codes'
 import { z } from 'zod'
@@ -23,9 +23,9 @@ export const knowledgeBaseController: FastifyPluginAsyncZod = async (fastify) =>
     })
 
     fastify.post('/upload', UploadKnowledgeBaseFileRequest, async (request, reply) => {
-        const file = request.body.file as ApMultipartFile
+        const file = request.body.file as OpMultipartFile
         if (!KB_ALLOWED_MIME_TYPES.includes(file.mimetype ?? '')) {
-            throw new ActivepiecesError({
+            throw new OpenPiecesError({
                 code: ErrorCode.VALIDATION,
                 params: {
                     message: `Invalid file type. Allowed types: ${KB_ALLOWED_MIME_TYPES.join(', ')}`,
@@ -164,7 +164,7 @@ const UploadKnowledgeBaseFileRequest = {
             projectId: z.string(),
         }),
         body: z.object({
-            file: ApMultipartFile,
+            file: OpMultipartFile,
             displayName: z.string(),
         }),
     },

@@ -1,4 +1,4 @@
-import { FolderDto, PopulatedFlow, Table } from '@activepieces/shared';
+import { FolderDto, PopulatedFlow, Table } from '@openpieces/shared';
 import { t } from 'i18next';
 import {
   ArrowDown,
@@ -21,12 +21,11 @@ import {
 import { useState } from 'react';
 import { toast } from 'sonner';
 
-import { ApAvatar } from '@/components/custom/ap-avatar';
+import { OpAvatar } from '@/components/custom/op-avatar';
 import { ConfirmationDeleteDialog } from '@/components/custom/delete-dialog';
 import { FormattedDate } from '@/components/custom/formatted-date';
 import { LoadingSpinner } from '@/components/custom/spinner';
 import { TextWithTooltip } from '@/components/custom/text-with-tooltip';
-import { useEmbedding } from '@/components/providers/embed-provider';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -90,7 +89,6 @@ export const AutomationsTableRow = ({
   isDuplicating,
   onLoadMore,
 }: AutomationsTableRowProps) => {
-  const { embedState } = useEmbedding();
   const [isMoveOpen, setIsMoveOpen] = useState(false);
   const [moveFolderId, setMoveFolderId] = useState('');
 
@@ -186,11 +184,9 @@ export const AutomationsTableRow = ({
           />
         )}
       </div>
-      {!embedState.isEmbedded && (
-        <div className="w-[250px] shrink-0 px-2 flex items-center overflow-hidden">
-          <RowItemOwner item={item} />
-        </div>
-      )}
+      <div className="w-[250px] shrink-0 px-2 flex items-center overflow-hidden">
+        <RowItemOwner item={item} />
+      </div>
       <div
         className="w-[120px] shrink-0 px-2 flex items-center"
         onClick={(e) => e.stopPropagation()}
@@ -229,7 +225,7 @@ export const AutomationsTableRow = ({
               {t('Rename')}
             </DropdownMenuItem>
 
-            {item.type === 'flow' && !embedState.hideDuplicateFlow && (
+            {item.type === 'flow' && (
               <DropdownMenuItem
                 onClick={() => onDuplicate(item.data as PopulatedFlow)}
                 disabled={isDuplicating}
@@ -243,20 +239,19 @@ export const AutomationsTableRow = ({
               </DropdownMenuItem>
             )}
 
-            {(item.type === 'flow' || item.type === 'table') &&
-              !embedState.hideFolders && (
-                <DropdownMenuItem
-                  onClick={() => {
-                    setMoveFolderId('');
-                    setIsMoveOpen(true);
-                  }}
-                >
-                  <CornerUpLeft className="h-4 w-4 mr-2" />
-                  {t('Move To')}
-                </DropdownMenuItem>
-              )}
+            {(item.type === 'flow' || item.type === 'table') && (
+              <DropdownMenuItem
+                onClick={() => {
+                  setMoveFolderId('');
+                  setIsMoveOpen(true);
+                }}
+              >
+                <CornerUpLeft className="h-4 w-4 mr-2" />
+                {t('Move To')}
+              </DropdownMenuItem>
+            )}
 
-            {item.type === 'flow' && !embedState.hideExportAndImportFlow && (
+            {item.type === 'flow' && (
               <DropdownMenuItem
                 onClick={() => onExportFlow(item.data as PopulatedFlow)}
               >
@@ -274,7 +269,7 @@ export const AutomationsTableRow = ({
               </DropdownMenuItem>
             )}
 
-            {item.type === 'flow' && !embedState.isEmbedded && (
+            {item.type === 'flow' && (
               <ShareTemplateDialog
                 flowId={item.id}
                 flowVersionId={(item.data as PopulatedFlow).version.id}
@@ -363,7 +358,7 @@ const RowItemOwner = ({ item }: { item: TreeItem }) => {
     const flow = item.data as PopulatedFlow;
     if (flow.ownerId) {
       return (
-        <ApAvatar
+        <OpAvatar
           id={flow.ownerId}
           includeAvatar={true}
           includeName={true}

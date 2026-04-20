@@ -1,4 +1,4 @@
-import { createAction } from "@activepieces/pieces-framework";
+import { createAction } from "@openpieces/pieces-framework";
 import { areSheetIdsValid, googleSheetsAuth, googleSheetsCommon, mapRowsToHeaderNames } from "../common/common";
 import { commonProps, isFirstRowHeaderProp } from "../common/props";
 

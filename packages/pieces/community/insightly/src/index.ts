@@ -1,4 +1,4 @@
-import { createPiece } from '@activepieces/pieces-framework';
+import { createPiece } from '@openpieces/pieces-framework';
 import { insightlyAuth } from './lib/common/common';
 import { createRecord } from './lib/actions/create-record';
 import { updateRecord } from './lib/actions/update-record';
@@ -13,7 +13,7 @@ export const insightly = createPiece({
   displayName: 'Insightly',
   auth: insightlyAuth,
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/insightly.png',
+  logoUrl: '/cdn/pieces/insightly.png',
   authors: ['fortunamide', 'onyedikachi-david'],
   actions: [createRecord, updateRecord, getRecord, deleteRecord, findRecords],
   triggers: [newRecord, updatedRecord, deletedRecord]

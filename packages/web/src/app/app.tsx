@@ -1,4 +1,4 @@
-import { ErrorCode, isNil } from '@activepieces/shared';
+import { isNil } from '@openpieces/shared';
 import {
   MutationCache,
   QueryCache,
@@ -9,26 +9,21 @@ import { t } from 'i18next';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ApErrorDialog } from '@/components/custom/ap-error-dialog/ap-error-dialog';
-import { useApErrorDialogStore } from '@/components/custom/ap-error-dialog/ap-error-dialog-store';
-import { EmbeddingProvider } from '@/components/providers/embed-provider';
-import TelemetryProvider from '@/components/providers/telemetry-provider';
+import { OpErrorDialog } from '@/components/custom/op-error-dialog/op-error-dialog';
+import { useOpErrorDialogStore } from '@/components/custom/op-error-dialog/op-error-dialog-store';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 import { internalErrorToast, Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { useManagePlanDialogStore } from '@/features/billing';
-import { RefreshAnalyticsProvider } from '@/features/platform-admin';
 import { api } from '@/lib/api';
 
-import { EmbeddingFontLoader } from './components/embedding-font-loader';
 import { InitialDataGuard } from './components/initial-data-guard';
-import { ApRouter } from './guards';
+import { OpRouter } from './guards';
 
 const queryClient = new QueryClient({
   queryCache: new QueryCache({
     onError: (error, query) => {
       if (query.meta?.showErrorDialog) {
-        const { openDialog } = useApErrorDialogStore.getState();
+        const { openDialog } = useOpErrorDialogStore.getState();
         openDialog({
           title: t('Failed to load data'),
           description: t(
@@ -44,10 +39,7 @@ const queryClient = new QueryClient({
   }),
   mutationCache: new MutationCache({
     onError: (err: Error, _, __, mutation) => {
-      if (api.isApError(err, ErrorCode.QUOTA_EXCEEDED)) {
-        const { openDialog } = useManagePlanDialogStore.getState();
-        openDialog();
-      } else if (isNil(mutation.options.onError)) {
+      if (isNil(mutation.options.onError)) {
         internalErrorToast();
       }
     },
@@ -58,25 +50,17 @@ export function App() {
   const { i18n } = useTranslation();
   return (
     <QueryClientProvider client={queryClient}>
-      <RefreshAnalyticsProvider>
-        <EmbeddingProvider>
-          <InitialDataGuard>
-            <EmbeddingFontLoader>
-              <TelemetryProvider>
-                <TooltipProvider>
-                  <React.Fragment key={i18n.language}>
-                    <ThemeProvider storageKey="vite-ui-theme">
-                      <ApRouter />
-                      <Toaster position="bottom-right" />
-                      <ApErrorDialog />
-                    </ThemeProvider>
-                  </React.Fragment>
-                </TooltipProvider>
-              </TelemetryProvider>
-            </EmbeddingFontLoader>
-          </InitialDataGuard>
-        </EmbeddingProvider>
-      </RefreshAnalyticsProvider>
+      <InitialDataGuard>
+        <TooltipProvider>
+          <React.Fragment key={i18n.language}>
+            <ThemeProvider storageKey="vite-ui-theme">
+              <OpRouter />
+              <Toaster position="bottom-right" />
+              <OpErrorDialog />
+            </ThemeProvider>
+          </React.Fragment>
+        </TooltipProvider>
+      </InitialDataGuard>
     </QueryClientProvider>
   );
 }

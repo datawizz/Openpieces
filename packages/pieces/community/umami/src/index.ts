@@ -1,6 +1,6 @@
-import { createPiece } from '@activepieces/pieces-framework';
-import { createCustomApiCallAction } from '@activepieces/pieces-common';
-import { PieceCategory } from '@activepieces/shared';
+import { createPiece } from '@openpieces/pieces-framework';
+import { createCustomApiCallAction } from '@openpieces/pieces-common';
+import { PieceCategory } from '@openpieces/shared';
 import { umamiAuth, UmamiAuthValue, getAuthHeaders, getBaseUrl } from './lib/auth';
 import { getWebsiteStats } from './lib/actions/get-website-stats';
 import { getWebsiteMetrics } from './lib/actions/get-website-metrics';
@@ -15,7 +15,7 @@ export const umami = createPiece({
   displayName: 'Umami',
   description: 'Privacy-focused, open-source web analytics.',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/umami.png',
+  logoUrl: '/cdn/pieces/umami.png',
   categories: [PieceCategory.BUSINESS_INTELLIGENCE],
   auth: umamiAuth,
   authors: ['bst1n'],

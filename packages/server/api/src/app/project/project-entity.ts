@@ -13,10 +13,10 @@ import {
     TableWebhook,
     TriggerEvent,
     User,
-} from '@activepieces/shared'
+} from '@openpieces/shared'
 import { EntitySchema } from 'typeorm'
 import {
-    ApIdSchema,
+    OpIdSchema,
     BaseColumnSchemaPart,
 } from '../database/database-common'
 
@@ -45,7 +45,7 @@ export const ProjectEntity = new EntitySchema<ProjectSchema>({
             deleteDate: true,
             nullable: true,
         },
-        ownerId: ApIdSchema,
+        ownerId: OpIdSchema,
         displayName: {
             type: String,
         },
@@ -54,7 +54,7 @@ export const ProjectEntity = new EntitySchema<ProjectSchema>({
             nullable: false,
         },
         platformId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
         },
         externalId: {
             type: String,
@@ -78,7 +78,7 @@ export const ProjectEntity = new EntitySchema<ProjectSchema>({
             nullable: true,
         },
         poolId: {
-            ...ApIdSchema,
+            ...OpIdSchema,
             nullable: true,
         },
     },
