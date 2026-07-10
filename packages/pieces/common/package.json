@@ -9,9 +9,9 @@
     "lint": "eslint 'src/**/*.ts'"
   },
   "dependencies": {
-    "axios": "1.15.0",
+    "axios": "1.16.0",
     "axios-retry": "4.4.1",
-    "form-data": "4.0.4",
+    "form-data": "4.0.6",
     "mime-types": "2.1.35",
     "request-filtering-agent": "2.0.1",
     "tslib": "2.6.2",
